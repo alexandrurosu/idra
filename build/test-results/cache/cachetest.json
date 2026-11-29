@@ -1,0 +1,99 @@
+{
+ "test": "cachetest",
+ "image": "build/cache.elf",
+ "image_sha256": "a7aade89a48fd8652e806112fbab6584c30f9a3e518185fc2bfe0264139985db",
+ "ran": "2026-11-29 12:38:12",
+ "results": [
+  {
+   "name": "6 streams of 300 commands: reply bytes identical to memcached",
+   "clause_id": "C-1",
+   "status": "passed",
+   "suite": "cachetest"
+  },
+  {
+   "name": "6 streams of 300 commands: reply bytes identical to memcached",
+   "clause_id": "C-2",
+   "status": "passed",
+   "suite": "cachetest"
+  },
+  {
+   "name": "6 streams of 300 commands: reply bytes identical to memcached",
+   "clause_id": "C-3",
+   "status": "passed",
+   "suite": "cachetest"
+  },
+  {
+   "name": "6 streams of 300 commands: reply bytes identical to memcached",
+   "clause_id": "N-10",
+   "status": "passed",
+   "suite": "cachetest"
+  },
+  {
+   "name": "a 1 MiB value: stored and read back byte for byte",
+   "clause_id": "C-1",
+   "status": "passed",
+   "suite": "cachetest"
+  },
+  {
+   "name": "a 1 MiB value: stored and read back byte for byte",
+   "clause_id": "N-10",
+   "status": "passed",
+   "suite": "cachetest"
+  },
+  {
+   "name": "a value one byte over 1 MiB: \"object too large\", its data swallowed, the next command served",
+   "clause_id": "C-3",
+   "status": "passed",
+   "suite": "cachetest"
+  },
+  {
+   "name": "absolute expiry refused (no wall clock)",
+   "clause_id": "C-2",
+   "status": "passed",
+   "suite": "cachetest"
+  },
+  {
+   "name": "a request dribbled out one byte per segment",
+   "clause_id": "C-3",
+   "status": "passed",
+   "suite": "cachetest"
+  },
+  {
+   "name": "an item with a 1-second expiry is there at once and gone 2 s later",
+   "clause_id": "C-2",
+   "status": "passed",
+   "suite": "cachetest"
+  },
+  {
+   "name": "a reply in flight keeps its item: deleted and pressed for reuse by 80 larger sets, the slow reader still gets the original bytes",
+   "clause_id": "C-4",
+   "status": "passed",
+   "suite": "cachetest"
+  },
+  {
+   "name": "eviction: 15,011 sets into a 11,820-slot class all succeed; the 500 newest survive; the store holds no more than the class",
+   "clause_id": "C-4",
+   "status": "passed",
+   "suite": "cachetest"
+  },
+  {
+   "name": "quit closes the connection from the server side",
+   "clause_id": "C-1",
+   "status": "passed",
+   "suite": "cachetest"
+  },
+  {
+   "name": "pymemcache: set, get, add, replace, a 500 KB value, get_many, delete, version",
+   "clause_id": "C-1",
+   "status": "passed",
+   "suite": "cachetest"
+  },
+  {
+   "name": "pymemcache: set, get, add, replace, a 500 KB value, get_many, delete, version",
+   "clause_id": "C-2",
+   "status": "passed",
+   "suite": "cachetest"
+  }
+ ],
+ "seconds": 7.6
+}

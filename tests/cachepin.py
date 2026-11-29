@@ -102,6 +102,10 @@ def run(elf):
 
 if __name__ == '__main__':
     elf = sys.argv[1] if len(sys.argv) > 1 else os.path.join(T.ROOT, 'build', 'cache.elf')
+    t0 = time.time()
     ok, detail = run(elf)
     print(('PASS ' if ok else 'FAIL ') + detail)
+    sys.path.insert(0, T.ROOT)
+    from idra import testresults          # the zombie rule: an item a reply still refers to is not freed (C-4)
+    testresults.record(elf, 'cachepin', [('a reply in flight keeps its item while its class is pressed for reuse', ok, ['C-4'], detail)], t0)
     sys.exit(0 if ok else 1)

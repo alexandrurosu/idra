@@ -18,6 +18,7 @@ real client library.
 """
 import argparse, os, random, socket, subprocess, sys, time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from tcptest import QEMU, check, results
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -116,6 +117,14 @@ def exchange(port, chunks, timeout=60, ref=False):
             buf += d
     s.close()
     return buf
+
+# The intent clauses each check exercises, by a part of its name (idra/testresults.py). The streams
+# carry add/replace, negative expiry and data blocks memcached refuses; every payload byte is read
+# where the NIC put it (N-10: here the virtio NIC under QEMU, not the EC2 card).
+CLAUSES = [('reply bytes identical to memcached', ['C-1', 'C-2', 'C-3', 'N-10']),
+           ('a 1 MiB value', ['C-1', 'N-10']), ('over 1 MiB', ['C-3']), ('absolute expiry refused', ['C-2']),
+           ('one byte per segment', ['C-3']), ('1-second expiry', ['C-2']), ('a reply in flight keeps its item', ['C-4']),
+           ('eviction:', ['C-4']), ('quit closes', ['C-1']), ('pymemcache:', ['C-1', 'C-2'])]
 
 def part_real(nstreams, ncmd, seed):
     print('part 1: against real memcached', subprocess.run(['memcached', '-V'], capture_output=True, text=True).stdout.strip())
@@ -259,11 +268,14 @@ def main():
     ap.add_argument('--class0', type=int, default=11820, help="slots in the image's 64-byte class")
     ap.add_argument('--remote', help='test a running image at this address (port 11211) instead of QEMU')
     ap.add_argument('--seed', type=int, default=11); ap.add_argument('--part', choices=['real', 'limits', 'both'], default='both')
-    a = ap.parse_args()
+    a = ap.parse_args(); t0 = time.time()
     global REMOTE, CLASS0
     REMOTE, CLASS0 = a.remote, a.class0
     if a.part in ('real', 'both'): part_real(a.streams, a.commands, a.seed)
     if a.part in ('limits', 'both'): part_limits()
+    if not REMOTE:
+        from idra import testresults
+        testresults.record(ELF, 'cachetest' + ('' if a.part == 'both' else '-' + a.part), [(n, ok, testresults.clauses_of(n, CLAUSES), '') for n, ok in results], t0)
     bad = [n for n, ok in results if not ok]
     print(f'{len(results) - len(bad)} of {len(results)} checks passed')
     print('PASS' if not bad else 'FAIL')
