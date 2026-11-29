@@ -205,7 +205,7 @@ def main():
     ap.add_argument('servers', nargs='*'); ap.add_argument('--n', type=int, default=3000)
     ap.add_argument('--seed', type=int, default=1); ap.add_argument('--keys', default='k1,k2')
     ap.add_argument('--qemu', action='store_true', help='also boot build/cache.elf under QEMU and check it')
-    a = ap.parse_args()
+    a = ap.parse_args(); t0 = time.time()
     keys = a.keys.split(',')
     total, q, servers = 0, None, list(a.servers)
     if a.qemu:
@@ -214,10 +214,17 @@ def main():
         total = check_all(servers, keys, a)
     finally:
         if q: q.kill()
+    if q:                                 # the fused image under QEMU, checked against the API's model (H-1)
+        from cachetest import ELF
+        from idra import testresults
+        b = check_all.differ[addr]
+        testresults.record(ELF, 'httpdiff', [(f'{2 * a.n + 6} requests: every reply byte for byte as specified', b == 0, ['H-1'],
+                                              f'{b} differ; seed {a.seed}')], t0)
     print('PASS' if total == 0 else 'FAIL')
     return 1 if total else 0
 
 def check_all(servers, keys, a):
+    check_all.differ = {}
     total = 0
     for addr in servers:
         rng = random.Random(a.seed)
@@ -228,6 +235,7 @@ def check_all(servers, keys, a):
         b = run(addr, reqs, model, rng, False) + run(addr, gen(rng, keys, a.n, tag), model, rng, True)
         b += garbage(addr) + expiry(addr, keys[0])
         print(f'{addr}: {2 * a.n + 6} requests, {b} differ from the specification')
+        check_all.differ[addr] = b
         total += b
     return total
 
