@@ -48,7 +48,7 @@ for the workload it was regenerated from.
 
 ## 2b. Dynamic boundaries: telemetry switched at run time (decided 2026-11-16)
 
-Chapter 9 made concrete. Everything the cache does that is not serving (time profile,
+Section 3 made concrete. Everything the cache does that is not serving (time profile,
 operation counters, size histogram, client counters, console poll; ~3,000 instructions)
 moves behind 3-4 named dynamic boundaries, switched at run time:
 
@@ -91,8 +91,8 @@ the console is one of the two ways to switch them.
 
 ## 3. The second core
 
-Today one core is compared against memcached's two threads. Per-core dispatch (chapter
-6): two ENA queue pairs, the card spreading connections across them, each core owning
+Today one core is compared against memcached's two threads. Per-core dispatch (Section
+5): two ENA queue pairs, the card spreading connections across them, each core owning
 its connections and its share of memory, nothing shared on the request path. Also the
 first test of whether proofs stay local when state is split across cores.
 
@@ -156,13 +156,13 @@ run as two Linux services over gRPC and as one generated image with the boundary
 Measure cycles per request and tail latency.
 
 Done when: both deployments are benchmarked on the same hardware and the difference is
-in chapter 12.
+in Section 7.4.
 
 2026-11-23 (docs/FUSION.md, docs/FUSION-results.md): Go services over gRPC (one and two
 t4g.small), the fused image, and in-process Go as a reference, all passing httpdiff on EC2.
 100 B, 64 connections: 329k req/s fused, 14.4k split on one host, 22.0k on two, 67.2k
 in-process; about 15k cycles per request against 311k. 4 KiB with a regenerated declaration:
-163k against 11.5k. **Step 5 done**; paper section 19.4 and Appendix A, step 26.
+163k against 11.5k. **Step 5 done**; paper Section 7.4 and Appendix A, Step 26.
 
 ## Later
 

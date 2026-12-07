@@ -1,4 +1,4 @@
-"""Human projections of the cache (IDRA, Chapters 3 and 4), generated from its own records.
+"""Human projections of the cache (IDRA, Section 2), generated from its own records.
 
     python tools/projections.py        # writes docs/projections/*.html
 
@@ -103,7 +103,7 @@ GNAME = {k: name for k, name, _, _ in GROUPS}
 ENTRY = {'main': 'boot entry, first core', 'main1': 'entry, other cores', 'tick': 'interrupt entry', 'fault': 'exception entry'}
 
 TESTS = {  # property -> (test, what it showed); from tests/ and docs/BUILD-LOG.md
-    'matches_real_memcached': ('tests/cachetest.py', '8.3 million reply bytes identical to memcached 1.6.24, on QEMU and on EC2 (Appendix A, steps 4 and 8)'),
+    'matches_real_memcached': ('tests/cachetest.py', '8.3 million reply bytes identical to memcached 1.6.24, on QEMU and on EC2 (Appendix A, Steps 4–7 and 8–12; docs/BUILD-LOG.md, steps 4 and 8)'),
     'memcached_semantics': ('tests/cachetest.py', 'add, replace, expiry and refusals against memcached 1.6.24'),
     'memcached_framing': ('tests/cachetest.py', 'data blocks in any number of segments; refused blocks swallowed, not read as commands'),
     'eviction': ('tests/cachetest.py, tests/cachepin.py', 'a reader holding 65,535 bytes of a deleted item still receives the original bytes (step 4)'),
@@ -117,7 +117,7 @@ TESTS = {  # property -> (test, what it showed); from tests/ and docs/BUILD-LOG.
     'within_C8': ('the cost plane', 'an HTTP line is part of a connection step, inside C-8\'s proved bound'),
 }
 ASSUMED = {'N-9': 'The card computes outgoing checksums correctly.', 'N-10': 'The card does not write a buffer after handing it over.'}
-ARGUED = {'C-5': 'That unused pins lapse is argued, not proved (Appendix A, step 20).'}
+ARGUED = {'C-5': 'That unused pins lapse is argued, not proved (Appendix A, Steps 20–22; docs/BUILD-LOG.md, step 20).'}
 
 # How strongly each clause is linked to its evidence. Test, cost and assumed clauses are sorted by
 # rule (link_of); the proof clauses are judged by hand here, by reading each formal statement
@@ -290,7 +290,7 @@ def intent_page():
     nmut = len(MUTANTS); ngave = sum(all('gave up' in str(f.get('cex')) for f in m['failures']) for m in MUTANTS)
     body = f'''
 <section><h2>What this view is</h2>
-<p>Intent is the only layer people write (Chapter 3). This page shows the cache's intent as written, split as Chapter 3 splits it: what the system does, and where it runs and what it assumes. Beside each clause is what checks it, taken from the build's records: the obligations proved for it, the cost bound, the tests, the assumptions, and the planted defects it caught. "Served by" lists the functions in the system graph that name the clause.</p>
+<p>Intent is the only layer people write (Section 2). This page shows the cache's intent as written, split as Section 2 splits it: what the system does, and where it runs and what it assumes. Beside each clause is what checks it, taken from the build's records: the obligations proved for it, the cost bound, the tests, the assumptions, and the planted defects it caught. "Served by" lists the functions in the system graph that name the clause.</p>
 <p>The first label beside each clause says how strongly it is linked to its evidence:</p>
 {LINK_LEGEND}
 <p class="small">The evidence assigns each proof obligation to a clause by its kind of check, not by what it is about: all preconditions, postconditions, bounds, invariants and lifetimes count for C-5, for example. The <a class="fn" href="evidence.html">intent-to-evidence projection</a> shows the mapping.</p></section>
@@ -362,7 +362,7 @@ def graph_page():
     pure = sum(f['pure'] for f in FN.values())
     body = f'''
 <section><h2>What this view is</h2>
-<p>The system graph is the one model the rest is generated from (Chapter 3). Each node here is a function of the cache, with the clauses it serves, the effects it may have, its proved worst case and the obligations proved about it; each edge is a call. The first view groups the {len(FN)} nodes into subsystems, with the number of calls between them; below it, every node, with links both ways along its edges. The grouping is the only hand-made part: it is a rule on function names in tools/projections.py.</p></section>
+<p>The system graph is the one model the rest is generated from (Section 2). Each node here is a function of the cache, with the clauses it serves, the effects it may have, its proved worst case and the obligations proved about it; each edge is a call. The first view groups the {len(FN)} nodes into subsystems, with the number of calls between them; below it, every node, with links both ways along its edges. The grouping is the only hand-made part: it is a rule on function names in tools/projections.py.</p></section>
 <section><h2>Subsystems and the calls between them</h2>
 <figure class="fig"><div class="figbox"><pre class="mermaid">{esc(mermaid)}</pre></div>
 <figcaption>Each box is a subsystem, with its function count and the clauses its functions name most often. Each arrow counts the distinct calls from functions of one subsystem to functions of the other. Left out of the arrows, because three or more other subsystems call them: {', '.join(fnlink(n) + ' (' + GNAME[GROUP_OF[n]].lower() + ')' for n in shared)}.</figcaption></figure></section>
@@ -590,7 +590,7 @@ def flow_page():
     blob = json.dumps({'fns': data, 'clauses': clauses}, separators=(',', ':')).replace('</', '<\\/')
     body = f'''<style>{FLOW_CSS}</style>
 <section><h2>What this view is</h2>
-<p>Chapter 4 says nobody needs to read the IR: a projection renders a node as a flow, showing which steps touch hardware, which are pure computation, where each guarantee is proved and which intent it serves. This is that view, for every function of the cache. Each step is one statement of the IR in plain notation; its colour says what kind of step it is; under it are the proof obligations discharged at that step, with the clause each serves. Hashes, addresses and versions are left out.</p>
+<p>Section 2 says nobody needs to read the IR: a projection renders a node as a flow, showing which steps touch hardware, which are pure computation, where each guarantee is proved and which intent it serves. This is that view, for every function of the cache. Each step is one statement of the IR in plain notation; its colour says what kind of step it is; under it are the proof obligations discharged at that step, with the clause each serves. Hashes, addresses and versions are left out.</p>
 <p class="small">Obligations are placed on the step they are about by matching what they name (a callee, a region, a loop, a lock) in program order; those that name nothing in particular are listed for the function as a whole.</p></section>
 <section><div class="flowpick"><label for="pick" class="small">Function</label><select id="pick">{"".join(opts)}</select></div>
 <div class="legend"><span class="k-hw">touches hardware</span><span class="k-eff">other effect (clock, code)</span><span class="k-mem">writes memory</span><span class="k-pure">no effects (computes, reads, calls)</span><span class="k-ctl">control</span></div></section>
@@ -672,7 +672,7 @@ def trust_page():
         ('measured', 'Trusted, hand-written', f'The other {img - tv["instructions"]:,} instructions: the entry code, the 26-instruction stub that saves registers around the tick, and the routine that rewrites boundary sites. Reviewed, not proved.'),
         ('measured', 'Trusted tools', 'The checker and Z3, which prove the program; the validator\'s model of each instruction, tested against Arm\'s specification on 21,400 cases.'),
         ('measured', 'Assumed about the hardware', 'The network card computes outgoing checksums (N-9) and does not write a buffer after handing it over (N-10); both are stated in the intent, and a branch without them is kept.'),
-        ('bad', 'Opaque and not contained', f'The UEFI firmware: it boots the image, runs on its stack before it takes over ({EV["stack"]["firmware_reserve_bytes"]:,} bytes reserved, assumed) and is called at boot. The network card\'s and disk\'s own firmware. The image does not use an IOMMU to confine the devices\' DMA, so Chapter 6\'s quarantine is not in place.'),
+        ('bad', 'Opaque and not contained', f'The UEFI firmware: it boots the image, runs on its stack before it takes over ({EV["stack"]["firmware_reserve_bytes"]:,} bytes reserved, assumed) and is called at boot. The network card\'s and disk\'s own firmware. The image does not use an IOMMU to confine the devices\' DMA, so Section 5\'s quarantine is not in place.'),
     ]
     layer_html = ''.join(f'<div class="card"><span class="pill {c}">{esc(t)}</span><p class="small">{esc(d)}</p></div>' for c, t, d in layers)
     gaps = [('Authenticated activation', 'No: only the caller\'s address is checked (N-13).'),
@@ -683,9 +683,9 @@ def trust_page():
     gap_rows = [f'<tr><td class="key">{esc(a)}</td><td>{esc(b)}</td></tr>' for a, b in gaps]
     body = f'''
 <section><h2>What this view is</h2>
-<p>An auditor asks where the system trusts something it has not checked. This view answers from the build's records: what is proved and what is trusted, where data the program did not write enters it, which code may touch which device, and who can change the running system (Chapters 3, 6 and 9).</p></section>
+<p>An auditor asks where the system trusts something it has not checked. This view answers from the build's records: what is proved and what is trusted, where data the program did not write enters it, which code may touch which device, and who can change the running system (Sections 2, 3 and 5).</p></section>
 <section><h2>What is proved, what is trusted</h2><div class="cards">{layer_html}</div>
-<p class="small">Chapter 6 sorts components by whether their behaviour can be known: generated and proved code is trusted completely; opaque code is contained. Here the proved part is the whole program, and the firmware is the opaque part, trusted rather than contained.</p></section>
+<p class="small">Section 5 sorts components by whether their behaviour can be known: generated and proved code is trusted completely; opaque code is contained. Here the proved part is the whole program, and the firmware is the opaque part, trusted rather than contained.</p></section>
 <section><h2>Where outside input enters</h2>
 <p>Through the network, from anyone who can reach the instance:</p>
 {table(["Entry", "What", "Who can reach it", "What is checked before use", "Clauses"], port_rows)}
@@ -699,8 +699,8 @@ def trust_page():
 <section><h2>Who can change the running system</h2>
 <p>Four dynamic boundaries can be switched while the cache runs: from the serial console, or from TCP port 11212 by the addresses listed in the intent ({", ".join(esc(a) for a in INTENT["control"]["allow"].get("uefi", []))}). Only {", ".join(f"<code>{esc(s)}</code>" for s in bspec["switch"])} may switch them, and code behind a boundary may write only that boundary's own regions; {nb["boundary"]} boundary obligations prove it.</p>
 {table(["Boundary", "Sites", "May write", "At boot"], brow, right=(1,))}
-<p>Chapter 9 asks more of a control plane than this proof of concept gives it:</p>
-{table(["Chapter 9 asks for", "Here"], gap_rows)}</section>
+<p>Section 3 asks more of a control plane than this proof of concept gives it:</p>
+{table(["Section 3 asks for", "Here"], gap_rows)}</section>
 <section><h2>Between tenants and between cores</h2>
 <p><b>Tenants.</b> A request reaches the cache only with a configured API key, and every key it passes to the cache begins with its tenant's digit (H-2): {RETAGGED} obligations, all proved. The evidence files them under C-5; this view re-attributes them. No planted defect has tested this property yet. The API keys in the intent are test keys.</p>
 <p><b>Cores.</b> The two cores share the store under a lock with eight stripes. What one core may assume about the other is exactly the lock's invariant, and everything that runs while both run is proved to write only its own core's memory, memory a stripe it holds guards, or a device's: {nb["race"]} race obligations (S-1).</p>
@@ -813,7 +813,7 @@ def cost_page():
     meas_rows = ''.join(f'<tr><td class="key">{esc(a)}</td><td class="num">{esc(b)}</td><td class="small">{esc(c)}</td></tr>' for a, b, c in measured)
     body = f'''<style>{COST_CSS}</style>
 <section><h2>What this view is</h2>
-<p>An operator asks what the cache costs to run, how close it runs to its limits, and what it does when something runs out (Chapter 3). The costs here are proved, in machine instructions per event, by the cost plane from the program; the failure paths are what the intent promises and, where noted, what the code does.</p></section>
+<p>An operator asks what the cache costs to run, how close it runs to its limits, and what it does when something runs out (Section 2). The costs here are proved, in machine instructions per event, by the cost plane from the program; the failure paths are what the intent promises and, where noted, what the code does.</p></section>
 <section><h2>The budgets the intent sets</h2>
 <p>The intent bounds the work of every event the cache handles. The build proves a bound for each and refuses one above its budget. The red edge is the budget.</p>
 <div class="bars">{bud_bars}<div class="axis"><div></div><div><span>0</span><span>{top:,} instructions</span></div></div></div>
@@ -840,7 +840,7 @@ def cost_page():
 <li><b>Boot.</b> Boot functions wait on hardware in loops the proofs bound by a large count, so their worst cases (up to {max(FN[n]["worst_case_instructions"] for n in FN if isinstance(FN[n].get("worst_case_instructions"), int)):,} instructions) say little about how long a boot takes, which was not measured.</li>
 </ul></section>
 <section><h2>Measured</h2>
-<p>The full round on EC2, each server on its own <code>t4g.small</code> with its own four client machines, loaded at the same moment (Appendix A, step 23; docs/BENCH.md). These numbers are copied from the benchmark's records, not generated from the build.</p>
+<p>The full round on EC2, each server on its own <code>t4g.small</code> with its own four client machines, loaded at the same moment (Appendix A, Steps 23–24; docs/BUILD-LOG.md, step 23; docs/BENCH.md). These numbers are copied from the benchmark's records, not generated from the build.</p>
 {table(["Scenario", "The cache", "Against"], [meas_rows], right=(1,))}</section>
 '''
     facts = [('Frame bound', f'{FN["handle_frame"]["worst_case_instructions"]:,} of 1,000,000'), ('Step bound', f'{FN["conn_tick"]["worst_case_instructions"]:,} of 1,000,000'),
@@ -886,7 +886,7 @@ def evidence_page():
     tv = EV['translation']
     body = f'''
 <section><h2>What this view is</h2>
-<p>Compliance asks the same question of every promise: what evidence shows it is kept, and where that evidence comes from (Chapter 3). This view traces each clause of the intent forward to its evidence, traces every function back to the clauses it serves, and says how far the evidence itself can be trusted: how obligations are assigned to clauses, and whether the same program gives the same evidence on another machine.</p></section>
+<p>Compliance asks the same question of every promise: what evidence shows it is kept, and where that evidence comes from (Section 2). This view traces each clause of the intent forward to its evidence, traces every function back to the clauses it serves, and says how far the evidence itself can be trusted: how obligations are assigned to clauses, and whether the same program gives the same evidence on another machine.</p></section>
 <section><h2>Every clause, forward to its evidence</h2>
 <p>"Link" says how strongly the clause is tied to its evidence: {links_text}. The levels, and why each clause has its level, are on the <a class="fn" href="intent.html">intent projection</a>:</p>
 {LINK_LEGEND}
@@ -894,16 +894,16 @@ def evidence_page():
 {table(["Clause", "Link", "Stated as", "Functions", "Obligations", "Bound", "Test", "Defects refused", "Machine code", "Gaps"], rows, right=(3,))}
 <p class="small">Tests and their results are linked to clauses by hand (tools/projections.py, TESTS): the test runs are recorded in the build log and the benchmark records, not in the evidence file.</p></section>
 <section><h2>Every function, back to its intent</h2>
-<p>Chapter 4's provenance plane asks every node to answer "why does this exist?" All {len(FN)} functions name at least one clause: {", ".join(f"{v} name {k}" for k, v in sorted(nint.items()))}. No function exists without a reason in the intent; the <a class="fn" href="graph.html">system graph</a> lists each one's clauses.</p></section>
+<p>Section 2's provenance plane asks every node to answer "why does this exist?" All {len(FN)} functions name at least one clause: {", ".join(f"{v} name {k}" for k, v in sorted(nint.items()))}. No function exists without a reason in the intent; the <a class="fn" href="graph.html">system graph</a> lists each one's clauses.</p></section>
 <section><h2>How obligations are assigned to clauses</h2>
 <p>The evidence records one clause for each obligation, chosen by the obligation's kind: the clause whose formal statement names that kind. So every precondition, postcondition, bound, invariant and lifetime obligation counts for C-5, including those that prove the TCP code's or the HTTP front end's contracts, and every arithmetic obligation counts for C-7. The per-clause counts on these pages are therefore counts by kind of check, not by what each obligation is about. The one exception made here is tenant isolation: its {RETAGGED} preconditions are attributed to H-2 (see the trust projection).</p>
 {table(["Kind of obligation", "Clause the build recorded"], [map_rows])}</section>
 <section><h2>Whether the evidence is reproducible</h2>
-<p>Each proof question is given a fixed amount of solver work, counted by Z3 itself, not a time limit, so the same program gives the same evidence on any machine (Appendix A, step 5). The limit is {wl:,} units. The most any proved obligation used was {max(works):,} ({max(works) / wl:.0%} of the limit); {sum(w > wl / 2 for w in works)} used more than half and {sum(w > wl / 10 for w in works)} more than a tenth. An obligation near the limit is the kind that a small change elsewhere can push over it, as happened once before (step 22).</p>
+<p>Each proof question is given a fixed amount of solver work, counted by Z3 itself, not a time limit, so the same program gives the same evidence on any machine (Appendix A, Steps 4–7; docs/BUILD-LOG.md, step 5). The limit is {wl:,} units. The most any proved obligation used was {max(works):,} ({max(works) / wl:.0%} of the limit); {sum(w > wl / 2 for w in works)} used more than half and {sum(w > wl / 10 for w in works)} more than a tenth. An obligation near the limit is the kind that a small change elsewhere can push over it, as happened once before (docs/BUILD-LOG.md, step 22).</p>
 <p>How the checker reached each proof: {", ".join(f"{k or 'not recorded'} {v:,}" for k, v in by.most_common())}. Proofs are cached under a key that covers everything they depend on; this evidence is from a build on {esc(BUILT)} with {esc(EV["checker"])} and Z3 {esc(EV["z3"])}.</p></section>
 <section><h2>What the trace cannot show</h2>
 <ul>
-<li>That the formal statements say what the prose clauses mean. Nothing checks that link (Chapter 22).</li>
+<li>That the formal statements say what the prose clauses mean. Nothing checks that link (Section 11).</li>
 <li>Which obligations prove which part of a clause: the evidence assigns them by kind, as above. The link levels are a reading of the formal statements, not a record the build keeps; a build that recorded, for each obligation, the clause it is about would make them mechanical.</li>
 <li>When the tests last ran against this build: they are linked by hand, and their runs are in the build log, not the evidence.</li>
 <li>That a refused planted defect was found rather than merely not proved: {sum(all("gave up" in str(x.get("cex")) for x in m["failures"]) for m in MUTANTS)} of the {len(MUTANTS)} were refused because the solver used up its work (see the intent projection).</li>
@@ -985,11 +985,11 @@ def memory_page():
 .memlegend span::before {{ content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; background: var(--c); vertical-align: -1px; }}
 </style>
 <section><h2>What this view is</h2>
-<p>Chapter 3 lists schemas among the projections compiled from the graph, and Chapter 6 replaces the operating system's memory management with regions and ownership in the program. This is the cache's memory as the program declares it: every region, how large it is, who owns it, and the size classes that the declared workload produces. Nothing in it was laid out by hand: the regions are the program's, and the classes come from the intent's workload declaration (cache/layout.py).</p></section>
+<p>Section 2 lists schemas among the projections compiled from the graph, and Section 5 replaces the operating system's memory management with regions and ownership in the program. This is the cache's memory as the program declares it: every region, how large it is, who owns it, and the size classes that the declared workload produces. Nothing in it was laid out by hand: the regions are the program's, and the classes come from the intent's workload declaration (cache/layout.py).</p></section>
 <section><h2>The whole</h2>
 <p>{human_bytes(total)} in {len(rows)} regions, by how each is shared: under the store's lock, with a device, by one core alone, or by both without a lock.</p>
 <div class="membar">{bar_html}</div><div class="memlegend">{legend}</div>
-<p class="small">The image file holds {img["text_bytes"]:,} bytes of code and {img["data_bytes"]:,} of initial data ({img["file_bytes"]:,} in all). Regions marked "zeroed at boot" are not in the file: the boot code asks the firmware for that memory and clears it itself, which is how the cache holds {L.DATA_BYTES // 2**20:,} MiB of items on a 2 GiB instance (Appendix A, step 8).</p></section>
+<p class="small">The image file holds {img["text_bytes"]:,} bytes of code and {img["data_bytes"]:,} of initial data ({img["file_bytes"]:,} in all). Regions marked "zeroed at boot" are not in the file: the boot code asks the firmware for that memory and clears it itself, which is how the cache holds {L.DATA_BYTES // 2**20:,} MiB of items on a 2 GiB instance (Appendix A, Steps 8–12; docs/BUILD-LOG.md, step 8).</p></section>
 <section><h2>Size classes, from the declared workload</h2>
 <p>Each band the intent declares becomes a class of fixed-size slots, with the band's share of the item memory. The store is split by key into {L.SHARDS} shards, each laid out alike: one shard holds {L.NIS:,} items in {L.DS:,} bytes and {L.NCS:,} table cells ({L.NBKS:,} buckets of {L.WAYS}). A regenerated declaration changes only this table, and the whole program is proved again for it (C-9).</p>
 {table(["Class", "Declared share", "Items per shard", "Bytes per shard", "Actual share", "Slots in a shard", "Read by a get"], cls_rows, right=(0, 1, 2, 3, 4))}
@@ -1107,7 +1107,7 @@ def boundaries_page():
     nconf = len(confined)
     sw_desc = switch_ob['desc'].rsplit(' (', 1)[0]
     body = f'''<section><h2>What this view is</h2>
-<p>Chapter 9 proposes dynamic boundaries: the parts of a system that only observe it, switched on and off while it runs, at no cost while off. In the cache there are four. This view is for the people who run the cache and the people who audit it: what each boundary watches, where its code sits, who may switch it, and what a switch is checked to leave unchanged. It is generated from clause N-12's formal statement, the program's sites, the build's checks and the image's own code.</p></section>
+<p>Section 3 proposes dynamic boundaries: the parts of a system that only observe it, switched on and off while it runs, at no cost while off. In the cache there are four. This view is for the people who run the cache and the people who audit it: what each boundary watches, where its code sits, who may switch it, and what a switch is checked to leave unchanged. It is generated from clause N-12's formal statement, the program's sites, the build's checks and the image's own code.</p></section>
 <section><h2>The four boundaries</h2>
 {table(["Boundary", "What it observes", "May write only", "At boot", "Sites", "In", "Every site"], brows, right=(4,))}
 <p class="small">While a boundary is off, each of its sites is one instruction that does nothing. Switching it on rewrites those instructions into branches to code kept out of line, and switching it off rewrites them back. The image has {nsites} sites; none is in a function the build inlines, so each appears once in the machine code. On two cores each core keeps its own time profile; the counters and sizes are shared.</p></section>
@@ -1135,10 +1135,10 @@ def boundaries_page():
 <pre class="code">{asm_html}</pre>
 <p class="small">The patcher is {len(asm)} instructions, written by hand and trusted, like the boot code: no proof covers it, and translation validation treats a switch as a call to it. The code around the sites is checked against LLVM twice, once with every site off and once with every site on. While one core switches, the other may be running the code being rewritten. Arm's architecture allows a no-op and a branch to be exchanged while another core executes them, and the proofs already allow each site to be in either state; the build does not check this, and it rests on that rule of the architecture.</p></section>
 <section><h2>The price: writable code</h2>
-<p>Rewriting code means the code must be writable. On UEFI the firmware maps an image's code read-only, so at boot an image with dynamic boundaries asks the firmware to make its own code pages writable, and gives up that protection for as long as it runs. If the firmware refuses, every boundary stays as it was booted, and switching one answers ERROR (N-12). A first attempt edited the firmware's page tables directly; it worked under QEMU's firmware and hung on EC2's (Appendix A, step 18).</p>
+<p>Rewriting code means the code must be writable. On UEFI the firmware maps an image's code read-only, so at boot an image with dynamic boundaries asks the firmware to make its own code pages writable, and gives up that protection for as long as it runs. If the firmware refuses, every boundary stays as it was booted, and switching one answers ERROR (N-12). A first attempt edited the firmware's page tables directly; it worked under QEMU's firmware and hung on EC2's (Appendix A, Steps 17–19; docs/BUILD-LOG.md, step 18).</p>
 <p>What the protection still guarded is narrow. The program's own writes are proved to stay inside its regions, which do not include its code, and only the patcher writes code. It guarded against what the proofs do not cover: the trusted code, the firmware and the devices (see <a href="trust.html">Trust boundaries</a>). An image built without dynamic boundaries keeps its code read-only.</p></section>
 <section><h2>What off costs, measured</h2>
-<p><span class="pill measured">Measured</span> On EC2 the same commit was built three ways and run alternately: the observing code compiled out, present and switched off, and all switched on. Pipelined, where the server is the limit, switched off ran 2–4% ahead of compiled out, and all on level with it; small requests varied more between rounds than between images (Appendix A, step 18). With the access log on, throughput was level with it off; in one four-minute run 87% of records reached the disk and 13% were dropped, the disk being the limit (step 22).</p>
+<p><span class="pill measured">Measured</span> On EC2 the same commit was built three ways and run alternately: the observing code compiled out, present and switched off, and all switched on. Pipelined, where the server is the limit, switched off ran 2–4% ahead of compiled out, and all on level with it; small requests varied more between rounds than between images (Appendix A, Steps 17–19; docs/BUILD-LOG.md, step 18). With the access log on, throughput was level with it off; in one four-minute run 87% of records reached the disk and 13% were dropped, the disk being the limit (docs/BUILD-LOG.md, step 22).</p>
 <p class="small">Copied from the paper's step log; these runs predate this build and were not repeated for this page.</p></section>
 <script>
 (function () {{
@@ -1160,7 +1160,7 @@ def boundaries_page():
 PLANNED = [
     ('intent', 'Intent', 'the people who own the intent', 'The clauses as written, split into workload and environment intent, each with what checks it.'),
     ('graph', 'System graph', 'builders and reviewers', 'Every function as a node, with its clauses, effects, cost and calls, grouped into subsystems.'),
-    ('flow', 'A node, as a flow', 'anyone reading one function', 'One function shown as steps: which touch hardware, which are pure, where each guarantee is proved (Chapter 4).'),
+    ('flow', 'A node, as a flow', 'anyone reading one function', 'One function shown as steps: which touch hardware, which are pure, where each guarantee is proved (Section 2).'),
     ('trust', 'Trust boundaries', 'an auditor', 'Where untrusted input enters, which code touches which device, what is assumed and what is trusted unproved.'),
     ('cost', 'Costs and failure paths', 'an operator', 'Each event\'s proved bound against its budget, stack depth, and what happens when memory, connections or the disk run out.'),
     ('evidence', 'Intent to evidence', 'compliance', 'Every clause traced to its obligations, tests, planted defects and the validated machine code.'),
@@ -1185,9 +1185,9 @@ def index_page():
     body = f'''<section><h2>Start here: ten minutes</h2>
 <p>For a first look, read these in order. Together they show what the owners of the cache promised, how each promise is backed, what is trusted without proof, and what can change while it runs. The other views (the system graph, a node as a flow, the memory layout) are for going deeper.</p>
 <ol class="route">{route_html}</ol>
-<p class="small">No reader other than the people who built the cache has used these views to make a decision yet (Chapter 20). What you find hard to judge from them is worth reporting.</p></section>
+<p class="small">No reader other than the people who built the cache has used these views to make a decision yet (Section 8). What you find hard to judge from them is worth reporting.</p></section>
 <section><h2>What these are</h2>
-<p>In IDRA, code is not the thing people read. People own the intent, and they read views of the system generated for what they need to judge: an auditor sees trust boundaries, an operator costs and failure paths, a reviewer the trace from intent to evidence (Chapters 3 and 4). These pages are those views for the proof of concept's cache, generated from its intent file, the build's evidence and the program itself.</p></section>
+<p>In IDRA, code is not the thing people read. People own the intent, and they read views of the system generated for what they need to judge: an auditor sees trust boundaries, an operator costs and failure paths, a reviewer the trace from intent to evidence (Section 2). These pages are those views for the proof of concept's cache, generated from its intent file, the build's evidence and the program itself.</p></section>
 <section><h2>What is generated and what is designed</h2>
 <p>Every fact on these pages is generated: the clauses, functions, calls, effects, bounds, obligations, regions, sites and planted defects come from the intent file, the evidence and the program, and they change when the system is regenerated. What is not generated is the design of the views: which views exist, what each shows and how, the rule that groups functions into subsystems, and a few short tables (who else writes each shared region, what happens when each resource runs out, which test checked which property, what each dynamic boundary watches, who may switch them). Those were written by hand in tools/projections.py, and each page says where it uses one.</p>
 <p>The links between a clause and its evidence differ in strength, and the intent and evidence views label each: direct, by kind of check, tested, assumed, or a gap.</p></section>
