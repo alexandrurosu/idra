@@ -9,6 +9,7 @@ from netkv import ena as E
 from netkv import its as I
 from netkv import msix as X
 from idra.boards import PAMASK
+from netkv.tcp import CLKMASK
 
 EFF = {'ena.mmio', 'cpu.tick'}
 
@@ -27,30 +28,40 @@ rx_arm = Fn('rx_arm', [], 0, effects={'ena.mmio'}, intents=['N-15'], body=[
     Prim('dsb', [], []),
 ])
 
-# The boot core: IRQs are on in the loop, and the handler takes what woke it.
-sleep0 = Fn('sleep0', [], 0, effects=EFF, intents=['N-15'], body=[
-    Prim('irq_off', [], []),
-    Call([], 'rx_arm', []),
-    Call(['r'], 'rx_ready', []),
-    If(eq('r', 0), [Prim('wfi', [], [])]),
-    Prim('irq_on', [], []),
+# How many of the timer's counts to sleep at most. quiet: ticks since the core last took a
+# frame, at most QUIET. A core recently busy wakes within 10 ticks, so pins it no longer uses
+# are cleared and the access log's blocks reach the disk; a quiet one within 100, the console's
+# delay. Never past the earliest deadline its last scan saw (DUE, 0: none), never under a tick.
+QUIET = 16
+sleep_for = Fn('sleep_for', ['quiet'], 1, effects={'cpu.clock'}, intents=['N-15'],
+    requires=[ge('quiet', 0), le('quiet', QUIET)], ensures=[ge('ret0', 0), lt('ret0', 1 << 31)], body=[
+    let('per', op('&', L('TICKCFG', C(0)), 0xFF_FFFF)),
+    let('cap', mul('per', 10)), If(ge('quiet', QUIET), [let('cap', mul('per', 100))]),
+    let('due', op('&', L('DUE', C(0)), CLKMASK)),
+    If(ne('due', 0), [
+        Call(['now'], 'clock_now', []),
+        let('rest', 0), If(gt('due', 'now'), [let('rest', sub('due', 'now'))]),
+        If(lt('rest', 'cap'), [let('cap', 'rest')]),
+    ]),
+    If(lt('cap', 'per'), [let('cap', 'per')]),
+    Return([V('cap')]),
 ])
 
-# The other core: IRQs always masked, so it ends what woke it itself, and sets its timer
-# (per counts from now), whose pending interrupt is what ends a wait no frame ends.
-sleep1 = Fn('sleep1', ['per'], 0, effects=EFF, intents=['N-15'], body=[
-    Prim('msr', [], ['cntv_tval_el0', V('per')]),
+# Sleep until the card or the timer interrupts. IRQs are on in the loop; they are masked from
+# before the queue is asked until after the wait, and the handler takes what woke the core.
+# The timer's compare value (the next regular tick) is put back after: a tick that fell due in
+# the meantime is then taken at once.
+sleep = Fn('sleep', ['quiet'], 0, effects=EFF | {'cpu.clock'}, intents=['N-15'],
+    requires=[ge('quiet', 0), le('quiet', QUIET)], body=[
+    Call(['for'], 'sleep_for', [V('quiet')]),
+    Prim('irq_off', [], []),
+    Prim('mrs', ['next'], ['cntv_cval_el0']),
+    Prim('msr', [], ['cntv_tval_el0', V('for')]),
     Call([], 'rx_arm', []),
     Call(['r'], 'rx_ready', []),
     If(eq('r', 0), [Prim('wfi', [], [])]),
-    let('k', 0),
-    While(lt('k', 4), [
-        Prim('mrs', ['id'], ['icc_iar1_el1']),
-        let('id', op('&', 'id', 0xFFFFFF)),
-        If(AND(ge('id', 1020), lt('id', 8192)), [Break()]),
-        Prim('msr', [], ['icc_eoir1_el1', V('id')]),
-        let('k', add('k', 1)),
-    ], inv=[ge('k', 0), le('k', 4)], dec=sub(4, 'k'), bound=4),
+    Prim('msr', [], ['cntv_cval_el0', V('next')]),
+    Prim('irq_on', [], []),
 ])
 
 # Boot, before the receive queues are made: the ITS for ncpu cores and the card's vectors
@@ -69,7 +80,7 @@ irq_setup = Fn('irq_setup', ['ncpu'], 1, effects=I.EFF | X.EFF, intents=['N-15']
 ])
 
 def functions():
-    return [rx_ready, rx_arm, sleep0, sleep1, irq_setup, *I.functions(), *X.FNS]
+    return [rx_ready, rx_arm, sleep_for, sleep, irq_setup, *I.functions(), *X.FNS]
 
 def regions():
     # IRQ: the register that re-arms this core's queue, and its MSI-X vector

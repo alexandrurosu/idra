@@ -141,6 +141,7 @@ SYSREG = dict(vbar_el1=(0, 12, 0, 0), esr_el1=(0, 5, 2, 0), elr_el1=(0, 4, 0, 1)
               mair_el1=(0, 10, 2, 0), cpacr_el1=(0, 1, 0, 2),        # memory attributes, FP/SIMD access
               # the virtual timer: count down from TVAL; CTL bit 0 enables it, bit 1 masks its interrupt
               cntv_tval_el0=(3, 14, 3, 0), cntv_ctl_el0=(3, 14, 3, 1),
+              cntv_cval_el0=(3, 14, 3, 2),                           # the compare value TVAL sets
               # GICv3 CPU interface: acknowledge, end, priority mask, group 1 enable, register access
               icc_iar1_el1=(0, 12, 12, 0), icc_eoir1_el1=(0, 12, 12, 1), icc_pmr_el1=(0, 4, 6, 0),
               icc_igrpen1_el1=(0, 12, 12, 7), icc_sre_el1=(0, 12, 12, 5))

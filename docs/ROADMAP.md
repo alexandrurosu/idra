@@ -198,6 +198,10 @@ Steps, each checked on EC2 before the next:
    better". Untried: a few tens of microseconds of polling before sleeping. CPU at partial
    load is not measured.
 4. The timer set to the next due time.
+   Done 2026-12-24. Each core takes its own tick; asleep, its timer is set to the earliest
+   connection deadline, at most 10 ms ahead if it took frames within 16 ticks, else 100 ms (a
+   console key may wait that long). EC2: idle CPU 4.8% -> 0.07%; four clients, same session:
+   as step 3 (64 connections 290k polling, 266k step 3, 262k step 4; 128: 344/351/346k).
 5. CPU against load, latency and throughput, including the cost of a sleep and wake under
    the hypervisor (the main risk).
 

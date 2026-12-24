@@ -28,8 +28,8 @@ SYSREGS = {'esr_el1', 'elr_el1', 'far_el1'}
 CLOCK_REGS = {'cntvct_el0', 'cntfrq_el0'}   # reading time is its own effect: cpu.clock
 # The tick (one interrupt, the virtual timer's, through the GICv3): its system registers, read
 # and written, are the effect cpu.tick, as are the GIC's windows and unmasking IRQs (irq_on).
-TICK_READ = {'icc_iar1_el1', 'icc_sre_el1', 'mpidr_el1', 'id_aa64pfr0_el1'}
-TICK_WRITE = {'icc_eoir1_el1', 'icc_pmr_el1', 'icc_igrpen1_el1', 'icc_sre_el1', 'cntv_tval_el0', 'cntv_ctl_el0'}
+TICK_READ = {'icc_iar1_el1', 'icc_sre_el1', 'mpidr_el1', 'id_aa64pfr0_el1', 'cntv_cval_el0'}
+TICK_WRITE = {'icc_eoir1_el1', 'icc_pmr_el1', 'icc_igrpen1_el1', 'icc_sre_el1', 'cntv_tval_el0', 'cntv_ctl_el0', 'cntv_cval_el0'}
 
 # Device windows reached at computed offsets (dev_r32 / dev_w32). The checker
 # proves every offset lies inside the window and is 4-byte aligned. QEMU's virt

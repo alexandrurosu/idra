@@ -108,7 +108,7 @@ formal = { kind = "test", property = "data_read_in_place_matches" }
 
 [[clause]]
 id = "N-11"
-text = "The interrupts let in are the CPU's virtual timer, every 1 ms, and on EC2 each core's receive queue's (N-15), which its handler only ends. The timer, through the interrupt controller (GICv3). Its handler only counts it (TICKS) and re-arms the timer; the main loop runs the connection timers and polls the console on each count; the other cores' loops read the same count. The handler writes nothing else, nothing else writes TICKS, and every read of TICKS assumes nothing about its value, so every other proof holds wherever the interrupt arrives. The entry stub that saves and restores the interrupted registers is hand-written and trusted, like the boot code. Without a GICv3 the loop counts passes instead."
+text = "The interrupts let in are each core's own virtual timer, through the interrupt controller (GICv3), and on EC2 its receive queue's (N-15), which the handler only ends. The timer's handler counts it in the core's own count (TICKS) and re-arms it, every 1 ms unless the core is asleep (N-15); each core's loop runs its connection timers on each count, and the boot core polls the console. The handler writes nothing else, nothing else writes TICKS, and every read of TICKS assumes nothing about its value, so every other proof holds wherever the interrupt arrives. The entry stub that saves and restores the interrupted registers is hand-written and trusted, like the boot code. Without a GICv3 the loop counts passes instead."
 formal = { kind = "proof", obligations = ["interrupt"], handler = "tick", writes = ["TICKS"], effects = ["cpu.tick"] }
 
 [[clause]]
@@ -123,7 +123,7 @@ formal = { kind = "test", property = "control_plane" }
 
 [[clause]]
 id = "N-15"
-text = "On EC2 a core sleeps when a pass of its loop took no frame and left no connection with work: it asks its receive queue for an interrupt, looks at the queue once more, and waits (wfi). The card's interrupt for that queue, or the core's 1 ms timer, wakes it. To raise it the image sets up the card's MSI-X and the interrupt controller's translation service, whose tables are memory the hardware reads and writes; if any of that fails, the cores poll as before."
+text = "On EC2 a core sleeps when a pass of its loop took no frame and left no connection with work: it asks its receive queue for an interrupt, looks at the queue once more, and waits (wfi). The card's interrupt for that queue, or the core's timer, wakes it; the timer is set to the next thing due: the earliest retransmission or probe among its connections, at most 10 ms ahead while it took frames within its last 16 ticks and 100 ms otherwise (so a console key may wait 100 ms). To raise it the image sets up the card's MSI-X and the interrupt controller's translation service, whose tables are memory the hardware reads and writes; if any of that fails, the cores poll as before."
 formal = { kind = "test", property = "sleeps_and_serves_on_ec2" }
 
 [[clause]]
