@@ -25,7 +25,7 @@ SPIN = 50_000_000
 GICD_CTLR, GICR_CTLR, GICR_TYPER, GICR_WAKER, GICR_PROPBASER, GICR_PENDBASER = 0x0, 0x0, 0x8, 0x14, 0x70, 0x78
 GITS_CTLR, GITS_TYPER, GITS_CBASER, GITS_CWRITER, GITS_CREADR, GITS_BASER = 0x0, 0x8, 0x80, 0x88, 0x90, 0x100
 # ITS commands (GICv3 architecture, 32 bytes each)
-CMD_INT, CMD_SYNC, CMD_MAPD, CMD_MAPC, CMD_MAPTI, CMD_INV = 0x03, 0x05, 0x08, 0x09, 0x0A, 0x0C
+CMD_INT, CMD_SYNC, CMD_MAPD, CMD_MAPC, CMD_MAPTI, CMD_INV, CMD_INVALL = 0x03, 0x05, 0x08, 0x09, 0x0A, 0x0C, 0x0D
 DEVID, EVENT, LPI, IDBITS = 0x28, 0, 8192, 14          # 0x28: the card's requester id on EC2 (00:05.0)
 # memory attributes for every table: inner shareable, write-back
 CACHE_BASER, SHARE = 7 << 27, 1 << 10                    # CACHE_BASER: bits 61:59, as the upper word's 29:27
@@ -37,7 +37,7 @@ MESSAGES = {
     'lpion': 'LPIs already enabled by the firmware\r\n', 'typer': 'GITS_TYPER 0x', 'baser': 'BASER ',
     'eq': ' = 0x', 'nl': '\r\n', 'stuck': 'a register did not settle\r\n', 'cmdto': 'ITS commands not consumed: CREADR 0x',
     'got': 'interrupt 0x', 'ok': ' from the ITS: ok\r\n', 'bad': ': unexpected\r\n', 'noint': 'no interrupt arrived\r\n',
-    'done': 'probe done; powering off\r\n', 'fault': 'fault: vector 0x', 'esr': ' ESR 0x', 'elr': ' ELR 0x',
+    'done': 'probe done; powering off\r\n', 'reg': '  reg ', 'sp': ' ', 'fault': 'fault: vector 0x', 'esr': ' ESR 0x', 'elr': ' ELR 0x',
 }
 MSG, MSGTAB = b'', {}
 for _k, _s in MESSAGES.items():
@@ -162,8 +162,27 @@ its_table = Fn('its_table', ['n'], 0, effects=ITS | UART, intents=['G-2'], requi
 
 # Command number i of the queue (4 words).
 its_cmd = Fn('its_cmd', ['i', 'w0', 'w1', 'w2'], 0, intents=['G-2'], requires=[ge('i', 0), lt('i', 8)], body=[
-    Store('CMDQ', mul('i', 4), V('w0')), Store('CMDQ', add(mul('i', 4), 1), V('w1')),
-    Store('CMDQ', add(mul('i', 4), 2), V('w2')), Store('CMDQ', add(mul('i', 4), 3), C(0)),
+    Store('CSTAGE', mul('i', 4), V('w0')), Store('CSTAGE', add(mul('i', 4), 1), V('w1')),
+    Store('CSTAGE', add(mul('i', 4), 2), V('w2')), Store('CSTAGE', add(mul('i', 4), 3), C(0)),
+])
+
+# The staged commands copied into the queue, whose first word is `o`.
+cmdq_copy = Fn('cmdq_copy', ['o'], 0, intents=['G-2'], requires=[ge('o', 0), lt('o', T64K // 8)], body=[
+    let('j', 0),
+    While(lt('j', 32), [Store('CMDQ', add('o', 'j'), L('CSTAGE', V('j'))), let('j', add('j', 1))],
+          inv=[ge('j', 0), le('j', 32)], dec=sub(32, 'j'), bound=32),
+])
+
+# The command queue: one 4 KiB page on a 64 KiB boundary inside its array (CBASER drops bits
+# 15:12: EC2's ITS then reads from elsewhere, QEMU's does not). Returns the queue's first word.
+cmdq_word = Fn('cmdq_word', [], 1, intents=['G-2'], ensures=[ge('ret0', 0), lt('ret0', T64K // 8)], body=[
+    Return([op('&', op('lsr', sub(T64K, op('&', AddrOf('CMDQ', C(0)), 0xFFFF)), 3), T64K // 8 - 1)]),
+])
+cmdq_set = Fn('cmdq_set', [], 1, effects=ITS, intents=['G-2'], ensures=[ge('ret0', 0), lt('ret0', T64K // 8)], body=[
+    let('b', op('|', aligned('CMDQ'), SHARE)),
+    wr('gits', GITS_CBASER, lo('b')), wr('gits', GITS_CBASER + 4, C((1 << 31) | CACHE_BASER)),
+    Call(['o'], 'cmdq_word', []),
+    Return([V('o')]),
 ])
 
 # Give the ITS its tables and queue, then: map the device's events (ITT), map collection 0 to
@@ -183,9 +202,7 @@ its_raise = Fn('its_raise', ['rdbase'], 1, effects=ITS | UART, intents=['G-2'],
     let('n', 0),
     While(lt('n', 8), [Call([], 'its_table', [V('n')]), let('n', add('n', 1))],
           inv=[ge('n', 0), le('n', 8)], dec=sub(8, 'n'), bound=8),
-    # the command queue: one 4 KiB page
-    let('b', op('|', AddrOf('CMDQ', C(0)), SHARE)),
-    wr('gits', GITS_CBASER, lo('b')), wr('gits', GITS_CBASER + 4, C((1 << 31) | CACHE_BASER)),
+    Call(['o'], 'cmdq_set', []),
     wr('gits', GITS_CWRITER, 0), wr('gits', GITS_CWRITER + 4, 0),
     wr('gits', GITS_CTLR, 1),
     # MAPD: the device, with a table of 2 events; MAPC: collection 0 is this core
@@ -194,21 +211,39 @@ its_raise = Fn('its_raise', ['rdbase'], 1, effects=ITS | UART, intents=['G-2'],
     Call([], 'its_cmd', [C(0), op('|', C(CMD_MAPD), 'dev'), C(0), op('|', 'itt', C(1 << 63))]),
     Call([], 'its_cmd', [C(1), C(CMD_MAPC), C(0), op('|', 'rdbase', C(1 << 63))]),
     # MAPTI: (device, event) -> LPI 8192 in collection 0; INV: reread its configuration
-    Call([], 'its_cmd', [C(2), op('|', C(CMD_MAPTI), 'dev'), C(EVENT | (LPI << 32)), C(0)]),
-    Call([], 'its_cmd', [C(3), op('|', C(CMD_INV), 'dev'), C(EVENT), C(0)]),
-    Call([], 'its_cmd', [C(4), C(CMD_SYNC), C(0), V('rdbase')]),
-    Call([], 'its_cmd', [C(5), op('|', C(CMD_INT), 'dev'), C(EVENT), C(0)]),
-    Call([], 'its_cmd', [C(6), C(CMD_SYNC), C(0), V('rdbase')]),
+    Call([], 'its_cmd', [C(2), C(CMD_INVALL), C(0), C(0)]),
+    Call([], 'its_cmd', [C(3), op('|', C(CMD_MAPTI), 'dev'), C(EVENT | (LPI << 32)), C(0)]),
+    Call([], 'its_cmd', [C(4), op('|', C(CMD_INV), 'dev'), C(EVENT), C(0)]),
+    Call([], 'its_cmd', [C(5), C(CMD_SYNC), C(0), V('rdbase')]),
+    Call([], 'its_cmd', [C(6), op('|', C(CMD_INT), 'dev'), C(EVENT), C(0)]),
+    Call([], 'its_cmd', [C(7), C(CMD_SYNC), C(0), V('rdbase')]),
+    Call([], 'cmdq_copy', [V('o')]),
     Prim('dsb', [], []),
-    wr('gits', GITS_CWRITER, 7 * 32),
+    wr('gits', GITS_CWRITER, 8 * 32),
     let('k', 0),
     While(lt('k', SPIN), [
         rd('r', 'gits', GITS_CREADR),
-        If(eq('r', 7 * 32), [Return([C(1)])]),
+        If(eq('r', 8 * 32), [Return([C(1)])]),
         let('k', add('k', 1)),
     ], inv=[ge('k', 0), le('k', SPIN)], dec=sub(SPIN, 'k'), bound=SPIN),
     rd('r', 'gits', GITS_CREADR), say('cmdto'), hexv('r', 8), say('nl'),
     Return([C(0)]),
+])
+
+show_regs = Fn('show_regs', [], 0, effects=UART | GIC | ITS, intents=['G-1'], body=[
+    rd('r', 'gicd', 0), say('reg'), hexv(C(0), 2), say('sp'), hexv('r', 8), say('nl'),
+    rd('r', 'gicd', 4), say('reg'), hexv(C(1), 2), say('sp'), hexv('r', 8), say('nl'),
+    rd('r', 'gicr', 0), say('reg'), hexv(C(2), 2), say('sp'), hexv('r', 8), say('nl'),
+    rd('r', 'gicr', 8), say('reg'), hexv(C(3), 2), say('sp'), hexv('r', 8), say('nl'),
+    rd('r', 'gicr', 20), say('reg'), hexv(C(4), 2), say('sp'), hexv('r', 8), say('nl'),
+    rd('r', 'gicr', 112), say('reg'), hexv(C(5), 2), say('sp'), hexv('r', 8), say('nl'),
+    rd('r', 'gicr', 116), say('reg'), hexv(C(6), 2), say('sp'), hexv('r', 8), say('nl'),
+    rd('r', 'gicr', 120), say('reg'), hexv(C(7), 2), say('sp'), hexv('r', 8), say('nl'),
+    rd('r', 'gicr', 124), say('reg'), hexv(C(8), 2), say('sp'), hexv('r', 8), say('nl'),
+    rd('r', 'gits', 0), say('reg'), hexv(C(9), 2), say('sp'), hexv('r', 8), say('nl'),
+    rd('r', 'gits', 128), say('reg'), hexv(C(10), 2), say('sp'), hexv('r', 8), say('nl'),
+    rd('r', 'gits', 132), say('reg'), hexv(C(11), 2), say('sp'), hexv('r', 8), say('nl'),
+    rd('r', 'gits', 144), say('reg'), hexv(C(12), 2), say('sp'), hexv('r', 8), say('nl'),
 ])
 
 main = Fn('main', [], 0, effects=UART | GIC | ITS | {'firmware.tables'}, intents=['G-1', 'G-2'], body=[
@@ -248,6 +283,7 @@ main = Fn('main', [], 0, effects=UART | GIC | ITS | {'firmware.tables'}, intents
        [let('rdbase', op('&', 'gicr', PAMASK & ~(T64K - 1)))],
        [rd('rt', 'gicr', GICR_TYPER), let('rdbase', op('shl', op('&', op('lsr', 'rt', 8), 0xFFFF), 16))]),
     Call(['c'], 'its_raise', [V('rdbase')]),
+    Call([], 'show_regs', []),
     If(eq('c', 0), [Return([])]),
     let('k', 0), let('id', 1023),
     While(lt('k', SPIN), [
@@ -271,13 +307,14 @@ fault = Fn('fault', ['vec'], 0, effects=UART | boards.POWER_EFFECTS | {'cpu.diag
 ])
 
 FNS = [put_msg, put_hex, acpi_find, make_settle('settle_gicd', 'gicd', GIC), make_settle('settle_gicr', 'gicr', GIC),
-       gic_on, lpi_on, its_table, its_cmd, its_raise, main, fault]
+       gic_on, lpi_on, its_table, its_cmd, cmdq_copy, cmdq_word, cmdq_set, its_raise, show_regs, main, fault]
 
 def program(board='uefi'):
     if board != 'uefi':
         raise ValueError('the ITS probe needs ACPI, so it builds for the uefi board')
     arrays = {'MSG': Array('MSG', 'u8', len(MSG), MSG, const=True),
-              'CMDQ': Array('CMDQ', 'u64', 512, align=4096),                  # commands the ITS reads
+              'CSTAGE': Array('CSTAGE', 'u64', 32),                             # the commands before they are copied
+              'CMDQ': Array('CMDQ', 'u64', 2 * T64K // 8, align=4096),        # commands the ITS reads
               'PROP': Array('PROP', 'u8', 8192, align=4096),                  # LPI configuration, one byte each
               # memory the hardware writes; 64 KiB-aligned inside twice the room (the image is loaded at 4 KiB)
               'PEND': Array('PEND', 'u8', 2 * T64K, shared=True, bss=True),
