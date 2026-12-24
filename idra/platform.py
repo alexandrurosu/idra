@@ -49,6 +49,9 @@ WINDOWS = {
     # through the ACPI MADT on UEFI and fixed on QEMU's virt machine (gic-version=3)
     'gicd':   (None, 0x10000, 'cpu.tick'),
     'gicr':   (None, 0x20000, 'cpu.tick'),
+    # the GICv3 Interrupt Translation Service's control registers (its translation register,
+    # which devices write, lies in the second 64 KiB and no code writes it)
+    'gits':   (None, 0x10000, 'its.mmio'),
 }
 NET_WINDOWS = {'ecam', 'ena'}
 TICK_WINDOWS = {'gicd', 'gicr'}
@@ -75,6 +78,7 @@ def prim_effect(name, args):
             # binding the console is board configuration (boot's); binding the network
             # device's windows is the network driver's own effect
             if args[0] in TICK_WINDOWS: return 'cpu.tick'
+            if args[0] == 'gits': return 'its.mmio'
             if args[0] == 'ecam': return 'pcie.config'      # the bus, shared by the network card and the disk
             if args[0] == 'nvme': return 'disk.bind'
             return 'net.bind' if args[0] in NET_WINDOWS else 'board.config'

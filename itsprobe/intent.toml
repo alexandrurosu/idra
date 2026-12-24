@@ -1,0 +1,20 @@
+# Intent for the ITS probe: step 1 of the efficiency phase (docs/ROADMAP.md).
+
+[system]
+name = "itsprobe"
+summary = "Have the GIC's Interrupt Translation Service raise one message-signalled interrupt, with no card."
+
+[[clause]]
+id = "G-1"
+text = "The probe touches only the serial port, power control, the firmware's tables, and the interrupt controller: the distributor, the boot core's redistributor, its CPU interface and the ITS."
+formal = { kind = "proof", obligations = ["effects", "device", "bounds", "overflow", "division", "shift", "termination"], allowed = ["uart.io", "power.off", "cpu.diag", "firmware.call", "firmware.tables", "board.config", "cpu.tick", "its.mmio"] }
+
+[[clause]]
+id = "G-2"
+text = "The interrupt controller reads and writes only memory the probe sets aside for it: the LPI configuration and pending tables, the ITS's device, collection and translation tables and its command queue. Every register access lies inside its window."
+formal = { kind = "proof", obligations = ["device", "bounds"] }
+
+[[clause]]
+id = "G-3"
+text = "The ITS, told to by its INT command, delivers LPI 8192 to the boot core."
+formal = { kind = "test", property = "lpi_8192_read_on_qemu_and_ec2" }

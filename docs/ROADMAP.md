@@ -164,6 +164,31 @@ t4g.small), the fused image, and in-process Go as a reference, all passing httpd
 in-process; about 15k cycles per request against 311k. 4 KiB with a regenerated declaration:
 163k against 11.5k. **Step 5 done**; paper section 19.4 and Appendix A, step 26.
 
+## Efficiency: CPU use that follows the load (started 2026-12-23)
+
+The cache polls: both cores run at 100% with no traffic (99.7% on EC2 by CloudWatch).
+Goals, keeping throughput and latency effectively the same or better:
+
+- A core sleeps after a round of its loop finds nothing to do, and its queue's interrupt
+  from the network card (MSI-X, routed by the GIC's ITS) wakes it. No idle threshold.
+- Each core sets its timer to the next time something is actually due (a retransmission, a
+  persist probe, a pin renewal, a log flush, the console), not to a fixed 1 ms.
+
+Steps, each checked on EC2 before the next:
+
+1. The ITS set up, and one message-signalled interrupt delivered by an ITS command (no card):
+   QEMU, then EC2.
+2. MSI-X set up, and the card's receive queues raising it, one vector per core.
+3. The loop sleeps on an empty round (interrupts masked, the queue's interrupt armed, the
+   queue checked again, wfi).
+4. The timer set to the next due time.
+5. CPU against load, latency and throughput, including the cost of a sleep and wake under
+   the hypervisor (the main risk).
+
+Intent changes these will need, each stated when made: N-11 (one interrupt) becomes the
+timer and one interrupt per receive queue; a clause on when a core may sleep; the ITS
+tables as memory the hardware reads and writes (device safety).
+
 ## Later
 
 - Portability: Google Axion with a gVNIC driver (same intent, another hardware
