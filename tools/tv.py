@@ -37,6 +37,7 @@ def main():
     ap.add_argument('--app', default='cache'); ap.add_argument('--board', default='qemu-virt')
     ap.add_argument('--fn', nargs='*'); ap.add_argument('--jobs', type=int, default=os.cpu_count())
     ap.add_argument('--show', type=int, default=20); ap.add_argument('--backend-mutant')
+    ap.add_argument('--no-cache', action='store_true', help='solve every query again')
     a = ap.parse_args()
     from idra.tv import summary, export, validate
     low, lprog, img = lowering(a.app, a.board, a.backend_mutant)
@@ -47,7 +48,8 @@ def main():
     def progress(k, total, n, r, dt):
         bad = sum(1 for x in r if x[2] == 'fail')
         if bad or dt > 30: print(f'  [{k}/{total}] {n}: {bad} failed, {dt:.0f}s', flush=True)
-    results, times = validate(d, a.jobs, progress)
+    results, times = validate(d, a.jobs, progress, cache=None if a.no_cache else os.path.join(ROOT, '.cache', 'tv'))
+    print('queries: {solved:,} solved, {reused:,} reused from the cache'.format(**validate.stats))
     slow = [(dt, n) for n, dt in times.items()]
     s = summary(results)
     total = len(low.code)

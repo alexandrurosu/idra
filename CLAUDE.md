@@ -27,7 +27,7 @@ runs there; compare proved bounds, or means over the same workload.
 
 The checker is idra-check-8 (amortised loop budgets since 4, function budgets since 6, weaker queries tried first since 7, a query that gives up retried with three fixed seeds, and preconditions tried weaker first, since 8): parallel (`--jobs N`, default every core that fits
 in memory), each function in a fresh worker process. Each worker's Z3 is capped at 1.5 GB (`IDRA_Z3_MB`); run long builds
-watching free memory (two runaway proofs once paged the machine to a halt). `tools/check-one.py` checks one function alone. Z3 is limited by work (`WORK_LIMIT` in idra/check.py, Z3's
+watching free memory (two runaway proofs once paged the machine to a halt). `tools/check-one.py` checks one function alone. Translation validation has the same cap and its own cache of proved queries (`.cache/tv`, docs/TV.md). Z3 is limited by work (`WORK_LIMIT` in idra/check.py, Z3's
 rlimit), not time, so results do not depend on machine load; each obligation's work is
 in the evidence. Z3 truncates rlimit to 32 bits, so limits stay below 2^32. Proofs are
 cached in .cache/proofs (not in git: a fresh clone proves everything on its first build).

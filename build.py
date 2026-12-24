@@ -330,13 +330,15 @@ def main():
     if args.tv == 'on':
         from idra import tv as TV
         t1 = time.time()
-        res, _ = TV.validate(TV.export(low, lprog, img), args.jobs)
+        res, _ = TV.validate(TV.export(low, lprog, img), args.jobs,
+                             cache=None if args.no_cache else os.path.join(ROOT, '.cache', 'tv'))
         tvs = TV.summary(res)
         gaps = {}
         for r in tvs['gaps']: gaps[r[3]] = gaps.get(r[3], 0) + 1
         print(f'translation: {tvs["ok"]:,} pieces validated ({tvs["ins_ok"]:,} of {len(low.code):,} instructions), '
               f'{tvs["fail"]} failed, {tvs["gap"]} statements not validated ({tvs["ins_gap"]:,} instructions: '
               + ', '.join(f'{k} {n}' for k, n in sorted(gaps.items())) + f'); {time.time() - t1:.0f}s')
+        print('translation: {solved:,} queries solved, {reused:,} reused from the cache'.format(**TV.validate.stats))
         if tvs['fail']:
             print('REJECTED: machine code that does not match its IR. No image was built.')
             for r in tvs['fails'][:20]: print(f'  {r[0]}: {r[1]}: {r[3]}')

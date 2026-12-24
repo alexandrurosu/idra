@@ -209,6 +209,14 @@ Intent changes these will need, each stated when made: N-11 (one interrupt) beco
 timer and one interrupt per receive queue; a clause on when a core may sleep; the ITS
 tables as memory the hardware reads and writes (device safety).
 
+## Verification cost (started 2026-12-24)
+
+Verification is the largest cost of a regeneration and must follow the size of the change, not
+of the system. Done: translation validation 1,450 s -> 315 s cold, 135 s unchanged (docs/TV.md).
+Next: the `Alloc`/`Free` checks; a query cache for the checker's obligations (a change to
+`mc_alloc` re-proves all 259); how many workers to run; and a regeneration benchmark (a
+parameter, a local, a cross-cutting and a feature change, each timed to an accepted image).
+
 ## Later
 
 - Portability: Google Axion with a gVNIC driver (same intent, another hardware

@@ -256,3 +256,34 @@ as 8 bits) were each caught (8, 100 and 40 differing cases).
 
 Phase 2's demonstration ran the defective image on Arm's specification; the build now refuses
 it, so reproducing that run needs `python build.py --app calculator --backend-mutant mul_sign_lsr --tv off`.
+
+## Making it faster (2026-12-24)
+
+Validating the EC2 cache took about 1,450 s on every build. It now takes 315 s from an empty
+cache and 135 s when nothing changed (8 cores, 16 threads). Nothing weaker is proved.
+
+- **Memory equalities store by store.** "The memory the code leaves equals the memory the IR
+  expects" is two chains of stores. If they sit on the same memory, are the same length and
+  agree store by store in address and value, they are equal; each agreement is a small query
+  with no array reasoning. Anything this does not settle goes to the solver as before. It
+  settled 615 of 616 equalities in six slow functions.
+- **The product abstraction first**, on a small budget, then the full query and the fallbacks as
+  before. One `rss_set` query ran 372 s, gave up, and was then proved abstractly in 2.4 s.
+- **A cache of proved queries** (`.cache/tv`; `--no-cache` to skip). The key is a hash of the
+  query's structure and Z3's version, not of its printed text, whose order depends on what the
+  solver did before. The machine is still executed for every piece; only the solving is
+  skipped. It trusts that the files in the cache are the validator's own.
+- **A memory cap** on the workers (`IDRA_Z3_MB`), which the validator had lacked: a function
+  that runs out is validated again with four times the cap.
+
+Six slow functions, one process at a time: 800 s before, 294 s with the first two changes
+(`unlink` alone was no better, 111 s and 133 s; the `Alloc` and `Free` checks remain).
+
+**What was tried and dropped:** one query per goal. It was faster on two functions and slower
+on four. In the case examined the other goals were trivial, so the whole query and the hard
+goal were one problem, whose time ranged from 28 to 78 s by Z3's random seed alone: single
+timings of a single query say little.
+
+The planted backend defects `alloc_stale`, `boot_table0` and `fw_x18_pc0` are refused with a
+full cache. `mul_sign_lsr` changes no instruction of the cache and is refused on the calculator.
+

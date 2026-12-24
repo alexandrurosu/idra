@@ -37,11 +37,12 @@ firmware is trusted to keep AAPCS64 (sp, x19-x29, the memory at and above sp) an
 shared regions; PSCI CPU_ON to change only x0-x17; cache lines to be at least 64 bytes.
 """
 from __future__ import annotations
-import time
+import hashlib, json, os, time
 import z3
 from .ir import *
 from .inline import Inlined
 from . import platform as P
+from .check import Z3_MB, total_mb
 
 BV = lambda n: z3.BitVecSort(n)
 W64 = BV(64)
@@ -295,6 +296,8 @@ def flags(s, a, b, res, sub):
         s.c = z3.ULT(res, a); s.v = ((a ^ res) & (b ^ res)) < 0
 
 MULS = (z3.Z3_OP_BMUL,)
+ABSTRACT_LIMIT = 20_000_000     # Z3 work for the abstractions tried before the full query
+PAIR_LIMIT = 5_000_000          # and for one address or value of a store (same_stores)
 DIVS = MULS + (z3.Z3_OP_BSDIV, z3.Z3_OP_BUDIV, z3.Z3_OP_BSREM, z3.Z3_OP_BUREM, z3.Z3_OP_BSMOD,
                z3.Z3_OP_BSDIV_I, z3.Z3_OP_BUDIV_I, z3.Z3_OP_BSREM_I, z3.Z3_OP_BUREM_I, z3.Z3_OP_BSMOD_I)
 
@@ -393,12 +396,43 @@ def lemma_check(n=8):
     return out
 
 # ------------------------------------------------------------------ the IR
+def digest(constraints):
+    """A hash of what the constraints say: their structure, every operator with its parameters,
+    every constant and name with its sort, and Z3's version. Not their printed text: Z3 orders
+    that by its internal numbering, which depends on what it solved before."""
+    seen = {}
+    def node(e):
+        h = hashlib.sha256()
+        if z3.is_quantifier(e):
+            h.update(repr(('q', e.is_forall(), e.is_lambda(), [e.var_sort(i).sexpr() for i in range(e.num_vars())])).encode())
+        elif z3.is_var(e):
+            h.update(repr(('v', z3.get_var_index(e), e.sort().sexpr())).encode())
+        else:
+            d = e.decl()
+            ps = [p.sexpr() if hasattr(p, 'sexpr') else p for p in d.params()]
+            h.update(repr(('a', d.kind(), d.name(), ps, e.sort().sexpr())).encode())
+        for c in ([e.body()] if z3.is_quantifier(e) else [] if z3.is_var(e) else e.children()): h.update(seen[c.get_id()])
+        return h.digest()
+    for root in constraints:
+        todo = [root]
+        while todo:                        # children first, without recursion: terms run deep
+            e = todo[-1]
+            if e.get_id() in seen: todo.pop(); continue
+            kids = [e.body()] if z3.is_quantifier(e) else [] if z3.is_var(e) else e.children()
+            new = [c for c in kids if c.get_id() not in seen]
+            if new: todo.extend(new); continue
+            seen[e.get_id()] = node(e); todo.pop()
+    h = hashlib.sha256(z3.get_full_version().encode())
+    for c in constraints: h.update(seen[c.get_id()])
+    return h.hexdigest()
+
 class Gap(Exception): pass
 
 PRIMS = set(P.DEV_WIDTH) | set(P.FW_READ) | {'mmio_r32', 'mmio_w32', 'dev_bind', 'mrs', 'msr', 'irq_on', 'irq_off', 'wfi', 'psci_off'}
 
 class Validator:
-    def __init__(self, low, prog, img, limit=400_000, rlimit=200_000_000):
+    def __init__(self, low, prog, img, limit=400_000, rlimit=200_000_000, cache=None):
+        self.cache, self.reused, self.solved = cache, 0, 0
         self.low, self.P, self.img = low, prog, img
         self.base = img['base']
         t = img['text']
@@ -483,7 +517,7 @@ class Validator:
         """x18 is one core's table, and the entries the statement uses hold that core's copies."""
         low = self.low
         if not used: return z3.BoolVal(True)
-        heap = [u[1] for u in used if isinstance(u, tuple)]
+        heap = sorted(u[1] for u in used if isinstance(u, tuple))
         used = {u for u in used if not isinstance(u, tuple)}
         hb = self.heap_block
         # the block lies outside the image and the stacks, and does not wrap
@@ -595,24 +629,68 @@ class Validator:
         return done
 
     def prove(self, A, path, goal, what):
+        """None if goal holds in every state satisfying A and path, else why not. A query already
+        proved (self.cache: keyed by what it says and by Z3's version, see digest) is not solved
+        again; the machine is still executed to build it. Only proofs are kept: a query that
+        fails is solved again each time."""
+        key = None
+        if self.cache:
+            key = os.path.join(self.cache, digest(list(A) + list(path) + [z3.Not(goal)]))
+            if os.path.exists(key): self.reused += 1; return None
+        self.solved += 1
+        # memory equalities first, store by store; what that does not settle goes to the solver whole
+        parts, todo = [], [goal]
+        while todo:
+            g = todo.pop()
+            if z3.is_and(g): todo.extend(reversed(g.children()))
+            else: parts.append(g)
+        rest = [g for g in parts if not (z3.is_eq(g) and z3.is_array(g.arg(0)) and self.same_stores(A, path, g.arg(0), g.arg(1)))]
+        err = self.prove_one(A, path, z3.And(*rest), what) if rest else None
+        if err is None and key:
+            with open(key, 'w'): pass
+        return err
+
+    def same_stores(self, A, path, a, b):
+        """True if memories a and b are shown equal the cheap way, which is sufficient but not
+        necessary: the same memory underneath, the same number of stores on it, and store by
+        store the same address and the same value. No array reasoning reaches the solver. False
+        says nothing: the equality is then proved, or refuted, as it stands."""
+        def chain(m):
+            out = []
+            while z3.is_app_of(m, z3.Z3_OP_STORE):
+                out.append((m.arg(1), m.arg(2))); m = m.arg(0)
+            return m, out
+        (under_a, x), (under_b, y) = chain(a), chain(b)
+        if not under_a.eq(under_b) or len(x) != len(y): return False
+        for (a1, v1), (a2, v2) in zip(x, y):
+            for l, r in ((a1, a2), (v1, v2)):
+                if l.eq(r) or z3.is_true(z3.simplify(l == r)): continue
+                if self.check(list(A) + list(path) + [l != r], PAIR_LIMIT)[0] != z3.unsat: return False
+        return True
+
+    def check(self, constraints, limit):
+        """(result, solver) of one query within `limit` units of Z3 work and Z3_MB of memory."""
+        s = z3.Solver(); s.set('rlimit', limit)
+        try: s.add(*constraints); return s.check(), s
+        except z3.Z3Exception: return z3.unknown, s
+
+    def prove_one(self, A, path, goal, what):
+        # first with every product a fresh value, on a small budget: a claim that holds for any
+        # value of a product holds for the product itself, so a proof here is a proof, and the
+        # solver builds no multiplier circuits for comparisons that never needed them
+        q = list(A) + list(path) + [z3.Not(goal)]
+        for ops in (MULS, DIVS):          # then divisions and remainders too: no divider circuits
+            if self.check(generalise_products(q, ops), ABSTRACT_LIMIT)[0] == z3.unsat: return None
         sv = z3.Solver(); sv.set('rlimit', self.rlimit)
         sv.add(*A); sv.add(*path); sv.add(z3.Not(goal))
-        r = sv.check()
+        try: r = sv.check()
+        except z3.Z3Exception: r = z3.unknown      # past the memory cap: as past the work limit
         if r == z3.unknown:
-            # out of work: generalise every product to a fresh value. A claim that holds for any
-            # value of a product holds for the product itself, so a proof here is a proof; the
-            # solver no longer builds multiplier circuits for comparisons that never needed them
-            g = z3.Solver(); g.set('rlimit', self.rlimit)
-            g.add(*generalise_products(list(A) + list(path) + [z3.Not(goal)]))
-            if g.check() == z3.unsat: return None
-            # then divisions and remainders too: no divider circuits either
-            g = z3.Solver(); g.set('rlimit', self.rlimit)
-            g.add(*generalise_products(list(A) + list(path) + [z3.Not(goal)], DIVS))
-            if g.check() == z3.unsat: return None
-        if r == z3.unknown:        # once more with eight times the budget (Z3 keeps it below 2^32)
-            sv = z3.Solver(); sv.set('rlimit', min(8 * self.rlimit, 4_000_000_000))
-            sv.add(*A); sv.add(*path); sv.add(z3.Not(goal))
-            r = sv.check()
+            # out of work: the abstractions again, with the whole budget
+            for ops in (MULS, DIVS):
+                if self.check(generalise_products(q, ops), self.rlimit)[0] == z3.unsat: return None
+            # once more with eight times the budget (Z3 keeps it below 2^32)
+            r, sv = self.check(q, min(8 * self.rlimit, 4_000_000_000))
         if r == z3.unsat: return None
         if r == z3.sat:
             m = sv.model(); why = ''
@@ -1385,6 +1463,7 @@ class Validator:
         return self._rows
 
     def function(self, fname):
+        self.n = 0; _NSYS[0] = 0          # names, and so query texts, depend on this function alone
         h = self.low.fnhomes[fname]
         err = self.check_frame(fname)
         self.note(fname, None, 'fail' if err else 'ok', err or 'frame', h['body'] - h['entry'] + (h['end'] - h['epi']))
@@ -1431,25 +1510,55 @@ def from_export(d, **kw):
     c.spans = {id(order[k]): v for k, v in d['spans'].items()}
     return Validator(c, d['prog'], d['img'], **kw)
 
-def validate(d, jobs=None, progress=None):
-    """Every function, in worker processes. Returns (results, per-function seconds)."""
-    import os
-    from concurrent.futures import ProcessPoolExecutor
+def validate(d, jobs=None, progress=None, cache=None):
+    """Every function, each in a fresh worker process (so Z3's work for a query depends on that
+    function alone), longest first, no more workers than memory holds at their cap (Z3_MB, as
+    for the checker's). A function that runs out of memory is validated again with four times
+    the cap, on fewer workers. cache: a directory of queries already proved. Returns (results,
+    per-function seconds); validate.stats counts the queries solved and reused."""
+    import multiprocessing as mp
+    from concurrent.futures import ProcessPoolExecutor, as_completed
     names = [n for n in d['prog'].fns if n in d['fnhomes']]
     results, times = from_export(d).pool_start(), {}
-    with ProcessPoolExecutor(jobs or os.cpu_count(), initializer=_winit, initargs=(d,)) as ex:
-        for k, (n, r, dt) in enumerate(ex.map(_wone, names), 1):
-            results += r; times[n] = dt
-            if progress: progress(k, len(names), n, r, dt)
+    stats = validate.stats = dict(solved=0, reused=0)
+    known = {}
+    if cache:
+        os.makedirs(cache, exist_ok=True)
+        try:
+            with open(os.path.join(cache, 'timings.json')) as f: known = json.load(f)
+        except (OSError, ValueError): pass
+    want = jobs or int(os.environ.get('IDRA_JOBS', 0)) or os.cpu_count() or 1
+    os.environ['PYTHONHASHSEED'] = '0'
+    ctx = mp.get_context(os.environ.get('IDRA_START') or ('forkserver' if 'forkserver' in mp.get_all_start_methods() else 'spawn'))
+    by_fn = {}
+    def run(todo, cap):
+        jobs = max(1, min(want, total_mb() * 8 // 10 // cap)) if total_mb() else want
+        with ProcessPoolExecutor(jobs, mp_context=ctx, initializer=_winit, initargs=(d, cache, cap), max_tasks_per_child=1) as ex:
+            futs = [ex.submit(_wone, n) for n in sorted(todo, key=lambda n: -known.get(n, 0))]
+            for k, fut in enumerate(as_completed(futs), 1):
+                n, r, dt, solved, reused = fut.result()
+                by_fn[n] = r; times[n] = times.get(n, 0) + dt
+                stats['solved'] += solved; stats['reused'] += reused
+                if solved: known[n] = times[n]
+                if progress: progress(k, len(todo), n, r, dt)
+    run(names, Z3_MB)
+    heavy = [n for n in names if any(x[2] == 'fail' and ('out of memory' in x[3] or 'Z3 gave up' in x[3]) for x in by_fn[n])]
+    if heavy: run(heavy, 4 * Z3_MB)
+    for n in names: results += by_fn[n]          # in program order, however validated
+    if cache:
+        with open(os.path.join(cache, 'timings.json'), 'w') as f: json.dump(known, f)
     return results, times
 
 _V = None
-def _winit(d):
+def _winit(d, cache, cap):
     global _V
-    _V = from_export(d)
+    z3.set_param('memory_max_size', cap)
+    _V = from_export(d, cache=cache)
 
 def _wone(name):
     _V.results = []
+    _V.reused = _V.solved = 0
     t0 = time.time()
-    _V.function(name)
-    return name, _V.results, time.time() - t0
+    try: _V.function(name)
+    except z3.Z3Exception as e: _V.note(name, None, 'fail', f'Z3 gave up ({e})', 0)
+    return name, _V.results, time.time() - t0, _V.solved, _V.reused
