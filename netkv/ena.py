@@ -223,12 +223,13 @@ ena_admin_init = Fn('ena_admin_init', [], 1, effects=DEV, intents=['N-4'], ensur
 
 # ---------------------------------------------------------------- I/O queues
 
-def create_queue(direction, sq, cq, cq_words, sq_db, cq_db, q, sq_idx=None):
+def create_queue(direction, sq, cq, cq_words, sq_db, cq_db, q, sq_idx=None, irq=None):
     """Create a completion queue, then its submission queue (host placement, completion
     per descriptor, physically contiguous). Every doorbell offset the device gives back
     is checked to lie inside the register window and be 4-byte aligned."""
     return [
-        *stage([(1, C((cq_words << 8) | (q << 16))),               # caps_1 0 (polled), caps_2 entry words, depth
+        *stage([(1, C((cq_words << 8) | (q << 16) | (0 if irq is None else 1 << 5))),   # caps_1 (bit 5: interrupting), caps_2, depth
+                *([] if irq is None else [(2, C(irq))]),          # its MSI-X vector
                 (3, lo32(AddrOf(cq, C(0)))), (4, hi16(AddrOf(cq, C(0))))]),
         Call(['r'], 'admin_cmd', [C(OP_CREATE_CQ)]),
         If(ne('r', 0), [Return([C(0)])]),
@@ -239,6 +240,10 @@ def create_queue(direction, sq, cq, cq_words, sq_db, cq_db, q, sq_idx=None):
         let('cqdb', lo32(L('ACQ', add('e', 4)))),
         If(OR(ge('cqdb', ENA_WIN), ne(op('&', 'cqdb', 3), 0)), [Return([C(0)])]),
         Store('ENAQ', C(cq_db), V('cqdb')),
+        # the register that re-arms the queue's interrupt
+        *([] if irq is None else [let('um', lo32(L('ACQ', add('e', 5)))),
+              If(OR(ge('um', ENA_WIN), ne(op('&', 'um', 3), 0)), [Return([C(0)])]),
+              Store('IRQ', C(0), V('um'))]),
         *stage([(1, op('|', C((direction << 5) | ((PLACEMENT_HOST | (0 << 4)) << 16) | (1 << 24)), C(0))),
                 (2, op('|', 'cqidx', C(q << 16))),
                 (3, lo32(AddrOf(sq, C(0)))), (4, hi16(AddrOf(sq, C(0))))]),

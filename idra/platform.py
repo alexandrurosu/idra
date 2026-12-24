@@ -52,8 +52,10 @@ WINDOWS = {
     # the GICv3 Interrupt Translation Service's control registers (its translation register,
     # which devices write, lies in the second 64 KiB and no code writes it)
     'gits':   (None, 0x10000, 'its.mmio'),
+    # the network card's MSI-X table, in one of its BARs (netkv/msix.py)
+    'msix':   (None, 0x1000, 'ena.mmio'),
 }
-NET_WINDOWS = {'ecam', 'ena'}
+NET_WINDOWS = {'ecam', 'ena', 'msix'}
 TICK_WINDOWS = {'gicd', 'gicr'}
 DEV_WIDTH = {'dev_r8': 1, 'dev_w8': 1, 'dev_r32': 4, 'dev_w32': 4}
 

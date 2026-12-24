@@ -181,6 +181,8 @@ Steps, each checked on EC2 before the next:
    Done 2026-12-23 (`itsprobe`): LPI 8192 read on both. EC2's ITS needs the command queue on a
    64 KiB boundary (it drops bits 15:12 and silently skips what it reads); QEMU does not.
 2. MSI-X set up, and the card's receive queues raising it, one vector per core.
+   Done 2026-12-23 for one queue on the boot core (`irqprobe`, EC2): vector 1 raises LPI 8192
+   for each re-arm, five of five. The second core's vector comes with the cache (step 3).
 3. The loop sleeps on an empty round (interrupts masked, the queue's interrupt armed, the
    queue checked again, wfi).
 4. The timer set to the next due time.
