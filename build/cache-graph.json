@@ -1,0 +1,1396 @@
+{
+ "edges": [
+  {
+   "caller": "arp_in",
+   "callee": "tx_send",
+   "kind": "direct",
+   "count": 1
+  },
+  {
+   "caller": "clear_pins",
+   "callee": "drop_pin",
+   "kind": "direct",
+   "count": 1
+  },
+  {
+   "caller": "conn_serve",
+   "callee": "tcp_line",
+   "kind": "direct",
+   "count": 1
+  },
+  {
+   "caller": "conn_serve",
+   "callee": "tcp_output",
+   "kind": "direct",
+   "count": 1
+  },
+  {
+   "caller": "conn_serve",
+   "callee": "tcp_qget",
+   "kind": "direct",
+   "count": 1
+  },
+  {
+   "caller": "conn_serve",
+   "callee": "tcp_send",
+   "kind": "direct",
+   "count": 1
+  },
+  {
+   "caller": "conn_tick",
+   "callee": "conn_serve",
+   "kind": "direct",
+   "count": 1
+  },
+  {
+   "caller": "conn_tick",
+   "callee": "tcp_close",
+   "kind": "direct",
+   "count": 1
+  },
+  {
+   "caller": "conn_tick",
+   "callee": "tcp_output",
+   "kind": "direct",
+   "count": 1
+  },
+  {
+   "caller": "conn_tick",
+   "callee": "tx_kick",
+   "kind": "direct",
+   "count": 2
+  },
+  {
+   "caller": "ctl_execute",
+   "callee": "mc_say",
+   "kind": "direct",
+   "count": 32
+  },
+  {
+   "caller": "ctl_execute",
+   "callee": "mc_tokens",
+   "kind": "direct",
+   "count": 1
+  },
+  {
+   "caller": "ctl_execute",
+   "callee": "mc_word",
+   "kind": "direct",
+   "count": 8
+  },
+  {
+   "caller": "ctl_execute",
+   "callee": "put_dec",
+   "kind": "direct",
+   "count": 4
+  },
+  {
+   "caller": "deliver",
+   "callee": "data_from_rxbuf",
+   "kind": "direct",
+   "count": 1
+  },
+  {
+   "caller": "deliver",
+   "callee": "flush_inline",
+   "kind": "direct",
+   "count": 1
+  },
+  {
+   "caller": "deliver",
+   "callee": "mc_commit",
+   "kind": "direct",
+   "count": 1
+  },
+  {
+   "caller": "drop_fill",
+   "callee": "class_of",
+   "kind": "direct",
+   "count": 1
+  },
+  {
+   "caller": "fault",
+   "callee": "power_off",
+   "kind": "direct",
+   "count": 1
+  },
+  {
+   "caller": "fault",
+   "callee": "put_hex",
+   "kind": "direct",
+   "count": 3
+  },
+  {
+   "caller": "fault",
+   "callee": "put_msg",
+   "kind": "direct",
+   "count": 4
+  },
+  {
+   "caller": "free_cell",
+   "callee": "unlink",
+   "kind": "direct",
+   "count": 3
+  },
+  {
+   "caller": "handle_frame",
+   "callee": "arp_in",
+   "kind": "direct",
+   "count": 1
+  },
+  {
+   "caller": "handle_frame",
+   "callee": "csum_rx",
+   "kind": "direct",
+   "count": 1
+  },
+  {
+   "caller": "handle_frame",
+   "callee": "icmp_in",
+   "kind": "direct",
+   "count": 1
+  },
+  {
+   "caller": "handle_frame",
+   "callee": "tcp_in",
+   "kind": "direct",
+   "count": 1
+  },
+  {
+   "caller": "http_delete",
+   "callee": "copy_key",
+   "kind": "direct",
+   "count": 1
+  },
+  {
+   "caller": "http_delete",
+   "callee": "key_hash",
+   "kind": "direct",
+   "count": 1
+  },
+  {
+   "caller": "http_delete",
+   "callee": "mc_find",
+   "kind": "direct",
+   "count": 1
+  },
+  {
+   "caller": "http_delete",
+   "callee": "mc_say",
+   "kind": "direct",
+   "count": 7
+  },
+  {
+   "caller": "http_delete",
+   "callee": "unlink",
+   "kind": "direct",
+   "count": 1
+  },
+  {
+   "caller": "http_exec",
+   "callee": "http_delete",
+   "kind": "direct",
+   "count": 1
+  },
+  {
+   "caller": "http_exec",
+   "callee": "http_get",
+   "kind": "direct",
+   "count": 1
+  },
+  {
+   "caller": "http_exec",
+   "callee": "http_put",
+   "kind": "direct",
+   "count": 1
+  },
+  {
+   "caller": "http_exec",
+   "callee": "mc_say",
+   "kind": "direct",
+   "count": 37
+  },
+  {
+   "caller": "http_get",
+   "callee": "copy_key",
+   "kind": "direct",
+   "count": 1
+  },
+  {
+   "caller": "http_get",
+   "callee": "key_hash",
+   "kind": "direct",
+   "count": 1
+  },
+  {
+   "caller": "http_get",
+   "callee": "mc_find",
+   "kind": "direct",
+   "count": 1
+  },
+  {
+   "caller": "http_get",
+   "callee": "mc_say",
+   "kind": "direct",
+   "count": 8
+  },
+  {
+   "caller": "http_get",
+   "callee": "out_data",
+   "kind": "direct",
+   "count": 1
+  },
+  {
+   "caller": "http_get",
+   "callee": "pin_item",
+   "kind": "direct",
+   "count": 1
+  },
+  {
+   "caller": "http_get",
+   "callee": "push_item",
+   "kind": "direct",
+   "count": 1
+  },
+  {
+   "caller": "http_get",
+   "callee": "put_dec",
+   "kind": "direct",
+   "count": 1
+  },
+  {
+   "caller": "http_header",
+   "callee": "http_tenant",
+   "kind": "direct",
+   "count": 1
+  },
+  {
+   "caller": "http_header",
+   "callee": "http_word",
+   "kind": "direct",
+   "count": 6
+  },
+  {
+   "caller": "http_line",
+   "callee": "http_exec",
+   "kind": "direct",
+   "count": 1
+  },
+  {
+   "caller": "http_line",
+   "callee": "http_header",
+   "kind": "direct",
+   "count": 1
+  },
+  {
+   "caller": "http_line",
+   "callee": "http_reqline",
+   "kind": "direct",
+   "count": 1
+  },
+  {
+   "caller": "http_line",
+   "callee": "mc_say",
+   "kind": "direct",
+   "count": 15
+  },
+  {
+   "caller": "http_put",
+   "callee": "class_for",
+   "kind": "direct",
+   "count": 1
+  },
+  {
+   "caller": "http_put",
+   "callee": "clock_now",
+   "kind": "direct",
+   "count": 1
+  },
+  {
+   "caller": "http_put",
+   "callee": "copy_key",
+   "kind": "direct",
+   "count": 1
+  },
+  {
+   "caller": "http_put",
+   "callee": "http_tokens",
+   "kind": "direct",
+   "count": 1
+  },
+  {
+   "caller": "http_put",
+   "callee": "key_hash",
+   "kind": "direct",
+   "count": 1
+  },
+  {
+   "caller": "http_put",
+   "callee": "mc_alloc",
+   "kind": "direct",
+   "count": 1
+  },
+  {
+   "caller": "http_put",
+   "callee": "mc_commit",
+   "kind": "direct",
+   "count": 1
+  },
+  {
+   "caller": "http_put",
+   "callee": "mc_say",
+   "kind": "direct",
+   "count": 8
+  },
+  {
+   "caller": "http_tenant",
+   "callee": "http_same",
+   "kind": "direct",
+   "count": 2
+  },
+  {
+   "caller": "icmp_in",
+   "callee": "csum_reply",
+   "kind": "direct",
+   "count": 2
+  },
+  {
+   "caller": "icmp_in",
+   "callee": "csum_rx",
+   "kind": "direct",
+   "count": 1
+  },
+  {
+   "caller": "icmp_in",
+   "callee": "tx_send",
+   "kind": "direct",
+   "count": 1
+  },
+  {
+   "caller": "io_wait",
+   "callee": "io_done",
+   "kind": "direct",
+   "count": 1
+  },
+  {
+   "caller": "log_flush",
+   "callee": "io_cmd",
+   "kind": "direct",
+   "count": 1
+  },
+  {
+   "caller": "log_flush",
+   "callee": "io_done",
+   "kind": "direct",
+   "count": 1
+  },
+  {
+   "caller": "log_flush",
+   "callee": "log_part",
+   "kind": "direct",
+   "count": 1
+  },
+  {
+   "caller": "log_init",
+   "callee": "io_cmd",
+   "kind": "direct",
+   "count": 1
+  },
+  {
+   "caller": "log_init",
+   "callee": "io_wait",
+   "kind": "direct",
+   "count": 1
+  },
+  {
+   "caller": "log_init",
+   "callee": "log_place",
+   "kind": "direct",
+   "count": 1
+  },
+  {
+   "caller": "log_init",
+   "callee": "nvme_nth",
+   "kind": "direct",
+   "count": 1
+  },
+  {
+   "caller": "log_init",
+   "callee": "nvme_try",
+   "kind": "direct",
+   "count": 1
+  },
+  {
+   "caller": "log_part",
+   "callee": "io_cmd",
+   "kind": "direct",
+   "count": 1
+  },
+  {
+   "caller": "log_put",
+   "callee": "clock_now",
+   "kind": "direct",
+   "count": 1
+  },
+  {
+   "caller": "log_queue",
+   "callee": "nvme_admin",
+   "kind": "direct",
+   "count": 2
+  },
+  {
+   "caller": "log_rec",
+   "callee": "log_put",
+   "kind": "direct",
+   "count": 1
+  },
+  {
+   "caller": "main",
+   "callee": "clock_init",
+   "kind": "direct",
+   "count": 1
+  },
+  {
+   "caller": "main",
+   "callee": "cpu_find",
+   "kind": "direct",
+   "count": 1
+  },
+  {
+   "caller": "main",
+   "callee": "log_init",
+   "kind": "direct",
+   "count": 1
+  },
+  {
+   "caller": "main",
+   "callee": "log_place",
+   "kind": "direct",
+   "count": 1
+  },
+  {
+   "caller": "main",
+   "callee": "log_queue",
+   "kind": "direct",
+   "count": 1
+  },
+  {
+   "caller": "main",
+   "callee": "net_init",
+   "kind": "direct",
+   "count": 1
+  },
+  {
+   "caller": "main",
+   "callee": "put_cmsg",
+   "kind": "direct",
+   "count": 12
+  },
+  {
+   "caller": "main",
+   "callee": "put_hex",
+   "kind": "direct",
+   "count": 2
+  },
+  {
+   "caller": "main",
+   "callee": "serve0",
+   "kind": "direct",
+   "count": 1
+  },
+  {
+   "caller": "main",
+   "callee": "tick_init",
+   "kind": "direct",
+   "count": 1
+  },
+  {
+   "caller": "main1",
+   "callee": "reap",
+   "kind": "direct",
+   "count": 1
+  },
+  {
+   "caller": "mc_alloc",
+   "callee": "fill_pin",
+   "kind": "direct",
+   "count": 1
+  },
+  {
+   "caller": "mc_alloc",
+   "callee": "sweep",
+   "kind": "direct",
+   "count": 1
+  },
+  {
+   "caller": "mc_commit",
+   "callee": "drop_fill",
+   "kind": "direct",
+   "count": 3
+  },
+  {
+   "caller": "mc_commit",
+   "callee": "free_cell",
+   "kind": "direct",
+   "count": 1
+  },
+  {
+   "caller": "mc_commit",
+   "callee": "key_hash",
+   "kind": "direct",
+   "count": 1
+  },
+  {
+   "caller": "mc_commit",
+   "callee": "link_fill",
+   "kind": "direct",
+   "count": 1
+  },
+  {
+   "caller": "mc_commit",
+   "callee": "log_rec",
+   "kind": "direct",
+   "count": 2
+  },
+  {
+   "caller": "mc_commit",
+   "callee": "mc_find",
+   "kind": "direct",
+   "count": 1
+  },
+  {
+   "caller": "mc_commit",
+   "callee": "mc_say",
+   "kind": "direct",
+   "count": 7
+  },
+  {
+   "caller": "mc_delete",
+   "callee": "copy_key",
+   "kind": "direct",
+   "count": 1
+  },
+  {
+   "caller": "mc_delete",
+   "callee": "key_hash",
+   "kind": "direct",
+   "count": 1
+  },
+  {
+   "caller": "mc_delete",
+   "callee": "log_rec",
+   "kind": "direct",
+   "count": 1
+  },
+  {
+   "caller": "mc_delete",
+   "callee": "mc_find",
+   "kind": "direct",
+   "count": 1
+  },
+  {
+   "caller": "mc_delete",
+   "callee": "mc_say",
+   "kind": "direct",
+   "count": 6
+  },
+  {
+   "caller": "mc_delete",
+   "callee": "mc_word",
+   "kind": "direct",
+   "count": 4
+  },
+  {
+   "caller": "mc_delete",
+   "callee": "unlink",
+   "kind": "direct",
+   "count": 1
+  },
+  {
+   "caller": "mc_execute",
+   "callee": "mc_delete",
+   "kind": "direct",
+   "count": 1
+  },
+  {
+   "caller": "mc_execute",
+   "callee": "mc_get",
+   "kind": "direct",
+   "count": 1
+  },
+  {
+   "caller": "mc_execute",
+   "callee": "mc_say",
+   "kind": "direct",
+   "count": 6
+  },
+  {
+   "caller": "mc_execute",
+   "callee": "mc_stats",
+   "kind": "direct",
+   "count": 1
+  },
+  {
+   "caller": "mc_execute",
+   "callee": "mc_tokens",
+   "kind": "direct",
+   "count": 1
+  },
+  {
+   "caller": "mc_execute",
+   "callee": "mc_update",
+   "kind": "direct",
+   "count": 1
+  },
+  {
+   "caller": "mc_execute",
+   "callee": "mc_word",
+   "kind": "direct",
+   "count": 8
+  },
+  {
+   "caller": "mc_find",
+   "callee": "clock_now",
+   "kind": "direct",
+   "count": 1
+  },
+  {
+   "caller": "mc_find",
+   "callee": "key_eq",
+   "kind": "direct",
+   "count": 1
+  },
+  {
+   "caller": "mc_find",
+   "callee": "unlink",
+   "kind": "direct",
+   "count": 1
+  },
+  {
+   "caller": "mc_get",
+   "callee": "copy_key",
+   "kind": "direct",
+   "count": 1
+  },
+  {
+   "caller": "mc_get",
+   "callee": "key_hash",
+   "kind": "direct",
+   "count": 1
+  },
+  {
+   "caller": "mc_get",
+   "callee": "log_rec",
+   "kind": "direct",
+   "count": 2
+  },
+  {
+   "caller": "mc_get",
+   "callee": "mc_find",
+   "kind": "direct",
+   "count": 1
+  },
+  {
+   "caller": "mc_get",
+   "callee": "mc_say",
+   "kind": "direct",
+   "count": 6
+  },
+  {
+   "caller": "mc_get",
+   "callee": "out_data",
+   "kind": "direct",
+   "count": 1
+  },
+  {
+   "caller": "mc_get",
+   "callee": "out_key",
+   "kind": "direct",
+   "count": 1
+  },
+  {
+   "caller": "mc_get",
+   "callee": "pin_item",
+   "kind": "direct",
+   "count": 1
+  },
+  {
+   "caller": "mc_get",
+   "callee": "push_item",
+   "kind": "direct",
+   "count": 1
+  },
+  {
+   "caller": "mc_get",
+   "callee": "put_dec",
+   "kind": "direct",
+   "count": 2
+  },
+  {
+   "caller": "mc_stats",
+   "callee": "clock_now",
+   "kind": "direct",
+   "count": 1
+  },
+  {
+   "caller": "mc_stats",
+   "callee": "mc_say",
+   "kind": "direct",
+   "count": 164
+  },
+  {
+   "caller": "mc_stats",
+   "callee": "out_putc",
+   "kind": "direct",
+   "count": 57
+  },
+  {
+   "caller": "mc_stats",
+   "callee": "put_dec",
+   "kind": "direct",
+   "count": 104
+  },
+  {
+   "caller": "mc_update",
+   "callee": "class_for",
+   "kind": "direct",
+   "count": 1
+  },
+  {
+   "caller": "mc_update",
+   "callee": "clock_now",
+   "kind": "direct",
+   "count": 1
+  },
+  {
+   "caller": "mc_update",
+   "callee": "copy_key",
+   "kind": "direct",
+   "count": 1
+  },
+  {
+   "caller": "mc_update",
+   "callee": "key_hash",
+   "kind": "direct",
+   "count": 1
+  },
+  {
+   "caller": "mc_update",
+   "callee": "log_rec",
+   "kind": "direct",
+   "count": 1
+  },
+  {
+   "caller": "mc_update",
+   "callee": "mc_alloc",
+   "kind": "direct",
+   "count": 1
+  },
+  {
+   "caller": "mc_update",
+   "callee": "mc_flags",
+   "kind": "direct",
+   "count": 1
+  },
+  {
+   "caller": "mc_update",
+   "callee": "mc_num",
+   "kind": "direct",
+   "count": 2
+  },
+  {
+   "caller": "mc_update",
+   "callee": "mc_say",
+   "kind": "direct",
+   "count": 7
+  },
+  {
+   "caller": "mc_update",
+   "callee": "mc_word",
+   "kind": "direct",
+   "count": 1
+  },
+  {
+   "caller": "net_init",
+   "callee": "setup_rxq",
+   "kind": "direct",
+   "count": 1
+  },
+  {
+   "caller": "net_init",
+   "callee": "setup_txq",
+   "kind": "direct",
+   "count": 1
+  },
+  {
+   "caller": "nvme_nth",
+   "callee": "acpi_find",
+   "kind": "direct",
+   "count": 1
+  },
+  {
+   "caller": "nvme_try",
+   "callee": "io_cmd",
+   "kind": "direct",
+   "count": 1
+  },
+  {
+   "caller": "nvme_try",
+   "callee": "io_wait",
+   "kind": "direct",
+   "count": 1
+  },
+  {
+   "caller": "nvme_try",
+   "callee": "log_queue",
+   "kind": "direct",
+   "count": 1
+  },
+  {
+   "caller": "nvme_try",
+   "callee": "nvme_admin",
+   "kind": "direct",
+   "count": 2
+  },
+  {
+   "caller": "nvme_try",
+   "callee": "nvme_up",
+   "kind": "direct",
+   "count": 1
+  },
+  {
+   "caller": "nvme_up",
+   "callee": "nvme_wait",
+   "kind": "direct",
+   "count": 2
+  },
+  {
+   "caller": "push_item",
+   "callee": "flush_inline",
+   "kind": "direct",
+   "count": 1
+  },
+  {
+   "caller": "put_cmsg",
+   "callee": "uart_putc",
+   "kind": "direct",
+   "count": 1
+  },
+  {
+   "caller": "put_hex",
+   "callee": "uart_putc",
+   "kind": "direct",
+   "count": 2
+  },
+  {
+   "caller": "put_msg",
+   "callee": "uart_putc",
+   "kind": "direct",
+   "count": 1
+  },
+  {
+   "caller": "reap",
+   "callee": "class_slot",
+   "kind": "direct",
+   "count": 1
+  },
+  {
+   "caller": "reap",
+   "callee": "reclaim",
+   "kind": "direct",
+   "count": 2
+  },
+  {
+   "caller": "reclaim",
+   "callee": "class_of",
+   "kind": "direct",
+   "count": 1
+  },
+  {
+   "caller": "renew_descs",
+   "callee": "raise_desc",
+   "kind": "direct",
+   "count": 1
+  },
+  {
+   "caller": "renew_pieces",
+   "callee": "raise_piece",
+   "kind": "direct",
+   "count": 1
+  },
+  {
+   "caller": "repin",
+   "callee": "clear_pins",
+   "kind": "direct",
+   "count": 1
+  },
+  {
+   "caller": "repin",
+   "callee": "renew_descs",
+   "kind": "direct",
+   "count": 1
+  },
+  {
+   "caller": "repin",
+   "callee": "renew_pieces",
+   "kind": "direct",
+   "count": 1
+  },
+  {
+   "caller": "rx_drain",
+   "callee": "data_from_rxl",
+   "kind": "direct",
+   "count": 1
+  },
+  {
+   "caller": "rx_drain",
+   "callee": "flush_inline",
+   "kind": "direct",
+   "count": 1
+  },
+  {
+   "caller": "rx_drain",
+   "callee": "mc_commit",
+   "kind": "direct",
+   "count": 1
+  },
+  {
+   "caller": "rx_drain",
+   "callee": "shift_rx",
+   "kind": "direct",
+   "count": 2
+  },
+  {
+   "caller": "rx_poll",
+   "callee": "rx_copy",
+   "kind": "direct",
+   "count": 1
+  },
+  {
+   "caller": "rx_take",
+   "callee": "rx_copy",
+   "kind": "direct",
+   "count": 1
+  },
+  {
+   "caller": "rx_take",
+   "callee": "rx_release",
+   "kind": "direct",
+   "count": 1
+  },
+  {
+   "caller": "serve0",
+   "callee": "clock_now",
+   "kind": "direct",
+   "count": 2
+  },
+  {
+   "caller": "serve0",
+   "callee": "put_cmsg",
+   "kind": "direct",
+   "count": 13
+  },
+  {
+   "caller": "serve0",
+   "callee": "serve_pass",
+   "kind": "direct",
+   "count": 1
+  },
+  {
+   "caller": "serve0",
+   "callee": "uart_try",
+   "kind": "direct",
+   "count": 1
+  },
+  {
+   "caller": "serve_pass",
+   "callee": "clock_now",
+   "kind": "direct",
+   "count": 10
+  },
+  {
+   "caller": "serve_pass",
+   "callee": "handle_frame",
+   "kind": "direct",
+   "count": 1
+  },
+  {
+   "caller": "serve_pass",
+   "callee": "log_flush",
+   "kind": "direct",
+   "count": 1
+  },
+  {
+   "caller": "serve_pass",
+   "callee": "repin",
+   "kind": "direct",
+   "count": 1
+  },
+  {
+   "caller": "serve_pass",
+   "callee": "rx_kick",
+   "kind": "direct",
+   "count": 2
+  },
+  {
+   "caller": "serve_pass",
+   "callee": "rx_release",
+   "kind": "direct",
+   "count": 1
+  },
+  {
+   "caller": "serve_pass",
+   "callee": "rx_take",
+   "kind": "direct",
+   "count": 1
+  },
+  {
+   "caller": "serve_pass",
+   "callee": "tcp_poll",
+   "kind": "direct",
+   "count": 1
+  },
+  {
+   "caller": "serve_pass",
+   "callee": "tx_kick",
+   "kind": "direct",
+   "count": 1
+  },
+  {
+   "caller": "stream_copy",
+   "callee": "stream_seek",
+   "kind": "direct",
+   "count": 1
+  },
+  {
+   "caller": "sweep",
+   "callee": "class_slot",
+   "kind": "direct",
+   "count": 1
+  },
+  {
+   "caller": "sweep",
+   "callee": "clock_now",
+   "kind": "direct",
+   "count": 1
+  },
+  {
+   "caller": "sweep",
+   "callee": "reap",
+   "kind": "direct",
+   "count": 1
+  },
+  {
+   "caller": "sweep",
+   "callee": "reclaim",
+   "kind": "direct",
+   "count": 2
+  },
+  {
+   "caller": "sweep",
+   "callee": "unlink",
+   "kind": "direct",
+   "count": 1
+  },
+  {
+   "caller": "tcp_ack",
+   "callee": "clock_now",
+   "kind": "direct",
+   "count": 1
+  },
+  {
+   "caller": "tcp_ack",
+   "callee": "stream_ack",
+   "kind": "direct",
+   "count": 1
+  },
+  {
+   "caller": "tcp_ack",
+   "callee": "tcp_close",
+   "kind": "direct",
+   "count": 1
+  },
+  {
+   "caller": "tcp_ack",
+   "callee": "tcp_rst",
+   "kind": "direct",
+   "count": 1
+  },
+  {
+   "caller": "tcp_close",
+   "callee": "drop_fill",
+   "kind": "direct",
+   "count": 1
+  },
+  {
+   "caller": "tcp_in",
+   "callee": "clock_now",
+   "kind": "direct",
+   "count": 1
+  },
+  {
+   "caller": "tcp_in",
+   "callee": "ctl_allowed",
+   "kind": "direct",
+   "count": 1
+  },
+  {
+   "caller": "tcp_in",
+   "callee": "tcp_ack",
+   "kind": "direct",
+   "count": 1
+  },
+  {
+   "caller": "tcp_in",
+   "callee": "tcp_close",
+   "kind": "direct",
+   "count": 1
+  },
+  {
+   "caller": "tcp_in",
+   "callee": "tcp_rest",
+   "kind": "direct",
+   "count": 1
+  },
+  {
+   "caller": "tcp_in",
+   "callee": "tcp_rst",
+   "kind": "direct",
+   "count": 3
+  },
+  {
+   "caller": "tcp_in",
+   "callee": "tcp_send",
+   "kind": "direct",
+   "count": 3
+  },
+  {
+   "caller": "tcp_in",
+   "callee": "tcsum_rxb",
+   "kind": "direct",
+   "count": 1
+  },
+  {
+   "caller": "tcp_line",
+   "callee": "ctl_execute",
+   "kind": "direct",
+   "count": 1
+  },
+  {
+   "caller": "tcp_line",
+   "callee": "flush_inline",
+   "kind": "direct",
+   "count": 4
+  },
+  {
+   "caller": "tcp_line",
+   "callee": "http_line",
+   "kind": "direct",
+   "count": 1
+  },
+  {
+   "caller": "tcp_line",
+   "callee": "mc_execute",
+   "kind": "direct",
+   "count": 1
+  },
+  {
+   "caller": "tcp_line",
+   "callee": "mc_say",
+   "kind": "direct",
+   "count": 4
+  },
+  {
+   "caller": "tcp_line",
+   "callee": "rx_drain",
+   "kind": "direct",
+   "count": 1
+  },
+  {
+   "caller": "tcp_line",
+   "callee": "shift_rx",
+   "kind": "direct",
+   "count": 3
+  },
+  {
+   "caller": "tcp_output",
+   "callee": "clock_now",
+   "kind": "direct",
+   "count": 4
+  },
+  {
+   "caller": "tcp_output",
+   "callee": "tcp_send",
+   "kind": "direct",
+   "count": 4
+  },
+  {
+   "caller": "tcp_poll",
+   "callee": "clock_now",
+   "kind": "direct",
+   "count": 5
+  },
+  {
+   "caller": "tcp_poll",
+   "callee": "conn_tick",
+   "kind": "direct",
+   "count": 2
+  },
+  {
+   "caller": "tcp_qget",
+   "callee": "flush_inline",
+   "kind": "direct",
+   "count": 1
+  },
+  {
+   "caller": "tcp_qget",
+   "callee": "key_hash",
+   "kind": "direct",
+   "count": 1
+  },
+  {
+   "caller": "tcp_qget",
+   "callee": "log_rec",
+   "kind": "direct",
+   "count": 2
+  },
+  {
+   "caller": "tcp_qget",
+   "callee": "mc_find",
+   "kind": "direct",
+   "count": 1
+  },
+  {
+   "caller": "tcp_qget",
+   "callee": "mc_say",
+   "kind": "direct",
+   "count": 5
+  },
+  {
+   "caller": "tcp_qget",
+   "callee": "out_data",
+   "kind": "direct",
+   "count": 1
+  },
+  {
+   "caller": "tcp_qget",
+   "callee": "out_key",
+   "kind": "direct",
+   "count": 1
+  },
+  {
+   "caller": "tcp_qget",
+   "callee": "put_dec",
+   "kind": "direct",
+   "count": 2
+  },
+  {
+   "caller": "tcp_qget",
+   "callee": "shift_rx",
+   "kind": "direct",
+   "count": 1
+  },
+  {
+   "caller": "tcp_rest",
+   "callee": "clock_now",
+   "kind": "direct",
+   "count": 1
+  },
+  {
+   "caller": "tcp_rest",
+   "callee": "deliver",
+   "kind": "direct",
+   "count": 1
+  },
+  {
+   "caller": "tcp_rest",
+   "callee": "tcp_close",
+   "kind": "direct",
+   "count": 1
+  },
+  {
+   "caller": "tcp_rest",
+   "callee": "tcp_send",
+   "kind": "direct",
+   "count": 1
+  },
+  {
+   "caller": "tcp_rst",
+   "callee": "csum_reply",
+   "kind": "direct",
+   "count": 1
+  },
+  {
+   "caller": "tcp_rst",
+   "callee": "tcsum_reply",
+   "kind": "direct",
+   "count": 1
+  },
+  {
+   "caller": "tcp_rst",
+   "callee": "tx_send",
+   "kind": "direct",
+   "count": 1
+  },
+  {
+   "caller": "tcp_send",
+   "callee": "clock_now",
+   "kind": "direct",
+   "count": 2
+  },
+  {
+   "caller": "tcp_send",
+   "callee": "stream_copy",
+   "kind": "direct",
+   "count": 1
+  },
+  {
+   "caller": "tcp_send",
+   "callee": "tcsum_tx",
+   "kind": "direct",
+   "count": 1
+  },
+  {
+   "caller": "tcp_send",
+   "callee": "tx_post",
+   "kind": "direct",
+   "count": 1
+  },
+  {
+   "caller": "tcp_send",
+   "callee": "tx_slot",
+   "kind": "direct",
+   "count": 1
+  },
+  {
+   "caller": "tick_init",
+   "callee": "tick_start",
+   "kind": "direct",
+   "count": 1
+  },
+  {
+   "caller": "tx_send",
+   "callee": "tx_fill",
+   "kind": "direct",
+   "count": 1
+  },
+  {
+   "caller": "tx_send",
+   "callee": "tx_reclaim",
+   "kind": "direct",
+   "count": 1
+  },
+  {
+   "caller": "tx_slot",
+   "callee": "tx_reclaim",
+   "kind": "direct",
+   "count": 1
+  },
+  {
+   "caller": "unlink",
+   "callee": "class_of",
+   "kind": "direct",
+   "count": 1
+  }
+ ]
+}

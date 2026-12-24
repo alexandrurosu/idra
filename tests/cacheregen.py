@@ -30,7 +30,7 @@ def main():
     ap.add_argument('--propose')
     ap.add_argument('--overwrite', type=int, default=0, help='random overwrites before reading back')
     a = ap.parse_args()
-    port = free_port()
+    port, t0 = free_port(), time.time()
     q = subprocess.Popen(QEMU + ['-netdev', f'user,id=n0,hostfwd=tcp:127.0.0.1:{port}-:11211',
                                  '-device', 'virtio-net-device,netdev=n0', '-kernel', ELF],
                          stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
@@ -69,6 +69,9 @@ def main():
               f'({cls[k]["capacity"]:,} slots): {hits:,} of {a.keys:,} read back, hit rate {hits / a.keys * 100:.1f}%; '
               f'class full on {cls[k]["full"]:,} sets')
         print('stats agree with the traffic' if ok else f'STATS MISMATCH: {st}')
+        from idra import testresults          # the counts the stats command reports (C-9)
+        testresults.record(ELF, 'cacheregen', [('stats agree with the traffic: hits, misses, sets per class', ok, ['C-9'],
+                                                f'{a.keys} keys of {a.value} bytes, {a.overwrite} overwrites, {hits} hits')], t0)
         if a.propose:          # through the tool itself, so the test exercises it
             sys.argv = ['regen.py', '127.0.0.1', str(port), '-o', a.propose]
             regen.main()

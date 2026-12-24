@@ -70,11 +70,15 @@ class Conn:
 
 def profile_sum(st): return sum(v for k, v in st.items() if k.startswith('t_') and k not in ('t_passes', 't_txfull'))
 
+# Clauses each check exercises (idra/testresults.py): all switch boundaries over the control port or
+# the console (N-13); those that see the counters or the time profile move under traffic are C-9's too.
+CLAUSES = [('', ['N-13']), ('get hits count', ['C-9']), ('time counters move', ['C-9'])]
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--remote'); ap.add_argument('--refused', action='store_true')
     a = ap.parse_args()
-    q = None
+    q, t0 = None, time.time()
     if a.remote:
         data, ctl = (a.remote, 11211), (a.remote, 11212)
     else:
@@ -131,6 +135,10 @@ def main():
             except Exception: q.kill()
             out = q.stdout.read().decode(errors='replace')
             check('the console said so', 'boundary profile on' in out, '')
+        if not a.remote:
+            from idra import testresults
+            testresults.record(ELF, 'cachectl', [(n, r, testresults.clauses_of(n, CLAUSES), '') for n, r in results]
+                               + ([] if finished else [('the whole script ran', False, ['N-13'], '')]), t0)
         ok = sum(1 for _, r in results if r)
         print(f'{ok} of {len(results)} checks passed')
         print('PASS' if finished and ok == len(results) else 'FAIL')

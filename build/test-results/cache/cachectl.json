@@ -1,0 +1,123 @@
+{
+ "test": "cachectl",
+ "image": "build/cache.elf",
+ "image_sha256": "a7aade89a48fd8652e806112fbab6584c30f9a3e518185fc2bfe0264139985db",
+ "ran": "2026-11-29 12:38:19",
+ "results": [
+  {
+   "name": "status at boot: counters on, sizes on, profile off",
+   "clause_id": "N-13",
+   "status": "passed",
+   "suite": "cachectl"
+  },
+  {
+   "name": "profile off: time counters stay still",
+   "clause_id": "N-13",
+   "status": "passed",
+   "suite": "cachectl"
+  },
+  {
+   "name": "counters on: get hits count",
+   "clause_id": "C-9",
+   "status": "passed",
+   "suite": "cachectl"
+  },
+  {
+   "name": "counters on: get hits count",
+   "clause_id": "N-13",
+   "status": "passed",
+   "suite": "cachectl"
+  },
+  {
+   "name": "on profile: OK",
+   "clause_id": "N-13",
+   "status": "passed",
+   "suite": "cachectl"
+  },
+  {
+   "name": "profile on: time counters move",
+   "clause_id": "C-9",
+   "status": "passed",
+   "suite": "cachectl"
+  },
+  {
+   "name": "profile on: time counters move",
+   "clause_id": "N-13",
+   "status": "passed",
+   "suite": "cachectl"
+  },
+  {
+   "name": "off profile: OK",
+   "clause_id": "N-13",
+   "status": "passed",
+   "suite": "cachectl"
+  },
+  {
+   "name": "profile off again: still",
+   "clause_id": "N-13",
+   "status": "passed",
+   "suite": "cachectl"
+  },
+  {
+   "name": "off counters: OK",
+   "clause_id": "N-13",
+   "status": "passed",
+   "suite": "cachectl"
+  },
+  {
+   "name": "counters off: get hits stay still",
+   "clause_id": "N-13",
+   "status": "passed",
+   "suite": "cachectl"
+  },
+  {
+   "name": "on counters: OK",
+   "clause_id": "N-13",
+   "status": "passed",
+   "suite": "cachectl"
+  },
+  {
+   "name": "counters on again: get hits count",
+   "clause_id": "C-9",
+   "status": "passed",
+   "suite": "cachectl"
+  },
+  {
+   "name": "counters on again: get hits count",
+   "clause_id": "N-13",
+   "status": "passed",
+   "suite": "cachectl"
+  },
+  {
+   "name": "a bad command gets ERROR",
+   "clause_id": "N-13",
+   "status": "passed",
+   "suite": "cachectl"
+  },
+  {
+   "name": "memcached commands are not served on the control port",
+   "clause_id": "N-13",
+   "status": "passed",
+   "suite": "cachectl"
+  },
+  {
+   "name": "the data port is unchanged",
+   "clause_id": "N-13",
+   "status": "passed",
+   "suite": "cachectl"
+  },
+  {
+   "name": "console key 3 switches profile on",
+   "clause_id": "N-13",
+   "status": "passed",
+   "suite": "cachectl"
+  },
+  {
+   "name": "the console said so",
+   "clause_id": "N-13",
+   "status": "passed",
+   "suite": "cachectl"
+  }
+ ],
+ "seconds": 2.0
+}

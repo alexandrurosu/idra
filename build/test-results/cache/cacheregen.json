@@ -1,0 +1,16 @@
+{
+ "test": "cacheregen",
+ "image": "build/cache.elf",
+ "image_sha256": "a7aade89a48fd8652e806112fbab6584c30f9a3e518185fc2bfe0264139985db",
+ "ran": "2026-11-29 12:38:22",
+ "results": [
+  {
+   "name": "stats agree with the traffic: hits, misses, sets per class",
+   "clause_id": "C-9",
+   "status": "passed",
+   "suite": "cacheregen",
+   "details": "3000 keys of 1900 bytes, 0 overwrites, 1138 hits"
+  }
+ ],
+ "seconds": 3.0
+}

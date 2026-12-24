@@ -17,7 +17,7 @@
 """
 import argparse, importlib, json, os, subprocess, sys, tempfile, time, tomllib
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from idra.ir import fn_hashes, proof_key, callees, written_keys, walk_stmts, Hook, hook_vars, Var, Prim, Store64, pool_ops
+from idra.ir import fn_hashes, proof_key, callees, written_keys, walk_stmts, Hook, hook_vars, Var, Prim, Store64, pool_ops, Call
 import z3
 from idra.check import Checker, CheckError, CHECKER_VERSION, WORK_LIMIT
 from idra.lower import Lowerer, INF
@@ -26,6 +26,7 @@ from idra.pe import write_pe
 from idra import boards, llvm
 from idra import platform as P
 from idra.inline import inline
+from idra import testresults
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(ROOT, 'build')
@@ -372,8 +373,16 @@ def main():
             not_validated_instructions=tvs['ins_gap'],
             gaps=sorted({f'{r[0]}: {r[1]}: {r[3]}' for r in tvs['gaps']})),
         obligations=[dict(o, clause=clause_for(o['kind'], intent)) for o in chk.obligations],
+        test_results=testresults.collect(stem, elf),      # recorded runs on these exact bytes (idra/testresults.py)
     )
     json.dump(evidence, open(os.path.join(OUT, 'evidence.json' if app == 'calculator' else f'{stem}-evidence.json'), 'w'), indent=1)
+    # the call graph of the proved system graph (before inlining): one edge per caller and callee, with its call sites
+    sites = {}
+    for n in sorted(prog.fns):
+        for s in walk_stmts(prog.fns[n].body):
+            if isinstance(s, Call): sites[(n, s.fn)] = sites.get((n, s.fn), 0) + 1
+    json.dump(dict(edges=[dict(caller=a, callee=b, kind='direct', count=k) for (a, b), k in sorted(sites.items())]),
+              open(os.path.join(OUT, 'graph.json' if app == 'calculator' else f'{stem}-graph.json'), 'w'), indent=1)
     print(f'image: {elf} ({os.path.getsize(elf):,} bytes; {len(img["text"]):,} bytes of code, {len(low.code):,} instructions)')
     print(f'built in {time.time() - t0:.1f}s')
     return 0

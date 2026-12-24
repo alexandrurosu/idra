@@ -1,0 +1,16 @@
+{
+ "test": "cachepin",
+ "image": "build/cache.elf",
+ "image_sha256": "a7aade89a48fd8652e806112fbab6584c30f9a3e518185fc2bfe0264139985db",
+ "ran": "2026-11-29 12:38:16",
+ "results": [
+  {
+   "name": "a reply in flight keeps its item while its class is pressed for reuse",
+   "clause_id": "C-4",
+   "status": "passed",
+   "suite": "cachepin",
+   "details": "65,535 bytes in flight when the item was deleted; 16 of 16 sets stored into its 14-slot class; reader got the original bytes"
+  }
+ ],
+ "seconds": 3.3
+}

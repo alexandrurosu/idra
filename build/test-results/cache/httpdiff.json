@@ -1,0 +1,16 @@
+{
+ "test": "httpdiff",
+ "image": "build/cache.elf",
+ "image_sha256": "a7aade89a48fd8652e806112fbab6584c30f9a3e518185fc2bfe0264139985db",
+ "ran": "2026-11-29 12:38:32",
+ "results": [
+  {
+   "name": "6006 requests: every reply byte for byte as specified",
+   "clause_id": "H-1",
+   "status": "passed",
+   "suite": "httpdiff",
+   "details": "0 differ; seed 1"
+  }
+ ],
+ "seconds": 9.0
+}

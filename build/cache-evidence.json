@@ -1,5 +1,5 @@
 {
- "built": "2026-11-22 17:22:45",
+ "built": "2026-11-29 12:37:23",
  "checker": "idra-check-8",
  "z3": "5.4.1",
  "work_limit": 400000000,
@@ -84383,6 +84383,7 @@
    "cex": null,
    "work": 230,
    "by": "flat",
+   "cached": true,
    "clause": "C-5"
   },
   {
@@ -84393,6 +84394,7 @@
    "cex": null,
    "work": 281,
    "by": "flat",
+   "cached": true,
    "clause": "C-5"
   },
   {
@@ -84403,6 +84405,7 @@
    "cex": null,
    "work": 321,
    "by": "flat",
+   "cached": true,
    "clause": "C-5"
   },
   {
@@ -84413,6 +84416,7 @@
    "cex": null,
    "work": 271,
    "by": "flat",
+   "cached": true,
    "clause": "C-7"
   },
   {
@@ -84423,6 +84427,7 @@
    "cex": null,
    "work": 321,
    "by": "flat",
+   "cached": true,
    "clause": "C-5"
   },
   {
@@ -84434,6 +84439,7 @@
    "work": 6065,
    "by": "full",
    "tried": 800,
+   "cached": true,
    "clause": "C-5"
   },
   {
@@ -84444,6 +84450,7 @@
    "cex": null,
    "work": 271,
    "by": "flat",
+   "cached": true,
    "clause": "C-7"
   },
   {
@@ -84455,6 +84462,7 @@
    "work": 6040,
    "by": "full",
    "tried": 613,
+   "cached": true,
    "clause": "C-5"
   },
   {
@@ -84466,6 +84474,7 @@
    "work": 6391,
    "by": "full",
    "tried": 61,
+   "cached": true,
    "clause": "C-5"
   },
   {
@@ -84477,6 +84486,7 @@
    "work": 17982,
    "by": "full",
    "tried": 613,
+   "cached": true,
    "clause": "C-5"
   },
   {
@@ -84488,6 +84498,7 @@
    "work": 17023,
    "by": "full",
    "tried": 61,
+   "cached": true,
    "clause": "C-5"
   },
   {
@@ -84499,6 +84510,7 @@
    "work": 19336,
    "by": "full",
    "tried": 613,
+   "cached": true,
    "clause": "C-5"
   },
   {
@@ -84510,6 +84522,7 @@
    "work": 16338,
    "by": "full",
    "tried": 1748,
+   "cached": true,
    "clause": "C-5"
   },
   {
@@ -84521,6 +84534,7 @@
    "work": 20988,
    "by": "full",
    "tried": 2959,
+   "cached": true,
    "clause": "C-5"
   },
   {
@@ -84532,6 +84546,7 @@
    "work": 16298,
    "by": "full",
    "tried": 2436,
+   "cached": true,
    "clause": "C-5"
   },
   {
@@ -84543,6 +84558,7 @@
    "work": 16216,
    "by": "full",
    "tried": 1687,
+   "cached": true,
    "clause": "C-5"
   },
   {
@@ -84554,6 +84570,7 @@
    "work": 14423,
    "by": "full",
    "tried": 1052,
+   "cached": true,
    "clause": "C-5"
   },
   {
@@ -84565,6 +84582,7 @@
    "work": 1990,
    "by": "full",
    "tried": 105,
+   "cached": true,
    "clause": "C-5"
   },
   {
@@ -84576,6 +84594,7 @@
    "work": 1981,
    "by": "full",
    "tried": 96,
+   "cached": true,
    "clause": "C-5"
   },
   {
@@ -84587,6 +84606,7 @@
    "work": 2000,
    "by": "full",
    "tried": 117,
+   "cached": true,
    "clause": "C-5"
   },
   {
@@ -84598,6 +84618,7 @@
    "work": 12867,
    "by": "full",
    "tried": 0,
+   "cached": true,
    "clause": "C-5"
   },
   {
@@ -84609,6 +84630,7 @@
    "work": 11937,
    "by": "full",
    "tried": 0,
+   "cached": true,
    "clause": "C-5"
   },
   {
@@ -84619,6 +84641,7 @@
    "cex": null,
    "work": 42,
    "by": "sliced",
+   "cached": true,
    "clause": "C-5"
   },
   {
@@ -84630,6 +84653,7 @@
    "work": 2000,
    "by": "full",
    "tried": 117,
+   "cached": true,
    "clause": "C-5"
   },
   {
@@ -84641,6 +84665,7 @@
    "work": 16453,
    "by": "full",
    "tried": 0,
+   "cached": true,
    "clause": "C-6"
   },
   {
@@ -84651,6 +84676,7 @@
    "cex": null,
    "work": 1131,
    "by": "sliced",
+   "cached": true,
    "clause": "C-6"
   },
   {
@@ -84661,6 +84687,7 @@
    "cex": null,
    "work": 20959,
    "desc": "loop 1: measure positive while looping (body runs at most `bound` times)",
+   "cached": true,
    "clause": "?"
   },
   {
@@ -84671,6 +84698,7 @@
    "cex": null,
    "work": 6622,
    "by": "sliced",
+   "cached": true,
    "clause": "C-5"
   },
   {
@@ -84681,6 +84709,7 @@
    "cex": null,
    "work": 7779,
    "by": "sliced",
+   "cached": true,
    "clause": "C-5"
   },
   {
@@ -84691,6 +84720,7 @@
    "cex": null,
    "work": 7910,
    "by": "sliced",
+   "cached": true,
    "clause": "C-5"
   },
   {
@@ -84701,6 +84731,7 @@
    "cex": null,
    "work": 6563,
    "by": "sliced",
+   "cached": true,
    "clause": "C-5"
   },
   {
@@ -84711,6 +84742,7 @@
    "cex": null,
    "work": 250,
    "by": "flat",
+   "cached": true,
    "clause": "C-5"
   },
   {
@@ -84721,6 +84753,7 @@
    "cex": null,
    "work": 250,
    "by": "flat",
+   "cached": true,
    "clause": "C-5"
   },
   {
@@ -84731,6 +84764,7 @@
    "cex": null,
    "work": 250,
    "by": "flat",
+   "cached": true,
    "clause": "C-5"
   },
   {
@@ -84741,6 +84775,7 @@
    "cex": null,
    "work": 1870,
    "by": "flat",
+   "cached": true,
    "clause": "C-7"
   },
   {
@@ -84751,6 +84786,7 @@
    "cex": null,
    "work": 3941,
    "by": "sliced",
+   "cached": true,
    "clause": "C-5"
   },
   {
@@ -84761,6 +84797,7 @@
    "cex": null,
    "work": 3814,
    "by": "sliced",
+   "cached": true,
    "clause": "C-5"
   },
   {
@@ -84771,6 +84808,7 @@
    "cex": null,
    "work": 5535,
    "by": "sliced",
+   "cached": true,
    "clause": "C-5"
   },
   {
@@ -84781,6 +84819,7 @@
    "cex": null,
    "work": 4923,
    "by": "sliced",
+   "cached": true,
    "clause": "C-5"
   },
   {
@@ -84791,6 +84830,7 @@
    "cex": null,
    "work": 3342,
    "by": "sliced",
+   "cached": true,
    "clause": "C-5"
   },
   {
@@ -84801,6 +84841,7 @@
    "cex": null,
    "work": 345,
    "by": "sliced",
+   "cached": true,
    "clause": "C-5"
   },
   {
@@ -84811,6 +84852,7 @@
    "cex": null,
    "work": 345,
    "by": "sliced",
+   "cached": true,
    "clause": "C-5"
   },
   {
@@ -84821,6 +84863,7 @@
    "cex": null,
    "work": 345,
    "by": "sliced",
+   "cached": true,
    "clause": "C-5"
   },
   {
@@ -84831,6 +84874,7 @@
    "cex": null,
    "work": 1387,
    "by": "sliced",
+   "cached": true,
    "clause": "C-5"
   },
   {
@@ -84841,6 +84885,7 @@
    "cex": null,
    "work": 1521,
    "by": "sliced",
+   "cached": true,
    "clause": "C-5"
   },
   {
@@ -84851,6 +84896,7 @@
    "cex": null,
    "work": 377,
    "by": "sliced",
+   "cached": true,
    "clause": "C-5"
   },
   {
@@ -84861,6 +84907,7 @@
    "cex": null,
    "work": 345,
    "by": "sliced",
+   "cached": true,
    "clause": "C-5"
   },
   {
@@ -84871,6 +84918,7 @@
    "cex": null,
    "work": 5039,
    "by": "sliced",
+   "cached": true,
    "clause": "C-6"
   },
   {
@@ -84882,6 +84930,7 @@
    "work": 259200,
    "by": "full",
    "tried": 114969,
+   "cached": true,
    "clause": "C-5"
   },
   {
@@ -84893,6 +84942,7 @@
    "work": 1134285,
    "by": "full",
    "tried": 755148,
+   "cached": true,
    "clause": "C-5"
   },
   {
@@ -84904,6 +84954,7 @@
    "work": 44900,
    "by": "full",
    "tried": 2509,
+   "cached": true,
    "clause": "C-5"
   },
   {
@@ -84915,6 +84966,7 @@
    "work": 43326,
    "by": "full",
    "tried": 1721,
+   "cached": true,
    "clause": "C-5"
   },
   {
@@ -84926,6 +84978,7 @@
    "work": 4754,
    "by": "full",
    "tried": 105,
+   "cached": true,
    "clause": "C-5"
   },
   {
@@ -84937,6 +84990,7 @@
    "work": 4745,
    "by": "full",
    "tried": 96,
+   "cached": true,
    "clause": "C-5"
   },
   {
@@ -84948,6 +85002,7 @@
    "work": 386958,
    "by": "full",
    "tried": 250990,
+   "cached": true,
    "clause": "C-5"
   },
   {
@@ -84959,6 +85014,7 @@
    "work": 186337,
    "by": "full",
    "tried": 674,
+   "cached": true,
    "clause": "C-5"
   },
   {
@@ -84970,6 +85026,7 @@
    "work": 187465,
    "by": "full",
    "tried": 114,
+   "cached": true,
    "clause": "C-5"
   },
   {
@@ -84980,6 +85037,7 @@
    "cex": null,
    "work": 43,
    "by": "flat",
+   "cached": true,
    "clause": "C-7"
   },
   {
@@ -84991,6 +85049,7 @@
    "work": 1317516,
    "by": "full",
    "tried": 613,
+   "cached": true,
    "clause": "C-5"
   },
   {
@@ -85002,6 +85061,7 @@
    "work": 1325029,
    "by": "full",
    "tried": 613,
+   "cached": true,
    "clause": "C-5"
   },
   {
@@ -85013,6 +85073,7 @@
    "work": 1328009,
    "by": "full",
    "tried": 61,
+   "cached": true,
    "clause": "C-5"
   },
   {
@@ -85024,6 +85085,7 @@
    "work": 1325023,
    "by": "full",
    "tried": 613,
+   "cached": true,
    "clause": "C-5"
   },
   {
@@ -85035,6 +85097,7 @@
    "work": 1334971,
    "by": "full",
    "tried": 61,
+   "cached": true,
    "clause": "C-5"
   },
   {
@@ -85045,6 +85108,7 @@
    "cex": null,
    "work": 3149,
    "by": "flat",
+   "cached": true,
    "clause": "C-7"
   },
   {
@@ -85056,6 +85120,7 @@
    "work": 6029423,
    "by": "full",
    "tried": 1002394,
+   "cached": true,
    "clause": "C-7"
   },
   {
@@ -85067,6 +85132,7 @@
    "work": 2318744,
    "by": "full",
    "tried": 613,
+   "cached": true,
    "clause": "C-5"
   },
   {
@@ -85078,6 +85144,7 @@
    "work": 6702049,
    "by": "full",
    "tried": 1621391,
+   "cached": true,
    "clause": "C-5"
   },
   {
@@ -85089,6 +85156,7 @@
    "work": 7366670,
    "by": "full",
    "tried": 2006919,
+   "cached": true,
    "clause": "C-5"
   },
   {
@@ -85100,6 +85168,7 @@
    "work": 6594918,
    "by": "full",
    "tried": 1391383,
+   "cached": true,
    "clause": "C-5"
   },
   {
@@ -85111,6 +85180,7 @@
    "work": 6821217,
    "by": "full",
    "tried": 1758868,
+   "cached": true,
    "clause": "C-5"
   },
   {
@@ -85122,6 +85192,7 @@
    "work": 5058974,
    "by": "full",
    "tried": 1052,
+   "cached": true,
    "clause": "C-5"
   },
   {
@@ -85133,6 +85204,7 @@
    "work": 6480,
    "by": "full",
    "tried": 105,
+   "cached": true,
    "clause": "C-5"
   },
   {
@@ -85144,6 +85216,7 @@
    "work": 6475,
    "by": "full",
    "tried": 96,
+   "cached": true,
    "clause": "C-5"
   },
   {
@@ -85155,6 +85228,7 @@
    "work": 6494,
    "by": "full",
    "tried": 117,
+   "cached": true,
    "clause": "C-5"
   },
   {
@@ -85165,6 +85239,7 @@
    "cex": null,
    "work": 42,
    "by": "flat",
+   "cached": true,
    "clause": "C-5"
   },
   {
@@ -85176,6 +85251,7 @@
    "work": 7031941,
    "by": "full",
    "tried": 2004555,
+   "cached": true,
    "clause": "C-5"
   },
   {
@@ -85187,6 +85263,7 @@
    "work": 5090876,
    "by": "full",
    "tried": 1313,
+   "cached": true,
    "clause": "C-5"
   },
   {
@@ -85198,6 +85275,7 @@
    "work": 5090873,
    "by": "full",
    "tried": 1404,
+   "cached": true,
    "clause": "C-5"
   },
   {
@@ -85209,6 +85287,7 @@
    "work": 5092814,
    "by": "full",
    "tried": 2477,
+   "cached": true,
    "clause": "C-5"
   },
   {
@@ -85220,6 +85299,7 @@
    "work": 5097466,
    "by": "full",
    "tried": 2629,
+   "cached": true,
    "clause": "C-5"
   },
   {
@@ -85231,6 +85311,7 @@
    "work": 5101154,
    "by": "full",
    "tried": 1742,
+   "cached": true,
    "clause": "C-5"
   },
   {
@@ -85242,6 +85323,7 @@
    "work": 5109779,
    "by": "full",
    "tried": 613,
+   "cached": true,
    "clause": "C-5"
   },
   {
@@ -85253,6 +85335,7 @@
    "work": 5113301,
    "by": "full",
    "tried": 61,
+   "cached": true,
    "clause": "C-5"
   },
   {
@@ -85264,6 +85347,7 @@
    "work": 5108615,
    "by": "full",
    "tried": 1052,
+   "cached": true,
    "clause": "C-5"
   },
   {
@@ -85275,6 +85359,7 @@
    "work": 32208,
    "by": "full",
    "tried": 105,
+   "cached": true,
    "clause": "C-5"
   },
   {
@@ -85286,6 +85371,7 @@
    "work": 32197,
    "by": "full",
    "tried": 96,
+   "cached": true,
    "clause": "C-5"
   },
   {
@@ -85297,6 +85383,7 @@
    "work": 32212,
    "by": "full",
    "tried": 117,
+   "cached": true,
    "clause": "C-5"
   },
   {
@@ -85307,6 +85394,7 @@
    "cex": null,
    "work": 18,
    "by": "flat",
+   "cached": true,
    "clause": "C-5"
   },
   {
@@ -85317,6 +85405,7 @@
    "cex": null,
    "work": 18,
    "by": "flat",
+   "cached": true,
    "clause": "C-5"
   },
   {
@@ -85327,6 +85416,7 @@
    "cex": null,
    "work": 144,
    "by": "flat",
+   "cached": true,
    "clause": "C-5"
   },
   {
@@ -85337,6 +85427,7 @@
    "cex": null,
    "work": 144,
    "by": "flat",
+   "cached": true,
    "clause": "C-5"
   },
   {
@@ -85347,6 +85438,7 @@
    "cex": null,
    "work": 18,
    "by": "flat",
+   "cached": true,
    "clause": "C-5"
   },
   {
@@ -85357,6 +85449,7 @@
    "cex": null,
    "work": 18,
    "by": "flat",
+   "cached": true,
    "clause": "C-5"
   },
   {
@@ -85367,6 +85460,7 @@
    "cex": null,
    "work": 18,
    "by": "flat",
+   "cached": true,
    "clause": "C-5"
   },
   {
@@ -85377,6 +85471,7 @@
    "cex": null,
    "work": 18,
    "by": "flat",
+   "cached": true,
    "clause": "C-5"
   },
   {
@@ -85387,6 +85482,7 @@
    "cex": null,
    "work": 66,
    "by": "flat",
+   "cached": true,
    "clause": "C-5"
   },
   {
@@ -85397,6 +85493,7 @@
    "cex": null,
    "work": 30,
    "by": "flat",
+   "cached": true,
    "clause": "C-5"
   },
   {
@@ -85408,6 +85505,7 @@
    "work": 33272,
    "by": "full",
    "tried": 117,
+   "cached": true,
    "clause": "C-5"
   },
   {
@@ -85419,6 +85517,7 @@
    "work": 5106162,
    "by": "full",
    "tried": 613,
+   "cached": true,
    "clause": "C-5"
   },
   {
@@ -85430,6 +85529,7 @@
    "work": 5106751,
    "by": "full",
    "tried": 613,
+   "cached": true,
    "clause": "C-5"
   },
   {
@@ -85441,6 +85541,7 @@
    "work": 5129994,
    "by": "full",
    "tried": 61,
+   "cached": true,
    "clause": "C-5"
   },
   {
@@ -85452,6 +85553,7 @@
    "work": 5104731,
    "by": "full",
    "tried": 613,
+   "cached": true,
    "clause": "C-5"
   },
   {
@@ -85463,6 +85565,7 @@
    "work": 5122934,
    "by": "full",
    "tried": 61,
+   "cached": true,
    "clause": "C-5"
   },
   {
@@ -85473,6 +85576,7 @@
    "cex": null,
    "work": 5178,
    "by": "flat",
+   "cached": true,
    "clause": "C-7"
   },
   {
@@ -85484,6 +85588,7 @@
    "work": 6096843,
    "by": "full",
    "tried": 1002394,
+   "cached": true,
    "clause": "C-7"
   },
   {
@@ -85495,6 +85600,7 @@
    "work": 5115274,
    "by": "full",
    "tried": 613,
+   "cached": true,
    "clause": "C-5"
   },
   {
@@ -85506,6 +85612,7 @@
    "work": 5171518,
    "by": "full",
    "tried": 613,
+   "cached": true,
    "clause": "C-5"
   },
   {
@@ -85517,6 +85624,7 @@
    "work": 5154257,
    "by": "full",
    "tried": 61,
+   "cached": true,
    "clause": "C-5"
   },
   {
@@ -85528,6 +85636,7 @@
    "work": 5163822,
    "by": "full",
    "tried": 613,
+   "cached": true,
    "clause": "C-5"
   },
   {
@@ -85538,6 +85647,7 @@
    "cex": null,
    "work": 26,
    "by": "flat",
+   "cached": true,
    "clause": "C-7"
   },
   {
@@ -85549,6 +85659,7 @@
    "work": 3331712,
    "by": "full",
    "tried": 1004581,
+   "cached": true,
    "clause": "C-5"
   },
   {
@@ -85560,6 +85671,7 @@
    "work": 3334681,
    "by": "full",
    "tried": 1004577,
+   "cached": true,
    "clause": "C-5"
   },
   {
@@ -85571,6 +85683,7 @@
    "work": 3333148,
    "by": "full",
    "tried": 1004599,
+   "cached": true,
    "clause": "C-5"
   },
   {
@@ -85582,6 +85695,7 @@
    "work": 3342133,
    "by": "full",
    "tried": 1004575,
+   "cached": true,
    "clause": "C-5"
   },
   {
@@ -85593,6 +85707,7 @@
    "work": 2329512,
    "by": "full",
    "tried": 1052,
+   "cached": true,
    "clause": "C-5"
   },
   {
@@ -85604,6 +85719,7 @@
    "work": 6428,
    "by": "full",
    "tried": 105,
+   "cached": true,
    "clause": "C-5"
   },
   {
@@ -85615,6 +85731,7 @@
    "work": 6419,
    "by": "full",
    "tried": 96,
+   "cached": true,
    "clause": "C-5"
   },
   {
@@ -85626,6 +85743,7 @@
    "work": 6442,
    "by": "full",
    "tried": 117,
+   "cached": true,
    "clause": "C-5"
   },
   {
@@ -85637,6 +85755,7 @@
    "work": 1009462,
    "by": "full",
    "tried": 1002281,
+   "cached": true,
    "clause": "C-5"
   },
   {
@@ -85648,6 +85767,7 @@
    "work": 5479269,
    "by": "full",
    "tried": 363317,
+   "cached": true,
    "clause": "C-5"
   },
   {
@@ -85659,6 +85779,7 @@
    "work": 6061540,
    "by": "full",
    "tried": 615680,
+   "cached": true,
    "clause": "C-5"
   },
   {
@@ -85670,6 +85791,7 @@
    "work": 7594476,
    "by": "full",
    "tried": 564319,
+   "cached": true,
    "clause": "C-5"
   },
   {
@@ -85681,6 +85803,7 @@
    "work": 5817072,
    "by": "full",
    "tried": 679960,
+   "cached": true,
    "clause": "C-5"
   },
   {
@@ -85692,6 +85815,7 @@
    "work": 5100264,
    "by": "full",
    "tried": 1043,
+   "cached": true,
    "clause": "C-5"
   },
   {
@@ -85703,6 +85827,7 @@
    "work": 32758,
    "by": "full",
    "tried": 105,
+   "cached": true,
    "clause": "C-5"
   },
   {
@@ -85714,6 +85839,7 @@
    "work": 32753,
    "by": "full",
    "tried": 96,
+   "cached": true,
    "clause": "C-5"
   },
   {
@@ -85725,6 +85851,7 @@
    "work": 32768,
    "by": "full",
    "tried": 117,
+   "cached": true,
    "clause": "C-5"
   },
   {
@@ -85736,6 +85863,7 @@
    "work": 6153038,
    "by": "full",
    "tried": 1012068,
+   "cached": true,
    "clause": "C-5"
   },
   {
@@ -126442,6 +126570,233 @@
    "cex": null,
    "desc": "everything 106 functions write while 2 cores run is per core, locked or a device's",
    "clause": "S-1"
+  }
+ ],
+ "test_results": [
+  {
+   "name": "counters on again: get hits count",
+   "clause_id": "C-9",
+   "status": "passed",
+   "suite": "cachectl"
+  },
+  {
+   "name": "counters on: get hits count",
+   "clause_id": "C-9",
+   "status": "passed",
+   "suite": "cachectl"
+  },
+  {
+   "name": "profile on: time counters move",
+   "clause_id": "C-9",
+   "status": "passed",
+   "suite": "cachectl"
+  },
+  {
+   "name": "a bad command gets ERROR",
+   "clause_id": "N-13",
+   "status": "passed",
+   "suite": "cachectl"
+  },
+  {
+   "name": "console key 3 switches profile on",
+   "clause_id": "N-13",
+   "status": "passed",
+   "suite": "cachectl"
+  },
+  {
+   "name": "counters off: get hits stay still",
+   "clause_id": "N-13",
+   "status": "passed",
+   "suite": "cachectl"
+  },
+  {
+   "name": "counters on again: get hits count",
+   "clause_id": "N-13",
+   "status": "passed",
+   "suite": "cachectl"
+  },
+  {
+   "name": "counters on: get hits count",
+   "clause_id": "N-13",
+   "status": "passed",
+   "suite": "cachectl"
+  },
+  {
+   "name": "memcached commands are not served on the control port",
+   "clause_id": "N-13",
+   "status": "passed",
+   "suite": "cachectl"
+  },
+  {
+   "name": "off counters: OK",
+   "clause_id": "N-13",
+   "status": "passed",
+   "suite": "cachectl"
+  },
+  {
+   "name": "off profile: OK",
+   "clause_id": "N-13",
+   "status": "passed",
+   "suite": "cachectl"
+  },
+  {
+   "name": "on counters: OK",
+   "clause_id": "N-13",
+   "status": "passed",
+   "suite": "cachectl"
+  },
+  {
+   "name": "on profile: OK",
+   "clause_id": "N-13",
+   "status": "passed",
+   "suite": "cachectl"
+  },
+  {
+   "name": "profile off again: still",
+   "clause_id": "N-13",
+   "status": "passed",
+   "suite": "cachectl"
+  },
+  {
+   "name": "profile off: time counters stay still",
+   "clause_id": "N-13",
+   "status": "passed",
+   "suite": "cachectl"
+  },
+  {
+   "name": "profile on: time counters move",
+   "clause_id": "N-13",
+   "status": "passed",
+   "suite": "cachectl"
+  },
+  {
+   "name": "status at boot: counters on, sizes on, profile off",
+   "clause_id": "N-13",
+   "status": "passed",
+   "suite": "cachectl"
+  },
+  {
+   "name": "the console said so",
+   "clause_id": "N-13",
+   "status": "passed",
+   "suite": "cachectl"
+  },
+  {
+   "name": "the data port is unchanged",
+   "clause_id": "N-13",
+   "status": "passed",
+   "suite": "cachectl"
+  },
+  {
+   "name": "a reply in flight keeps its item while its class is pressed for reuse",
+   "clause_id": "C-4",
+   "status": "passed",
+   "suite": "cachepin",
+   "details": "65,535 bytes in flight when the item was deleted; 16 of 16 sets stored into its 14-slot class; reader got the original bytes"
+  },
+  {
+   "name": "stats agree with the traffic: hits, misses, sets per class",
+   "clause_id": "C-9",
+   "status": "passed",
+   "suite": "cacheregen",
+   "details": "3000 keys of 1900 bytes, 0 overwrites, 1138 hits"
+  },
+  {
+   "name": "6 streams of 300 commands: reply bytes identical to memcached",
+   "clause_id": "C-1",
+   "status": "passed",
+   "suite": "cachetest"
+  },
+  {
+   "name": "a 1 MiB value: stored and read back byte for byte",
+   "clause_id": "C-1",
+   "status": "passed",
+   "suite": "cachetest"
+  },
+  {
+   "name": "pymemcache: set, get, add, replace, a 500 KB value, get_many, delete, version",
+   "clause_id": "C-1",
+   "status": "passed",
+   "suite": "cachetest"
+  },
+  {
+   "name": "quit closes the connection from the server side",
+   "clause_id": "C-1",
+   "status": "passed",
+   "suite": "cachetest"
+  },
+  {
+   "name": "6 streams of 300 commands: reply bytes identical to memcached",
+   "clause_id": "C-2",
+   "status": "passed",
+   "suite": "cachetest"
+  },
+  {
+   "name": "absolute expiry refused (no wall clock)",
+   "clause_id": "C-2",
+   "status": "passed",
+   "suite": "cachetest"
+  },
+  {
+   "name": "an item with a 1-second expiry is there at once and gone 2 s later",
+   "clause_id": "C-2",
+   "status": "passed",
+   "suite": "cachetest"
+  },
+  {
+   "name": "pymemcache: set, get, add, replace, a 500 KB value, get_many, delete, version",
+   "clause_id": "C-2",
+   "status": "passed",
+   "suite": "cachetest"
+  },
+  {
+   "name": "6 streams of 300 commands: reply bytes identical to memcached",
+   "clause_id": "C-3",
+   "status": "passed",
+   "suite": "cachetest"
+  },
+  {
+   "name": "a request dribbled out one byte per segment",
+   "clause_id": "C-3",
+   "status": "passed",
+   "suite": "cachetest"
+  },
+  {
+   "name": "a value one byte over 1 MiB: \"object too large\", its data swallowed, the next command served",
+   "clause_id": "C-3",
+   "status": "passed",
+   "suite": "cachetest"
+  },
+  {
+   "name": "a reply in flight keeps its item: deleted and pressed for reuse by 80 larger sets, the slow reader still gets the original bytes",
+   "clause_id": "C-4",
+   "status": "passed",
+   "suite": "cachetest"
+  },
+  {
+   "name": "eviction: 15,011 sets into a 11,820-slot class all succeed; the 500 newest survive; the store holds no more than the class",
+   "clause_id": "C-4",
+   "status": "passed",
+   "suite": "cachetest"
+  },
+  {
+   "name": "6 streams of 300 commands: reply bytes identical to memcached",
+   "clause_id": "N-10",
+   "status": "passed",
+   "suite": "cachetest"
+  },
+  {
+   "name": "a 1 MiB value: stored and read back byte for byte",
+   "clause_id": "N-10",
+   "status": "passed",
+   "suite": "cachetest"
+  },
+  {
+   "name": "6006 requests: every reply byte for byte as specified",
+   "clause_id": "H-1",
+   "status": "passed",
+   "suite": "httpdiff",
+   "details": "0 differ; seed 1"
   }
  ]
 }
