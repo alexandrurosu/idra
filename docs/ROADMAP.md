@@ -185,6 +185,18 @@ Steps, each checked on EC2 before the next:
    for each re-arm, five of five. The second core's vector comes with the cache (step 3).
 3. The loop sleeps on an empty round (interrupts masked, the queue's interrupt armed, the
    queue checked again, wfi).
+   Done 2026-12-23 (N-15), on EC2, one run each, against the polling image:
+
+   | | Polling | Sleeping |
+   | --- | --- | --- |
+   | Idle CPU (CloudWatch) | 99.7% | 4.8% |
+   | 64 connections | 273k/s, p99 0.40 ms | 245k/s, p99 0.54 ms |
+   | 128 connections | 358k/s, p99 0.65 ms | 337k/s, p99 0.99 ms |
+   | 8 connections, pipelined, 100k/s | the same | the same |
+
+   Accepted for now: the loss at 64 and 128 connections does not yet meet "the same or
+   better". Untried: a few tens of microseconds of polling before sleeping. CPU at partial
+   load is not measured.
 4. The timer set to the next due time.
 5. CPU against load, latency and throughput, including the cost of a sleep and wake under
    the hypervisor (the main risk).

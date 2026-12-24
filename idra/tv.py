@@ -67,6 +67,8 @@ def decode(w):
     if w & 0xFFFFFC1F == 0xD63F0000: return ('blr', w >> 5 & 31)                  # call through a register
     if w & 0xFFFFFFE0 == 0xD50B7A20: return ('dc_cvac', w & 31)                   # clean a data cache line to PoC
     if w == 0xD50342FF: return ('daifclr', 2)
+    if w == 0xD50342DF: return ('daifset', 2)
+    if w == 0xD503207F: return ('wfi',)
     if w & 0xFFF00000 == 0xD5300000: return ('mrs', w & 31, w >> 5 & 0x7FFF)        # MRS Xt, <sysreg> (op0 = 3)
     if w & 0xFFF00000 == 0xD5100000: return ('msr', w & 31, w >> 5 & 0x7FFF)        # MSR <sysreg>, Xt
     if w & 0xFC000000 == 0x14000000: return ('b', sx(w & 0x3FFFFFF, 26))
@@ -185,6 +187,7 @@ def step(s, code, base):
         s.acc.append(('st', a, 8)); s.M = store(s.M, a, s.get(d[1]), 8); s.ev.append(('stlr', a, s.get(d[1])))
         s.pc = nxt; return [s]
     if op == 'daifclr': s.ev.append(('daifclr', d[1])); s.pc = nxt; return [s]
+    if op in ('daifset', 'wfi'): s.ev.append((op, 0)); s.pc = nxt; return [s]
     if op in ('bcond', 'cbz', 'cbnz'):
         if op == 'bcond': c = s.cond(d[2])
         else: c = (s.get(d[2]) == 0) if op == 'cbz' else (s.get(d[2]) != 0)
@@ -392,7 +395,7 @@ def lemma_check(n=8):
 # ------------------------------------------------------------------ the IR
 class Gap(Exception): pass
 
-PRIMS = set(P.DEV_WIDTH) | set(P.FW_READ) | {'mmio_r32', 'mmio_w32', 'dev_bind', 'mrs', 'msr', 'irq_on', 'psci_off'}
+PRIMS = set(P.DEV_WIDTH) | set(P.FW_READ) | {'mmio_r32', 'mmio_w32', 'dev_bind', 'mrs', 'msr', 'irq_on', 'irq_off', 'wfi', 'psci_off'}
 
 class Validator:
     def __init__(self, low, prog, img, limit=400_000, rlimit=200_000_000):
@@ -818,11 +821,13 @@ class Validator:
                 goals.append(t.ev[ev[0]][2] == args[1])
             elif nm == 'irq_on':
                 if [e[0] for e in t.ev] != ['barrier', 'daifclr']: return 'not ISB then unmask'
+            elif nm in ('irq_off', 'wfi'):
+                if [e[0] for e in t.ev] != [{'irq_off': 'daifset', 'wfi': 'wfi'}[nm]]: return f'not one {nm}'
             elif nm == 'psci_off':
                 ev = [e for e in t.ev if e[0] == 'hvc']
                 if len(ev) != 1: return 'not one HVC'
                 goals.append(ev[0][1] == bv(P.PSCI_SYSTEM_OFF))
-            if nm not in ('msr', 'irq_on', 'psci_off', 'mrs') and t.ev: return f'unexpected {t.ev[0][0]}'
+            if nm not in ('msr', 'irq_on', 'irq_off', 'wfi', 'psci_off', 'mrs') and t.ev: return f'unexpected {t.ev[0][0]}'
             goals.append(self.relation(fname, t, st, env1, M1, asg, scope))
             err = self.prove(A, t.path, z3.And(*goals), nm)
             if err: return err

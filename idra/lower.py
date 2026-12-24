@@ -589,6 +589,10 @@ class Lowerer:
             elif s.name == 'msr':
                 # every write is followed by an ISB, so it has taken effect before the next instruction
                 rv = self.gen(s.args[1], 0); self.emit([A.msr(s.args[0], rv), A.isb()])
+            elif s.name == 'wfi':
+                self.emit(A.wfi())
+            elif s.name == 'irq_off':
+                self.emit(A.irq_off())
             elif s.name == 'irq_on':
                 self.emit([A.isb(), A.irq_on()])
             elif s.name == 'code_span':

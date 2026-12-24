@@ -83,7 +83,7 @@ formal = { kind = "proof", obligations = ["device"] }
 [[clause]]
 id = "N-8"
 text = "The program touches nothing but the network device, the access log's disk (N-14), the serial port, the CPU clock, the tick (N-11), starting the other cores (S-1), its own code where a dynamic boundary is switched (N-12), power control and the firmware it boots from; checksums and key hashing touch nothing at all."
-formal = { kind = "proof", obligations = ["effects"], allowed = ["virtio.mmio", "ena.mmio", "pcie.config", "net.bind", "nvme.mmio", "disk.bind", "uart.io", "cpu.clock", "cpu.tick", "cpu.start", "code.patch", "power.off", "cpu.diag", "firmware.call", "firmware.tables", "board.config"], pure = ["csum_rx", "csum_reply", "tcsum_rx", "tcsum_reply", "key_hash"], deny = { main = ["board.config"], handle_frame = ["board.config"] } }
+formal = { kind = "proof", obligations = ["effects"], allowed = ["virtio.mmio", "ena.mmio", "pcie.config", "net.bind", "nvme.mmio", "disk.bind", "uart.io", "cpu.clock", "cpu.tick", "its.mmio", "cpu.start", "code.patch", "power.off", "cpu.diag", "firmware.call", "firmware.tables", "board.config"], pure = ["csum_rx", "csum_reply", "tcsum_rx", "tcsum_reply", "key_hash"], deny = { main = ["board.config"], handle_frame = ["board.config"] } }
 
 [[clause]]
 id = "T-1"
@@ -108,7 +108,7 @@ formal = { kind = "test", property = "data_read_in_place_matches" }
 
 [[clause]]
 id = "N-11"
-text = "One interrupt is let in: the CPU's virtual timer, every 1 ms, through the interrupt controller (GICv3). Its handler only counts it (TICKS) and re-arms the timer; the main loop runs the connection timers and polls the console on each count; the other cores' loops read the same count. The handler writes nothing else, nothing else writes TICKS, and every read of TICKS assumes nothing about its value, so every other proof holds wherever the interrupt arrives. The entry stub that saves and restores the interrupted registers is hand-written and trusted, like the boot code. Without a GICv3 the loop counts passes instead."
+text = "The interrupts let in are the CPU's virtual timer, every 1 ms, and on EC2 each core's receive queue's (N-15), which its handler only ends. The timer, through the interrupt controller (GICv3). Its handler only counts it (TICKS) and re-arms the timer; the main loop runs the connection timers and polls the console on each count; the other cores' loops read the same count. The handler writes nothing else, nothing else writes TICKS, and every read of TICKS assumes nothing about its value, so every other proof holds wherever the interrupt arrives. The entry stub that saves and restores the interrupted registers is hand-written and trusted, like the boot code. Without a GICv3 the loop counts passes instead."
 formal = { kind = "proof", obligations = ["interrupt"], handler = "tick", writes = ["TICKS"], effects = ["cpu.tick"] }
 
 [[clause]]
@@ -120,6 +120,11 @@ formal = { kind = "proof", obligations = ["boundary"], boundaries = [ { name = "
 id = "N-13"
 text = "The boundaries are switched from the serial console (keys 1, 2, 3, 4) or over TCP port 11212, which accepts connections only from the addresses listed under [control] for the board the image is built for (an address, an address/prefix, or a hostname resolved when the image is built). A connection from anywhere else gets a reset. On the control port each line is one command: on NAME, off NAME, status, quit; anything else gets ERROR. Port 11211 is unchanged."
 formal = { kind = "test", property = "control_plane" }
+
+[[clause]]
+id = "N-15"
+text = "On EC2 a core sleeps when a pass of its loop took no frame and left no connection with work: it asks its receive queue for an interrupt, looks at the queue once more, and waits (wfi). The card's interrupt for that queue, or the core's 1 ms timer, wakes it. To raise it the image sets up the card's MSI-X and the interrupt controller's translation service, whose tables are memory the hardware reads and writes; if any of that fails, the cores poll as before."
+formal = { kind = "test", property = "sleeps_and_serves_on_ec2" }
 
 [[clause]]
 id = "N-14"

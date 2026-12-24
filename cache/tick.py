@@ -34,7 +34,8 @@ def lo32(x): return op('&', x, M32)
 tick = Fn('tick', [], 0, effects={'cpu.tick'}, intents=['N-11'], body=[
     Prim('mrs', ['id'], ['icc_iar1_el1']),
     let('id', op('&', 'id', 0xFFFFFF)),
-    If(lt('id', 1020), [
+    # also a network card's interrupt (an LPI, 8192 up): taken only to be ended
+    If(OR(lt('id', 1020), ge('id', 8192)), [
         If(eq('id', L('TICKCFG', C(1))), [
             Store('TICKS', C(0), op('&', add(op('&', L('TICKS', C(0)), M48), 1), M48)),
             Prim('msr', [], ['cntv_tval_el0', L('TICKCFG', C(0))]),
@@ -56,20 +57,20 @@ def settle(win, off, bit, flag):
 # With both windows bound and the interrupt number known: wake the redistributor, enable the
 # interrupt as group 1 at priority 0x80, turn on the CPU interface, start the timer, unmask
 # IRQs. 1 if the tick runs.
-tick_start = Fn('tick_start', ['intid'], 1, effects=EFF, intents=['N-11'],
-    requires=[ge('intid', 16), lt('intid', 32)], ensures=[OR(eq('ret0', 0), eq('ret0', 1))], body=[
+tick_start = Fn('tick_start', ['intid'], 2, effects=EFF, intents=['N-11'],
+    requires=[ge('intid', 16), lt('intid', 32)], body=[
     # the distributor: affinity routing (ARE) and both groups on; wait for the write to land
     Prim('dev_r32', ['c'], ['gicd', C(0)]),
     If(eq(op('&', 'c', 0x10), 0), [Prim('dev_w32', [], ['gicd', C(0), op('|', op('&', 'c', 0xFFFFFFEC), 0x10)])]),
     Prim('dev_r32', ['c'], ['gicd', C(0)]),
     Prim('dev_w32', [], ['gicd', C(0), op('|', op('&', 'c', 0x7FFFFFFF), 0x13)]),
     *settle('gicd', 0, 0x8000_0000, 'ok'),
-    If(eq('ok', 0), [Return([C(0)])]),
+    If(eq('ok', 0), [Return([C(0), C(0)])]),
     # the redistributor: out of sleep
     Prim('dev_r32', ['wk'], ['gicr', C(0x14)]),
     Prim('dev_w32', [], ['gicr', C(0x14), op('&', 'wk', 0xFFFFFFFD)]),
     *settle('gicr', 0x14, 4, 'ok'),
-    If(eq('ok', 0), [Return([C(0)])]),
+    If(eq('ok', 0), [Return([C(0), C(0)])]),
     let('bit', op('shl', 1, 'intid')),
     Prim('dev_r32', ['g'], ['gicr', C(0x10080)]),                      # IGROUPR0: group 1
     Prim('dev_w32', [], ['gicr', C(0x10080), op('|', 'g', 'bit')]),
@@ -86,10 +87,18 @@ tick_start = Fn('tick_start', ['intid'], 1, effects=EFF, intents=['N-11'],
     # the timer: the period in counts, kept for the handler, then started
     Prim('mrs', ['f'], ['cntfrq_el0']),
     let('per', op('/', lo32('f'), TICK_HZ)),
-    If(lt('per', 1), [Return([C(0)])]),
-    Store('TICKCFG', C(0), V('per')), Store('TICKCFG', C(1), V('intid')),
+    If(lt('per', 1), [Return([C(0), C(0)])]),
     Prim('msr', [], ['cntv_tval_el0', V('per')]),
     Prim('msr', [], ['cntv_ctl_el0', C(1)]),
+    Return([V('per'), V('intid')]),
+])
+
+# The boot core only: the period and the interrupt number kept for the handler, IRQs unmasked.
+# 1 if the tick runs.
+tick_go = Fn('tick_go', ['per', 'intid'], 1, effects=EFF, intents=['N-11'],
+    ensures=[OR(eq('ret0', 0), eq('ret0', 1))], body=[
+    If(eq('per', 0), [Return([C(0)])]),
+    Store('TICKCFG', C(0), V('per')), Store('TICKCFG', C(1), V('intid')),
     Prim('irq_on', [], []),
     Return([C(1)]),
 ])
@@ -99,7 +108,7 @@ tick_start = Fn('tick_start', ['intid'], 1, effects=EFF, intents=['N-11'],
 # GICv3 identification register instead faults (it lies past GICv2's 4 KiB).
 def has_gicv3():
     return [Prim('mrs', ['pf'], ['id_aa64pfr0_el1']),
-            If(eq(op('&', op('lsr', 'pf', 24), 15), 0), [Return([C(0)])])]
+            If(eq(op('&', op('lsr', 'pf', 24), 15), 0), [Return([C(0), C(0)])])]
 
 def gicr_matches(aff, flag):
     """flag = 1 if the bound redistributor frame is this core's (GICR_TYPER's upper half is
@@ -107,29 +116,29 @@ def gicr_matches(aff, flag):
     return [Prim('dev_r32', ['ty'], ['gicr', C(0x0C)]), let(flag, 0), If(eq('ty', aff), [let(flag, 1)])]
 
 def init_qemu():
-    return Fn('tick_init', [], 1, effects=EFF, intents=['N-11'], ensures=[OR(eq('ret0', 0), eq('ret0', 1))], body=[
+    return Fn('tick_init', [], 2, effects=EFF, intents=['N-11'], body=[
         *has_gicv3(),
         Prim('dev_bind', [], ['gicd', C(QEMU_GICD)]),
         Prim('dev_r32', ['p2'], ['gicd', C(0xFFE8)]),                  # PIDR2: architecture revision
-        If(lt(op('&', op('lsr', 'p2', 4), 15), 3), [Return([C(0)])]),
+        If(lt(op('&', op('lsr', 'p2', 4), 15), 3), [Return([C(0), C(0)])]),
         Prim('dev_bind', [], ['gicr', C(QEMU_GICR)]),                  # one core: the first frame
-        Call(['ok'], 'tick_start', [C(VTIMER_PPI)]),
-        Return([V('ok')]),
+        Call(['per', 'id'], 'tick_start', [C(VTIMER_PPI)]),
+        Return([V('per'), V('id')]),
     ])
 
 def init_uefi():
-    return Fn('tick_init', [], 1, effects=EFF | {'firmware.tables'}, intents=['N-11'],
-              ensures=[OR(eq('ret0', 0), eq('ret0', 1))], body=[
+    return Fn('tick_init', [], 2, effects=EFF | {'firmware.tables'}, intents=['N-11'],
+              body=[
         *has_gicv3(),
         let('rsdp', op('&', L('BOARD', C(boards.B_RSDP)), PAMASK)),
-        If(eq('rsdp', 0), [Return([C(0)])]),
+        If(eq('rsdp', 0), [Return([C(0), C(0)])]),
         Call(['madt'], 'acpi_find', [V('rsdp'), C(SIG_APIC)]),
-        If(eq('madt', 0), [Return([C(0)])]),
+        If(eq('madt', 0), [Return([C(0), C(0)])]),
         # the timer's interrupt: the GTDT's virtual EL1 timer GSIV, if there is a GTDT
         let('intid', VTIMER_PPI),
         Call(['gtdt'], 'acpi_find', [V('rsdp'), C(SIG_GTDT)]),
         If(ne('gtdt', 0), [Prim('fw_r32', ['v'], [add('gtdt', 64)]), let('intid', lo32('v'))]),
-        If(OR(lt('intid', 16), ge('intid', 32)), [Return([C(0)])]),
+        If(OR(lt('intid', 16), ge('intid', 32)), [Return([C(0), C(0)])]),
         # this core's affinity, as GICR_TYPER and the MADT's GICC entries give it
         Prim('mrs', ['mp'], ['mpidr_el1']),
         let('aff', op('|', op('&', 'mp', 0xFFFFFF), op('shl', op('&', op('lsr', 'mp', 32), 0xFF), 24))),
@@ -157,11 +166,11 @@ def init_uefi():
         ], inv=[ge('off', 44), le('off', 65536 + 255), le('mlen', 65536), ge('gicd', 0), le('gicd', PAMASK),
                 ge('rbase', 0), le('rbase', PAMASK), ge('rlen', 0), le('rlen', M32), ge('cbase', 0), le('cbase', PAMASK)],
            dec=sub(65536 + 255, 'off'), bound=65536 + 255),
-        If(eq('gicd', 0), [Return([C(0)])]),
-        If(AND(ne('gver', 0), lt('gver', 3)), [Return([C(0)])]),          # the MADT says GICv1 or v2
+        If(eq('gicd', 0), [Return([C(0), C(0)])]),
+        If(AND(ne('gver', 0), lt('gver', 3)), [Return([C(0), C(0)])]),          # the MADT says GICv1 or v2
         Prim('dev_bind', [], ['gicd', V('gicd')]),
         Prim('dev_r32', ['p2'], ['gicd', C(0xFFE8)]),
-        If(lt(op('&', op('lsr', 'p2', 4), 15), 3), [Return([C(0)])]),  # not a GICv3: no tick
+        If(lt(op('&', op('lsr', 'p2', 4), 15), 3), [Return([C(0), C(0)])]),  # not a GICv3: no tick
         let('found', 0),
         If(ne('cbase', 0), [Prim('dev_bind', [], ['gicr', V('cbase')]), *gicr_matches('aff', 'found')]),
         # otherwise walk the redistributor range: 128 KiB frames (256 KiB with virtual LPIs),
@@ -178,13 +187,13 @@ def init_uefi():
                 let('fr', op('&', add('fr', 'st'), PAMASK)),
                 let('n', add('n', 1)),
             ], inv=[ge('n', 0), le('n', 256), ge('fr', 0), le('fr', PAMASK)], dec=sub(256, 'n'), bound=256)]),
-        If(eq('found', 0), [Return([C(0)])]),
-        Call(['ok'], 'tick_start', [V('intid')]),
-        Return([V('ok')]),
+        If(eq('found', 0), [Return([C(0), C(0)])]),
+        Call(['per', 'id'], 'tick_start', [V('intid')]),
+        Return([V('per'), V('id')]),
     ])
 
 def functions(board):
-    return [tick, tick_start, init_uefi() if board == 'uefi' else init_qemu()]
+    return [tick, tick_start, tick_go, init_uefi() if board == 'uefi' else init_qemu()]
 
 def regions():
     return {'TICKS': Array('TICKS', 'i64', 1, shared=True),      # written by tick() alone (N-11)

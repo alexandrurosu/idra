@@ -61,7 +61,7 @@ main = Fn('main', [], 0, effects=UART | I.EFF | X.EFF | E.DEV | E.FIND | {'cpu.c
     say('banner'),
     Call(['dev', 'cap'], 'msix_find', []),
     If(OR(eq('cap', 0), ge('cap', (256 << 20) - 256)), [say('nomsix'), Return([])]),
-    Call(['r', 'trans'], 'its_init', [V('dev'), C(EVENT), C(0)]),
+    Call(['r', 'trans'], 'its_init', [V('dev'), C(1), C(0)]),
     If(ne('r', 1), [say('itsfail'), hexv(op('-', 0, 'r'), 1), say('nl'), Return([])]),
     If(gt('trans', boards.PAMASK + 0x20000), [Return([])]),
     Call(['m'], 'msix_enable', [V('cap'), C(VEC), V('trans'), C(EVENT)]),
@@ -102,7 +102,7 @@ def program(board='uefi'):
     base = NK.program(board)
     fns = dict(base.fns)
     fns['setup_rxq'] = Fn('setup_rxq', [], 1, effects=E.DEV, intents=['N-4'], ensures=[OR(eq('ret0', 0), eq('ret0', 1))],
-                          body=E.create_queue(E.DIR_RX, 'SQRX', 'CQRX', 4, E.Q_RX_SQDB, E.Q_RX_CQDB, E.QR, E.Q_RX_SQIDX, irq=VEC))
+                          body=E.create_queue(E.DIR_RX, 'SQRX', 'CQRX', 4, E.Q_RX_SQDB, E.Q_RX_CQDB, E.QR, E.Q_RX_SQIDX, irq=C(VEC)))
     for f in FNS + I.functions() + X.FNS: fns[f.name] = copy.deepcopy(f)
     arrays = dict(base.arrays)
     arrays.update({'IMSG': Array('IMSG', 'u8', len(MSG), MSG, const=True), 'IRQ': Array('IRQ', 'i64', 1), **I.regions()})

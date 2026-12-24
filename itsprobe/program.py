@@ -75,7 +75,7 @@ acpi_find = Fn('acpi_find', ['rsdp', 'sig'], 1, effects={'firmware.tables'}, int
 
 main = Fn('main', [], 0, effects=UART | EFF, intents=['G-1', 'G-2'], body=[
     say('banner'),
-    Call(['r', 't'], 'its_init', [C(DEVID), C(EVENT), C(1)]),
+    Call(['r', 't'], 'its_init', [C(DEVID), C(1), C(1)]),
     If(ne('r', 1), [say('failed'), hexv(op('-', 0, 'r'), 1), say('nl'), Return([])]),
     let('k', 0), let('id', 1023),
     While(lt('k', SPIN), [

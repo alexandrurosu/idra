@@ -229,7 +229,7 @@ def create_queue(direction, sq, cq, cq_words, sq_db, cq_db, q, sq_idx=None, irq=
     is checked to lie inside the register window and be 4-byte aligned."""
     return [
         *stage([(1, C((cq_words << 8) | (q << 16) | (0 if irq is None else 1 << 5))),   # caps_1 (bit 5: interrupting), caps_2, depth
-                *([] if irq is None else [(2, C(irq))]),          # its MSI-X vector
+                *([] if irq is None else [(2, irq)]),             # its MSI-X vector
                 (3, lo32(AddrOf(cq, C(0)))), (4, hi16(AddrOf(cq, C(0))))]),
         Call(['r'], 'admin_cmd', [C(OP_CREATE_CQ)]),
         If(ne('r', 0), [Return([C(0)])]),

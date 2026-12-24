@@ -66,15 +66,18 @@ gic_on = Fn('gic_on', [], 1, effects=GIC, intents=['G-2'], ensures=[OR(eq('ret0'
 # The redistributor's LPI tables: the configuration byte of LPI 8192 (priority 0xA0, enabled)
 # and a zeroed pending table; then LPIs on. 0 if the firmware already turned them on (the
 # table addresses cannot be changed after that).
-lpi_on = Fn('lpi_on', [], 1, effects=GIC, intents=['G-2'], ensures=[OR(eq('ret0', 0), eq('ret0', 1))], body=[
+lpi_on = Fn('lpi_on', ['c'], 1, effects=GIC, intents=['G-2'], requires=[ge('c', 0), lt('c', 2)],
+    ensures=[OR(eq('ret0', 0), eq('ret0', 1))], body=[
+    # c: whose redistributor is bound, for its own pending table
+    let('core', 'c'),
     rd('c', 'gicr', GICR_CTLR),
     If(ne(op('&', 'c', 1), 0), [Return([C(0)])]),
-    Store('PROP', C(0), C(0xA1)),
+    Store('PROP', C(0), C(0xA1)), Store('PROP', C(1), C(0xA1)),
     Prim('dsb', [], []),
     # PROPBASER: address, inner write-back (bits 9:7), inner shareable, IDbits - 1
     let('p', op('|', op('|', AddrOf('PROP', C(0)), (7 << 7) | SHARE), IDBITS - 1)),
     wr('gicr', GICR_PROPBASER, lo('p')), wr('gicr', GICR_PROPBASER + 4, hi('p')),
-    let('q', op('|', aligned('PEND'), (7 << 7) | SHARE)),
+    let('q', op('|', add(aligned('PEND'), mul('core', T64K)), (7 << 7) | SHARE)),
     # PTZ (bit 62): the pending table is zero
     wr('gicr', GICR_PENDBASER, lo('q')), wr('gicr', GICR_PENDBASER + 4, op('|', hi('q'), 1 << 30)),
     Prim('dsb', [], []),
@@ -106,7 +109,7 @@ its_cmd = Fn('its_cmd', ['i', 'w0', 'w1', 'w2'], 0, intents=['G-2'], requires=[g
 ])
 
 # The staged commands copied into the queue, whose first word is `o`.
-cmdq_copy = Fn('cmdq_copy', ['o'], 0, intents=['G-2'], requires=[ge('o', 0), lt('o', T64K // 8)], body=[
+cmdq_copy = Fn('cmdq_copy', ['o'], 0, intents=['G-2'], requires=[ge('o', 0), lt('o', T64K // 8 + 32)], body=[
     let('j', 0),
     While(lt('j', 32), [Store('CMDQ', add('o', 'j'), L('CSTAGE', V('j'))), let('j', add('j', 1))],
           inv=[ge('j', 0), le('j', 32)], dec=sub(32, 'j'), bound=32),
@@ -144,33 +147,47 @@ its_start = Fn('its_start', [], 2, effects=ITS, intents=['G-2'], ensures=[OR(eq(
     Return([C(1), V('o')]),
 ])
 
-# Map (device, event) to LPI 8192 in collection 0, this core; with fire, raise it at once (INT).
-# `o` is the queue's first word. 1 if the ITS consumed the commands.
-its_map = Fn('its_map', ['o', 'rdbase', 'dev', 'event', 'fire'], 1, effects=ITS, intents=['G-2'],
+# Core c's interrupt: event c of the device becomes LPI 8192 + c in collection c, which is that
+# core (rdbase). Core 0's call maps the device too; a second MAPD would drop its events. With
+# fire the event is raised at once (INT). `o` is the queue's first word. 1 if consumed.
+its_map = Fn('its_map', ['o', 'rdbase', 'dev', 'c', 'fire'], 1, effects=ITS, intents=['G-2'],
     requires=[ge('o', 0), lt('o', T64K // 8), ge('rdbase', 0), le('rdbase', PAMASK), ge('dev', 0), lt('dev', 1 << 16),
-              ge('event', 0), lt('event', 2)], ensures=[OR(eq('ret0', 0), eq('ret0', 1))], body=[
+              ge('c', 0), lt('c', 2)], ensures=[OR(eq('ret0', 0), eq('ret0', 1))], body=[
     let('d', op('shl', 'dev', 32)),
     let('itt', op('&', add(op('&', AddrOf('ITT', C(0)), M32), 255), PAMASK & ~255)),
-    Call([], 'its_cmd', [C(0), op('|', C(CMD_MAPD), 'd'), C(0), op('|', 'itt', C(1 << 63))]),
-    Call([], 'its_cmd', [C(1), C(CMD_MAPC), C(0), op('|', 'rdbase', C(1 << 63))]),
-    Call([], 'its_cmd', [C(2), C(CMD_INVALL), C(0), C(0)]),
-    Call([], 'its_cmd', [C(3), op('|', C(CMD_MAPTI), 'd'), op('|', 'event', C(LPI << 32)), C(0)]),
-    Call([], 'its_cmd', [C(4), op('|', C(CMD_INV), 'd'), V('event'), C(0)]),
+    let('a0', C(CMD_SYNC)), let('a2', C(0)), let('a3', V('rdbase')),
+    If(eq('c', 0), [let('a0', op('|', C(CMD_MAPD), 'd')), let('a2', op('|', 'itt', C(1 << 63))), let('a3', C(0))]),
+    Call([], 'its_cmd', [C(0), V('a0'), V('a3'), V('a2') ]),
+    Call([], 'its_cmd', [C(1), C(CMD_MAPC), C(0), op('|', op('|', 'rdbase', 'c'), C(1 << 63))]),
+    Call([], 'its_cmd', [C(2), C(CMD_INVALL), C(0), V('c')]),
+    Call([], 'its_cmd', [C(3), op('|', C(CMD_MAPTI), 'd'), op('|', 'c', op('shl', add(LPI, 'c'), 32)), V('c')]),
+    Call([], 'its_cmd', [C(4), op('|', C(CMD_INV), 'd'), V('c'), C(0)]),
     Call([], 'its_cmd', [C(5), C(CMD_SYNC), C(0), V('rdbase')]),
     let('c6', C(CMD_SYNC)), let('w6', C(0)), let('x6', V('rdbase')),
-    If(eq('fire', 1), [let('c6', op('|', C(CMD_INT), 'd')), let('w6', V('event')), let('x6', C(0))]),
+    If(eq('fire', 1), [let('c6', op('|', C(CMD_INT), 'd')), let('w6', V('c')), let('x6', C(0))]),
     Call([], 'its_cmd', [C(6), V('c6'), V('w6'), V('x6')]),
     Call([], 'its_cmd', [C(7), C(CMD_SYNC), C(0), V('rdbase')]),
-    Call([], 'cmdq_copy', [V('o')]),
+    Call([], 'cmdq_copy', [add('o', mul('c', 32))]),
     Prim('dsb', [], []),
-    wr('gits', GITS_CWRITER, 8 * 32),
+    let('end', mul(add('c', 1), 8 * 32)),
+    wr('gits', GITS_CWRITER, V('end')),
     let('k', 0),
     While(lt('k', SPIN), [
         rd('r', 'gits', GITS_CREADR),
-        If(eq('r', 8 * 32), [Return([C(1)])]),
+        If(eq('r', 'end'), [Return([C(1)])]),
         let('k', add('k', 1)),
     ], inv=[ge('k', 0), le('k', SPIN)], dec=sub(SPIN, 'k'), bound=SPIN),
     Return([C(0)]),
+])
+
+# What names the core whose redistributor (at `frame`) is bound: its address (GITS_TYPER.PTA)
+# or its processor number.
+its_rdbase = Fn('its_rdbase', ['frame'], 1, effects=GIC | ITS, intents=['G-2'], requires=[ge('frame', 0), le('frame', PAMASK)],
+    ensures=[ge('ret0', 0), le('ret0', PAMASK)], body=[
+    rd('tl', 'gits', GITS_TYPER),
+    If(ne(op('&', 'tl', 1 << 19), 0), [Return([op('&', 'frame', PAMASK & ~(T64K - 1))])]),
+    rd('rt', 'gicr', GICR_TYPER),
+    Return([op('shl', op('&', op('lsr', 'rt', 8), 0xFFFF), 16)]),
 ])
 
 # The GIC's parts from the ACPI MADT: the distributor, the first redistributor range (its
@@ -198,11 +215,12 @@ gic_find = Fn('gic_find', [], 3, effects={'firmware.tables'}, intents=['G-1'],
     Return([V('gicd'), V('gicr'), V('gits')]),
 ])
 
-# Everything: find the GIC, turn on LPIs and the ITS, map (dev, event) to LPI 8192 on this core
-# (with fire, raise it). Returns (1 or the step that failed, negated; the address a device
+# Everything, on the boot core before any other starts: find the GIC; for each of ncpu cores
+# (its redistributor the c'th frame) turn on LPIs and map event c to LPI 8192 + c on it; with
+# fire, raise core 0's. Returns (1 or the step that failed, negated; the address a device
 # writes its event number to).
-its_init = Fn('its_init', ['dev', 'event', 'fire'], 2, effects=EFF, intents=['G-2'],
-    requires=[ge('dev', 0), lt('dev', 1 << 16), ge('event', 0), lt('event', 2)], ensures=[ge('ret0', -5), le('ret0', 1), ge('ret1', 0)], body=[
+its_init = Fn('its_init', ['dev', 'ncpu', 'fire'], 2, effects=EFF, intents=['G-2'],
+    requires=[ge('dev', 0), lt('dev', 1 << 16), ge('ncpu', 1), le('ncpu', 2)], ensures=[ge('ret0', -5), le('ret0', 1), ge('ret1', 0)], body=[
     Call(['gicd', 'gicr', 'gits'], 'gic_find', []),
     If(OR(OR(eq('gicd', 0), eq('gicr', 0)), eq('gits', 0)), [Return([C(-1), C(0)])]),
     Prim('dev_bind', [], ['gicd', V('gicd')]),
@@ -210,30 +228,41 @@ its_init = Fn('its_init', ['dev', 'event', 'fire'], 2, effects=EFF, intents=['G-
     Prim('dev_bind', [], ['gits', V('gits')]),
     Call(['a'], 'gic_on', []),
     If(eq('a', 0), [Return([C(-2), C(0)])]),
-    Call(['b'], 'lpi_on', []),
+    Call(['b'], 'lpi_on', [C(0)]),
     If(eq('b', 0), [Return([C(-3), C(0)])]),
-    # what names this core in a collection: its redistributor's address (GITS_TYPER.PTA) or its number
-    rd('tl', 'gits', GITS_TYPER),
-    If(ne(op('&', 'tl', 1 << 19), 0),
-       [let('rdbase', op('&', 'gicr', PAMASK & ~(T64K - 1)))],
-       [rd('rt', 'gicr', GICR_TYPER), let('rdbase', op('shl', op('&', op('lsr', 'rt', 8), 0xFFFF), 16))]),
-    Call(['c', 'o'], 'its_start', []),
-    If(eq('c', 0), [Return([C(-4), C(0)])]),
-    Call(['d'], 'its_map', [V('o'), V('rdbase'), V('dev'), V('event'), V('fire')]),
+    Call(['r0'], 'its_rdbase', [V('gicr')]),
+    Call(['s', 'o'], 'its_start', []),
+    If(eq('s', 0), [Return([C(-4), C(0)])]),
+    Call(['d'], 'its_map', [V('o'), V('r0'), V('dev'), C(0), V('fire')]),
     If(eq('d', 0), [Return([C(-5), C(0)])]),
+    If(eq('ncpu', 2), [
+        # the next core's frame: 128 KiB on, or 256 KiB where redistributors have virtual LPIs
+        rd('ty', 'gicr', GICR_TYPER),
+        let('st', 0x20000), If(ne(op('&', 'ty', 2), 0), [let('st', 0x40000)]),
+        let('f1', op('&', add('gicr', 'st'), PAMASK)),
+        Prim('dev_bind', [], ['gicr', V('f1')]),
+        rd('w', 'gicr', GICR_WAKER), wr('gicr', GICR_WAKER, op('&', 'w', 0xFFFF_FFFD)),
+        Call(['wk'], 'settle_gicr', [C(GICR_WAKER), C(4)]),
+        If(eq('wk', 0), [Return([C(-2), C(0)])]),
+        Call(['b1'], 'lpi_on', [C(1)]),
+        If(eq('b1', 0), [Return([C(-3), C(0)])]),
+        Call(['r1'], 'its_rdbase', [V('f1')]),
+        Call(['d1'], 'its_map', [V('o'), V('r1'), V('dev'), C(1), C(0)]),
+        If(eq('d1', 0), [Return([C(-5), C(0)])]),
+    ]),
     Return([C(1), add(op('&', 'gits', PAMASK), 0x10040)]),
 ])
 
 def functions():
     return [make_settle('settle_gicd', 'gicd', GIC), make_settle('settle_gicr', 'gicr', GIC), gic_on, lpi_on,
-            its_table, its_cmd, cmdq_copy, cmdq_word, cmdq_set, its_start, its_map, gic_find, its_init]
+            its_table, its_cmd, cmdq_copy, cmdq_word, cmdq_set, its_start, its_map, its_rdbase, gic_find, its_init]
 
 def regions():
     return {'CSTAGE': Array('CSTAGE', 'u64', 32),                             # the commands before they are copied
             'CMDQ': Array('CMDQ', 'u64', 2 * T64K // 8, align=4096),          # commands the ITS reads
             'PROP': Array('PROP', 'u8', 8192, align=4096),                    # LPI configuration, one byte each
             # memory the hardware writes; 64 KiB-aligned inside twice the room (the image is loaded at 4 KiB)
-            'PEND': Array('PEND', 'u8', 2 * T64K, shared=True, bss=True),
+            'PEND': Array('PEND', 'u8', 3 * T64K, shared=True, bss=True),     # one per core
             'DEVT': Array('DEVT', 'u8', 2 * T64K, shared=True, bss=True),
             'COLT': Array('COLT', 'u8', 2 * T64K, shared=True, bss=True),
             'ITT': Array('ITT', 'u8', 512, shared=True, bss=True)}

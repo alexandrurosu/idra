@@ -17,6 +17,7 @@ from netkv import tcp as NT
 from . import mc as M
 from . import layout as Y
 from . import tick as TK
+from . import idle as ID
 from . import control as CT
 from . import http as H
 from . import disklog as DL
@@ -815,6 +816,7 @@ CMESSAGES = {
     'nonet': 'no virtio network device\r\n',
     **CT.CONSOLE_MESSAGES,
     'logdisk': 'access log disk found (switch the log on with key 4 or on port 11212)\r\n', 'nologdisk': 'no access log disk\r\n',
+    'sleep': 'idle cores sleep until the card or the timer interrupts\r\n', 'nosleep': 'no card interrupts: the cores poll\r\n',
     'tick': 'tick: timer interrupt every 1 ms\r\n', 'notick': 'tick: no GICv3, counting passes\r\n', 'mac': 'network up, MAC ', 'nl': '\r\n', 'bye': 'bye\r\n',
     'core1': 'another core started\r\n', 'nocore1': 'a core was not started\r\n',
     'rss': 'receive queues spread over the cores (RSS)\r\n', 'norss': 'RSS refused: only the boot core gets traffic\r\n',
@@ -843,7 +845,7 @@ RPM = RPER * M.NS - 1                # the repin counter's mask: a shard's turn 
 
 # One pass of a core's main loop: take in waiting frames, then serve the connections marked
 # ready (on a tick, all of them, for their timers). Both cores run it.
-serve_pass = Fn('serve_pass', ['scan'], 0, effects=EFF - NK.UART, intents=['C-1', 'T-1'], frees=FREES,
+serve_pass = Fn('serve_pass', ['scan'], 1, effects=EFF - NK.UART, intents=['C-1', 'T-1'], frees=FREES,
     requires=INV + [OR(eq('scan', 0), eq('scan', 1))], ensures=INV, body=[
     # take in up to RXBATCH waiting frames before a pass over the connections: under load the
     # pass's cost (every open connection) is shared by many requests instead of paid per frame
@@ -869,11 +871,15 @@ serve_pass = Fn('serve_pass', ['scan'], 0, effects=EFF - NK.UART, intents=['C-1'
     # the access log: hand the disk this core's finished blocks (cache/disklog.py)
     hook('log', [Call([], 'log_flush', [V('scan')])]),
     hook('profile', [Store('TIM', C(M.T('passes')), add(op('&', L('TIM', C(M.T('passes'))), M.M48), 1))]),
+    Return([V('k')]),
 ])
 
+# Nothing to do after a pass: no frame taken, and no connection left on the ready list.
+def idle(): return AND(eq('got', 0), eq(op('&', L('RQH', C(0)), M32), op('&', L('RQT', C(0)), M32)))
+
 # The boot core's loop: serve, and once a millisecond the console.
-serve0 = Fn('serve0', ['ton', 'csh'], 0, effects=EFF | {'cpu.tick'}, intents=['C-1', 'T-1', 'N-11'], frees=FREES,
-    requires=INV + [OR(eq('ton', 0), eq('ton', 1)), OR(eq('csh', 0), eq('csh', 2))], ensures=INV, body=[
+serve0 = Fn('serve0', ['ton', 'csh', 'slp'], 0, effects=EFF | {'cpu.tick'}, intents=['C-1', 'T-1', 'N-11'], frees=FREES,
+    requires=INV + [OR(eq('ton', 0), eq('ton', 1)), OR(eq('csh', 0), eq('csh', 2)), OR(eq('slp', 0), eq('slp', 1))], ensures=INV, body=[
     let('seen', 0), let('cseen', 0), let('pc', 0),
     While(C(1), [
         # a tick since the last pass: the interrupt's count (TICKS, which only the handler writes:
@@ -881,7 +887,8 @@ serve0 = Fn('serve0', ['ton', 'csh'], 0, effects=EFF | {'cpu.tick'}, intents=['C
         let('pc', add(op('&', 'pc', M.M48), 1)),
         If(eq('ton', 1), [let('tk', L('TICKS', C(0)))], [let('tk', op('lsr', 'pc', PASS_TICK))]),
         let('scan', 0), If(ne('tk', 'seen'), [let('scan', 1), let('seen', 'tk')]),
-        Call([], 'serve_pass', [V('scan')]),
+        Call(['got'], 'serve_pass', [V('scan')]),
+        *([If(AND(eq('slp', 1), idle()), [Call([], 'sleep0', [])])] if ENA else []),
         # the console is checked once a millisecond: on EC2 the serial port is an emulated
         # device, and reading its register costs about 6.6 us, more than a pass's work
         If(ne(op('lsr', 'tk', 'csh'), 'cseen'), [
@@ -901,12 +908,14 @@ serve0 = Fn('serve0', ['ton', 'csh'], 0, effects=EFF | {'cpu.tick'}, intents=['C
 def make_main1(ena):
     if ena:
         body = [
-            let('seen', 0), let('pc', 0), let('ton', L('TON', C(0))),
+            let('seen', 0), let('pc', 0), let('ton', L('TON', C(0))), let('per', 0), let('intid', 0),
+            If(eq(L('SLPC', C(0)), 1), [Call(['per', 'intid'], 'tick_init', [])]),     # its own timer, to wake it
             While(C(1), [
                 let('pc', add(op('&', 'pc', M.M48), 1)),
                 If(eq('ton', 1), [let('tk', L('TICKS', C(0)))], [let('tk', op('lsr', 'pc', PASS_TICK))]),
                 let('scan', 0), If(ne('tk', 'seen'), [let('scan', 1), let('seen', 'tk')]),
-                Call([], 'serve_pass', [V('scan')]),
+                Call(['got'], 'serve_pass', [V('scan')]),
+                If(AND(ne('per', 0), idle()), [Call([], 'sleep1', [V('per')])]),
             ], inv=INV),
         ]
     else:
@@ -919,7 +928,7 @@ def make_main1(ena):
                 While(lt('w', 2000), [let('w', add('w', 1))], inv=[ge('w', 0), le('w', 2000)], dec=sub(2000, 'w'), bound=2000),
             ], inv=INV + [ge('k', 0), lt('k', Y.NCLASS), ge('sh', 0), lt('sh', M.NS)]),
         ]
-    return Fn('main1', [], 0, effects={'cpu.clock', 'code.patch', 'cpu.tick'} | DL.DEV | (set(E.DEV) if ena else NK.DEV), intents=['C-1', 'T-1', 'S-1'], frees=FREES,
+    return Fn('main1', [], 0, effects={'cpu.clock', 'code.patch', 'cpu.tick'} | ({'firmware.tables'} if ena else set()) | DL.DEV | (set(E.DEV) if ena else NK.DEV), intents=['C-1', 'T-1', 'S-1'], frees=FREES,
               requires=INV, ensures=INV, body=body)
 
 # Starting the other cores: the boot core finds each, sets up its own state (its queue pair on
@@ -932,7 +941,7 @@ def start_core(c):
         If(eq('found', 1), [
             let('okc', 1),
             let('mh', L('NET', C(NK.N_MACHI))), let('ml', L('NET', C(NK.N_MACLO))),
-            AsCore(c, [Store('TON', C(0), V('ton')), Store('NET', C(NK.N_MACHI), V('mh')), Store('NET', C(NK.N_MACLO), V('ml')),
+            AsCore(c, [Store('TON', C(0), V('ton')), *([Store('SLPC', C(0), V('slp')), Store('IRQ', C(1), C(c + 1))] if ENA else []), Store('NET', C(NK.N_MACHI), V('mh')), Store('NET', C(NK.N_MACLO), V('ml')),
                        *([Call(['okc'], 'net_queues', []), let('qc', op('&', L('ENAQ', C(E.Q_RX_SQIDX)), 0xFFFF))] if ENA else []),
                        # its own queue on the log disk, and its part of the disk
                        If(eq(L('LOGD', C(0)), 1), [Call(['okl'], 'log_queue', [C(c + 1)]),
@@ -953,7 +962,7 @@ START1 = [] if M.CORES == 1 else [
     *([If(gt('nq', 1), [Call(['rr'], 'rss_set', [V('nq')]), If(eq('rr', 0), [csay('rss')], [csay('norss')])])] if ENA else []),
 ]
 
-main = Fn('main', [], 0, effects=EFF | DL.FIND | {'cpu.tick', 'firmware.tables'} | ({'cpu.start'} if M.CORES > 1 else set()),
+main = Fn('main', [], 0, effects=EFF | DL.FIND | {'cpu.tick', 'firmware.tables'} | (ID.I.EFF | ID.X.EFF if ENA else set()) | ({'cpu.start'} if M.CORES > 1 else set()),
           intents=['C-1', 'T-1', 'N-11'], frees=FREES, body=[
     csay('banner'),
     # empty table, no slot in use, no connection, no pending set, no reply piece: shard by shard
@@ -991,9 +1000,11 @@ main = Fn('main', [], 0, effects=EFF | DL.FIND | {'cpu.tick', 'firmware.tables'}
     let('g', 0), init_loop('PITEM', NC * M.NP, -1, 'g'),
     let('h', 0), init_loop('DITEM', M.NDEV, -1, 'h'),          # and no frame reading an item
     Call([], 'clock_init', []),
+    *([let('slp', 0), Store('IRQ', C(1), C(1)), Call(['slp'], 'irq_setup', [C(M.CORES)])] if ENA else []),
     Call(['ok'], 'net_init', []),
     If(eq('ok', 0), [csay('nonet'), Return([])]),
-    Call(['ton'], 'tick_init', []),
+    Call(['per', 'intid'], 'tick_init', []), Call(['ton'], 'tick_go', [V('per'), V('intid')]),
+    *([If(eq('ton', 0), [let('slp', 0)]), If(eq('slp', 1), [csay('sleep')], [csay('nosleep')])] if ENA else []),
     If(eq('ton', 1), [csay('tick')], [csay('notick')]),
     let('csh', 2), If(eq('ton', 1), [let('csh', 0)]),     # console: every tick, every fourth without one
     # the dynamic boundaries on at boot (the image starts with every site a NOP)
@@ -1003,7 +1014,7 @@ main = Fn('main', [], 0, effects=EFF | DL.FIND | {'cpu.tick', 'firmware.tables'}
     Call(['lg'], 'log_init', []),
     If(eq('lg', 1), [csay('logdisk')], [csay('nologdisk')]),
     *START1,
-    Call([], 'serve0', [V('ton'), V('csh')]),
+    Call([], 'serve0', [V('ton'), V('csh'), V('slp') if ENA else C(0)]),
 ])
 
 FNS = M.FNS + [shift_rx, data_from_rxl, data_from_rxbuf, rx_drain, deliver, tcp_line, tcp_qget, tcp_send, tcp_close, tcp_output, tcp_in, tcp_ack, tcp_rest,
@@ -1104,12 +1115,17 @@ def program(board='qemu-virt'):
     from idra.ir import refs
     for f in fns.values():
         rs, _ = set(), set(); refs(f, rs, _); used |= rs
-    missing = used - set(arrays) - ({'ENAQ', 'ESTAT', 'QIDS'} if ena else set())     # the ENA driver's, added below
+    missing = used - set(arrays) - ({'ENAQ', 'ESTAT', 'QIDS', 'IRQ', 'SLPC'} if ena else set())     # the ENA driver's, added below
     assert not missing, f'regions used but not declared: {missing}'
     if 'acpi_find' not in fns:   # the tick and the log disk's search read the ACPI tables
         fns['acpi_find'] = copy.deepcopy(E.acpi_find)
     if ena:   # IDRA_NIC=virtio: the UEFI build under QEMU, for testing
         NK.for_ena(fns, arrays, NK.deploy_ip(board, os.path.join(os.path.dirname(__file__), 'intent.toml')))
+        for f in ID.functions(): fns.setdefault(f.name, copy.deepcopy(f))
+        arrays.update(ID.regions())
+        # every core's receive queue interrupts, on the vector its IRQ[1] names
+        fns['setup_rxq'] = Fn('setup_rxq', [], 1, effects=E.DEV, intents=['N-4'], ensures=[OR(eq('ret0', 0), eq('ret0', 1))],
+                              body=E.create_queue(E.DIR_RX, 'SQRX', 'CQRX', 4, E.Q_RX_SQDB, E.Q_RX_CQDB, E.QR, E.Q_RX_SQIDX, irq=L('IRQ', C(1))))
         gather(fns)
     if M.CORES > 1:
         from idra import smp
@@ -1128,7 +1144,7 @@ PERCORE = ['KB', 'BUF', 'DIG', 'TOKS', 'TOKL', 'CUR', 'TIM', 'TXR', 'TRH', 'TRW'
            'RLEN', 'RXL', 'GPOS', 'ACKPEND',
            'TCB', 'CONNUSE', 'WORK', 'CHINT', 'ROFF', 'HDR', 'ACKB', 'ACKDL', 'RQ', 'INQ', 'RQH', 'RQT', 'CTL', 'TON', 'RPC', 'QIDS',
            'FSH', 'SUMT', 'SUMH', *DL.PERCORE, *H.PERCORE,
-           'RXF', 'REPLY', 'NET', 'ENAQ', 'SQRX', 'CQRX', 'SQTX', 'CQTX', 'RXBUF', 'TXBUF', 'RXOWN', 'TXOWN',
+           'RXF', 'REPLY', 'NET', 'ENAQ', 'IRQ', 'SLPC', 'SQRX', 'CQRX', 'SQTX', 'CQTX', 'RXBUF', 'TXBUF', 'RXOWN', 'TXOWN',
            'DESCRX', 'DESCTX', 'AVRX', 'AVTX', 'USEDRX', 'USEDTX', 'FWCH', 'FWSTR']
 
 def _touches_locked(fn, arrays):

@@ -99,7 +99,7 @@ def prim_effect(name, args):
         if args[0] not in TICK_WRITE:
             raise ValueError(f'msr: system register {args[0]} not permitted')
         return 'cpu.tick'
-    if name == 'irq_on':
+    if name in ('irq_on', 'irq_off', 'wfi'):
         return 'cpu.tick'
     if name == 'hook_set':          # switch a dynamic boundary: rewrite its sites' code
         return 'code.patch'

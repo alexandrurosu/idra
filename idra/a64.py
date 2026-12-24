@@ -131,6 +131,7 @@ def ic_ivau(rt): return fixed(0xD50B7520 | rt, f'ic ivau, {X(rt)}')   # invalida
 def dsb_ish():   return fixed(0xD5033B9F, 'dsb ish')
 def tlbi_vmalle1(): return fixed(0xD508871F, 'tlbi vmalle1')           # every EL1 translation, this core
 def irq_on(): return fixed(0xD50342FF, 'msr daifclr, #0x2')   # unmask IRQs (PSTATE.I)
+def irq_off(): return fixed(0xD50342DF, 'msr daifset, #0x2')
 SYSREG = dict(vbar_el1=(0, 12, 0, 0), esr_el1=(0, 5, 2, 0), elr_el1=(0, 4, 0, 1), far_el1=(0, 6, 0, 0),
               cntvct_el0=(3, 14, 0, 2), cntfrq_el0=(3, 14, 0, 0),   # generic timer: count, frequency
               mpidr_el1=(0, 0, 0, 5),                                # this core's affinity
@@ -230,3 +231,4 @@ def stlr(rt, rn):       return fixed(0xC89FFC00 | rn << 5 | rt, f'stlr {X(rt)}, 
 def dc_cvac(rt): return fixed(0xD50B7A20 | rt, f'dc cvac, {X(rt)}')     # clean data cache line to PoC
 def smc():   return fixed(0xD4000003, 'smc #0')
 def wfe():   return fixed(0xD503205F, 'wfe')
+def wfi():   return fixed(0xD503207F, 'wfi')
