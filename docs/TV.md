@@ -280,7 +280,23 @@ cache and 135 s when nothing changed (8 cores, 16 threads). Nothing weaker is pr
   that runs out is validated again with four times the cap.
 
 Six slow functions, one process at a time: 800 s before, 294 s with the first two changes
-(`unlink` alone was no better, 111 s and 133 s; the `Alloc` and `Free` checks remain).
+(`unlink` alone was no better, 111 s and 133 s; the `Alloc` and `Free` checks, below).
+
+**The allocator's checks** were what remained. An `Alloc` or `Free` changes two words, but each
+goal about the free lists read memory back byte by byte, and the solver worked out for every
+byte which stores touched it. Two changes, both only for these queries:
+
+- A read of the new memory is stated word by word: the value stored if it is the word written,
+  else what was there. Each such step, and that the stores stay inside the free lists, is a small
+  query of its own; if one is not proved, the old form stands.
+- Eight byte loads are first taken as one unknown value of their memory and address. That
+  assumes less, so a proof holds; where it fails, the query is solved as before.
+
+CPU time of the one query, two alternating runs old and new: `reclaim` 211-230 s to 104-107 s,
+`drop_fill` 134-140 s to 36 s, `unlink` 55-63 s to 42-43 s, `mc_alloc` 51-77 s to 54-57 s (its
+allocations still go the old way). The build barely moves: from an empty cache 339 s before and
+328 s after on 8 cores, because the longest functions (`mc_stats` 272 s, `tcp_qget` 182 s,
+`http_line` 176 s, contended times) do not allocate.
 
 **What was tried and dropped:** one query per goal. It was faster on two functions and slower
 on four. In the case examined the other goals were trivial, so the whole query and the hard

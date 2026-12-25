@@ -214,7 +214,8 @@ tables as memory the hardware reads and writes (device safety).
 Verification is the largest cost of a regeneration and must follow the size of the change, not
 of the system. Done: translation validation 1,450 s -> 315 s cold, 135 s unchanged (docs/TV.md).
 The checker's proofs are now cached query by query as well (below).
-Next: the `Alloc`/`Free` checks; how many workers to run; and a regeneration benchmark (a
+The `Alloc`/`Free` checks take about half the CPU (docs/TV.md).
+Next: the longest functions of validation (`mc_stats`, `tcp_qget`, `http_line`); how many workers to run; and a regeneration benchmark (a
 parameter, a local, a cross-cutting and a feature change, each timed to an accepted image).
 
 **A cache of proved obligations** (`.cache/proofs/q`, `idra/qcache.py`). The per-function cache

@@ -301,6 +301,45 @@ PAIR_LIMIT = 5_000_000          # and for one address or value of a store (same_
 DIVS = MULS + (z3.Z3_OP_BSDIV, z3.Z3_OP_BUDIV, z3.Z3_OP_BSREM, z3.Z3_OP_BUREM, z3.Z3_OP_BSMOD,
                z3.Z3_OP_BSDIV_I, z3.Z3_OP_BUDIV_I, z3.Z3_OP_BSREM_I, z3.Z3_OP_BUREM_I, z3.Z3_OP_BSMOD_I)
 
+def generalise_words(fs):
+    """Every 8 byte loads joined into a word, in fs, replaced by one value of its memory and
+    address (a function of the address per memory, so equal addresses still give equal words).
+    Proving the result proves fs: it holds for every such function, so for the join itself.
+    It forgets only how overlapping words share bytes."""
+    funs, memo = {}, {}
+    def word(e, kids):
+        leaves, todo = [], [e]
+        while todo:
+            x = todo.pop()
+            if z3.is_app_of(x, z3.Z3_OP_CONCAT): todo.extend(reversed(x.children()))
+            else: leaves.append(x)
+        if len(leaves) != 8 or not all(z3.is_app_of(x, z3.Z3_OP_SELECT) for x in leaves): return None
+        M, a = leaves[7].arg(0), leaves[7].arg(1)
+        for i, x in enumerate(reversed(leaves)):
+            if not (x.arg(0).eq(M) and z3.is_true(z3.simplify(x.arg(1) - a == bv(i)))): return None
+        M, a = memo[M.get_id()][1], memo[a.get_id()][1]
+        if M.get_id() not in funs:
+            funs[M.get_id()] = z3.Function(f'word_{len(funs)}', W64, W64), M
+        return funs[M.get_id()][0](z3.simplify(a))
+    out = []
+    for root in fs:
+        todo = [root]
+        while todo:                        # children first, without recursion: terms run deep
+            e = todo[-1]
+            if e.get_id() in memo: todo.pop(); continue
+            kids = [] if z3.is_quantifier(e) or z3.is_var(e) else e.children()
+            new = [c for c in kids if c.get_id() not in memo]
+            if new: todo.extend(reversed(new)); continue
+            todo.pop()
+            r = None
+            if z3.is_app_of(e, z3.Z3_OP_CONCAT) and e.size() == 64: r = word(e, kids)
+            if r is None:
+                ks = [memo[c.get_id()][1] for c in kids]
+                r = e.decl()(*ks) if any(not x.eq(y) for x, y in zip(ks, kids)) else e
+            memo[e.get_id()] = e, r        # e kept: its id must stay its own
+        out.append(memo[root.get_id()][1])
+    return out
+
 def generalise_products(fs, ops=MULS):
     """Every multiplication term in fs (with ops=DIVS, every division and remainder as well)
     replaced by a fresh value (the same term, the same value): proving the result proves fs,
@@ -648,6 +687,8 @@ class Validator:
         # value of a product holds for the product itself, so a proof here is a proof, and the
         # solver builds no multiplier circuits for comparisons that never needed them
         q = list(A) + list(path) + [z3.Not(goal)]
+        # the allocator's queries are about whole words at computed addresses: first as such
+        if what in ('alloc', 'free') and self.check(generalise_words(q), ABSTRACT_LIMIT)[0] == z3.unsat: return None
         for ops in (MULS, DIVS):          # then divisions and remainders too: no divider circuits
             if self.check(generalise_products(q, ops), ABSTRACT_LIMIT)[0] == z3.unsat: return None
         sv = z3.Solver(); sv.set('rlimit', self.rlimit)
@@ -1136,19 +1177,74 @@ class Validator:
         f += [z3.Implies(z3.And(z3.ULT(q, K), z3.ULT(k, K), q != k, inr(x, k)), z3.Not(inr(x, q))) for x in xs]
         return f
 
-    def pool_inv(self, pi, M, live, q, card, fb, tb, lb):
+    # ---- memory after an Alloc or Free, read word by word
+    # A goal that reads the new free lists through the machine's byte stores makes the solver
+    # work out, for every byte read, which of the stores touched it: tens of seconds a goal. The
+    # stores are whole words, so a read is the value stored if it is the word written, else what
+    # was there. Each step of that is a small query of its own; if any is not proved, the goal
+    # keeps the byte-level read.
+    @staticmethod
+    def word_stores(M, under):
+        """The stores of M on `under` as (address, value) words, oldest first, or None if they
+        are not all whole words, little end first."""
+        out = []
+        while z3.is_app_of(M, z3.Z3_OP_STORE):
+            out.append((M.arg(1), M.arg(2))); M = M.arg(0)
+        if not M.eq(under) or len(out) % 8: return None
+        out.reverse()
+        words = []
+        for k in range(0, len(out), 8):
+            a, b0 = out[k]
+            if not z3.is_app_of(b0, z3.Z3_OP_EXTRACT): return None
+            v = b0.arg(0)
+            if v.size() != 64: return None
+            for i, (x, b) in enumerate(out[k:k + 8]):
+                if not (z3.is_app_of(b, z3.Z3_OP_EXTRACT) and b.params() == [8 * i + 7, 8 * i] and b.arg(0).eq(v)): return None
+                if not z3.is_true(z3.simplify(x - a == bv(i))): return None
+            words.append((a, v))
+        return words
+
+    def lemma(self, assumed, cond):
+        """True if cond is proved from `assumed` cheaply (kept in the query cache); False says nothing."""
+        q = list(assumed) + [z3.Not(cond)]
+        key = qcache.digest(q) if self.cache else None
+        if key and qcache.get(self.cache, key) is not None: self.reused += 1; return True
+        if self.check(generalise_products(q, MULS), PAIR_LIMIT)[0] != z3.unsat \
+                and self.check(q, PAIR_LIMIT)[0] != z3.unsat: return False
+        self.solved += 1
+        if key: qcache.put(self.cache, key)
+        return True
+
+    def word_load(self, assumed, M, under, words):
+        """A load of 8 bytes from M, which is `under` with the word stores `words`."""
+        def ld(x, guard=()):
+            r = load(under, x, 8)
+            for a, v in words:
+                d = x - a
+                apart = z3.And(z3.UGE(d, bv(8)), z3.ULE(d, bv(-8)))
+                if not self.lemma(assumed + list(guard), z3.Or(d == bv(0), apart)): return load(M, x, 8)
+                r = z3.If(x == a, v, r)
+            return r
+        return ld
+
+    def pool_inv(self, pi, M, live, q, card, fb, tb, lb, ld=None):
         """The free-list invariant of partition q (of this core's copy), in memory M with the IR's
         live slots `live`: its depth T is at most its size; its first T entries are slots of the
         partition, none live, no two alike; and T plus the number of live slots is its size.
         Returned as its quantifier-free part and the per-entry facts, to instantiate."""
         LO, N = pi['LO'](q), pi['N'](q)
-        T = load(M, tb + q * 8, 8)
-        F = lambda j: load(M, fb + (LO + j) * 8, 8)
+        ld = ld or (lambda x, guard=(): load(M, x, 8))
+        T = ld(tb + q * 8, [z3.ULT(q, bv(pi['K']))])
+        F = lambda j, *g: ld(fb + (LO + j) * 8, [z3.ULT(q, bv(pi['K'])), z3.ULE(T, N), *g])
         inr = lambda x: z3.ULT(x - LO, N)
         base = [z3.ULT(q, bv(pi['K'])), z3.ULE(T, N), T + card(live, q) == N]
-        if lb is not None: base.append(load(M, lb + q * 8, 8) == LO)
-        Pj = lambda j: z3.Implies(z3.ULT(j, T), z3.And(inr(F(j)), z3.Not(z3.Select(live, F(j)))))
-        Dj = lambda j, j2: z3.Implies(z3.And(z3.ULT(j, j2), z3.ULT(j2, T)), F(j) != F(j2))
+        if lb is not None: base.append(ld(lb + q * 8, [z3.ULT(q, bv(pi['K']))]) == LO)
+        def Pj(j):
+            e = F(j, z3.ULT(j, T))
+            return z3.Implies(z3.ULT(j, T), z3.And(inr(e), z3.Not(z3.Select(live, e))))
+        def Dj(j, j2):
+            g = z3.And(z3.ULT(j, j2), z3.ULT(j2, T))
+            return z3.Implies(g, F(j, g) != F(j2, g))
         return dict(LO=LO, N=N, T=T, F=F, inr=inr, base=z3.And(*base), P=Pj, D=Dj)
 
     def check_pool(self, fname, s, lo, hi, scope=frozenset()):
@@ -1213,12 +1309,22 @@ class Validator:
                       card_other(card, live, idx, False, q, Iq['inr']), card_del(card, live, idx, q, Iq['inr'])]
                 B += self.tab_facts(pi, q, k, [idx, Ik['LO'] + Ik['T']])
             B += [card_range(card, live1, q, Iq['N'])]
-            J = self.pool_inv(pi, t.M, live1, q, card, fb, tb, lb)
+            words = self.word_stores(t.M, st.M)
+            ld = None if words is None else self.word_load(A + B + list(t.path), t.M, st.M, words)
+            J = self.pool_inv(pi, t.M, live1, q, card, fb, tb, lb, ld)
             goals += [J['base'], J['P'](j), J['D'](j, j2)]
             # memory: the IR's, except the free lists and depths
             a_ = self.fresh('addr')
             hid = z3.Or(z3.ULT(a_ - fb, bv(8 * pi['length'])), z3.ULT(a_ - tb, bv(8 * pi['K'])))
-            goals.append(z3.Implies(z3.Not(hid), z3.Select(t.M, a_) == z3.Select(Mexp, a_)))
+            # the words stored wholly inside them change nothing outside; the others must be the IR's
+            kept = None
+            if words is not None:
+                kept = st.M
+                for a, v in words:
+                    inside = z3.Or(z3.ULE(a - fb, bv(8 * pi['length'] - 8)), z3.ULE(a - tb, bv(8 * pi['K'] - 8)))
+                    if not self.lemma(A + B + list(t.path), inside): kept = store(kept, a, v, 8)
+            if kept is None or not self.same_stores(A + B, t.path, kept, Mexp):
+                goals.append(z3.Implies(z3.Not(hid), z3.Select(t.M, a_) == z3.Select(Mexp, a_)))
             goals.append(self.relation(fname, t, st, env1, t.M, asg, scope))
             err = self.prove(A + B, t.path, z3.And(*goals), 'alloc' if isinstance(s, Alloc) else 'free')
             if err: return err

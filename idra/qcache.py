@@ -57,4 +57,7 @@ def put(cache, key, value=None):
     os.makedirs(cache, exist_ok=True)
     tmp = os.path.join(cache, f'{key}.{os.getpid()}')
     with open(tmp, 'w') as f: f.write(json.dumps(value) if value else '')
-    os.replace(tmp, os.path.join(cache, key))
+    try: os.replace(tmp, os.path.join(cache, key))
+    except OSError:             # Windows: another process has that file open (the same proof)
+        try: os.remove(tmp)
+        except OSError: pass
