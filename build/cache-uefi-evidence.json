@@ -1,5 +1,5 @@
 {
- "built": "2026-12-25 00:21:04",
+ "built": "2026-12-25 01:42:35",
  "checker": "idra-check-8",
  "z3": "5.4.1",
  "work_limit": 400000000,
@@ -248,7 +248,7 @@
    "meaning": "fee212d260896d15ba75e2080d6573c76c2ec524b00a30f1204a748b4e8a26bd",
    "proof_key": "0f384c13045afc07b762a8b450bb0b06796061a1d90c46ab2494ce70541d2321",
    "intents": [
-    "K-8"
+    "N-17"
    ],
    "effects": [
     "firmware.call",
@@ -266,7 +266,7 @@
    "meaning": "bd96ac3a4853913532cda285ce22de72729018c5984c6728e4436df07385d0a9",
    "proof_key": "d69bb4237377988874caa59ab962c56de5b2ea00d00df5b91e3420a52dcbf6fd",
    "intents": [
-    "K-7"
+    "N-17"
    ],
    "effects": [
     "cpu.diag",
@@ -286,7 +286,7 @@
    "meaning": "ad50a602cbc9e9721fddf9531a5de7d0c42fdc6f12c5e55cecad81d25199f1f4",
    "proof_key": "10889c9bc77901c9df87468edfcf58834ae328fb9235dff756268cf9d5c08a14",
    "intents": [
-    "K-1"
+    "N-17"
    ],
    "effects": [
     "firmware.call",
@@ -1749,7 +1749,7 @@
    "meaning": "9c3701cc7bc77d7b23bd78c87ea69250d01ed730f8d59d1126bdd0c4e0adc111",
    "proof_key": "fe1fb20f11ede24bec4eef64ed7277fd0a0fecdf99321bcdee15ff3f61060098",
    "intents": [
-    "K-7"
+    "N-17"
    ],
    "effects": [
     "firmware.call",
@@ -1767,7 +1767,7 @@
    "meaning": "fb16ee1e8d22f6544803a1cf652d637d8e884f8cf7be0b420e8119ea39e3cf7a",
    "proof_key": "d2a1aac4a9dd4c45673e8ba7a18114133d7bf56938301c559d4837e97919204a",
    "intents": [
-    "K-7"
+    "N-17"
    ],
    "effects": [
     "firmware.call",
@@ -1785,7 +1785,7 @@
    "meaning": "519fded23e59aaf1eecac90d9a31401623b19373c3cdb7d6423105585528cce4",
    "proof_key": "eee9b46542bbb7555b9323a5bdd569ec2eb131b7407aef7d1ea8bfe4f4cf2fe5",
    "intents": [
-    "K-10"
+    "N-17"
    ],
    "effects": [
     "firmware.call",
@@ -1803,7 +1803,7 @@
    "meaning": "2f29c86944bd1401285ae161c03f7ac2a32ad733416aee0c1ac9788d654d3cc7",
    "proof_key": "6efd0379d5786db20c59a0a581b028e227dd36fbf464cc9059cd7ed72ce5831b",
    "intents": [
-    "K-7"
+    "N-17"
    ],
    "effects": [
     "firmware.call",
@@ -1821,7 +1821,7 @@
    "meaning": "df00999e5c6d902030c338717c6c92f667d263ad2c87d2e20921db32564d23c8",
    "proof_key": "9fe356fe65066f0774d74d73952a83e1055a73ae4e0e6cd85858e7e211271835",
    "intents": [
-    "K-7"
+    "N-17"
    ],
    "effects": [
     "firmware.call",
@@ -1838,7 +1838,7 @@
    "meaning": "42fed69664fc32d0a32d0c9b46908b276fdd2e9df5709563222f4cb8a5036c51",
    "proof_key": "b1634696d7149f3fde6cf6609a3286ee5391d17bc9f6493ba464aed4d08799b7",
    "intents": [
-    "K-7"
+    "N-17"
    ],
    "effects": [
     "firmware.call",
@@ -1855,7 +1855,7 @@
    "meaning": "d4a547490b5cc341acc78df1dfad5367862151589d9dd7e55caa81bcbf7d12a7",
    "proof_key": "3c001620958e0666adc8bf87119bbb4dd4a97008817d8d3b2ccdbebd6c0e50ae",
    "intents": [
-    "K-7"
+    "N-17"
    ],
    "effects": [
     "firmware.call",
@@ -1872,7 +1872,7 @@
    "meaning": "24d2cebc3f4580a523bf49663c4a58ee4baab24da46509db9daf1eb4a63ed519",
    "proof_key": "98c0cb6a16edad74ffc20023e104537aa1b0032537ff4541d32f47cfd1645d92",
    "intents": [
-    "K-7"
+    "N-17"
    ],
    "effects": [
     "board.config",
@@ -2218,7 +2218,7 @@
    "meaning": "6abc5cea0a3e20cdc51f0668ac9c2de3e2461813981e3319e8e3714122db566f",
    "proof_key": "51623ac389da1be9015a710003925aba5091f02b056043a8df2c6f25dc53f4b6",
    "intents": [
-    "G-2"
+    "N-16"
    ],
    "effects": [
     "cpu.tick"
@@ -2230,7 +2230,7 @@
    "meaning": "049924e72cf581999bf44f39ccb9769ec5b5219d62ba4db540d0d52823a2165c",
    "proof_key": "ded223f433ab5fe65816c096d985d446e0f1197eb48e652ad1d2e0ab1ae6f180",
    "intents": [
-    "G-2"
+    "N-16"
    ],
    "effects": [
     "cpu.tick"
@@ -2242,7 +2242,7 @@
    "meaning": "b4b6e221ca0be128e01c9e4dc4f76e5afa42fe95e4b2c66f79830509de8167ca",
    "proof_key": "a8c4b4a2a3f6b717ded3f96218405e5d1a78f9a60905f089f4837f77e21868bf",
    "intents": [
-    "G-2"
+    "N-16"
    ],
    "effects": [
     "cpu.tick"
@@ -2258,7 +2258,7 @@
    "meaning": "f933d1d05522a8ab4a167867031cda49d515da65706d9372c85ebae70440efa7",
    "proof_key": "d98d98ce7e5047081de3576eb48dae6c2cdae6f91253ca6c610c881a1d0e1c11",
    "intents": [
-    "G-2"
+    "N-16"
    ],
    "effects": [
     "cpu.tick"
@@ -2274,7 +2274,7 @@
    "meaning": "c28d7419fc332d7e51b620e5850f7523e3da64c4eea6acd9858ba0c8711991da",
    "proof_key": "f018972d70e7901746bcfb388425096372cf4b7955dc68cf52b8d4b8d098d978",
    "intents": [
-    "G-2"
+    "N-16"
    ],
    "effects": [
     "its.mmio"
@@ -2286,7 +2286,7 @@
    "meaning": "6d79900bb53d4aa0fa37c8c533bfb98fc17f7666aec7d107ef71b032783a9a55",
    "proof_key": "95eb3ecfc3a3d82ea625cbf06d2648fa360100d6f32531f9e7f1f4ffa492f7c8",
    "intents": [
-    "G-2"
+    "N-16"
    ],
    "effects": [],
    "pure": false,
@@ -2296,7 +2296,7 @@
    "meaning": "eba37db8f4b2359de456b9d602ec961534b3309b979b89291e151fd0e4735136",
    "proof_key": "bc8cc171651a2c278c2c988d9016cb5cb0caef5f1db3765eac565237183d8fe9",
    "intents": [
-    "G-2"
+    "N-16"
    ],
    "effects": [],
    "pure": false,
@@ -2306,7 +2306,7 @@
    "meaning": "eb9cc25e8c17e3c99695b25800a77a8aa3b4a24a0b173d36b5ad17e9b988f7ee",
    "proof_key": "85333e37d8b95afc0435ff6668a11f8e0aa881b70fe624a695156a5f8fd4bc07",
    "intents": [
-    "G-2"
+    "N-16"
    ],
    "effects": [],
    "pure": false,
@@ -2316,7 +2316,7 @@
    "meaning": "947bec8fabe4fbea6ce2c23691705643b3dc2ef1d3cd9a0f252dab9a63b63f43",
    "proof_key": "2cfc3831b9783aa222f8cbdd66ce224c18d16a164098443aecdb4c7ee1c33fdd",
    "intents": [
-    "G-2"
+    "N-16"
    ],
    "effects": [
     "its.mmio"
@@ -2332,7 +2332,7 @@
    "meaning": "c6b321ba0eecb4d18b19f4fc294624899e4952738169ebf9c5c0599013d69358",
    "proof_key": "dce9bf07c0316aa3fc2f7f8e1f6c03fd84d5fb0a23ad4cb8da9cf5424b7a75b2",
    "intents": [
-    "G-2"
+    "N-16"
    ],
    "effects": [
     "its.mmio"
@@ -2348,7 +2348,7 @@
    "meaning": "63c71a5ab0c66a44fd5f8ec26c121b88494bf49e2db473cc85c8ea491bf6667d",
    "proof_key": "ef75839361b0c54a84956fa94e37fa6ae6bc86f08ab9791ec71ca66bd4ce0620",
    "intents": [
-    "G-2"
+    "N-16"
    ],
    "effects": [
     "its.mmio"
@@ -2364,7 +2364,7 @@
    "meaning": "2fefd9d7dcb03414b86101bd544fd308bc1f01c95e2f316573b2f09ffb5c2989",
    "proof_key": "a1723f384b078e6587a802340dedc36559e8bf361a9d86fcc01878903ef94088",
    "intents": [
-    "G-2"
+    "N-16"
    ],
    "effects": [
     "cpu.tick",
@@ -2377,7 +2377,7 @@
    "meaning": "e1b87f31eea80b47647f6850aa972e66b27689cf1fe7138d4f2970f0493896fe",
    "proof_key": "883eb9a259e21bacbb39e22ab8aaa13289577f354890e864fda9ce671ef5b199",
    "intents": [
-    "G-1"
+    "N-16"
    ],
    "effects": [
     "firmware.tables"
@@ -2393,7 +2393,7 @@
    "meaning": "0f590733454299a510e137eb4c70645bf9ca102516c0d13a7a1e0a911e0dbd73",
    "proof_key": "417075ed92768e98ede9065e6138aa2dad00f608b88ebaf9f166adf904ad0d48",
    "intents": [
-    "G-2"
+    "N-16"
    ],
    "effects": [
     "cpu.tick",
@@ -2411,7 +2411,7 @@
    "meaning": "1f8c9e85d2bd1dc49cc6c24e56fb31fd83512539285a243266875df1b1400bad",
    "proof_key": "3da2a12d2d768389ea65f23b2c2df6c8fc3a0f8160b4d11f28dfed4340ee3e32",
    "intents": [
-    "I-1"
+    "N-16"
    ],
    "effects": [
     "firmware.tables",
@@ -2428,7 +2428,7 @@
    "meaning": "c045e905ad5be37994e4bbccb3934e48925b943fb9f1bdca6db708b5f7934c0e",
    "proof_key": "deeaba73ced3f7e19c88e9549dfb28539289eaf45618883984c48fe7c8340f38",
    "intents": [
-    "I-1"
+    "N-16"
    ],
    "effects": [
     "ena.mmio",

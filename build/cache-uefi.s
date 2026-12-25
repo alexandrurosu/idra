@@ -5002,7 +5002,7 @@ tcp_rst:
     ldp x29, x30, [sp, #64]
     add sp, sp, #80
     ret
-    // fn put_hex  meaning fee212d26089  intents K-8
+    // fn put_hex  meaning fee212d26089  intents N-17
 put_hex:
     sub sp, sp, #48
     stp x29, x30, [sp, #32]
@@ -5048,7 +5048,7 @@ put_hex:
     ldp x29, x30, [sp, #32]
     add sp, sp, #48
     ret
-    // fn fault  meaning bd96ac3a4853  intents K-7
+    // fn fault  meaning bd96ac3a4853  intents N-17
 fault:
     sub sp, sp, #48
     stp x29, x30, [sp, #32]
@@ -5109,7 +5109,7 @@ fault:
     ldp x29, x30, [sp, #32]
     add sp, sp, #48
     ret
-    // fn put_msg  meaning ad50a602cbc9  intents K-1
+    // fn put_msg  meaning ad50a602cbc9  intents N-17
 put_msg:
     sub sp, sp, #48
     stp x29, x30, [sp, #32]
@@ -28946,7 +28946,7 @@ ctl_execute:
     ldp x29, x30, [sp, #48]
     add sp, sp, #64
     ret
-    // fn uart_putc  meaning 9c3701cc7bc7  intents K-7
+    // fn uart_putc  meaning 9c3701cc7bc7  intents N-17
 uart_putc:
     sub sp, sp, #80
     stp x29, x30, [sp, #64]
@@ -29118,7 +29118,7 @@ uart_putc:
     ldp x29, x30, [sp, #64]
     add sp, sp, #80
     ret
-    // fn uart_getc  meaning fb16ee1e8d22  intents K-7
+    // fn uart_getc  meaning fb16ee1e8d22  intents N-17
 uart_getc:
     sub sp, sp, #64
     stp x29, x30, [sp, #48]
@@ -29305,7 +29305,7 @@ uart_getc:
     ldp x29, x30, [sp, #48]
     add sp, sp, #64
     ret
-    // fn power_off  meaning 519fded23e59  intents K-10
+    // fn power_off  meaning 519fded23e59  intents N-17
 power_off:
     sub sp, sp, #48
     stp x29, x30, [sp, #32]
@@ -29357,7 +29357,7 @@ power_off:
     ldp x29, x30, [sp, #32]
     add sp, sp, #48
     ret
-    // fn uart_try  meaning 2f29c86944bd  intents K-7
+    // fn uart_try  meaning 2f29c86944bd  intents N-17
 uart_try:
     sub sp, sp, #64
     stp x29, x30, [sp, #48]
@@ -29512,7 +29512,7 @@ uart_try:
     ldp x29, x30, [sp, #48]
     add sp, sp, #64
     ret
-    // fn fw_puts  meaning df00999e5c6d  intents K-7
+    // fn fw_puts  meaning df00999e5c6d  intents N-17
 fw_puts:
     sub sp, sp, #64
     stp x29, x30, [sp, #48]
@@ -29576,7 +29576,7 @@ fw_puts:
     ldp x29, x30, [sp, #48]
     add sp, sp, #64
     ret
-    // fn fw_hex  meaning 42fed69664fc  intents K-7
+    // fn fw_hex  meaning 42fed69664fc  intents N-17
 fw_hex:
     sub sp, sp, #80
     stp x29, x30, [sp, #64]
@@ -29656,7 +29656,7 @@ fw_hex:
     ldp x29, x30, [sp, #64]
     add sp, sp, #80
     ret
-    // fn fw_largest  meaning d4a547490b5c  intents K-7
+    // fn fw_largest  meaning d4a547490b5c  intents N-17
 fw_largest:
     sub sp, sp, #128
     stp x29, x30, [sp, #112]
@@ -29833,7 +29833,7 @@ fw_largest:
     ldp x29, x30, [sp, #112]
     add sp, sp, #128
     ret
-    // fn boot  meaning 24d2cebc3f45  intents K-7
+    // fn boot  meaning 24d2cebc3f45  intents N-17
 boot:
     sub sp, sp, #416
     stp x29, x30, [sp, #400]
@@ -32923,7 +32923,7 @@ irq_setup:
     ldp x29, x30, [sp, #64]
     add sp, sp, #80
     ret
-    // fn gic_on  meaning b4b6e221ca0b  intents G-2
+    // fn gic_on  meaning b4b6e221ca0b  intents N-16
 gic_on:
     sub sp, sp, #64
     stp x29, x30, [sp, #48]
@@ -33073,7 +33073,7 @@ gic_on:
     ldp x29, x30, [sp, #48]
     add sp, sp, #64
     ret
-    // fn lpi_on  meaning f933d1d05522  intents G-2
+    // fn lpi_on  meaning f933d1d05522  intents N-16
 lpi_on:
     sub sp, sp, #48
     stp x29, x30, [sp, #32]
@@ -33214,7 +33214,7 @@ lpi_on:
     ldp x29, x30, [sp, #32]
     add sp, sp, #48
     ret
-    // fn cmdq_set  meaning 947bec8fabe4  intents G-2
+    // fn cmdq_set  meaning 947bec8fabe4  intents N-16
 cmdq_set:
     sub sp, sp, #32
     stp x29, x30, [sp, #16]
@@ -33279,7 +33279,7 @@ cmdq_set:
     ldp x29, x30, [sp, #16]
     add sp, sp, #32
     ret
-    // fn its_start  meaning c6b321ba0eec  intents G-2
+    // fn its_start  meaning c6b321ba0eec  intents N-16
 its_start:
     sub sp, sp, #64
     stp x29, x30, [sp, #48]
@@ -33485,7 +33485,7 @@ its_start:
     ldp x29, x30, [sp, #48]
     add sp, sp, #64
     ret
-    // fn its_map  meaning 63c71a5ab0c6  intents G-2
+    // fn its_map  meaning 63c71a5ab0c6  intents N-16
 its_map:
     sub sp, sp, #144
     stp x29, x30, [sp, #128]
@@ -33922,7 +33922,7 @@ its_map:
     ldp x29, x30, [sp, #128]
     add sp, sp, #144
     ret
-    // fn gic_find  meaning e1b87f31eea8  intents G-1
+    // fn gic_find  meaning e1b87f31eea8  intents N-16
 gic_find:
     sub sp, sp, #96
     stp x29, x30, [sp, #80]
@@ -34079,7 +34079,7 @@ gic_find:
     ldp x29, x30, [sp, #80]
     add sp, sp, #96
     ret
-    // fn its_init  meaning 0f5907334542  intents G-2
+    // fn its_init  meaning 0f5907334542  intents N-16
 its_init:
     sub sp, sp, #176
     stp x29, x30, [sp, #160]
@@ -34400,7 +34400,7 @@ its_init:
     ldp x29, x30, [sp, #160]
     add sp, sp, #176
     ret
-    // fn msix_find  meaning 1f8c9e85d2bd  intents I-1
+    // fn msix_find  meaning 1f8c9e85d2bd  intents N-16
 msix_find:
     sub sp, sp, #96
     stp x29, x30, [sp, #80]
@@ -34587,7 +34587,7 @@ msix_find:
     ldp x29, x30, [sp, #80]
     add sp, sp, #96
     ret
-    // fn msix_enable  meaning c045e905ad5b  intents I-1
+    // fn msix_enable  meaning c045e905ad5b  intents N-16
 msix_enable:
     sub sp, sp, #128
     stp x29, x30, [sp, #112]

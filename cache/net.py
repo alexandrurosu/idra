@@ -7,7 +7,7 @@ copied once (into the item being filled, or into the line buffer), at most one
 request is executed, and at most four segments are sent, each copied once from
 the stream.
 """
-import copy
+import copy, dataclasses
 from idra.ir import *
 from idra.ir import _w
 from idra import boards
@@ -1082,6 +1082,13 @@ def gather(fns):
         if not any(repr(r) == di for r in f.requires): f.requires = f.requires + [M.DI()]
         if not any(repr(r) == di for r in f.ensures): f.ensures = f.ensures + [M.DI()]
 
+def cite_own_clauses(fns):
+    """Code taken from other programs cites their clauses; in the cache it serves the cache's:
+    the interrupt probes' (G-, I-) is N-16, the key-value store's console and boot (K-) N-17."""
+    theirs = {'G': 'N-16', 'I': 'N-16', 'K': 'N-17'}
+    for n, f in fns.items():
+        fns[n] = dataclasses.replace(f, intents=list(dict.fromkeys(theirs.get(c[0], c) for c in f.intents)))
+
 def program(board='qemu-virt'):
     if board not in ('qemu-virt', 'uefi'):
         raise ValueError('the cache runs on QEMU (virtio) or on EC2 through UEFI (ENA)')
@@ -1151,6 +1158,7 @@ def program(board='qemu-virt'):
         if n in arrays: arrays[n].percore = True
     for n in M.STORE + ['BSTATE']: arrays[n].lock = 's'
     lock_contracts(fns, arrays)
+    cite_own_clauses(fns)
     return Program(fns, arrays, records=records, boundaries=list(CT.BOUNDARIES), cores=M.CORES,
                    entry1='main1' if M.CORES > 1 else None, serve=['serve0'], stripes={'s': M.NS} if M.NS > 1 else {})
 

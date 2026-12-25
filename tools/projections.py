@@ -30,7 +30,7 @@ paper = importlib.util.module_from_spec(_spec); _spec.loader.exec_module(paper)
 # ------------------------------------------------------------------ inputs
 INTENT = tomllib.load(open(os.path.join(ROOT, 'cache', 'intent.toml'), 'rb'))
 INHERITED = {}
-for app in ('netkv', 'kvstore', 'itsprobe', 'irqprobe'):
+for app in ('netkv', 'kvstore'):
     p = os.path.join(ROOT, app, 'intent.toml')
     if os.path.exists(p):
         for c in tomllib.load(open(p, 'rb')).get('clause', []):
@@ -65,9 +65,10 @@ FNS_BY_CLAUSE = defaultdict(list)
 for n, f in FN.items():
     for c in f['intents']: FNS_BY_CLAUSE[c].append(n)
 BUILT = EV['built']
-# functions whose clauses are all another program's (T-1 takes the network store's by name)
+# every function cites a clause of the cache's intent (T-1 takes the network store's by name)
 OWN = {c['id'] for c in INTENT['clause']} | {'N-2', 'N-3', 'N-5', 'T-2', 'T-3', 'T-5'}
 FOREIGN = sorted(n for n, f in FN.items() if not set(f['intents']) & OWN)
+assert not FOREIGN, f'functions citing no clause of the cache: {FOREIGN}'
 
 # ------------------------------------------------------------------ hand-written: groups and test notes
 GROUPS = [  # (key, name, what it is, rule)
@@ -120,6 +121,7 @@ TESTS = {  # property -> (test, what it showed); from tests/ and docs/BUILD-LOG.
     'access_log': ('tests/cachelog.py', 'records reach the disk; a full ring drops and counts, the request never waits (step 22)'),
     'http_api_matches_go': ('tests/httpdiff.py', '6,006 requests per deployment, replies byte for byte as the Go front end\'s (step 26)'),
     'sleeps_and_serves_on_ec2': ('EC2 runs', 'replies identical to memcached; idle CPU 0.07% against 99.7% polling (Appendix A, Step 27)'),
+    'boot_and_console': ('tests/cachetest.py', 'boots the image and powers it off by typing q, on QEMU; the exception path is not tested'),
     'within_C8': ('the cost plane', 'an HTTP line is part of a connection step, inside C-8\'s proved bound'),
 }
 ASSUMED = {'N-9': 'The card computes outgoing checksums correctly.', 'N-10': 'The card does not write a buffer after handing it over.'}
@@ -134,6 +136,7 @@ LINK = {
     'N-8': ('direct', 'each function\'s effects are checked against the clause\'s allowed and denied sets'),
     'N-11': ('direct', 'the formal statement names the handler, what it may write and its one effect'),
     'N-12': ('direct', 'the formal statement names each boundary\'s write set and its switchers, and each site is checked against them'),
+    'N-16': ('kind', 'its device and bounds obligations are recorded under N-4 and C-5, by their kind'),
     'S-1': ('direct', 'in part: the race obligations prove that what runs on several cores writes only its own or guarded memory; the stripes\' invariants are counted under C-5'),
     'H-2': ('direct', 'in part: the tenancy preconditions are picked out here by name; the build filed them under C-5, and no planted defect tests them'),
     'C-5': ('kind', 'every precondition, postcondition, bound, invariant and lifetime obligation in the program counts for it, most of them about other contracts; which ones prove this clause is not recorded'),
@@ -307,7 +310,7 @@ def intent_page():
 <p>Where it runs and what surrounds it: the devices it may touch and how far it trusts them, the cores, the interrupts, the dynamic boundaries and who may switch them.</p>
 {table(head, [row(c) for c in env])}</section>
 <section><h2>Inherited clauses <span class="count">{len(inh)}</span></h2>
-<p>The cache reuses code written for other programs: the network and key-value stores (network stack, console) and two interrupt probes (the interrupt setup behind N-15). That code still cites those programs' clauses, quoted here as written there, so their wording speaks of that program and not of the cache. The cache's build proves the code's obligations, but {len(FOREIGN)} of its {len(FN)} functions cite no clause of the cache's own intent: a gap in the intent, not yet closed.</p>
+<p>The cache's network stack comes from the network store built before it, and keeps the clauses it was proved against there, as T-1 says.</p>
 {table(['Clause', 'What it promises', 'Served by'], inh_rows)}</section>
 <section><h2>The declared workload</h2>
 <p>The memory layout is derived from this declaration, not chosen in code: each band becomes a size class with its share of the item memory ({L.DATA_BYTES // 2**20:,} MiB on EC2, split into {L.SHARDS} shards). A regenerated declaration replaces the bands; it takes effect only when a person builds with it (C-9).</p>
@@ -903,7 +906,7 @@ def evidence_page():
 {table(["Clause", "Link", "Stated as", "Functions", "Obligations", "Bound", "Test", "Defects refused", "Machine code", "Gaps"], rows, right=(3,))}
 <p class="small">Tests and their results are linked to clauses by hand (tools/projections.py, TESTS): the test runs are recorded in the build log and the benchmark records, not in the evidence file.</p></section>
 <section><h2>Every function, back to its intent</h2>
-<p>Section 2's provenance plane asks every node to answer "why does this exist?" All {len(FN)} functions name at least one clause: {", ".join(f"{v} name {k}" for k, v in sorted(nint.items()))}. But {len(FOREIGN)} of them name only clauses of other programs whose code the cache reuses (the key-value store's console and boot, the interrupt probes), so for those the cache's own intent gives no reason: a gap. The <a class="fn" href="graph.html">system graph</a> lists each one's clauses.</p></section>
+<p>Section 2's provenance plane asks every node to answer "why does this exist?" All {len(FN)} functions name at least one clause: {", ".join(f"{v} name {k}" for k, v in sorted(nint.items()))}. No function exists without a reason in the intent; the <a class="fn" href="graph.html">system graph</a> lists each one's clauses.</p></section>
 <section><h2>How obligations are assigned to clauses</h2>
 <p>The evidence records one clause for each obligation, chosen by the obligation's kind: the clause whose formal statement names that kind. So every precondition, postcondition, bound, invariant and lifetime obligation counts for C-5, including those that prove the TCP code's or the HTTP front end's contracts, and every arithmetic obligation counts for C-7. The per-clause counts on these pages are therefore counts by kind of check, not by what each obligation is about. The one exception made here is tenant isolation: its {RETAGGED} preconditions are attributed to H-2 (see the trust projection).</p>
 {table(["Kind of obligation", "Clause the build recorded"], [map_rows])}<p class="small">"?" marks loop-tightness checks: they only sharpen cost bounds and count for no clause.</p></section>
@@ -918,7 +921,7 @@ def evidence_page():
 <li>That a refused planted defect was found rather than merely not proved: {sum(all("gave up" in str(x.get("cex")) for x in m["failures"]) for m in MUTANTS)} of the {len(MUTANTS)} were refused because the solver used up its work (see the intent projection).</li>
 </ul></section>
 '''
-    facts = [('Clauses traced', f'{len(INTENT["clause"])}'), ('Linked directly', f'{lc["direct"]} of {len(INTENT["clause"])}'), ('Functions naming a cache clause', f'{len(FN) - len(FOREIGN)} of {len(FN)}'),
+    facts = [('Clauses traced', f'{len(INTENT["clause"])}'), ('Linked directly', f'{lc["direct"]} of {len(INTENT["clause"])}'), ('Functions with a reason', f'{len(FN)} of {len(FN)}'),
              ('Obligations', f'{len(OBS):,}'), ('Machine code validated', f'{tv["instructions"]:,} instructions'), ('Most work used', f'{max(works) / wl:.0%} of the limit')]
     return page('evidence', 'Intent to evidence', 'Projection 6 · for compliance',
                 'Every promise traced to what shows it is kept, every function traced to its reason, and how far the evidence itself can be trusted.', facts, body)

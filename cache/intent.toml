@@ -47,7 +47,7 @@ formal = { kind = "test", property = "eviction" }
 
 [[clause]]
 id = "C-5"
-text = "No item's memory is reused while a connection is still sending it or still receiving into it: an item that is deleted, replaced or evicted while a reply still refers to it is kept until no reply does. No item is read after it is freed or freed twice, every table cell names a linked item that names the cell back, and every reference a reply or a pending set holds names a live item. On EC2 a large value is sent from the item's own memory, which the network card reads after the frame is queued: such an item is also kept until the card has reported every frame that reads it sent, and every transmit descriptor that reads an item names a live one. On several cores, a core that may still send an item, or is filling it, pins it (writing its pin only while holding the stripe of the item's shard); an item is freed only when no core pins it. A pin for sending goes unless its core renews it (each shard every 16 ms, for every item there its replies and descriptors still name); that unused pins go is argued, not proved."
+text = "No item's memory is reused while a connection is still sending it or still receiving into it: an item that is deleted, replaced or evicted while a reply still refers to it is kept until no reply does. No item is read after it is freed or freed twice, every table cell names a linked item that names the cell back, and every reference a reply or a pending set holds names a live item. On EC2 a large value is sent from the item's own memory, which the network card reads after the frame is queued: such an item is also kept until the card has reported every frame that reads it sent, and every transmit descriptor that reads an item names a live one. On several cores, a core that may still send an item, or is filling it, pins it (writing its pin only while holding the stripe of the item's shard); an item is freed only when no core pins it. A pin for sending goes unless its core renews it (each shard every 16 timer ticks the core sees, so every 16 ms while it is awake and less often while it sleeps (N-15), for every item there its replies and descriptors still name); that unused pins go is argued, not proved."
 formal = { kind = "proof", obligations = ["lifetime", "bounds", "invariant", "requires", "ensures"] }
 
 [[clause]]
@@ -125,6 +125,16 @@ formal = { kind = "test", property = "control_plane" }
 id = "N-15"
 text = "On EC2 a core sleeps when a pass of its loop took no frame and left no connection with work: it asks its receive queue for an interrupt, looks at the queue once more, and waits (wfi). The card's interrupt for that queue, or the core's timer, wakes it; the timer is set to the next thing due: the earliest retransmission or probe among its connections, at most 10 ms ahead while it took frames within its last 16 ticks and 100 ms otherwise (so a console key may wait 100 ms). To raise it the image sets up the card's MSI-X and the interrupt controller's translation service, whose tables are memory the hardware reads and writes; if any of that fails, the cores poll as before."
 formal = { kind = "test", property = "sleeps_and_serves_on_ec2" }
+
+[[clause]]
+id = "N-16"
+text = "On EC2, to let its network card wake a core (N-15), the cache finds the interrupt controller in the firmware's tables and sets up its distributor, each core's redistributor, its translation service (ITS) and the card's MSI-X. Every register access lies inside its device's window and every index is in bounds. The tables the hardware is given (LPI configuration and pending, ITS device, collection and translation tables, command queue) are regions set aside for that; that the hardware keeps to them is assumed."
+formal = { kind = "proof", obligations = ["device", "bounds"] }
+
+[[clause]]
+id = "N-17"
+text = "The image boots from the UEFI firmware and takes its memory from what the firmware offers. It reports on the serial console, and typing q there powers the machine off. A processor exception prints its registers on the console and powers the machine off."
+formal = { kind = "test", property = "boot_and_console" }
 
 [[clause]]
 id = "N-14"

@@ -306,7 +306,7 @@ A network cache concentrates the exact overhead IDRA targets (Meta's Acceleromet
 
 The toolchain (~5,500 lines of Python) implements Section 2's deterministic checking pipeline in seven stages:
 
-1. **Intent (`cache/intent.toml`):** 24 numbered prose clauses paired with formal rules (replies, workload size bands, allowed effects, instruction budgets, hardware assumptions).
+1. **Intent (`cache/intent.toml`):** 26 numbered prose clauses paired with formal rules (replies, workload size bands, allowed effects, instruction budgets, hardware assumptions).
 2. **IR Program (`cache/*.py`, ~4,100 lines):** Verification-oriented imperative IR emitted directly by Python: functions, byte-buffer record views, partitioned pools, device windows, locks, and contracts, with no general-purpose language, runtime, or compiler in the path.
 3. **Z3 Checker:** Modularly proves every function against its own contract and callees' contracts for arithmetic safety, bounds, ghost-state pool lifetimes, device buffer ownership, shard race freedom, dynamic-boundary isolation, and effects. Each query gets a deterministic Z3 work limit (`rlimit` 400M units) in a fresh worker process with a fixed hash seed.
 4. **Cost and stack planes:** Proves worst-case instruction counts per event and exact acyclic call-chain stack depth, refusing builds exceeding intent budgets.
@@ -417,7 +417,7 @@ Eight generated views are published at [alexandrurosu.github.io/idra/projections
 
 | Projection | Audience | Generated content |
 | --- | --- | --- |
-| Intent | Owners | 24 workload/environment clauses with link-strength labels |
+| Intent | Owners | 26 workload/environment clauses with link-strength labels |
 | System graph | Builders, reviewers | 168 functions grouped by subsystem with clauses, effects, costs, calls |
 | A node, as a flow | Readers of one node | Plain control flow per function with hardware markers and inline obligations |
 | Trust boundaries | Auditors | Untrusted ingress, device access, assumptions, TCB inventory |
@@ -426,7 +426,7 @@ Eight generated views are published at [alexandrurosu.github.io/idra/projections
 | Memory layout | Operators | Regions, owners, workload-derived size classes |
 | Dynamic boundaries | Security, ops | 4 boundaries, 40 sites, allowed switchers, proved invariants |
 
-Facts are generated from intent, evidence, mutants, and the program, while view layouts, subsystem rules, and short descriptive tables are hand-written and marked as such. Building them acted as an evidence audit: besides exposing the `H-2` bucketing gap, it showed `T-4` (connection lifetimes) had zero obligations attributed to itself (all lifetime obligations landed on `C-5`, over 8,000 total) and 9 of 21 planted defects were refused only by solver exhaustion. Link-strength labeling shows 9 clauses linked directly to formal build checks, 11 tested, 2 assumed about the NIC, `C-5` linked only by check kind, and `T-4` unlinked on its own. They also show that 27 of the 168 functions (console, boot and interrupt setup, reused from the key-value store and two hardware probes) cite only those programs' clauses: the code is proved, but the cache's own intent gives no reason for it.
+Facts are generated from intent, evidence, mutants, and the program, while view layouts, subsystem rules, and short descriptive tables are hand-written and marked as such. Building them acted as an evidence audit: besides exposing the `H-2` bucketing gap, it showed `T-4` (connection lifetimes) had zero obligations attributed to itself (all lifetime obligations landed on `C-5`, over 8,000 total) and 9 of 21 planted defects were refused only by solver exhaustion. Link-strength labeling shows 9 clauses linked directly to formal build checks, 12 tested, 2 assumed about the NIC, `C-5` and `N-16` linked only by check kind, and `T-4` unlinked on its own. A review of them also found reused code (console, boot, interrupt setup) citing the clauses of the programs it came from, so 27 functions had no reason in the cache's own intent; two clauses, `N-16` and `N-17`, now give it.
 
 ### Design Coverage, Trusted Base, and Assurance Levels
 
@@ -576,7 +576,7 @@ The last row is the limit: a change costs what its new queries cost, and one que
 
 ## 8. Limits of the Experiment
 
-Beyond the unbuilt mechanisms and TCB in Section 6, nine threats to validity remain:
+Beyond the unbuilt mechanisms and TCB in Section 6, eight threats to validity remain:
 
 - **Generality:** One workload, one cloud, and two cores. A second workload (rate limiter or router) and cloud (Google Axion with gVNIC) are needed to rule out cache-shaped toolchain assumptions.
 - **Uneven baselines and idle burn:** The cache omits TLS and TCP congestion control, and the benchmarked images polled. Sleeping (§7.10) costs some throughput at 64 connections and is unmeasured at partial load. No kernel-bypass memcached was measured.
@@ -585,7 +585,6 @@ Beyond the unbuilt mechanisms and TCB in Section 6, nine threats to validity rem
 - **Split baseline and topology:** Go services were tuned as documented rather than by specialists (bounded by in-process Go), and fusion trades a shared cache tier for per-node caches (§7.4).
 - **Fixed hardware and omitted measures:** Section 5's hardware predictions remain untested, and per-item memory overhead and boot-to-ready time were not compared.
 - **Human usability untested:** No external auditor, operator, or compliance reviewer has used the eight projections, and one owner directed the intent rather than a multi-role team.
-- **Intent coverage:** Reused code still cites the clauses of the programs it came from (27 functions), and `C-5`'s wording still says pins are renewed every 16 ms, which holds only for a core that is not sleeping.
 - **Unproved benchmarks:** Two early EC2 rounds were discarded for harness bugs (closed Redis port, hostname passed as key count), and `wrk2` needed four Arm fixes.
 
 Above all, proving code never checked whether prose clauses captured human intent.
