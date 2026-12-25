@@ -2,7 +2,7 @@
 
 **Designing digital systems that AI builds and owns**
 
-First version Nov 5, 2026 · revised Dec 7, 2026 · @Alexandru Rosu
+First version Nov 5, 2026 · revised Dec 25, 2026 · @Alexandru Rosu
 
 ## Abstract
 
@@ -306,7 +306,7 @@ A network cache concentrates the exact overhead IDRA targets (Meta's Acceleromet
 
 The toolchain (~5,100 lines of Python) implements Section 2's deterministic checking pipeline in seven stages:
 
-1. **Intent (`cache/intent.toml`):** 23 numbered prose clauses paired with formal rules (replies, workload size bands, allowed effects, instruction budgets, hardware assumptions).
+1. **Intent (`cache/intent.toml`):** 24 numbered prose clauses paired with formal rules (replies, workload size bands, allowed effects, instruction budgets, hardware assumptions).
 2. **IR Program (`cache/*.py`, ~3,900 lines):** Verification-oriented imperative IR emitted directly by Python: functions, byte-buffer record views, partitioned pools, device windows, locks, and contracts, with no general-purpose language, runtime, or compiler in the path.
 3. **Z3 Checker:** Modularly proves every function against its own contract and callees' contracts for arithmetic safety, bounds, ghost-state pool lifetimes, device buffer ownership, shard race freedom, dynamic-boundary isolation, and effects. Each query gets a deterministic Z3 work limit (`rlimit` 400M units) in a fresh worker process with a fixed hash seed.
 4. **Cost and stack planes:** Proves worst-case instruction counts per event and exact acyclic call-chain stack depth, refusing builds exceeding intent budgets.
@@ -336,7 +336,7 @@ The toolchain and cache were built in two weeks of spare time by one non-special
 
 ### The Cache and Its System Graph
 
-On port 11211 the image serves memcached's text protocol (`set`, `add`, `replace`, multi-key `get`, `delete`, `version`, `quit`, `stats`) with flags, relative/negative expiry, `noreply`, keys to 250 bytes, values to 1 MiB, and replies byte-identical to memcached 1.6.24. On port 8080 it serves a two-tenant HTTP/1.1 API (`GET`, `PUT`, `DELETE` on `/item/{key}`). Custom TCP/IP, Elastic Network Adapter (ENA), optional NVMe access log, serial console, and a 1 ms GICv3 timer interrupt run across both cores of a `t4g.small` (2 vCPUs, 2 GiB RAM) over an 8-shard striped-lock store holding 768 MiB of items in workload-declared size classes, with four dynamic boundaries (`counters`, `sizes`, `profile`, `log`) switched over allow-listed TCP port 11212. The EC2 image has 146 functions, 28,200 instructions (112,800 bytes of code), a 3.5 MB UEFI file, 11,910 discharged obligations, and 2,288 bytes deepest stack out of 64 KiB.
+On port 11211 the image serves memcached's text protocol (`set`, `add`, `replace`, multi-key `get`, `delete`, `version`, `quit`, `stats`) with flags, relative/negative expiry, `noreply`, keys to 250 bytes, values to 1 MiB, and replies byte-identical to memcached 1.6.24. On port 8080 it serves a two-tenant HTTP/1.1 API (`GET`, `PUT`, `DELETE` on `/item/{key}`). Custom TCP/IP, Elastic Network Adapter (ENA), optional NVMe access log, serial console, per-core GICv3 timer and network-card interrupts run across both cores of a `t4g.small` (2 vCPUs, 2 GiB RAM) over an 8-shard striped-lock store holding 768 MiB of items in workload-declared size classes, with four dynamic boundaries (`counters`, `sizes`, `profile`, `log`) switched over allow-listed TCP port 11212. The current EC2 image has 168 functions, 30,319 instructions (121,276 bytes of code), a 3.5 MiB UEFI file, 12,439 discharged obligations, and 2,352 bytes deepest stack out of 64 KiB. The benchmarks in Section 7 were run on earlier, polling images.
 
 ```mermaid
 flowchart TB
@@ -360,7 +360,7 @@ flowchart TB
     OPS -.-> LOG
     CT -.->|switches| DYN
     LOG --- NVME[("NVMe log disk")]
-    TICK["tick, the one interrupt<br/>writes TICKS only<br/>N-11"] --- GIC[("timer, GICv3")]
+    TICK["interrupt handler<br/>counts ticks, ends card wake-ups<br/>N-11, N-15"] --- GIC[("timers and MSI-X, GICv3")]
 ```
 
 *Figure 4. The cache system graph grouped by subsystem. Solid arrows are serving calls on one core, dashed arrows cross dynamic boundaries, and plain lines mark device effects allowed by N-8.*
@@ -417,8 +417,8 @@ Eight generated views are published at [alexandrurosu.github.io/idra/projections
 
 | Projection | Audience | Generated content |
 | --- | --- | --- |
-| Intent | Owners | 23 workload/environment clauses with link-strength labels |
-| System graph | Builders, reviewers | 146 functions grouped by subsystem with clauses, effects, costs, calls |
+| Intent | Owners | 24 workload/environment clauses with link-strength labels |
+| System graph | Builders, reviewers | 168 functions grouped by subsystem with clauses, effects, costs, calls |
 | A node, as a flow | Readers of one node | Plain control flow per function with hardware markers and inline obligations |
 | Trust boundaries | Auditors | Untrusted ingress, device access, assumptions, TCB inventory |
 | Costs and failure paths | Operators | Budgets vs. proved bounds, stack chain, exhaustion paths |
@@ -426,7 +426,7 @@ Eight generated views are published at [alexandrurosu.github.io/idra/projections
 | Memory layout | Operators | Regions, owners, workload-derived size classes |
 | Dynamic boundaries | Security, ops | 4 boundaries, 40 sites, allowed switchers, proved invariants |
 
-Facts are generated from intent, evidence, mutants, and the program, while view layouts, subsystem rules, and short descriptive tables are hand-written and marked as such. Building them acted as an evidence audit: besides exposing the `H-2` bucketing gap, it showed `T-4` (connection lifetimes) had zero obligations attributed to itself (all lifetime obligations landed on `C-5`, over 8,000 total) and 9 of 21 planted defects were refused only by solver exhaustion. Link-strength labeling shows 9 clauses linked directly to formal build checks, 10 tested, 2 assumed about the NIC, `C-5` linked only by check kind, and `T-4` unlinked on its own.
+Facts are generated from intent, evidence, mutants, and the program, while view layouts, subsystem rules, and short descriptive tables are hand-written and marked as such. Building them acted as an evidence audit: besides exposing the `H-2` bucketing gap, it showed `T-4` (connection lifetimes) had zero obligations attributed to itself (all lifetime obligations landed on `C-5`, over 8,000 total) and 9 of 21 planted defects were refused only by solver exhaustion. Link-strength labeling shows 9 clauses linked directly to formal build checks, 11 tested, 2 assumed about the NIC, `C-5` linked only by check kind, and `T-4` unlinked on its own.
 
 ### Design Coverage, Trusted Base, and Assurance Levels
 
@@ -452,14 +452,15 @@ Removed:    Entire compiler backend (register allocator, lowering, instruction e
 Added:      Smaller symbolic validator, 107-form A64 model (tested on 21,400 Sail cases), 2 arithmetic identities (8-bit proved), 4 pool facts (4-slot proved)
 ```
 
-The remaining trusted base also includes UEFI firmware (32 KiB assumed boot stack reserve, AAPCS64 calling convention), a few dozen hand-written instructions (entry, 26-instruction timer-interrupt stub, code patcher), two stated NIC assumptions (`N-9` transmit checksum offload, `N-10` no card writes after receive hand-over), and the unchecked prose-to-contract link.
+The remaining trusted base also includes UEFI firmware (32 KiB assumed boot stack reserve, AAPCS64 calling convention), a few dozen hand-written instructions (entry, 26-instruction interrupt stub, code patcher), two stated NIC assumptions (`N-9` transmit checksum offload, `N-10` no card writes after receive hand-over), the interrupt controller and MSI-X behaving as specified with the tables they read and write (`N-15`), and the unchecked prose-to-contract link.
 
 | Property | Assurance level |
 | --- | --- |
 | Memory safety, lifetimes, device ownership, effects, per-event instruction bounds | Proved for IR and translation-validated for machine code |
 | Tenant isolation (`H-2`) | Proved and validated (not yet mutant-tested) |
 | Stack depth | Proved (32 KiB firmware share assumed) |
-| Backend code generation | Validated for every IR statement (27,121 of 28,200 instructions) |
+| Backend code generation | Validated for every IR statement (29,157 of 30,319 instructions) |
+| Sleeping and waking (`N-15`) | Tested on EC2, not proved |
 | Validator A64 instruction model | Checked against Arm Sail specification (21,400 random cases) |
 | Memcached parity and TCP behavior | Tested differentially against memcached 1.6.24 and independent TCP stacks |
 | Throughput, tail latency, cycles per request | Measured on AWS EC2 `t4g.small` |
@@ -499,7 +500,7 @@ Full simultaneous two-core EC2 round against memcached 1.6.24 (`-t 2`) and singl
 | 16 KB values | 45,500/s | 42,900/s | 43,000/s | network bound |
 | 2 KB values (rare in declaration) | 7% hits | 100% hits | 100% hits | specialization trade (§7.3) |
 
-Because Redis 6.2 executes commands on one thread, `memcached -t 2` is the fairer two-core baseline. Profiling cut 100-byte get work from ~17,000 to ~6,700 instructions (coalesced replies dropping segments per request from 1.60 to 0.27, circular buffers, 8-byte copies and hashing, in-place NIC transmit buffers, idle-connection skipping, and a 4,096-slot hint table). Part of the lead reflects kernel bypass and omitted features (no TLS, no congestion control, no SYN-flood defense, and continuous 100% busy-polling burning `t4g` CPU credits when idle). The test shows proved generated code reaches kernel-bypass performance, not that it beats a kernel-bypass memcached.
+Because Redis 6.2 executes commands on one thread, `memcached -t 2` is the fairer two-core baseline. Profiling cut 100-byte get work from ~17,000 to ~6,700 instructions (coalesced replies dropping segments per request from 1.60 to 0.27, circular buffers, 8-byte copies and hashing, in-place NIC transmit buffers, idle-connection skipping, and a 4,096-slot hint table). Part of the lead reflects kernel bypass and omitted features (no TLS, no congestion control, no SYN-flood defense, and, in these runs, busy-polling that kept both cores at 100% even when idle, since replaced by sleeping, §7.10). The test shows proved generated code reaches kernel-bypass performance, not that it beats a kernel-bypass memcached.
 
 ### 7.3 Regenerability Replaces Generality
 
@@ -528,13 +529,13 @@ Four dynamic boundaries (40 sites total, 29 before `log`) compile to NOPs when o
 
 ### 7.6 Closing the Gap Between Proof and Bytes
 
-Running images on Arm's Sail specification first caught the planted Phase 2 backend shift defect (`mul_sign_lsr`). Per-build translation validation now validates 27,121 of 28,200 EC2 instructions across 5,676 pieces (every IR statement, leaving only hand-written stubs) with zero failures, and testing its 107 A64 instruction forms on 21,400 random Sail cases showed zero differences. Validating boot steps uncovered a real untested defect: after firmware calls, `x18` (per-core state) reloaded core 0's table, breaking core 1 on fallback or fault paths. Earlier, a mutant revealed that proof keys omitted record layouts, reusing stale proofs on a narrowed field.
+Running images on Arm's Sail specification first caught the planted Phase 2 backend shift defect (`mul_sign_lsr`). Per-build translation validation now validates 29,157 of 30,319 EC2 instructions across 6,103 pieces (every IR statement, leaving only hand-written stubs) with zero failures, and testing its 107 A64 instruction forms on 21,400 random Sail cases showed zero differences. Validating boot steps uncovered a real untested defect: after firmware calls, `x18` (per-core state) reloaded core 0's table, breaking core 1 on fallback or fault paths. Earlier, a mutant revealed that proof keys omitted record layouts, reusing stale proofs on a narrowed field.
 
 ### 7.7 What the Verifier Did to the Design
 
 Verification shaped every layer, tracked in `docs/LEDGER.md`. Constructively, CLOCK replaced LRU for a short safety proof, small functions were inlined after proof without changing contracts, 64-bit pins (which OOMed Z3) became 32-bit two-mark pins, and a copy loop split into leaf functions with local range checks. Negatively, missing amortized loop budgets first forced slower copy code until `idra-check-5` fixed the verifier (dropping the bound from 721,996 to 522,574), and zombie reclamation had to be restructured around a cost-plane blind spot.
 
-SMT solver brittleness emerged as its own scaling hazard: adding access-log strings to the message table shifted unrelated constants in Z3 queries and pushed an unchanged loop invariant in `mc_get` past the 400M work limit (`LEDGER #23`) and `rx_drain` past all three retries until split (`#24`). Fixed-seed retries (`idra-check-8`), quantifier-free quick tries (`idra-check-7`), and 1.5 GB worker RAM caps restored reproducibility. Cold EC2 builds still take roughly an hour (cached rebuilds take 0.1 s), and 9 of 21 planted defects were refused only by work-limit exhaustion.
+SMT solver brittleness emerged as its own scaling hazard: adding access-log strings to the message table shifted unrelated constants in Z3 queries and pushed an unchanged loop invariant in `mc_get` past the 400M work limit (`LEDGER #23`) and `rx_drain` past all three retries until split (`#24`). Fixed-seed retries (`idra-check-8`), quantifier-free quick tries (`idra-check-7`), and 1.5 GB worker RAM caps restored reproducibility. Cold EC2 builds still take roughly an hour (what a change costs is in §7.11), and 9 of 21 planted defects were refused only by work-limit exhaustion.
 
 ### 7.8 Proved Cost Bounds Against Measurement
 
@@ -553,14 +554,34 @@ The build's resource envelope is a single empirical data point set beside seL4 (
 
 These projects target different problems and assurance levels (seL4's full functional proof is far stronger than safety and cost proofs, while the two agent-built projects used tests alone). Building and validating a bare-metal cloud service across Section 6's layers would, before AI, have taken one non-specialist years if attempted at all (that is the author's estimate, not a measurement). Here it took two weeks of spare time because verifiers and tests supplied hard feedback while the human provided architectural judgment and skepticism. That supports Section 2's division of labor for one architect without establishing a cost model or unattended AI ownership.
 
+### 7.10 Sleeping When Idle
+
+The benchmarked images polled, so an idle instance ran at 99.7% CPU (CloudWatch). Now a core whose pass finds nothing to do arms its receive queue's interrupt, checks the queue once more, and sleeps, with its timer set to the next thing actually due (`N-15`). Idle CPU fell to 4.8% with a fixed 1 ms timer and to 0.07% with the deadline timer, and replies still match memcached.
+
+The speed is not quite kept. In one same-session comparison, small requests at 64 connections fell from 290,000 to 262,000 per second (about 10%), while 128 connections were level. An earlier single run also showed higher p99 at both. CPU use at partial load is not measured. The first image with deadline timers passed every proof and hung at boot, because the checker does not model an interrupt arriving while per-core state is lent to the second core (`LEDGER #27`).
+
+### 7.11 Cheaper Re-verification
+
+Verification is the largest cost of regenerating, so it has to follow the size of a change rather than the size of the system. Translation validation fell from about 1,450 s to about 330 s from empty, and about 135 to 175 s when nothing changed, by settling memory equalities store by store, caching proved queries, and reading the allocator's words as words. The checker now also caches proofs query by query, not only per function:
+
+| Checker, EC2 image (12,439 obligations) | Time |
+| --- | ---: |
+| Empty cache | 3,259 s |
+| Per-function cache removed, query cache kept | 353 s |
+| `mc_alloc` alone, empty | 1,619 s |
+| `mc_alloc` alone, after adding an unused variable | 61 s |
+| `mc_alloc` alone, after an extra write near its end | 1,196 s, then 179 s on a rerun |
+
+The last row is the limit: a change costs what its new queries cost, and one query's time is hard to predict. All 21 planted cache defects were still refused. Nothing weaker is proved, with one difference: with queries reused, an obligation near the work limit could pass in one build history and give up in another, though a false one cannot pass.
+
 ## 8. Limits of the Experiment
 
 Beyond the unbuilt mechanisms and TCB in Section 6, eight threats to validity remain:
 
 - **Generality:** One workload, one cloud, and two cores. A second workload (rate limiter or router) and cloud (Google Axion with gVNIC) are needed to rule out cache-shaped toolchain assumptions.
-- **Uneven baselines and idle burn:** The cache omits TLS, TCP congestion control, and idle sleep (polling both cores at 100%, consuming `t4g` CPU credits). No kernel-bypass memcached was measured.
+- **Uneven baselines and idle burn:** The cache omits TLS and TCP congestion control, and the benchmarked images polled. Sleeping (§7.10) costs some throughput at 64 connections and is unmeasured at partial load. No kernel-bypass memcached was measured.
 - **Dynamic-boundary security:** Runtime code patching asks UEFI for writable code pages (sacrificing W^X, `N-12`), and port 11212 uses an unauthenticated IP allow-list without TLS, audit logs, or expiry.
-- **Liveness and weak memory:** Safety proofs missed a real EC2 pin-exhaustion hang. Outside `ldaxr`/`stlr` locks, AArch64 relaxed memory ordering (`TICKS`, DMA descriptors) relies on explicit barriers rather than formal memory-model checking.
+- **Liveness and weak memory:** Safety proofs missed a real EC2 pin-exhaustion hang. Outside `ldaxr`/`stlr` locks, AArch64 relaxed memory ordering (`TICKS`, DMA descriptors) relies on explicit barriers rather than formal memory-model checking, and nothing checks where an interrupt may safely arrive (§7.10).
 - **Split baseline and topology:** Go services were tuned as documented rather than by specialists (bounded by in-process Go), and fusion trades a shared cache tier for per-node caches (§7.4).
 - **Fixed hardware and omitted measures:** Section 5's hardware predictions remain untested, and per-item memory overhead and boot-to-ready time were not compared.
 - **Human usability untested:** No external auditor, operator, or compliance reviewer has used the eight projections, and one owner directed the intent rather than a multi-role team.
@@ -677,7 +698,7 @@ IDRA shifts risk rather than eliminating it. Fourteen open problems remain acros
 
 ### Verification and Cost Scaling
 
-5. **Verification cost and solver stability.** Liveness escapes safety proofs (as the EC2 pin stall showed), and SMT brittleness is a real scaling risk: unrelated constant shifts pushed unchanged queries past Z3's work limit (§7.7), while 9 of 21 planted defects were refused only by work-limit exhaustion. Scaling verification with change size rather than system size depends on proof scopes, amortized templates, range-parametric proofs, and parallel workers. How contract fan-out behaves at large scale and how to stabilize automated solvers remain open.
+5. **Verification cost and solver stability.** Liveness escapes safety proofs (as the EC2 pin stall showed), and SMT brittleness is a real scaling risk: unrelated constant shifts pushed unchanged queries past Z3's work limit (§7.7), while 9 of 21 planted defects were refused only by work-limit exhaustion. Scaling verification with change size rather than system size depends on proof scopes, amortized templates, range-parametric proofs, and parallel workers. Query-level caching helps (§7.11), but how contract fan-out behaves at large scale and how to stabilize automated solvers remain open.
 6. **The cost plane.** Proving tail latency across caches, interrupts, and contention remains unsolved for datacenter services. Static instruction bounds plus runtime envelopes bridge the gap today.
 7. **The backend's trust.** Per-build translation validation removes the compiler backend from the TCB, shifting trust to the validator and its Sail-tested (not formally proved) instruction model.
 
@@ -732,6 +753,8 @@ The full step-by-step build narrative is kept in `docs/BUILD-LOG.md` under the s
 | Steps 23–24 (Full + regen) | Simultaneous rotated EC2 round (`bench-full.sh`), 2-core regen | Small 296k vs. 201k/160k, pipelined 1.85M vs. 710k/828k, p99 0.41 ms, 2 KB regen 5% → 94% at 266k/s (41 min) | 2 earlier rounds discarded for script bugs, donor bands dropped (100 B 60%, 16 KB 6%) |
 | Step 25 (TV) | Symbolic Z3 translation validation (`idra/tv.py`), 107 Sail forms, pools and boot validated | 5,080 pieces validating 24,425/25,352 instrs (5,676 pieces, 27,121/28,200 with HTTP), 0 failed, 21,400/21,400 Sail match | Found real core-1 `x18` firmware-call reload bug (`fw_x18_pc0`), fixed order-dependent `rss_set` |
 | Step 26 (Fusion) | Two-tenant HTTP/1.1 API (`H-1`–`H-3`) fused vs. Go + gRPC split & in-process Go (`wrk2`) | 11,910 obligations, 100 B fused 329k/s (15.2k cycles) vs. 14.4k split (311k host, ~241k gRPC) and 67.2k in-proc (69k), 4 KiB regen 163k vs. 11.5k | Caught buffered requests after FIN, 4 Arm `wrk2` fixes, regen evicted 3/6,006 64 KiB items |
+| Step 27 (Sleep) | MSI-X through the GIC's ITS, sleep on an empty pass, per-core deadline timers (`N-15`) | Idle CPU 99.7% → 0.07%, 64 conns 290k → 262k/s, 12,439 obligations | EC2's ITS needs a 64 KiB-aligned queue (QEMU does not), boot hang with all proofs passing |
+| Step 28 (Verification cost) | Per-function TV workers, proved-query caches, word-level allocator checks | TV 1,450 s → ~330 s cold, checker 3,259 s → 353 s from the query cache | Single-query time varies widely with solver history, splitting queries gave no reliable gain |
 
 ## Sources
 

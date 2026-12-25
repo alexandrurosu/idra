@@ -88,8 +88,10 @@ GROUPS = [  # (key, name, what it is, rule)
      lambda n: n.startswith('ctl_')),
     ('log', 'Access log and NVMe driver', 'The fourth dynamic boundary: records to a local disk through the cache\'s own NVMe driver.',
      lambda n: n.startswith(('log_', 'nvme_', 'io_'))),
-    ('tick', 'The tick interrupt', 'The one interrupt let in: counts timer ticks and does nothing else.',
+    ('tick', 'The interrupt handler', 'Each core\'s timer tick is counted; the network card\'s wake-up interrupt is only ended.',
      lambda n: n == 'tick'),
+    ('sleep', 'Sleeping and waking', 'Sets up the card\'s interrupts through the interrupt controller, and puts an idle core to sleep until a frame or its timer (N-15).',
+     lambda n: n in {'tick_go', 'sleep_for', 'sleep', 'irq_setup', 'gic_find', 'gic_on', 'lpi_on', 'settle_gicd', 'settle_gicr'} or n.startswith(('its_', 'cmdq_', 'msix_'))),
     ('console', 'Console, power and faults', 'The serial console and its messages, power-off and the fault handler.',
      lambda n: n.startswith('uart_') or n in {'power_off', 'fault', 'put_cmsg', 'put_hex', 'put_msg'}),
 ]
@@ -114,6 +116,7 @@ TESTS = {  # property -> (test, what it showed); from tests/ and docs/BUILD-LOG.
     'control_plane': ('tests/cachectl.py', '14 of 14 checks; a client not on the list gets a reset (step 18)'),
     'access_log': ('tests/cachelog.py', 'records reach the disk; a full ring drops and counts, the request never waits (step 22)'),
     'http_api_matches_go': ('tests/httpdiff.py', '6,006 requests per deployment, replies byte for byte as the Go front end\'s (step 26)'),
+    'sleeps_and_serves_on_ec2': ('EC2 runs', 'replies identical to memcached; idle CPU 0.07% against 99.7% polling (Appendix A, Step 27)'),
     'within_C8': ('the cost plane', 'an HTTP line is part of a connection step, inside C-8\'s proved bound'),
 }
 ASSUMED = {'N-9': 'The card computes outgoing checksums correctly.', 'N-10': 'The card does not write a buffer after handing it over.'}
@@ -298,7 +301,7 @@ def intent_page():
 <p>What the cache does: the protocols it speaks, how it uses memory, how much work any event may take.</p>
 {table(head, [row(c) for c in work])}</section>
 <section><h2>Environment intent <span class="count">{len(env)} clauses</span></h2>
-<p>Where it runs and what surrounds it: the devices it may touch and how far it trusts them, the cores, the one interrupt, the dynamic boundaries and who may switch them.</p>
+<p>Where it runs and what surrounds it: the devices it may touch and how far it trusts them, the cores, the interrupts, the dynamic boundaries and who may switch them.</p>
 {table(head, [row(c) for c in env])}</section>
 <section><h2>Inherited clauses <span class="count">{len(inh)}</span></h2>
 <p>The cache's network stack and console come from the network store and the key-value store built before it, and keep the clauses they were proved against there.</p>
@@ -669,10 +672,11 @@ def trust_page():
     tv = EV['translation']; img = EV['image']['instructions']
     layers = [
         ('proved', 'Proved and validated', f'{len(FN)} generated functions: every one proved against its contract ({len(OBS):,} obligations), and {tv["instructions"]:,} of the image\'s {img:,} instructions shown to do what the proved program does.'),
-        ('measured', 'Trusted, hand-written', f'The other {img - tv["instructions"]:,} instructions: the entry code, the 26-instruction stub that saves registers around the tick, and the routine that rewrites boundary sites. Reviewed, not proved.'),
+        ('measured', 'Trusted, hand-written', f'The other {img - tv["instructions"]:,} instructions: the entry code, the 26-instruction stub that saves registers around an interrupt, and the routine that rewrites boundary sites. Reviewed, not proved.'),
         ('measured', 'Trusted tools', 'The checker and Z3, which prove the program; the validator\'s model of each instruction, tested against Arm\'s specification on 21,400 cases.'),
         ('measured', 'Assumed about the hardware', 'The network card computes outgoing checksums (N-9) and does not write a buffer after handing it over (N-10); both are stated in the intent, and a branch without them is kept.'),
         ('bad', 'Opaque and not contained', f'The UEFI firmware: it boots the image, runs on its stack before it takes over ({EV["stack"]["firmware_reserve_bytes"]:,} bytes reserved, assumed) and is called at boot. The network card\'s and disk\'s own firmware. The image does not use an IOMMU to confine the devices\' DMA, so Section 5\'s quarantine is not in place.'),
+        ('measured', 'Assumed about interrupts', 'The interrupt controller\'s translation service and the card\'s MSI-X follow their specifications, reading and writing the tables the program sets up (N-15). No proof covers when an interrupt arrives.'),
     ]
     layer_html = ''.join(f'<div class="card"><span class="pill {c}">{esc(t)}</span><p class="small">{esc(d)}</p></div>' for c, t, d in layers)
     gaps = [('Authenticated activation', 'No: only the caller\'s address is checked (N-13).'),
@@ -704,10 +708,10 @@ def trust_page():
 <section><h2>Between tenants and between cores</h2>
 <p><b>Tenants.</b> A request reaches the cache only with a configured API key, and every key it passes to the cache begins with its tenant's digit (H-2): {RETAGGED} obligations, all proved. The evidence files them under C-5; this view re-attributes them. No planted defect has tested this property yet. The API keys in the intent are test keys.</p>
 <p><b>Cores.</b> The two cores share the store under a lock with eight stripes. What one core may assume about the other is exactly the lock's invariant, and everything that runs while both run is proved to write only its own core's memory, memory a stripe it holds guards, or a device's: {nb["race"]} race obligations (S-1).</p>
-<p><b>The interrupt.</b> The tick's handler writes only <code>TICKS</code>, nothing else writes it, and every read of it assumes nothing about its value: {nb["interrupt"]} interrupt obligations (N-11).</p></section>
+<p><b>Interrupts.</b> The handler counts timer ticks and ends the card's interrupt. It writes only <code>TICKS</code>, nothing else writes it, and every read of it assumes nothing about its value: {nb["interrupt"]} interrupt obligations (N-11).</p></section>
 '''
     facts = [('Proved functions', f'{len(FN)}'), ('Validated instructions', f'{tv["instructions"]:,} of {img:,}'),
-             ('Regions others write', f'{len(by_region)}'), ('Network entry points', '3 ports, Ethernet, console'), ('Assumptions', 'N-9, N-10, firmware')]
+             ('Regions others write', f'{len(by_region)}'), ('Network entry points', '3 ports, Ethernet, console'), ('Assumptions', 'N-9, N-10, interrupts, firmware')]
     return page('trust', 'Trust boundaries', 'Projection 4 · for an auditor',
                 'Where the cache trusts something it has not checked, and where outside data and outside hands can reach it.', facts, body)
 
@@ -735,6 +739,7 @@ FAILURES = [  # (what runs out or goes wrong, what the cache does, clauses); fro
     ('The firmware will not make the code writable', 'Every dynamic boundary stays as it was at boot, and switching one answers ERROR.', ['N-12']),
     ('Someone not on the list connects to the control port', 'The connection gets a reset; the data ports are unaffected.', ['N-13']),
     ('An HTTP request is too large or malformed', 'A PUT body over 64 KiB gets 413 and the connection closes; a chunked body gets 400 and closes; an unused body over 256 KiB closes the connection; requests that do not parse get 400.', ['H-1']),
+    ('The card\'s interrupts cannot be set up', 'The cores poll, as before sleeping was added.', ['N-15']),
     ('No GICv3 interrupt controller', 'The main loop counts its own passes instead of timer ticks.', ['N-11']),
     ('A core stops renewing a pin', 'The pin lapses within 16 ms and the item can be freed. That pins lapse is argued, not proved.', ['C-5']),
     ('A processor exception', 'The fault handler prints the exception\'s registers on the console and powers the machine off (the IR of fault).', [c for c in FN['fault']['intents']]),
@@ -899,8 +904,8 @@ def evidence_page():
 <p>The evidence records one clause for each obligation, chosen by the obligation's kind: the clause whose formal statement names that kind. So every precondition, postcondition, bound, invariant and lifetime obligation counts for C-5, including those that prove the TCP code's or the HTTP front end's contracts, and every arithmetic obligation counts for C-7. The per-clause counts on these pages are therefore counts by kind of check, not by what each obligation is about. The one exception made here is tenant isolation: its {RETAGGED} preconditions are attributed to H-2 (see the trust projection).</p>
 {table(["Kind of obligation", "Clause the build recorded"], [map_rows])}</section>
 <section><h2>Whether the evidence is reproducible</h2>
-<p>Each proof question is given a fixed amount of solver work, counted by Z3 itself, not a time limit, so the same program gives the same evidence on any machine (Appendix A, Steps 4–7; docs/BUILD-LOG.md, step 5). The limit is {wl:,} units. The most any proved obligation used was {max(works):,} ({max(works) / wl:.0%} of the limit); {sum(w > wl / 2 for w in works)} used more than half and {sum(w > wl / 10 for w in works)} more than a tenth. An obligation near the limit is the kind that a small change elsewhere can push over it, as happened once before (docs/BUILD-LOG.md, step 22).</p>
-<p>How the checker reached each proof: {", ".join(f"{k or 'not recorded'} {v:,}" for k, v in by.most_common())}. Proofs are cached under a key that covers everything they depend on; this evidence is from a build on {esc(BUILT)} with {esc(EV["checker"])} and Z3 {esc(EV["z3"])}.</p></section>
+<p>Each proof question is given a fixed amount of solver work, counted by Z3 itself, not a time limit, so a build from an empty cache gives the same evidence on any machine (Appendix A, Steps 4–7; docs/BUILD-LOG.md, step 5). The limit is {wl:,} units. The most any proved obligation used was {max(works):,} ({max(works) / wl:.0%} of the limit); {sum(w > wl / 2 for w in works)} used more than half and {sum(w > wl / 10 for w in works)} more than a tenth. An obligation near the limit is the kind that a small change elsewhere can push over it, as happened once before (docs/BUILD-LOG.md, step 22).</p>
+<p>How the checker reached each proof: {", ".join(f"{k or 'not recorded'} {v:,}" for k, v in by.most_common())}. Proofs are cached under a key that covers everything they depend on, per function and per solver query; with queries reused, an obligation near the limit could pass in one history and give up in another, though a false one cannot pass. This evidence is from a build on {esc(BUILT)} with {esc(EV["checker"])} and Z3 {esc(EV["z3"])}.</p></section>
 <section><h2>What the trace cannot show</h2>
 <ul>
 <li>That the formal statements say what the prose clauses mean. Nothing checks that link (Section 11).</li>

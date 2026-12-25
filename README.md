@@ -4,7 +4,7 @@
 
 A proof of concept of IDRA on 64-bit Arm: a toolchain from written intent and a verification-oriented IR straight to bootable AArch64 images, with Z3 proofs of safety and cost and per-build translation validation of the machine code. There is no general-purpose language, runtime, assembler or operating system in the build path or the image.
 
-The main artifact (`cache/`) is a two-core, eight-shard memcached-compatible cache and fused HTTP API running on bare-metal AWS Graviton2 (UEFI, custom ENA and NVMe drivers, 11,910 Z3 obligations, 27,121 of 28,200 instructions translation-validated). The repository also keeps the earlier stepping stones, the Phase 1–2 serial `calculator/`, `kvstore/` and `netkv/`, whose build commands and results appear below.
+The main artifact (`cache/`) is a two-core, eight-shard memcached-compatible cache and fused HTTP API running on bare-metal AWS Graviton2 (UEFI, custom ENA and NVMe drivers, 12,439 Z3 obligations, 29,157 of 30,319 instructions translation-validated). The repository also keeps the earlier stepping stones, the Phase 1–2 serial `calculator/`, `kvstore/` and `netkv/`, whose build commands and results appear below.
 
 ```
 calculator/intent.toml   the intent: 8 clauses, plain language beside a formal statement
@@ -644,6 +644,14 @@ the split deployments did not reach 25k. With 4 KiB values the default declarati
 image miss (its 16 KiB class is small); a declaration regenerated from one run's telemetry gave
 163k req/s with every GET a hit, against 11.5k split. The gRPC hop costs about twice the HTTP
 front end itself; Go and Linux against the generated image account for the rest.
+
+## Sleeping when idle, and cheaper re-verification
+
+A core with nothing to do sleeps until the card's interrupt or its next deadline (`N-15`): idle CPU
+on EC2 99.7% -> 0.07%, about 10% fewer small requests at 64 connections, level at 128; partial load
+not measured. Translation validation: 1,450 s -> about 330 s from empty. The checker's proofs are
+also cached per query: 3,259 s from empty, 353 s with only the query cache (docs/BUILD-LOG.md,
+steps 27-28).
 
 ## Results at time of writing
 

@@ -544,13 +544,13 @@ irq_entry:
     eret
     // UEFI entry: x0 image handle, x1 system table; own stack, zero-filled regions cleared, then boot()
 _start:
-    adrp x16, #0x36d000
-    add x16, x16, #2192
+    adrp x16, #0x392000
+    add x16, x16, #2288
     mov sp, x16
-    adrp x9, #0x35d000
-    add x9, x9, #2184
-    adrp x10, #0x35d000
-    add x10, x10, #2184
+    adrp x9, #0x382000
+    add x9, x9, #2280
+    adrp x10, #0x382000
+    add x10, x10, #2280
 .Lbss1:
     cmp x9, x10
     b.ge .Lbssd2
@@ -559,592 +559,622 @@ _start:
     b .Lbss1
     // per-core tables: each core's copies of the per-core regions; x18 = core 0's
 .Lbssd2:
-    adrp x9, #0x35c000
-    add x9, x9, #3888
-    adrp x10, #0x62000
-    add x10, x10, #488
+    adrp x9, #0x381000
+    add x9, x9, #3912
+    adrp x10, #0x64000
+    add x10, x10, #584
     str x10, [x9, #0]
-    adrp x10, #0x62000
-    add x10, x10, #1000
+    adrp x10, #0x64000
+    add x10, x10, #1096
     str x10, [x9, #8]
-    adrp x10, #0x4d000
+    adrp x10, #0x4f000
     add x10, x10, #168
     str x10, [x9, #16]
-    adrp x10, #0x2e000
+    adrp x10, #0x30000
     add x10, x10, #2856
     str x10, [x9, #24]
-    adrp x10, #0x5d000
-    add x10, x10, #4072
+    adrp x10, #0x60000
+    add x10, x10, #72
     str x10, [x9, #32]
-    adrp x10, #0x5d000
-    add x10, x10, #3816
+    adrp x10, #0x5f000
+    add x10, x10, #3912
     str x10, [x9, #40]
-    adrp x10, #0x67000
+    adrp x10, #0x69000
     add x10, x10, #0
     str x10, [x9, #48]
-    adrp x10, #0x6c000
+    adrp x10, #0x6e000
     add x10, x10, #0
     str x10, [x9, #56]
-    adrp x10, #0x4d000
-    add x10, x10, #328
+    adrp x10, #0x4f000
+    add x10, x10, #336
     str x10, [x9, #64]
-    adrp x10, #0x2f000
+    adrp x10, #0x31000
     add x10, x10, #2448
     str x10, [x9, #72]
-    adrp x10, #0x2f000
+    adrp x10, #0x31000
     add x10, x10, #808
     str x10, [x9, #80]
-    adrp x10, #0x3a000
+    adrp x10, #0x3c000
     add x10, x10, #232
     str x10, [x9, #88]
-    adrp x10, #0x65000
-    add x10, x10, #2208
+    adrp x10, #0x4f000
+    add x10, x10, #320
     str x10, [x9, #96]
-    adrp x10, #0x4c000
-    add x10, x10, #1320
+    adrp x10, #0x67000
+    add x10, x10, #2208
     str x10, [x9, #104]
-    adrp x10, #0x4c000
-    add x10, x10, #296
+    adrp x10, #0x4e000
+    add x10, x10, #1320
     str x10, [x9, #112]
-    adrp x10, #0x4c000
-    add x10, x10, #1832
+    adrp x10, #0x4e000
+    add x10, x10, #296
     str x10, [x9, #120]
-    adrp x10, #0x3c000
-    add x10, x10, #232
+    adrp x10, #0x4e000
+    add x10, x10, #1832
     str x10, [x9, #128]
-    adrp x10, #0x3c000
-    add x10, x10, #256
+    adrp x10, #0x3e000
+    add x10, x10, #232
     str x10, [x9, #136]
-    adrp x10, #0x3c000
-    add x10, x10, #272
+    adrp x10, #0x3e000
+    add x10, x10, #256
     str x10, [x9, #144]
-    adrp x10, #0x2e000
-    add x10, x10, #712
+    adrp x10, #0x3e000
+    add x10, x10, #272
     str x10, [x9, #152]
-    adrp x10, #0x1d000
-    add x10, x10, #976
-    str x10, [x9, #160]
-    adrp x10, #0x1d000
-    add x10, x10, #2144
-    str x10, [x9, #168]
-    adrp x10, #0x4d000
-    add x10, x10, #40
-    str x10, [x9, #176]
-    adrp x10, #0x54000
-    add x10, x10, #2376
-    str x10, [x9, #184]
-    adrp x10, #0x54000
-    add x10, x10, #1352
-    str x10, [x9, #192]
-    adrp x10, #0x54000
-    add x10, x10, #2632
-    str x10, [x9, #200]
-    adrp x10, #0x60000
-    add x10, x10, #488
-    str x10, [x9, #208]
-    adrp x10, #0x54000
-    add x10, x10, #2760
-    str x10, [x9, #216]
-    adrp x10, #0x4d000
-    add x10, x10, #3272
-    str x10, [x9, #224]
-    adrp x10, #0x4d000
-    add x10, x10, #2248
-    str x10, [x9, #232]
-    adrp x10, #0x4d000
-    add x10, x10, #840
-    str x10, [x9, #240]
-    adrp x10, #0x54000
-    add x10, x10, #1224
-    str x10, [x9, #248]
-    adrp x10, #0x4d000
-    add x10, x10, #584
-    str x10, [x9, #256]
-    adrp x10, #0x4d000
+    adrp x10, #0x30000
     add x10, x10, #712
-    str x10, [x9, #264]
-    adrp x10, #0x4d000
-    add x10, x10, #968
-    str x10, [x9, #272]
-    adrp x10, #0x4d000
-    add x10, x10, #1096
-    str x10, [x9, #280]
-    adrp x10, #0x54000
-    add x10, x10, #2888
-    str x10, [x9, #288]
-    adrp x10, #0x4d000
-    add x10, x10, #456
-    str x10, [x9, #296]
-    adrp x10, #0x54000
-    add x10, x10, #2504
-    str x10, [x9, #304]
-    adrp x10, #0x54000
-    add x10, x10, #200
-    str x10, [x9, #312]
-    adrp x10, #0x4d000
-    add x10, x10, #1224
-    str x10, [x9, #320]
-    adrp x10, #0x2e000
-    add x10, x10, #704
-    str x10, [x9, #328]
-    adrp x10, #0x62000
-    add x10, x10, #2152
-    str x10, [x9, #336]
-    adrp x10, #0x2e000
-    add x10, x10, #2600
-    str x10, [x9, #344]
+    str x10, [x9, #160]
+    adrp x10, #0x1f000
+    add x10, x10, #976
+    str x10, [x9, #168]
+    adrp x10, #0x1f000
+    add x10, x10, #2144
+    str x10, [x9, #176]
+    adrp x10, #0x4f000
+    add x10, x10, #40
+    str x10, [x9, #184]
     adrp x10, #0x56000
-    add x10, x10, #0
+    add x10, x10, #2384
+    str x10, [x9, #192]
+    adrp x10, #0x56000
+    add x10, x10, #1360
+    str x10, [x9, #200]
+    adrp x10, #0x56000
+    add x10, x10, #2640
+    str x10, [x9, #208]
+    adrp x10, #0x62000
+    add x10, x10, #584
+    str x10, [x9, #216]
+    adrp x10, #0x56000
+    add x10, x10, #2768
+    str x10, [x9, #224]
+    adrp x10, #0x4f000
+    add x10, x10, #3280
+    str x10, [x9, #232]
+    adrp x10, #0x4f000
+    add x10, x10, #2256
+    str x10, [x9, #240]
+    adrp x10, #0x4f000
+    add x10, x10, #848
+    str x10, [x9, #248]
+    adrp x10, #0x56000
+    add x10, x10, #1232
+    str x10, [x9, #256]
+    adrp x10, #0x4f000
+    add x10, x10, #592
+    str x10, [x9, #264]
+    adrp x10, #0x4f000
+    add x10, x10, #720
+    str x10, [x9, #272]
+    adrp x10, #0x4f000
+    add x10, x10, #976
+    str x10, [x9, #280]
+    adrp x10, #0x4f000
+    add x10, x10, #1104
+    str x10, [x9, #288]
+    adrp x10, #0x56000
+    add x10, x10, #2896
+    str x10, [x9, #296]
+    adrp x10, #0x4f000
+    add x10, x10, #464
+    str x10, [x9, #304]
+    adrp x10, #0x56000
+    add x10, x10, #2512
+    str x10, [x9, #312]
+    adrp x10, #0x56000
+    add x10, x10, #208
+    str x10, [x9, #320]
+    adrp x10, #0x4f000
+    add x10, x10, #1232
+    str x10, [x9, #328]
+    adrp x10, #0x30000
+    add x10, x10, #704
+    str x10, [x9, #336]
+    adrp x10, #0x64000
+    add x10, x10, #2248
+    str x10, [x9, #344]
+    adrp x10, #0x70000
+    add x10, x10, #528
     str x10, [x9, #352]
-    adrp x10, #0x35d000
-    add x10, x10, #1472
-    ldr x10, [x10, #0]
+    adrp x10, #0x30000
+    add x10, x10, #2600
     str x10, [x9, #360]
-    adrp x10, #0x54000
-    add x10, x10, #3024
-    str x10, [x9, #368]
-    adrp x10, #0x57000
-    add x10, x10, #0
-    str x10, [x9, #376]
-    adrp x10, #0x4c000
-    add x10, x10, #3496
-    str x10, [x9, #384]
-    adrp x10, #0x55000
-    add x10, x10, #0
-    str x10, [x9, #392]
     adrp x10, #0x58000
     add x10, x10, #0
-    str x10, [x9, #400]
-    adrp x10, #0x2e000
-    add x10, x10, #104
-    str x10, [x9, #408]
-    adrp x10, #0x1c000
-    add x10, x10, #0
-    str x10, [x9, #416]
-    adrp x10, #0x44000
-    add x10, x10, #296
-    str x10, [x9, #424]
-    adrp x10, #0x31000
-    add x10, x10, #3816
-    str x10, [x9, #432]
-    adrp x10, #0x31000
-    add x10, x10, #3304
-    str x10, [x9, #440]
-    adrp x10, #0x35d000
-    add x10, x10, #1448
-    ldr x10, [x10, #0]
-    str x10, [x9, #448]
-    adrp x10, #0x35d000
-    add x10, x10, #1504
-    ldr x10, [x10, #0]
-    str x10, [x9, #456]
-    adrp x10, #0x32000
-    add x10, x10, #232
-    str x10, [x9, #464]
-    adrp x10, #0x40000
-    add x10, x10, #296
-    str x10, [x9, #472]
-    adrp x10, #0x3c000
-    add x10, x10, #296
-    str x10, [x9, #480]
-    adrp x10, #0x6e000
-    add x10, x10, #512
-    str x10, [x9, #488]
-    adrp x10, #0x1c000
-    add x10, x10, #3384
-    str x10, [x9, #496]
-    adrp x10, #0x4c000
-    add x10, x10, #3624
-    str x10, [x9, #504]
-    adrp x10, #0x5f000
-    add x10, x10, #4072
-    str x10, [x9, #512]
-    adrp x10, #0x62000
-    add x10, x10, #2304
-    str x10, [x9, #520]
-    adrp x10, #0x62000
-    add x10, x10, #2024
-    str x10, [x9, #528]
-    adrp x10, #0x62000
-    add x10, x10, #2280
-    str x10, [x9, #536]
-    adrp x10, #0x62000
-    add x10, x10, #2288
-    str x10, [x9, #544]
-    adrp x10, #0x4c000
-    add x10, x10, #2344
-    str x10, [x9, #552]
-    adrp x10, #0x35d000
-    add x10, x10, #1480
-    ldr x10, [x10, #0]
-    str x10, [x9, #560]
-    adrp x10, #0x1c000
-    add x10, x10, #1344
-    str x10, [x9, #568]
-    adrp x10, #0x35d000
-    add x10, x10, #1464
-    ldr x10, [x10, #0]
-    str x10, [x9, #576]
-    adrp x10, #0x1c000
-    add x10, x10, #64
-    str x10, [x9, #584]
-    adrp x10, #0x4c000
-    add x10, x10, #2472
-    str x10, [x9, #592]
-    adrp x10, #0x31000
-    add x10, x10, #2792
-    str x10, [x9, #600]
-    adrp x10, #0x66000
-    add x10, x10, #0
-    str x10, [x9, #608]
-    adrp x10, #0x68000
-    add x10, x10, #0
-    str x10, [x9, #616]
-    adrp x10, #0x2e000
-    add x10, x10, #1928
-    str x10, [x9, #624]
-    adrp x10, #0x2e000
-    add x10, x10, #1736
-    str x10, [x9, #632]
-    adrp x10, #0x5c000
-    add x10, x10, #744
-    str x10, [x9, #640]
-    adrp x10, #0x2f000
-    add x10, x10, #3992
-    str x10, [x9, #648]
-    adrp x10, #0x2f000
-    add x10, x10, #952
-    str x10, [x9, #656]
-    adrp x10, #0x2f000
-    add x10, x10, #832
-    str x10, [x9, #664]
-    adrp x10, #0x62000
-    add x10, x10, #2296
-    str x10, [x9, #672]
-    adrp x10, #0x31000
-    add x10, x10, #1256
-    str x10, [x9, #680]
-    adrp x10, #0x31000
-    add x10, x10, #2280
-    str x10, [x9, #688]
-    adrp x10, #0x31000
-    add x10, x10, #1768
-    str x10, [x9, #696]
-    adrp x10, #0x35d000
-    add x10, x10, #1488
-    ldr x10, [x10, #0]
-    str x10, [x9, #704]
-    adrp x10, #0x1c000
-    add x10, x10, #320
-    str x10, [x9, #712]
-    adrp x10, #0x35d000
-    add x10, x10, #1456
-    ldr x10, [x10, #0]
-    str x10, [x9, #720]
-    adrp x10, #0x5d000
-    add x10, x10, #3944
-    str x10, [x9, #728]
-    adrp x10, #0x323000
-    add x10, x10, #128
-    str x10, [x9, #736]
-    adrp x10, #0x323000
-    add x10, x10, #1152
-    str x10, [x9, #744]
-    adrp x9, #0x35d000
-    add x9, x9, #544
-    adrp x10, #0x323000
-    add x10, x10, #1160
-    str x10, [x9, #0]
-    adrp x10, #0x323000
-    add x10, x10, #1672
-    str x10, [x9, #8]
-    adrp x10, #0x323000
-    add x10, x10, #2696
-    str x10, [x9, #16]
-    adrp x10, #0x323000
-    add x10, x10, #2824
-    str x10, [x9, #24]
-    adrp x10, #0x324000
-    add x10, x10, #776
-    str x10, [x9, #32]
-    adrp x10, #0x326000
-    add x10, x10, #776
-    str x10, [x9, #40]
-    adrp x10, #0x327000
-    add x10, x10, #0
-    str x10, [x9, #48]
-    adrp x10, #0x328000
-    add x10, x10, #0
-    str x10, [x9, #56]
-    adrp x10, #0x32a000
-    add x10, x10, #0
-    str x10, [x9, #64]
-    adrp x10, #0x32a000
-    add x10, x10, #128
-    str x10, [x9, #72]
-    adrp x10, #0x32a000
-    add x10, x10, #136
-    str x10, [x9, #80]
-    adrp x10, #0x32a000
-    add x10, x10, #160
-    str x10, [x9, #88]
-    adrp x10, #0x32c000
-    add x10, x10, #160
-    str x10, [x9, #96]
-    adrp x10, #0x32c000
-    add x10, x10, #304
-    str x10, [x9, #104]
-    adrp x10, #0x32c000
-    add x10, x10, #816
-    str x10, [x9, #112]
-    adrp x10, #0x32c000
-    add x10, x10, #1840
-    str x10, [x9, #120]
-    adrp x10, #0x32c000
-    add x10, x10, #2352
-    str x10, [x9, #128]
-    adrp x10, #0x32c000
-    add x10, x10, #2376
-    str x10, [x9, #136]
-    adrp x10, #0x32c000
-    add x10, x10, #2392
-    str x10, [x9, #144]
-    adrp x10, #0x32c000
-    add x10, x10, #2416
-    str x10, [x9, #152]
-    adrp x10, #0x32c000
-    add x10, x10, #3440
-    str x10, [x9, #160]
-    adrp x10, #0x32c000
-    add x10, x10, #3448
-    str x10, [x9, #168]
-    adrp x10, #0x32c000
-    add x10, x10, #3688
-    str x10, [x9, #176]
-    adrp x10, #0x32c000
-    add x10, x10, #3816
-    str x10, [x9, #184]
-    adrp x10, #0x32c000
-    add x10, x10, #3944
-    str x10, [x9, #192]
-    adrp x10, #0x32d000
-    add x10, x10, #872
-    str x10, [x9, #200]
-    adrp x10, #0x32d000
-    add x10, x10, #1000
-    str x10, [x9, #208]
-    adrp x10, #0x32f000
-    add x10, x10, #1000
-    str x10, [x9, #216]
-    adrp x10, #0x32f000
-    add x10, x10, #1128
-    str x10, [x9, #224]
-    adrp x10, #0x335000
-    add x10, x10, #2152
-    str x10, [x9, #232]
-    adrp x10, #0x335000
-    add x10, x10, #3176
-    str x10, [x9, #240]
-    adrp x10, #0x335000
-    add x10, x10, #3304
-    str x10, [x9, #248]
-    adrp x10, #0x335000
-    add x10, x10, #3432
-    str x10, [x9, #256]
-    adrp x10, #0x335000
-    add x10, x10, #3560
-    str x10, [x9, #264]
-    adrp x10, #0x335000
-    add x10, x10, #3688
-    str x10, [x9, #272]
-    adrp x10, #0x335000
-    add x10, x10, #3816
-    str x10, [x9, #280]
-    adrp x10, #0x335000
-    add x10, x10, #3944
-    str x10, [x9, #288]
-    adrp x10, #0x335000
-    add x10, x10, #4072
-    str x10, [x9, #296]
-    adrp x10, #0x336000
-    add x10, x10, #104
-    str x10, [x9, #304]
-    adrp x10, #0x336000
-    add x10, x10, #232
-    str x10, [x9, #312]
-    adrp x10, #0x336000
-    add x10, x10, #1256
-    str x10, [x9, #320]
-    adrp x10, #0x336000
-    add x10, x10, #2280
-    str x10, [x9, #328]
-    adrp x10, #0x336000
-    add x10, x10, #2288
-    str x10, [x9, #336]
-    adrp x10, #0x336000
-    add x10, x10, #2416
-    str x10, [x9, #344]
-    adrp x10, #0x337000
-    add x10, x10, #0
-    str x10, [x9, #352]
-    adrp x10, #0x35d000
-    add x10, x10, #1496
-    ldr x10, [x10, #0]
-    str x10, [x9, #360]
-    adrp x10, #0x337000
-    add x10, x10, #256
     str x10, [x9, #368]
-    adrp x10, #0x338000
-    add x10, x10, #0
-    str x10, [x9, #376]
-    adrp x10, #0x338000
-    add x10, x10, #256
-    str x10, [x9, #384]
-    adrp x10, #0x339000
-    add x10, x10, #0
-    str x10, [x9, #392]
-    adrp x10, #0x33a000
-    add x10, x10, #0
-    str x10, [x9, #400]
-    adrp x10, #0x33a000
-    add x10, x10, #512
-    str x10, [x9, #408]
-    adrp x10, #0x33a000
-    add x10, x10, #576
-    str x10, [x9, #416]
-    adrp x10, #0x33a000
-    add x10, x10, #640
-    str x10, [x9, #424]
-    adrp x10, #0x342000
-    add x10, x10, #640
-    str x10, [x9, #432]
-    adrp x10, #0x342000
-    add x10, x10, #1152
-    str x10, [x9, #440]
-    adrp x10, #0x35d000
-    add x10, x10, #1504
-    ldr x10, [x10, #0]
-    str x10, [x9, #448]
-    adrp x10, #0x35d000
-    add x10, x10, #1448
-    ldr x10, [x10, #0]
-    str x10, [x9, #456]
-    adrp x10, #0x342000
-    add x10, x10, #1664
-    str x10, [x9, #464]
-    adrp x10, #0x34a000
-    add x10, x10, #1664
-    str x10, [x9, #472]
-    adrp x10, #0x34d000
-    add x10, x10, #1664
-    str x10, [x9, #480]
-    adrp x10, #0x351000
-    add x10, x10, #1664
-    str x10, [x9, #488]
-    adrp x10, #0x351000
-    add x10, x10, #1680
-    str x10, [x9, #496]
-    adrp x10, #0x351000
-    add x10, x10, #3280
-    str x10, [x9, #504]
-    adrp x10, #0x351000
-    add x10, x10, #3792
-    str x10, [x9, #512]
-    adrp x10, #0x352000
-    add x10, x10, #208
-    str x10, [x9, #520]
-    adrp x10, #0x352000
-    add x10, x10, #216
-    str x10, [x9, #528]
-    adrp x10, #0x352000
-    add x10, x10, #344
-    str x10, [x9, #536]
-    adrp x10, #0x352000
-    add x10, x10, #352
-    str x10, [x9, #544]
-    adrp x10, #0x352000
-    add x10, x10, #360
-    str x10, [x9, #552]
-    adrp x10, #0x35c000
-    add x10, x10, #1512
-    ldr x10, [x10, #0]
-    str x10, [x9, #560]
-    adrp x10, #0x352000
-    add x10, x10, #488
-    str x10, [x9, #568]
-    adrp x10, #0x35c000
-    add x10, x10, #1520
-    ldr x10, [x10, #0]
-    str x10, [x9, #576]
-    adrp x10, #0x352000
-    add x10, x10, #2528
-    str x10, [x9, #584]
-    adrp x10, #0x352000
-    add x10, x10, #2784
-    str x10, [x9, #592]
-    adrp x10, #0x352000
-    add x10, x10, #3808
-    str x10, [x9, #600]
-    adrp x10, #0x354000
-    add x10, x10, #0
-    str x10, [x9, #608]
-    adrp x10, #0x355000
-    add x10, x10, #0
-    str x10, [x9, #616]
-    adrp x10, #0x359000
-    add x10, x10, #0
-    str x10, [x9, #624]
-    adrp x10, #0x359000
-    add x10, x10, #672
-    str x10, [x9, #632]
-    adrp x10, #0x359000
-    add x10, x10, #864
-    str x10, [x9, #640]
-    adrp x10, #0x35a000
-    add x10, x10, #3936
-    str x10, [x9, #648]
-    adrp x10, #0x35a000
-    add x10, x10, #4016
-    str x10, [x9, #656]
-    adrp x10, #0x35b000
-    add x10, x10, #40
-    str x10, [x9, #664]
-    adrp x10, #0x35b000
-    add x10, x10, #160
-    str x10, [x9, #672]
-    adrp x10, #0x35b000
-    add x10, x10, #168
-    str x10, [x9, #680]
-    adrp x10, #0x35b000
-    add x10, x10, #680
-    str x10, [x9, #688]
-    adrp x10, #0x35b000
-    add x10, x10, #1192
-    str x10, [x9, #696]
-    adrp x10, #0x35c000
-    add x10, x10, #1528
-    ldr x10, [x10, #0]
-    str x10, [x9, #704]
-    adrp x10, #0x35b000
-    add x10, x10, #1704
-    str x10, [x9, #712]
-    adrp x10, #0x35c000
+    adrp x10, #0x382000
     add x10, x10, #1536
     ldr x10, [x10, #0]
+    str x10, [x9, #376]
+    adrp x10, #0x56000
+    add x10, x10, #3032
+    str x10, [x9, #384]
+    adrp x10, #0x59000
+    add x10, x10, #0
+    str x10, [x9, #392]
+    adrp x10, #0x4e000
+    add x10, x10, #3496
+    str x10, [x9, #400]
+    adrp x10, #0x57000
+    add x10, x10, #0
+    str x10, [x9, #408]
+    adrp x10, #0x5a000
+    add x10, x10, #0
+    str x10, [x9, #416]
+    adrp x10, #0x30000
+    add x10, x10, #104
+    str x10, [x9, #424]
+    adrp x10, #0x1e000
+    add x10, x10, #0
+    str x10, [x9, #432]
+    adrp x10, #0x46000
+    add x10, x10, #296
+    str x10, [x9, #440]
+    adrp x10, #0x33000
+    add x10, x10, #3816
+    str x10, [x9, #448]
+    adrp x10, #0x33000
+    add x10, x10, #3304
+    str x10, [x9, #456]
+    adrp x10, #0x382000
+    add x10, x10, #1512
+    ldr x10, [x10, #0]
+    str x10, [x9, #464]
+    adrp x10, #0x382000
+    add x10, x10, #1600
+    ldr x10, [x10, #0]
+    str x10, [x9, #472]
+    adrp x10, #0x34000
+    add x10, x10, #232
+    str x10, [x9, #480]
+    adrp x10, #0x42000
+    add x10, x10, #296
+    str x10, [x9, #488]
+    adrp x10, #0x3e000
+    add x10, x10, #296
+    str x10, [x9, #496]
+    adrp x10, #0x70000
+    add x10, x10, #512
+    str x10, [x9, #504]
+    adrp x10, #0x1e000
+    add x10, x10, #3384
+    str x10, [x9, #512]
+    adrp x10, #0x4e000
+    add x10, x10, #3624
+    str x10, [x9, #520]
+    adrp x10, #0x62000
+    add x10, x10, #72
+    str x10, [x9, #528]
+    adrp x10, #0x64000
+    add x10, x10, #2400
+    str x10, [x9, #536]
+    adrp x10, #0x64000
+    add x10, x10, #2120
+    str x10, [x9, #544]
+    adrp x10, #0x64000
+    add x10, x10, #2376
+    str x10, [x9, #552]
+    adrp x10, #0x64000
+    add x10, x10, #2384
+    str x10, [x9, #560]
+    adrp x10, #0x4e000
+    add x10, x10, #2344
+    str x10, [x9, #568]
+    adrp x10, #0x382000
+    add x10, x10, #1544
+    ldr x10, [x10, #0]
+    str x10, [x9, #576]
+    adrp x10, #0x1e000
+    add x10, x10, #1344
+    str x10, [x9, #584]
+    adrp x10, #0x382000
+    add x10, x10, #1528
+    ldr x10, [x10, #0]
+    str x10, [x9, #592]
+    adrp x10, #0x1e000
+    add x10, x10, #64
+    str x10, [x9, #600]
+    adrp x10, #0x4e000
+    add x10, x10, #2472
+    str x10, [x9, #608]
+    adrp x10, #0x33000
+    add x10, x10, #2792
+    str x10, [x9, #616]
+    adrp x10, #0x70000
+    add x10, x10, #544
+    str x10, [x9, #624]
+    adrp x10, #0x68000
+    add x10, x10, #0
+    str x10, [x9, #632]
+    adrp x10, #0x6a000
+    add x10, x10, #0
+    str x10, [x9, #640]
+    adrp x10, #0x30000
+    add x10, x10, #1928
+    str x10, [x9, #648]
+    adrp x10, #0x30000
+    add x10, x10, #1736
+    str x10, [x9, #656]
+    adrp x10, #0x5e000
+    add x10, x10, #840
+    str x10, [x9, #664]
+    adrp x10, #0x4f000
+    add x10, x10, #304
+    str x10, [x9, #672]
+    adrp x10, #0x4f000
+    add x10, x10, #296
+    str x10, [x9, #680]
+    adrp x10, #0x31000
+    add x10, x10, #3992
+    str x10, [x9, #688]
+    adrp x10, #0x31000
+    add x10, x10, #952
+    str x10, [x9, #696]
+    adrp x10, #0x31000
+    add x10, x10, #832
+    str x10, [x9, #704]
+    adrp x10, #0x64000
+    add x10, x10, #2392
+    str x10, [x9, #712]
+    adrp x10, #0x33000
+    add x10, x10, #1256
     str x10, [x9, #720]
-    adrp x10, #0x35b000
-    add x10, x10, #2728
+    adrp x10, #0x33000
+    add x10, x10, #2280
     str x10, [x9, #728]
-    adrp x10, #0x35b000
-    add x10, x10, #2856
+    adrp x10, #0x33000
+    add x10, x10, #1768
     str x10, [x9, #736]
-    adrp x10, #0x35b000
-    add x10, x10, #3880
+    adrp x10, #0x382000
+    add x10, x10, #1552
+    ldr x10, [x10, #0]
     str x10, [x9, #744]
-    adrp x18, #0x35b000
-    add x18, x18, #3888
+    adrp x10, #0x1e000
+    add x10, x10, #320
+    str x10, [x9, #752]
+    adrp x10, #0x382000
+    add x10, x10, #1520
+    ldr x10, [x10, #0]
+    str x10, [x9, #760]
+    adrp x10, #0x5f000
+    add x10, x10, #4040
+    str x10, [x9, #768]
+    adrp x10, #0x347000
+    add x10, x10, #3712
+    str x10, [x9, #776]
+    adrp x10, #0x348000
+    add x10, x10, #640
+    str x10, [x9, #784]
+    adrp x9, #0x382000
+    add x9, x9, #608
+    adrp x10, #0x348000
+    add x10, x10, #648
+    str x10, [x9, #0]
+    adrp x10, #0x348000
+    add x10, x10, #1160
+    str x10, [x9, #8]
+    adrp x10, #0x348000
+    add x10, x10, #2184
+    str x10, [x9, #16]
+    adrp x10, #0x348000
+    add x10, x10, #2312
+    str x10, [x9, #24]
+    adrp x10, #0x349000
+    add x10, x10, #264
+    str x10, [x9, #32]
+    adrp x10, #0x34b000
+    add x10, x10, #264
+    str x10, [x9, #40]
+    adrp x10, #0x34c000
+    add x10, x10, #0
+    str x10, [x9, #48]
+    adrp x10, #0x34d000
+    add x10, x10, #0
+    str x10, [x9, #56]
+    adrp x10, #0x34f000
+    add x10, x10, #0
+    str x10, [x9, #64]
+    adrp x10, #0x34f000
+    add x10, x10, #128
+    str x10, [x9, #72]
+    adrp x10, #0x34f000
+    add x10, x10, #136
+    str x10, [x9, #80]
+    adrp x10, #0x34f000
+    add x10, x10, #160
+    str x10, [x9, #88]
+    adrp x10, #0x351000
+    add x10, x10, #160
+    str x10, [x9, #96]
+    adrp x10, #0x351000
+    add x10, x10, #168
+    str x10, [x9, #104]
+    adrp x10, #0x351000
+    add x10, x10, #312
+    str x10, [x9, #112]
+    adrp x10, #0x351000
+    add x10, x10, #824
+    str x10, [x9, #120]
+    adrp x10, #0x351000
+    add x10, x10, #1848
+    str x10, [x9, #128]
+    adrp x10, #0x351000
+    add x10, x10, #2360
+    str x10, [x9, #136]
+    adrp x10, #0x351000
+    add x10, x10, #2384
+    str x10, [x9, #144]
+    adrp x10, #0x351000
+    add x10, x10, #2400
+    str x10, [x9, #152]
+    adrp x10, #0x351000
+    add x10, x10, #2424
+    str x10, [x9, #160]
+    adrp x10, #0x351000
+    add x10, x10, #3448
+    str x10, [x9, #168]
+    adrp x10, #0x351000
+    add x10, x10, #3456
+    str x10, [x9, #176]
+    adrp x10, #0x351000
+    add x10, x10, #3696
+    str x10, [x9, #184]
+    adrp x10, #0x351000
+    add x10, x10, #3824
+    str x10, [x9, #192]
+    adrp x10, #0x351000
+    add x10, x10, #3952
+    str x10, [x9, #200]
+    adrp x10, #0x352000
+    add x10, x10, #880
+    str x10, [x9, #208]
+    adrp x10, #0x352000
+    add x10, x10, #1008
+    str x10, [x9, #216]
+    adrp x10, #0x354000
+    add x10, x10, #1008
+    str x10, [x9, #224]
+    adrp x10, #0x354000
+    add x10, x10, #1136
+    str x10, [x9, #232]
+    adrp x10, #0x35a000
+    add x10, x10, #2160
+    str x10, [x9, #240]
+    adrp x10, #0x35a000
+    add x10, x10, #3184
+    str x10, [x9, #248]
+    adrp x10, #0x35a000
+    add x10, x10, #3312
+    str x10, [x9, #256]
+    adrp x10, #0x35a000
+    add x10, x10, #3440
+    str x10, [x9, #264]
+    adrp x10, #0x35a000
+    add x10, x10, #3568
+    str x10, [x9, #272]
+    adrp x10, #0x35a000
+    add x10, x10, #3696
+    str x10, [x9, #280]
+    adrp x10, #0x35a000
+    add x10, x10, #3824
+    str x10, [x9, #288]
+    adrp x10, #0x35a000
+    add x10, x10, #3952
+    str x10, [x9, #296]
+    adrp x10, #0x35a000
+    add x10, x10, #4080
+    str x10, [x9, #304]
+    adrp x10, #0x35b000
+    add x10, x10, #112
+    str x10, [x9, #312]
+    adrp x10, #0x35b000
+    add x10, x10, #240
+    str x10, [x9, #320]
+    adrp x10, #0x35b000
+    add x10, x10, #1264
+    str x10, [x9, #328]
+    adrp x10, #0x35b000
+    add x10, x10, #2288
+    str x10, [x9, #336]
+    adrp x10, #0x35b000
+    add x10, x10, #2296
+    str x10, [x9, #344]
+    adrp x10, #0x35b000
+    add x10, x10, #2424
+    str x10, [x9, #352]
+    adrp x10, #0x35b000
+    add x10, x10, #2440
+    str x10, [x9, #360]
+    adrp x10, #0x35c000
+    add x10, x10, #0
+    str x10, [x9, #368]
+    adrp x10, #0x382000
+    add x10, x10, #1592
+    ldr x10, [x10, #0]
+    str x10, [x9, #376]
+    adrp x10, #0x35c000
+    add x10, x10, #256
+    str x10, [x9, #384]
+    adrp x10, #0x35d000
+    add x10, x10, #0
+    str x10, [x9, #392]
+    adrp x10, #0x35d000
+    add x10, x10, #256
+    str x10, [x9, #400]
+    adrp x10, #0x35e000
+    add x10, x10, #0
+    str x10, [x9, #408]
+    adrp x10, #0x35f000
+    add x10, x10, #0
+    str x10, [x9, #416]
+    adrp x10, #0x35f000
+    add x10, x10, #512
+    str x10, [x9, #424]
+    adrp x10, #0x35f000
+    add x10, x10, #576
+    str x10, [x9, #432]
+    adrp x10, #0x35e000
+    add x10, x10, #640
+    str x10, [x9, #440]
+    adrp x10, #0x366000
+    add x10, x10, #640
+    str x10, [x9, #448]
+    adrp x10, #0x366000
+    add x10, x10, #1152
+    str x10, [x9, #456]
+    adrp x10, #0x381000
+    add x10, x10, #1600
+    ldr x10, [x10, #0]
+    str x10, [x9, #464]
+    adrp x10, #0x381000
+    add x10, x10, #1512
+    ldr x10, [x10, #0]
+    str x10, [x9, #472]
+    adrp x10, #0x366000
+    add x10, x10, #1664
+    str x10, [x9, #480]
+    adrp x10, #0x36e000
+    add x10, x10, #1664
+    str x10, [x9, #488]
+    adrp x10, #0x372000
+    add x10, x10, #1664
+    str x10, [x9, #496]
+    adrp x10, #0x376000
+    add x10, x10, #1664
+    str x10, [x9, #504]
+    adrp x10, #0x376000
+    add x10, x10, #1680
+    str x10, [x9, #512]
+    adrp x10, #0x376000
+    add x10, x10, #3280
+    str x10, [x9, #520]
+    adrp x10, #0x376000
+    add x10, x10, #3792
+    str x10, [x9, #528]
+    adrp x10, #0x377000
+    add x10, x10, #208
+    str x10, [x9, #536]
+    adrp x10, #0x377000
+    add x10, x10, #216
+    str x10, [x9, #544]
+    adrp x10, #0x377000
+    add x10, x10, #344
+    str x10, [x9, #552]
+    adrp x10, #0x377000
+    add x10, x10, #352
+    str x10, [x9, #560]
+    adrp x10, #0x377000
+    add x10, x10, #360
+    str x10, [x9, #568]
+    adrp x10, #0x381000
+    add x10, x10, #1608
+    ldr x10, [x10, #0]
+    str x10, [x9, #576]
+    adrp x10, #0x377000
+    add x10, x10, #488
+    str x10, [x9, #584]
+    adrp x10, #0x381000
+    add x10, x10, #1616
+    ldr x10, [x10, #0]
+    str x10, [x9, #592]
+    adrp x10, #0x377000
+    add x10, x10, #2528
+    str x10, [x9, #600]
+    adrp x10, #0x377000
+    add x10, x10, #2784
+    str x10, [x9, #608]
+    adrp x10, #0x377000
+    add x10, x10, #3808
+    str x10, [x9, #616]
+    adrp x10, #0x378000
+    add x10, x10, #224
+    str x10, [x9, #624]
+    adrp x10, #0x379000
+    add x10, x10, #0
+    str x10, [x9, #632]
+    adrp x10, #0x37a000
+    add x10, x10, #0
+    str x10, [x9, #640]
+    adrp x10, #0x37e000
+    add x10, x10, #0
+    str x10, [x9, #648]
+    adrp x10, #0x37e000
+    add x10, x10, #672
+    str x10, [x9, #656]
+    adrp x10, #0x37e000
+    add x10, x10, #864
+    str x10, [x9, #664]
+    adrp x10, #0x37f000
+    add x10, x10, #3936
+    str x10, [x9, #672]
+    adrp x10, #0x37f000
+    add x10, x10, #3952
+    str x10, [x9, #680]
+    adrp x10, #0x37f000
+    add x10, x10, #3960
+    str x10, [x9, #688]
+    adrp x10, #0x37f000
+    add x10, x10, #4040
+    str x10, [x9, #696]
+    adrp x10, #0x380000
+    add x10, x10, #64
+    str x10, [x9, #704]
+    adrp x10, #0x380000
+    add x10, x10, #184
+    str x10, [x9, #712]
+    adrp x10, #0x380000
+    add x10, x10, #192
+    str x10, [x9, #720]
+    adrp x10, #0x380000
+    add x10, x10, #704
+    str x10, [x9, #728]
+    adrp x10, #0x380000
+    add x10, x10, #1216
+    str x10, [x9, #736]
+    adrp x10, #0x381000
+    add x10, x10, #1624
+    ldr x10, [x10, #0]
+    str x10, [x9, #744]
+    adrp x10, #0x380000
+    add x10, x10, #1728
+    str x10, [x9, #752]
+    adrp x10, #0x381000
+    add x10, x10, #1632
+    ldr x10, [x10, #0]
+    str x10, [x9, #760]
+    adrp x10, #0x380000
+    add x10, x10, #2752
+    str x10, [x9, #768]
+    adrp x10, #0x380000
+    add x10, x10, #2880
+    str x10, [x9, #776]
+    adrp x10, #0x380000
+    add x10, x10, #3904
+    str x10, [x9, #784]
+    adrp x18, #0x380000
+    add x18, x18, #3912
     bl boot
-    adrp x9, #0x2c000
+    adrp x9, #0x2e000
     add x9, x9, #2432
     ldr x10, [x9, #8]
     cbnz x10, .Lheap3
@@ -1152,107 +1182,131 @@ _start:
 .Lheap3:
     movz x11, #0x0, lsl #0
     add x11, x10, x11
-    adrp x12, #0x35c000
-    add x12, x12, #1408
+    adrp x12, #0x381000
+    add x12, x12, #1472
     str x11, [x12, #0]
     movz x11, #0xc000, lsl #0
     movk x11, #0x103, lsl #16
     add x11, x10, x11
-    adrp x12, #0x35c000
-    add x12, x12, #1416
+    adrp x12, #0x381000
+    add x12, x12, #1480
     str x11, [x12, #0]
     movz x11, #0x3000, lsl #0
     movk x11, #0x109, lsl #16
     add x11, x10, x11
-    adrp x12, #0x35c000
-    add x12, x12, #1424
+    adrp x12, #0x381000
+    add x12, x12, #1488
     str x11, [x12, #0]
     movz x11, #0xa000, lsl #0
     movk x11, #0x10e, lsl #16
     add x11, x10, x11
-    adrp x12, #0x35c000
-    add x12, x12, #1432
+    adrp x12, #0x381000
+    add x12, x12, #1496
     str x11, [x12, #0]
     movz x11, #0xc000, lsl #0
     movk x11, #0x30da, lsl #16
     add x11, x10, x11
-    adrp x12, #0x35c000
-    add x12, x12, #1440
+    adrp x12, #0x381000
+    add x12, x12, #1504
     str x11, [x12, #0]
     movz x11, #0xc000, lsl #0
     movk x11, #0x315a, lsl #16
     add x11, x10, x11
-    adrp x12, #0x35c000
-    add x12, x12, #1448
+    adrp x12, #0x381000
+    add x12, x12, #1512
     str x11, [x12, #0]
     movz x11, #0x7000, lsl #0
     movk x11, #0x3170, lsl #16
     add x11, x10, x11
-    adrp x12, #0x35c000
-    add x12, x12, #1456
+    adrp x12, #0x381000
+    add x12, x12, #1520
     str x11, [x12, #0]
     movz x11, #0x7000, lsl #0
     movk x11, #0x31b0, lsl #16
     add x11, x10, x11
-    adrp x12, #0x35c000
-    add x12, x12, #1464
+    adrp x12, #0x381000
+    add x12, x12, #1528
     str x11, [x12, #0]
     movz x11, #0x7000, lsl #0
     movk x11, #0x31f0, lsl #16
     add x11, x10, x11
-    adrp x12, #0x35c000
-    add x12, x12, #1472
+    adrp x12, #0x381000
+    add x12, x12, #1536
     str x11, [x12, #0]
     movz x11, #0x7000, lsl #0
     movk x11, #0x3230, lsl #16
     add x11, x10, x11
-    adrp x12, #0x35c000
-    add x12, x12, #1480
+    adrp x12, #0x381000
+    add x12, x12, #1544
     str x11, [x12, #0]
     movz x11, #0x7000, lsl #0
     movk x11, #0x3238, lsl #16
     add x11, x10, x11
-    adrp x12, #0x35c000
-    add x12, x12, #1488
+    adrp x12, #0x381000
+    add x12, x12, #1552
     str x11, [x12, #0]
     movz x11, #0x7000, lsl #0
     movk x11, #0x32c8, lsl #16
     add x11, x10, x11
-    adrp x12, #0x35c000
-    add x12, x12, #1496
+    adrp x12, #0x381000
+    add x12, x12, #1560
     str x11, [x12, #0]
     movz x11, #0x7000, lsl #0
-    movk x11, #0x3308, lsl #16
+    movk x11, #0x32cb, lsl #16
     add x11, x10, x11
-    adrp x12, #0x35c000
-    add x12, x12, #1504
+    adrp x12, #0x381000
+    add x12, x12, #1568
     str x11, [x12, #0]
-    movz x11, #0x2000, lsl #0
-    movk x11, #0x331e, lsl #16
+    movz x11, #0x7000, lsl #0
+    movk x11, #0x32cd, lsl #16
     add x11, x10, x11
-    adrp x12, #0x35c000
-    add x12, x12, #1512
+    adrp x12, #0x381000
+    add x12, x12, #1576
     str x11, [x12, #0]
-    movz x11, #0x2000, lsl #0
-    movk x11, #0x3326, lsl #16
+    movz x11, #0x7000, lsl #0
+    movk x11, #0x32cf, lsl #16
     add x11, x10, x11
-    adrp x12, #0x35c000
-    add x12, x12, #1520
+    adrp x12, #0x381000
+    add x12, x12, #1584
     str x11, [x12, #0]
-    movz x11, #0x2000, lsl #0
-    movk x11, #0x3366, lsl #16
+    movz x11, #0x8000, lsl #0
+    movk x11, #0x32cf, lsl #16
     add x11, x10, x11
-    adrp x12, #0x35c000
-    add x12, x12, #1528
+    adrp x12, #0x381000
+    add x12, x12, #1592
     str x11, [x12, #0]
-    movz x11, #0x2000, lsl #0
-    movk x11, #0x33f6, lsl #16
+    movz x11, #0x8000, lsl #0
+    movk x11, #0x330f, lsl #16
     add x11, x10, x11
-    adrp x12, #0x35c000
-    add x12, x12, #1536
+    adrp x12, #0x381000
+    add x12, x12, #1600
     str x11, [x12, #0]
-    movz x11, #0x2000, lsl #0
-    movk x11, #0x3436, lsl #16
+    movz x11, #0x3000, lsl #0
+    movk x11, #0x3325, lsl #16
+    add x11, x10, x11
+    adrp x12, #0x381000
+    add x12, x12, #1608
+    str x11, [x12, #0]
+    movz x11, #0x3000, lsl #0
+    movk x11, #0x332d, lsl #16
+    add x11, x10, x11
+    adrp x12, #0x381000
+    add x12, x12, #1616
+    str x11, [x12, #0]
+    movz x11, #0x3000, lsl #0
+    movk x11, #0x336d, lsl #16
+    add x11, x10, x11
+    adrp x12, #0x381000
+    add x12, x12, #1624
+    str x11, [x12, #0]
+    movz x11, #0x3000, lsl #0
+    movk x11, #0x33fd, lsl #16
+    add x11, x10, x11
+    adrp x12, #0x381000
+    add x12, x12, #1632
+    str x11, [x12, #0]
+    movz x11, #0x3000, lsl #0
+    movk x11, #0x343d, lsl #16
     add x11, x10, x11
 .Lhclr4:
     cmp x10, x11
@@ -1262,590 +1316,620 @@ _start:
     b .Lhclr4
     // per-core tables: each core's copies of the per-core regions; x18 = core 0's
 .Lhdone5:
-    adrp x9, #0x35b000
-    add x9, x9, #3888
-    adrp x10, #0x61000
-    add x10, x10, #488
+    adrp x9, #0x380000
+    add x9, x9, #3912
+    adrp x10, #0x63000
+    add x10, x10, #584
     str x10, [x9, #0]
-    adrp x10, #0x61000
-    add x10, x10, #1000
+    adrp x10, #0x63000
+    add x10, x10, #1096
     str x10, [x9, #8]
-    adrp x10, #0x4c000
+    adrp x10, #0x4e000
     add x10, x10, #168
     str x10, [x9, #16]
-    adrp x10, #0x2d000
+    adrp x10, #0x2f000
     add x10, x10, #2856
     str x10, [x9, #24]
-    adrp x10, #0x5c000
-    add x10, x10, #4072
+    adrp x10, #0x5f000
+    add x10, x10, #72
     str x10, [x9, #32]
-    adrp x10, #0x5c000
-    add x10, x10, #3816
+    adrp x10, #0x5e000
+    add x10, x10, #3912
     str x10, [x9, #40]
-    adrp x10, #0x66000
+    adrp x10, #0x68000
     add x10, x10, #0
     str x10, [x9, #48]
-    adrp x10, #0x6b000
+    adrp x10, #0x6d000
     add x10, x10, #0
     str x10, [x9, #56]
-    adrp x10, #0x4c000
-    add x10, x10, #328
+    adrp x10, #0x4e000
+    add x10, x10, #336
     str x10, [x9, #64]
-    adrp x10, #0x2e000
+    adrp x10, #0x30000
     add x10, x10, #2448
     str x10, [x9, #72]
-    adrp x10, #0x2e000
+    adrp x10, #0x30000
     add x10, x10, #808
     str x10, [x9, #80]
-    adrp x10, #0x39000
+    adrp x10, #0x3b000
     add x10, x10, #232
     str x10, [x9, #88]
-    adrp x10, #0x64000
-    add x10, x10, #2208
+    adrp x10, #0x4e000
+    add x10, x10, #320
     str x10, [x9, #96]
-    adrp x10, #0x4b000
-    add x10, x10, #1320
+    adrp x10, #0x66000
+    add x10, x10, #2208
     str x10, [x9, #104]
-    adrp x10, #0x4b000
-    add x10, x10, #296
+    adrp x10, #0x4d000
+    add x10, x10, #1320
     str x10, [x9, #112]
-    adrp x10, #0x4b000
-    add x10, x10, #1832
+    adrp x10, #0x4d000
+    add x10, x10, #296
     str x10, [x9, #120]
-    adrp x10, #0x3b000
-    add x10, x10, #232
+    adrp x10, #0x4d000
+    add x10, x10, #1832
     str x10, [x9, #128]
-    adrp x10, #0x3b000
-    add x10, x10, #256
+    adrp x10, #0x3d000
+    add x10, x10, #232
     str x10, [x9, #136]
-    adrp x10, #0x3b000
-    add x10, x10, #272
+    adrp x10, #0x3d000
+    add x10, x10, #256
     str x10, [x9, #144]
-    adrp x10, #0x2d000
-    add x10, x10, #712
+    adrp x10, #0x3d000
+    add x10, x10, #272
     str x10, [x9, #152]
-    adrp x10, #0x1c000
-    add x10, x10, #976
-    str x10, [x9, #160]
-    adrp x10, #0x1c000
-    add x10, x10, #2144
-    str x10, [x9, #168]
-    adrp x10, #0x4c000
-    add x10, x10, #40
-    str x10, [x9, #176]
-    adrp x10, #0x53000
-    add x10, x10, #2376
-    str x10, [x9, #184]
-    adrp x10, #0x53000
-    add x10, x10, #1352
-    str x10, [x9, #192]
-    adrp x10, #0x53000
-    add x10, x10, #2632
-    str x10, [x9, #200]
-    adrp x10, #0x5f000
-    add x10, x10, #488
-    str x10, [x9, #208]
-    adrp x10, #0x53000
-    add x10, x10, #2760
-    str x10, [x9, #216]
-    adrp x10, #0x4c000
-    add x10, x10, #3272
-    str x10, [x9, #224]
-    adrp x10, #0x4c000
-    add x10, x10, #2248
-    str x10, [x9, #232]
-    adrp x10, #0x4c000
-    add x10, x10, #840
-    str x10, [x9, #240]
-    adrp x10, #0x53000
-    add x10, x10, #1224
-    str x10, [x9, #248]
-    adrp x10, #0x4c000
-    add x10, x10, #584
-    str x10, [x9, #256]
-    adrp x10, #0x4c000
+    adrp x10, #0x2f000
     add x10, x10, #712
-    str x10, [x9, #264]
-    adrp x10, #0x4c000
-    add x10, x10, #968
-    str x10, [x9, #272]
-    adrp x10, #0x4c000
-    add x10, x10, #1096
-    str x10, [x9, #280]
-    adrp x10, #0x53000
-    add x10, x10, #2888
-    str x10, [x9, #288]
-    adrp x10, #0x4c000
-    add x10, x10, #456
-    str x10, [x9, #296]
-    adrp x10, #0x53000
-    add x10, x10, #2504
-    str x10, [x9, #304]
-    adrp x10, #0x53000
-    add x10, x10, #200
-    str x10, [x9, #312]
-    adrp x10, #0x4c000
-    add x10, x10, #1224
-    str x10, [x9, #320]
-    adrp x10, #0x2d000
-    add x10, x10, #704
-    str x10, [x9, #328]
-    adrp x10, #0x61000
-    add x10, x10, #2152
-    str x10, [x9, #336]
-    adrp x10, #0x2d000
-    add x10, x10, #2600
-    str x10, [x9, #344]
+    str x10, [x9, #160]
+    adrp x10, #0x1e000
+    add x10, x10, #976
+    str x10, [x9, #168]
+    adrp x10, #0x1e000
+    add x10, x10, #2144
+    str x10, [x9, #176]
+    adrp x10, #0x4e000
+    add x10, x10, #40
+    str x10, [x9, #184]
     adrp x10, #0x55000
-    add x10, x10, #0
+    add x10, x10, #2384
+    str x10, [x9, #192]
+    adrp x10, #0x55000
+    add x10, x10, #1360
+    str x10, [x9, #200]
+    adrp x10, #0x55000
+    add x10, x10, #2640
+    str x10, [x9, #208]
+    adrp x10, #0x61000
+    add x10, x10, #584
+    str x10, [x9, #216]
+    adrp x10, #0x55000
+    add x10, x10, #2768
+    str x10, [x9, #224]
+    adrp x10, #0x4e000
+    add x10, x10, #3280
+    str x10, [x9, #232]
+    adrp x10, #0x4e000
+    add x10, x10, #2256
+    str x10, [x9, #240]
+    adrp x10, #0x4e000
+    add x10, x10, #848
+    str x10, [x9, #248]
+    adrp x10, #0x55000
+    add x10, x10, #1232
+    str x10, [x9, #256]
+    adrp x10, #0x4e000
+    add x10, x10, #592
+    str x10, [x9, #264]
+    adrp x10, #0x4e000
+    add x10, x10, #720
+    str x10, [x9, #272]
+    adrp x10, #0x4e000
+    add x10, x10, #976
+    str x10, [x9, #280]
+    adrp x10, #0x4e000
+    add x10, x10, #1104
+    str x10, [x9, #288]
+    adrp x10, #0x55000
+    add x10, x10, #2896
+    str x10, [x9, #296]
+    adrp x10, #0x4e000
+    add x10, x10, #464
+    str x10, [x9, #304]
+    adrp x10, #0x55000
+    add x10, x10, #2512
+    str x10, [x9, #312]
+    adrp x10, #0x55000
+    add x10, x10, #208
+    str x10, [x9, #320]
+    adrp x10, #0x4e000
+    add x10, x10, #1232
+    str x10, [x9, #328]
+    adrp x10, #0x2f000
+    add x10, x10, #704
+    str x10, [x9, #336]
+    adrp x10, #0x63000
+    add x10, x10, #2248
+    str x10, [x9, #344]
+    adrp x10, #0x6f000
+    add x10, x10, #528
     str x10, [x9, #352]
-    adrp x10, #0x35c000
-    add x10, x10, #1472
-    ldr x10, [x10, #0]
+    adrp x10, #0x2f000
+    add x10, x10, #2600
     str x10, [x9, #360]
-    adrp x10, #0x53000
-    add x10, x10, #3024
-    str x10, [x9, #368]
-    adrp x10, #0x56000
-    add x10, x10, #0
-    str x10, [x9, #376]
-    adrp x10, #0x4b000
-    add x10, x10, #3496
-    str x10, [x9, #384]
-    adrp x10, #0x54000
-    add x10, x10, #0
-    str x10, [x9, #392]
     adrp x10, #0x57000
     add x10, x10, #0
-    str x10, [x9, #400]
-    adrp x10, #0x2d000
-    add x10, x10, #104
-    str x10, [x9, #408]
-    adrp x10, #0x1b000
-    add x10, x10, #0
-    str x10, [x9, #416]
-    adrp x10, #0x43000
-    add x10, x10, #296
-    str x10, [x9, #424]
-    adrp x10, #0x30000
-    add x10, x10, #3816
-    str x10, [x9, #432]
-    adrp x10, #0x30000
-    add x10, x10, #3304
-    str x10, [x9, #440]
-    adrp x10, #0x35c000
-    add x10, x10, #1448
-    ldr x10, [x10, #0]
-    str x10, [x9, #448]
-    adrp x10, #0x35c000
-    add x10, x10, #1504
-    ldr x10, [x10, #0]
-    str x10, [x9, #456]
-    adrp x10, #0x31000
-    add x10, x10, #232
-    str x10, [x9, #464]
-    adrp x10, #0x3f000
-    add x10, x10, #296
-    str x10, [x9, #472]
-    adrp x10, #0x3b000
-    add x10, x10, #296
-    str x10, [x9, #480]
-    adrp x10, #0x6d000
-    add x10, x10, #512
-    str x10, [x9, #488]
-    adrp x10, #0x1b000
-    add x10, x10, #3384
-    str x10, [x9, #496]
-    adrp x10, #0x4b000
-    add x10, x10, #3624
-    str x10, [x9, #504]
-    adrp x10, #0x5e000
-    add x10, x10, #4072
-    str x10, [x9, #512]
-    adrp x10, #0x61000
-    add x10, x10, #2304
-    str x10, [x9, #520]
-    adrp x10, #0x61000
-    add x10, x10, #2024
-    str x10, [x9, #528]
-    adrp x10, #0x61000
-    add x10, x10, #2280
-    str x10, [x9, #536]
-    adrp x10, #0x61000
-    add x10, x10, #2288
-    str x10, [x9, #544]
-    adrp x10, #0x4b000
-    add x10, x10, #2344
-    str x10, [x9, #552]
-    adrp x10, #0x35c000
-    add x10, x10, #1480
-    ldr x10, [x10, #0]
-    str x10, [x9, #560]
-    adrp x10, #0x1b000
-    add x10, x10, #1344
-    str x10, [x9, #568]
-    adrp x10, #0x35c000
-    add x10, x10, #1464
-    ldr x10, [x10, #0]
-    str x10, [x9, #576]
-    adrp x10, #0x1b000
-    add x10, x10, #64
-    str x10, [x9, #584]
-    adrp x10, #0x4b000
-    add x10, x10, #2472
-    str x10, [x9, #592]
-    adrp x10, #0x30000
-    add x10, x10, #2792
-    str x10, [x9, #600]
-    adrp x10, #0x65000
-    add x10, x10, #0
-    str x10, [x9, #608]
-    adrp x10, #0x67000
-    add x10, x10, #0
-    str x10, [x9, #616]
-    adrp x10, #0x2d000
-    add x10, x10, #1928
-    str x10, [x9, #624]
-    adrp x10, #0x2d000
-    add x10, x10, #1736
-    str x10, [x9, #632]
-    adrp x10, #0x5b000
-    add x10, x10, #744
-    str x10, [x9, #640]
-    adrp x10, #0x2e000
-    add x10, x10, #3992
-    str x10, [x9, #648]
-    adrp x10, #0x2e000
-    add x10, x10, #952
-    str x10, [x9, #656]
-    adrp x10, #0x2e000
-    add x10, x10, #832
-    str x10, [x9, #664]
-    adrp x10, #0x61000
-    add x10, x10, #2296
-    str x10, [x9, #672]
-    adrp x10, #0x30000
-    add x10, x10, #1256
-    str x10, [x9, #680]
-    adrp x10, #0x30000
-    add x10, x10, #2280
-    str x10, [x9, #688]
-    adrp x10, #0x30000
-    add x10, x10, #1768
-    str x10, [x9, #696]
-    adrp x10, #0x35c000
-    add x10, x10, #1488
-    ldr x10, [x10, #0]
-    str x10, [x9, #704]
-    adrp x10, #0x1b000
-    add x10, x10, #320
-    str x10, [x9, #712]
-    adrp x10, #0x35c000
-    add x10, x10, #1456
-    ldr x10, [x10, #0]
-    str x10, [x9, #720]
-    adrp x10, #0x5c000
-    add x10, x10, #3944
-    str x10, [x9, #728]
-    adrp x10, #0x322000
-    add x10, x10, #128
-    str x10, [x9, #736]
-    adrp x10, #0x322000
-    add x10, x10, #1152
-    str x10, [x9, #744]
-    adrp x9, #0x35c000
-    add x9, x9, #544
-    adrp x10, #0x322000
-    add x10, x10, #1160
-    str x10, [x9, #0]
-    adrp x10, #0x322000
-    add x10, x10, #1672
-    str x10, [x9, #8]
-    adrp x10, #0x322000
-    add x10, x10, #2696
-    str x10, [x9, #16]
-    adrp x10, #0x322000
-    add x10, x10, #2824
-    str x10, [x9, #24]
-    adrp x10, #0x323000
-    add x10, x10, #776
-    str x10, [x9, #32]
-    adrp x10, #0x325000
-    add x10, x10, #776
-    str x10, [x9, #40]
-    adrp x10, #0x326000
-    add x10, x10, #0
-    str x10, [x9, #48]
-    adrp x10, #0x327000
-    add x10, x10, #0
-    str x10, [x9, #56]
-    adrp x10, #0x329000
-    add x10, x10, #0
-    str x10, [x9, #64]
-    adrp x10, #0x329000
-    add x10, x10, #128
-    str x10, [x9, #72]
-    adrp x10, #0x329000
-    add x10, x10, #136
-    str x10, [x9, #80]
-    adrp x10, #0x329000
-    add x10, x10, #160
-    str x10, [x9, #88]
-    adrp x10, #0x32b000
-    add x10, x10, #160
-    str x10, [x9, #96]
-    adrp x10, #0x32b000
-    add x10, x10, #304
-    str x10, [x9, #104]
-    adrp x10, #0x32b000
-    add x10, x10, #816
-    str x10, [x9, #112]
-    adrp x10, #0x32b000
-    add x10, x10, #1840
-    str x10, [x9, #120]
-    adrp x10, #0x32b000
-    add x10, x10, #2352
-    str x10, [x9, #128]
-    adrp x10, #0x32b000
-    add x10, x10, #2376
-    str x10, [x9, #136]
-    adrp x10, #0x32b000
-    add x10, x10, #2392
-    str x10, [x9, #144]
-    adrp x10, #0x32b000
-    add x10, x10, #2416
-    str x10, [x9, #152]
-    adrp x10, #0x32b000
-    add x10, x10, #3440
-    str x10, [x9, #160]
-    adrp x10, #0x32b000
-    add x10, x10, #3448
-    str x10, [x9, #168]
-    adrp x10, #0x32b000
-    add x10, x10, #3688
-    str x10, [x9, #176]
-    adrp x10, #0x32b000
-    add x10, x10, #3816
-    str x10, [x9, #184]
-    adrp x10, #0x32b000
-    add x10, x10, #3944
-    str x10, [x9, #192]
-    adrp x10, #0x32c000
-    add x10, x10, #872
-    str x10, [x9, #200]
-    adrp x10, #0x32c000
-    add x10, x10, #1000
-    str x10, [x9, #208]
-    adrp x10, #0x32e000
-    add x10, x10, #1000
-    str x10, [x9, #216]
-    adrp x10, #0x32e000
-    add x10, x10, #1128
-    str x10, [x9, #224]
-    adrp x10, #0x334000
-    add x10, x10, #2152
-    str x10, [x9, #232]
-    adrp x10, #0x334000
-    add x10, x10, #3176
-    str x10, [x9, #240]
-    adrp x10, #0x334000
-    add x10, x10, #3304
-    str x10, [x9, #248]
-    adrp x10, #0x334000
-    add x10, x10, #3432
-    str x10, [x9, #256]
-    adrp x10, #0x334000
-    add x10, x10, #3560
-    str x10, [x9, #264]
-    adrp x10, #0x334000
-    add x10, x10, #3688
-    str x10, [x9, #272]
-    adrp x10, #0x334000
-    add x10, x10, #3816
-    str x10, [x9, #280]
-    adrp x10, #0x334000
-    add x10, x10, #3944
-    str x10, [x9, #288]
-    adrp x10, #0x334000
-    add x10, x10, #4072
-    str x10, [x9, #296]
-    adrp x10, #0x335000
-    add x10, x10, #104
-    str x10, [x9, #304]
-    adrp x10, #0x335000
-    add x10, x10, #232
-    str x10, [x9, #312]
-    adrp x10, #0x335000
-    add x10, x10, #1256
-    str x10, [x9, #320]
-    adrp x10, #0x335000
-    add x10, x10, #2280
-    str x10, [x9, #328]
-    adrp x10, #0x335000
-    add x10, x10, #2288
-    str x10, [x9, #336]
-    adrp x10, #0x335000
-    add x10, x10, #2416
-    str x10, [x9, #344]
-    adrp x10, #0x336000
-    add x10, x10, #0
-    str x10, [x9, #352]
-    adrp x10, #0x35c000
-    add x10, x10, #1496
-    ldr x10, [x10, #0]
-    str x10, [x9, #360]
-    adrp x10, #0x336000
-    add x10, x10, #256
     str x10, [x9, #368]
-    adrp x10, #0x337000
-    add x10, x10, #0
-    str x10, [x9, #376]
-    adrp x10, #0x337000
-    add x10, x10, #256
-    str x10, [x9, #384]
-    adrp x10, #0x338000
-    add x10, x10, #0
-    str x10, [x9, #392]
-    adrp x10, #0x339000
-    add x10, x10, #0
-    str x10, [x9, #400]
-    adrp x10, #0x339000
-    add x10, x10, #512
-    str x10, [x9, #408]
-    adrp x10, #0x339000
-    add x10, x10, #576
-    str x10, [x9, #416]
-    adrp x10, #0x339000
-    add x10, x10, #640
-    str x10, [x9, #424]
-    adrp x10, #0x341000
-    add x10, x10, #640
-    str x10, [x9, #432]
-    adrp x10, #0x341000
-    add x10, x10, #1152
-    str x10, [x9, #440]
-    adrp x10, #0x35c000
-    add x10, x10, #1504
-    ldr x10, [x10, #0]
-    str x10, [x9, #448]
-    adrp x10, #0x35c000
-    add x10, x10, #1448
-    ldr x10, [x10, #0]
-    str x10, [x9, #456]
-    adrp x10, #0x341000
-    add x10, x10, #1664
-    str x10, [x9, #464]
-    adrp x10, #0x349000
-    add x10, x10, #1664
-    str x10, [x9, #472]
-    adrp x10, #0x34d000
-    add x10, x10, #1664
-    str x10, [x9, #480]
-    adrp x10, #0x351000
-    add x10, x10, #1664
-    str x10, [x9, #488]
-    adrp x10, #0x351000
-    add x10, x10, #1680
-    str x10, [x9, #496]
-    adrp x10, #0x351000
-    add x10, x10, #3280
-    str x10, [x9, #504]
-    adrp x10, #0x351000
-    add x10, x10, #3792
-    str x10, [x9, #512]
-    adrp x10, #0x352000
-    add x10, x10, #208
-    str x10, [x9, #520]
-    adrp x10, #0x352000
-    add x10, x10, #216
-    str x10, [x9, #528]
-    adrp x10, #0x352000
-    add x10, x10, #344
-    str x10, [x9, #536]
-    adrp x10, #0x352000
-    add x10, x10, #352
-    str x10, [x9, #544]
-    adrp x10, #0x352000
-    add x10, x10, #360
-    str x10, [x9, #552]
-    adrp x10, #0x35c000
-    add x10, x10, #1512
-    ldr x10, [x10, #0]
-    str x10, [x9, #560]
-    adrp x10, #0x352000
-    add x10, x10, #488
-    str x10, [x9, #568]
-    adrp x10, #0x35c000
-    add x10, x10, #1520
-    ldr x10, [x10, #0]
-    str x10, [x9, #576]
-    adrp x10, #0x352000
-    add x10, x10, #2528
-    str x10, [x9, #584]
-    adrp x10, #0x352000
-    add x10, x10, #2784
-    str x10, [x9, #592]
-    adrp x10, #0x352000
-    add x10, x10, #3808
-    str x10, [x9, #600]
-    adrp x10, #0x354000
-    add x10, x10, #0
-    str x10, [x9, #608]
-    adrp x10, #0x355000
-    add x10, x10, #0
-    str x10, [x9, #616]
-    adrp x10, #0x359000
-    add x10, x10, #0
-    str x10, [x9, #624]
-    adrp x10, #0x359000
-    add x10, x10, #672
-    str x10, [x9, #632]
-    adrp x10, #0x359000
-    add x10, x10, #864
-    str x10, [x9, #640]
-    adrp x10, #0x35a000
-    add x10, x10, #3936
-    str x10, [x9, #648]
-    adrp x10, #0x35a000
-    add x10, x10, #4016
-    str x10, [x9, #656]
-    adrp x10, #0x35b000
-    add x10, x10, #40
-    str x10, [x9, #664]
-    adrp x10, #0x35b000
-    add x10, x10, #160
-    str x10, [x9, #672]
-    adrp x10, #0x35b000
-    add x10, x10, #168
-    str x10, [x9, #680]
-    adrp x10, #0x35b000
-    add x10, x10, #680
-    str x10, [x9, #688]
-    adrp x10, #0x35b000
-    add x10, x10, #1192
-    str x10, [x9, #696]
-    adrp x10, #0x35c000
-    add x10, x10, #1528
-    ldr x10, [x10, #0]
-    str x10, [x9, #704]
-    adrp x10, #0x35b000
-    add x10, x10, #1704
-    str x10, [x9, #712]
-    adrp x10, #0x35c000
+    adrp x10, #0x381000
     add x10, x10, #1536
     ldr x10, [x10, #0]
+    str x10, [x9, #376]
+    adrp x10, #0x55000
+    add x10, x10, #3032
+    str x10, [x9, #384]
+    adrp x10, #0x58000
+    add x10, x10, #0
+    str x10, [x9, #392]
+    adrp x10, #0x4d000
+    add x10, x10, #3496
+    str x10, [x9, #400]
+    adrp x10, #0x56000
+    add x10, x10, #0
+    str x10, [x9, #408]
+    adrp x10, #0x59000
+    add x10, x10, #0
+    str x10, [x9, #416]
+    adrp x10, #0x2f000
+    add x10, x10, #104
+    str x10, [x9, #424]
+    adrp x10, #0x1d000
+    add x10, x10, #0
+    str x10, [x9, #432]
+    adrp x10, #0x45000
+    add x10, x10, #296
+    str x10, [x9, #440]
+    adrp x10, #0x32000
+    add x10, x10, #3816
+    str x10, [x9, #448]
+    adrp x10, #0x32000
+    add x10, x10, #3304
+    str x10, [x9, #456]
+    adrp x10, #0x381000
+    add x10, x10, #1512
+    ldr x10, [x10, #0]
+    str x10, [x9, #464]
+    adrp x10, #0x381000
+    add x10, x10, #1600
+    ldr x10, [x10, #0]
+    str x10, [x9, #472]
+    adrp x10, #0x33000
+    add x10, x10, #232
+    str x10, [x9, #480]
+    adrp x10, #0x41000
+    add x10, x10, #296
+    str x10, [x9, #488]
+    adrp x10, #0x3d000
+    add x10, x10, #296
+    str x10, [x9, #496]
+    adrp x10, #0x6f000
+    add x10, x10, #512
+    str x10, [x9, #504]
+    adrp x10, #0x1d000
+    add x10, x10, #3384
+    str x10, [x9, #512]
+    adrp x10, #0x4d000
+    add x10, x10, #3624
+    str x10, [x9, #520]
+    adrp x10, #0x61000
+    add x10, x10, #72
+    str x10, [x9, #528]
+    adrp x10, #0x63000
+    add x10, x10, #2400
+    str x10, [x9, #536]
+    adrp x10, #0x63000
+    add x10, x10, #2120
+    str x10, [x9, #544]
+    adrp x10, #0x63000
+    add x10, x10, #2376
+    str x10, [x9, #552]
+    adrp x10, #0x63000
+    add x10, x10, #2384
+    str x10, [x9, #560]
+    adrp x10, #0x4d000
+    add x10, x10, #2344
+    str x10, [x9, #568]
+    adrp x10, #0x381000
+    add x10, x10, #1544
+    ldr x10, [x10, #0]
+    str x10, [x9, #576]
+    adrp x10, #0x1d000
+    add x10, x10, #1344
+    str x10, [x9, #584]
+    adrp x10, #0x381000
+    add x10, x10, #1528
+    ldr x10, [x10, #0]
+    str x10, [x9, #592]
+    adrp x10, #0x1d000
+    add x10, x10, #64
+    str x10, [x9, #600]
+    adrp x10, #0x4d000
+    add x10, x10, #2472
+    str x10, [x9, #608]
+    adrp x10, #0x32000
+    add x10, x10, #2792
+    str x10, [x9, #616]
+    adrp x10, #0x6f000
+    add x10, x10, #544
+    str x10, [x9, #624]
+    adrp x10, #0x67000
+    add x10, x10, #0
+    str x10, [x9, #632]
+    adrp x10, #0x69000
+    add x10, x10, #0
+    str x10, [x9, #640]
+    adrp x10, #0x2f000
+    add x10, x10, #1928
+    str x10, [x9, #648]
+    adrp x10, #0x2f000
+    add x10, x10, #1736
+    str x10, [x9, #656]
+    adrp x10, #0x5d000
+    add x10, x10, #840
+    str x10, [x9, #664]
+    adrp x10, #0x4e000
+    add x10, x10, #304
+    str x10, [x9, #672]
+    adrp x10, #0x4e000
+    add x10, x10, #296
+    str x10, [x9, #680]
+    adrp x10, #0x30000
+    add x10, x10, #3992
+    str x10, [x9, #688]
+    adrp x10, #0x30000
+    add x10, x10, #952
+    str x10, [x9, #696]
+    adrp x10, #0x30000
+    add x10, x10, #832
+    str x10, [x9, #704]
+    adrp x10, #0x63000
+    add x10, x10, #2392
+    str x10, [x9, #712]
+    adrp x10, #0x32000
+    add x10, x10, #1256
     str x10, [x9, #720]
-    adrp x10, #0x35b000
-    add x10, x10, #2728
+    adrp x10, #0x32000
+    add x10, x10, #2280
     str x10, [x9, #728]
-    adrp x10, #0x35b000
-    add x10, x10, #2856
+    adrp x10, #0x32000
+    add x10, x10, #1768
     str x10, [x9, #736]
-    adrp x10, #0x35b000
-    add x10, x10, #3880
+    adrp x10, #0x381000
+    add x10, x10, #1552
+    ldr x10, [x10, #0]
     str x10, [x9, #744]
-    adrp x18, #0x35b000
-    add x18, x18, #3888
+    adrp x10, #0x1d000
+    add x10, x10, #320
+    str x10, [x9, #752]
+    adrp x10, #0x381000
+    add x10, x10, #1520
+    ldr x10, [x10, #0]
+    str x10, [x9, #760]
+    adrp x10, #0x5e000
+    add x10, x10, #4040
+    str x10, [x9, #768]
+    adrp x10, #0x346000
+    add x10, x10, #3712
+    str x10, [x9, #776]
+    adrp x10, #0x347000
+    add x10, x10, #640
+    str x10, [x9, #784]
+    adrp x9, #0x381000
+    add x9, x9, #608
+    adrp x10, #0x347000
+    add x10, x10, #648
+    str x10, [x9, #0]
+    adrp x10, #0x347000
+    add x10, x10, #1160
+    str x10, [x9, #8]
+    adrp x10, #0x347000
+    add x10, x10, #2184
+    str x10, [x9, #16]
+    adrp x10, #0x347000
+    add x10, x10, #2312
+    str x10, [x9, #24]
+    adrp x10, #0x348000
+    add x10, x10, #264
+    str x10, [x9, #32]
+    adrp x10, #0x34a000
+    add x10, x10, #264
+    str x10, [x9, #40]
+    adrp x10, #0x34b000
+    add x10, x10, #0
+    str x10, [x9, #48]
+    adrp x10, #0x34c000
+    add x10, x10, #0
+    str x10, [x9, #56]
+    adrp x10, #0x34e000
+    add x10, x10, #0
+    str x10, [x9, #64]
+    adrp x10, #0x34e000
+    add x10, x10, #128
+    str x10, [x9, #72]
+    adrp x10, #0x34e000
+    add x10, x10, #136
+    str x10, [x9, #80]
+    adrp x10, #0x34e000
+    add x10, x10, #160
+    str x10, [x9, #88]
+    adrp x10, #0x350000
+    add x10, x10, #160
+    str x10, [x9, #96]
+    adrp x10, #0x350000
+    add x10, x10, #168
+    str x10, [x9, #104]
+    adrp x10, #0x350000
+    add x10, x10, #312
+    str x10, [x9, #112]
+    adrp x10, #0x350000
+    add x10, x10, #824
+    str x10, [x9, #120]
+    adrp x10, #0x350000
+    add x10, x10, #1848
+    str x10, [x9, #128]
+    adrp x10, #0x350000
+    add x10, x10, #2360
+    str x10, [x9, #136]
+    adrp x10, #0x350000
+    add x10, x10, #2384
+    str x10, [x9, #144]
+    adrp x10, #0x350000
+    add x10, x10, #2400
+    str x10, [x9, #152]
+    adrp x10, #0x350000
+    add x10, x10, #2424
+    str x10, [x9, #160]
+    adrp x10, #0x350000
+    add x10, x10, #3448
+    str x10, [x9, #168]
+    adrp x10, #0x350000
+    add x10, x10, #3456
+    str x10, [x9, #176]
+    adrp x10, #0x350000
+    add x10, x10, #3696
+    str x10, [x9, #184]
+    adrp x10, #0x350000
+    add x10, x10, #3824
+    str x10, [x9, #192]
+    adrp x10, #0x350000
+    add x10, x10, #3952
+    str x10, [x9, #200]
+    adrp x10, #0x351000
+    add x10, x10, #880
+    str x10, [x9, #208]
+    adrp x10, #0x351000
+    add x10, x10, #1008
+    str x10, [x9, #216]
+    adrp x10, #0x353000
+    add x10, x10, #1008
+    str x10, [x9, #224]
+    adrp x10, #0x353000
+    add x10, x10, #1136
+    str x10, [x9, #232]
+    adrp x10, #0x359000
+    add x10, x10, #2160
+    str x10, [x9, #240]
+    adrp x10, #0x359000
+    add x10, x10, #3184
+    str x10, [x9, #248]
+    adrp x10, #0x359000
+    add x10, x10, #3312
+    str x10, [x9, #256]
+    adrp x10, #0x359000
+    add x10, x10, #3440
+    str x10, [x9, #264]
+    adrp x10, #0x359000
+    add x10, x10, #3568
+    str x10, [x9, #272]
+    adrp x10, #0x359000
+    add x10, x10, #3696
+    str x10, [x9, #280]
+    adrp x10, #0x359000
+    add x10, x10, #3824
+    str x10, [x9, #288]
+    adrp x10, #0x359000
+    add x10, x10, #3952
+    str x10, [x9, #296]
+    adrp x10, #0x359000
+    add x10, x10, #4080
+    str x10, [x9, #304]
+    adrp x10, #0x35a000
+    add x10, x10, #112
+    str x10, [x9, #312]
+    adrp x10, #0x35a000
+    add x10, x10, #240
+    str x10, [x9, #320]
+    adrp x10, #0x35a000
+    add x10, x10, #1264
+    str x10, [x9, #328]
+    adrp x10, #0x35a000
+    add x10, x10, #2288
+    str x10, [x9, #336]
+    adrp x10, #0x35a000
+    add x10, x10, #2296
+    str x10, [x9, #344]
+    adrp x10, #0x35a000
+    add x10, x10, #2424
+    str x10, [x9, #352]
+    adrp x10, #0x35a000
+    add x10, x10, #2440
+    str x10, [x9, #360]
+    adrp x10, #0x35b000
+    add x10, x10, #0
+    str x10, [x9, #368]
+    adrp x10, #0x381000
+    add x10, x10, #1592
+    ldr x10, [x10, #0]
+    str x10, [x9, #376]
+    adrp x10, #0x35b000
+    add x10, x10, #256
+    str x10, [x9, #384]
+    adrp x10, #0x35c000
+    add x10, x10, #0
+    str x10, [x9, #392]
+    adrp x10, #0x35c000
+    add x10, x10, #256
+    str x10, [x9, #400]
+    adrp x10, #0x35d000
+    add x10, x10, #0
+    str x10, [x9, #408]
+    adrp x10, #0x35e000
+    add x10, x10, #0
+    str x10, [x9, #416]
+    adrp x10, #0x35e000
+    add x10, x10, #512
+    str x10, [x9, #424]
+    adrp x10, #0x35e000
+    add x10, x10, #576
+    str x10, [x9, #432]
+    adrp x10, #0x35e000
+    add x10, x10, #640
+    str x10, [x9, #440]
+    adrp x10, #0x366000
+    add x10, x10, #640
+    str x10, [x9, #448]
+    adrp x10, #0x366000
+    add x10, x10, #1152
+    str x10, [x9, #456]
+    adrp x10, #0x381000
+    add x10, x10, #1600
+    ldr x10, [x10, #0]
+    str x10, [x9, #464]
+    adrp x10, #0x381000
+    add x10, x10, #1512
+    ldr x10, [x10, #0]
+    str x10, [x9, #472]
+    adrp x10, #0x366000
+    add x10, x10, #1664
+    str x10, [x9, #480]
+    adrp x10, #0x36e000
+    add x10, x10, #1664
+    str x10, [x9, #488]
+    adrp x10, #0x372000
+    add x10, x10, #1664
+    str x10, [x9, #496]
+    adrp x10, #0x376000
+    add x10, x10, #1664
+    str x10, [x9, #504]
+    adrp x10, #0x376000
+    add x10, x10, #1680
+    str x10, [x9, #512]
+    adrp x10, #0x376000
+    add x10, x10, #3280
+    str x10, [x9, #520]
+    adrp x10, #0x376000
+    add x10, x10, #3792
+    str x10, [x9, #528]
+    adrp x10, #0x377000
+    add x10, x10, #208
+    str x10, [x9, #536]
+    adrp x10, #0x377000
+    add x10, x10, #216
+    str x10, [x9, #544]
+    adrp x10, #0x377000
+    add x10, x10, #344
+    str x10, [x9, #552]
+    adrp x10, #0x377000
+    add x10, x10, #352
+    str x10, [x9, #560]
+    adrp x10, #0x377000
+    add x10, x10, #360
+    str x10, [x9, #568]
+    adrp x10, #0x381000
+    add x10, x10, #1608
+    ldr x10, [x10, #0]
+    str x10, [x9, #576]
+    adrp x10, #0x377000
+    add x10, x10, #488
+    str x10, [x9, #584]
+    adrp x10, #0x381000
+    add x10, x10, #1616
+    ldr x10, [x10, #0]
+    str x10, [x9, #592]
+    adrp x10, #0x377000
+    add x10, x10, #2528
+    str x10, [x9, #600]
+    adrp x10, #0x377000
+    add x10, x10, #2784
+    str x10, [x9, #608]
+    adrp x10, #0x377000
+    add x10, x10, #3808
+    str x10, [x9, #616]
+    adrp x10, #0x378000
+    add x10, x10, #224
+    str x10, [x9, #624]
+    adrp x10, #0x379000
+    add x10, x10, #0
+    str x10, [x9, #632]
+    adrp x10, #0x37a000
+    add x10, x10, #0
+    str x10, [x9, #640]
+    adrp x10, #0x37e000
+    add x10, x10, #0
+    str x10, [x9, #648]
+    adrp x10, #0x37e000
+    add x10, x10, #672
+    str x10, [x9, #656]
+    adrp x10, #0x37e000
+    add x10, x10, #864
+    str x10, [x9, #664]
+    adrp x10, #0x37f000
+    add x10, x10, #3936
+    str x10, [x9, #672]
+    adrp x10, #0x37f000
+    add x10, x10, #3952
+    str x10, [x9, #680]
+    adrp x10, #0x37f000
+    add x10, x10, #3960
+    str x10, [x9, #688]
+    adrp x10, #0x37f000
+    add x10, x10, #4040
+    str x10, [x9, #696]
+    adrp x10, #0x380000
+    add x10, x10, #64
+    str x10, [x9, #704]
+    adrp x10, #0x380000
+    add x10, x10, #184
+    str x10, [x9, #712]
+    adrp x10, #0x380000
+    add x10, x10, #192
+    str x10, [x9, #720]
+    adrp x10, #0x380000
+    add x10, x10, #704
+    str x10, [x9, #728]
+    adrp x10, #0x380000
+    add x10, x10, #1216
+    str x10, [x9, #736]
+    adrp x10, #0x381000
+    add x10, x10, #1624
+    ldr x10, [x10, #0]
+    str x10, [x9, #744]
+    adrp x10, #0x380000
+    add x10, x10, #1728
+    str x10, [x9, #752]
+    adrp x10, #0x381000
+    add x10, x10, #1632
+    ldr x10, [x10, #0]
+    str x10, [x9, #760]
+    adrp x10, #0x380000
+    add x10, x10, #2752
+    str x10, [x9, #768]
+    adrp x10, #0x380000
+    add x10, x10, #2880
+    str x10, [x9, #776]
+    adrp x10, #0x380000
+    add x10, x10, #3904
+    str x10, [x9, #784]
+    adrp x18, #0x380000
+    add x18, x18, #3912
     cbz x0, .Lowned6
     adrp x16, #-0x1000
     add x16, x16, #0
@@ -1885,7 +1969,7 @@ __secondary:
 .Lpark8:
     wfe
     b .Lpark8
-    // fn net_init  meaning ed1477b87b22  intents N-4
+    // fn net_init  meaning 01e8214e6974  intents N-4
 net_init:
     sub sp, sp, #80
     stp x29, x30, [sp, #64]
@@ -1914,82 +1998,82 @@ net_init:
 .Lendif12:
     movz x9, #0x0, lsl #0
     movz x10, #0x1, lsl #0
-    adrp x16, #0x64000
+    adrp x16, #0x66000
     add x16, x16, #2080
     str x9, [x16, x10, lsl #3]
     movz x9, #0x0, lsl #0
     movz x10, #0x2, lsl #0
-    adrp x16, #0x64000
+    adrp x16, #0x66000
     add x16, x16, #2080
     str x9, [x16, x10, lsl #3]
     movz x9, #0x0, lsl #0
     movz x10, #0x3, lsl #0
-    adrp x16, #0x64000
+    adrp x16, #0x66000
     add x16, x16, #2080
     str x9, [x16, x10, lsl #3]
     movz x9, #0x0, lsl #0
     movz x10, #0x4, lsl #0
-    adrp x16, #0x64000
+    adrp x16, #0x66000
     add x16, x16, #2080
     str x9, [x16, x10, lsl #3]
     movz x9, #0x0, lsl #0
     movz x10, #0x5, lsl #0
-    adrp x16, #0x64000
+    adrp x16, #0x66000
     add x16, x16, #2080
     str x9, [x16, x10, lsl #3]
     movz x9, #0x0, lsl #0
     movz x10, #0x6, lsl #0
-    adrp x16, #0x64000
+    adrp x16, #0x66000
     add x16, x16, #2080
     str x9, [x16, x10, lsl #3]
     movz x9, #0x0, lsl #0
     movz x10, #0x7, lsl #0
-    adrp x16, #0x64000
+    adrp x16, #0x66000
     add x16, x16, #2080
     str x9, [x16, x10, lsl #3]
     movz x9, #0x0, lsl #0
     movz x10, #0x8, lsl #0
-    adrp x16, #0x64000
+    adrp x16, #0x66000
     add x16, x16, #2080
     str x9, [x16, x10, lsl #3]
     movz x9, #0x0, lsl #0
     movz x10, #0x9, lsl #0
-    adrp x16, #0x64000
+    adrp x16, #0x66000
     add x16, x16, #2080
     str x9, [x16, x10, lsl #3]
     movz x9, #0x0, lsl #0
     movz x10, #0xa, lsl #0
-    adrp x16, #0x64000
+    adrp x16, #0x66000
     add x16, x16, #2080
     str x9, [x16, x10, lsl #3]
     movz x9, #0x0, lsl #0
     movz x10, #0xb, lsl #0
-    adrp x16, #0x64000
+    adrp x16, #0x66000
     add x16, x16, #2080
     str x9, [x16, x10, lsl #3]
     movz x9, #0x0, lsl #0
     movz x10, #0xc, lsl #0
-    adrp x16, #0x64000
+    adrp x16, #0x66000
     add x16, x16, #2080
     str x9, [x16, x10, lsl #3]
     movz x9, #0x0, lsl #0
     movz x10, #0xd, lsl #0
-    adrp x16, #0x64000
+    adrp x16, #0x66000
     add x16, x16, #2080
     str x9, [x16, x10, lsl #3]
     movz x9, #0x0, lsl #0
     movz x10, #0xe, lsl #0
-    adrp x16, #0x64000
+    adrp x16, #0x66000
     add x16, x16, #2080
     str x9, [x16, x10, lsl #3]
     movz x9, #0x0, lsl #0
     movz x10, #0xf, lsl #0
-    adrp x16, #0x64000
+    adrp x16, #0x66000
     add x16, x16, #2080
     str x9, [x16, x10, lsl #3]
     movz x9, #0x100, lsl #0
     movz x10, #0x4, lsl #0
-    adrp x16, #0x64000
+    adrp x16, #0x65000
     add x16, x16, #2080
     str x9, [x16, x10, lsl #3]
     // call admin_cmd
@@ -2005,7 +2089,7 @@ net_init:
     // e = ...
 .Lendif14:
     movz x9, #0x1, lsl #0
-    adrp x16, #0x64000
+    adrp x16, #0x65000
     add x16, x16, #2064
     ldr x9, [x16, x9, lsl #3]
     movz x10, #0xffff, lsl #0
@@ -2018,7 +2102,7 @@ net_init:
     mov x20, x9
     // m0 = ...
     add x9, x20, #8
-    adrp x16, #0x63000
+    adrp x16, #0x64000
     add x16, x16, #0
     ldr w9, [x16, x9, lsl #2]
     movz x10, #0xffff, lsl #0
@@ -2027,7 +2111,7 @@ net_init:
     mov x19, x9
     // m1 = ...
     add x9, x20, #9
-    adrp x16, #0x63000
+    adrp x16, #0x64000
     add x16, x16, #0
     ldr w9, [x16, x9, lsl #2]
     movz x10, #0xffff, lsl #0
@@ -2057,7 +2141,7 @@ net_init:
     orr x10, x10, x11
     orr x9, x9, x10
     movz x10, #0x1, lsl #0
-    ldr x16, [x18, #416]
+    ldr x16, [x18, #432]
     str x9, [x16, x10, lsl #3]
     movz x10, #0xff, lsl #0
     and x9, x21, x10
@@ -2069,91 +2153,91 @@ net_init:
     and x10, x10, x11
     orr x9, x9, x10
     movz x10, #0x2, lsl #0
-    ldr x16, [x18, #416]
+    ldr x16, [x18, #432]
     str x9, [x16, x10, lsl #3]
     movz x9, #0x0, lsl #0
     movz x10, #0x1, lsl #0
-    adrp x16, #0x64000
+    adrp x16, #0x65000
     add x16, x16, #2080
     str x9, [x16, x10, lsl #3]
     movz x9, #0x0, lsl #0
     movz x10, #0x2, lsl #0
-    adrp x16, #0x63000
+    adrp x16, #0x65000
     add x16, x16, #2080
     str x9, [x16, x10, lsl #3]
     movz x9, #0x0, lsl #0
     movz x10, #0x3, lsl #0
-    adrp x16, #0x63000
+    adrp x16, #0x65000
     add x16, x16, #2080
     str x9, [x16, x10, lsl #3]
     movz x9, #0x0, lsl #0
     movz x10, #0x4, lsl #0
-    adrp x16, #0x63000
+    adrp x16, #0x65000
     add x16, x16, #2080
     str x9, [x16, x10, lsl #3]
     movz x9, #0x0, lsl #0
     movz x10, #0x5, lsl #0
-    adrp x16, #0x63000
+    adrp x16, #0x65000
     add x16, x16, #2080
     str x9, [x16, x10, lsl #3]
     movz x9, #0x0, lsl #0
     movz x10, #0x6, lsl #0
-    adrp x16, #0x63000
+    adrp x16, #0x65000
     add x16, x16, #2080
     str x9, [x16, x10, lsl #3]
     movz x9, #0x0, lsl #0
     movz x10, #0x7, lsl #0
-    adrp x16, #0x63000
+    adrp x16, #0x65000
     add x16, x16, #2080
     str x9, [x16, x10, lsl #3]
     movz x9, #0x0, lsl #0
     movz x10, #0x8, lsl #0
-    adrp x16, #0x63000
+    adrp x16, #0x65000
     add x16, x16, #2080
     str x9, [x16, x10, lsl #3]
     movz x9, #0x0, lsl #0
     movz x10, #0x9, lsl #0
-    adrp x16, #0x63000
+    adrp x16, #0x65000
     add x16, x16, #2080
     str x9, [x16, x10, lsl #3]
     movz x9, #0x0, lsl #0
     movz x10, #0xa, lsl #0
-    adrp x16, #0x63000
+    adrp x16, #0x65000
     add x16, x16, #2080
     str x9, [x16, x10, lsl #3]
     movz x9, #0x0, lsl #0
     movz x10, #0xb, lsl #0
-    adrp x16, #0x63000
+    adrp x16, #0x65000
     add x16, x16, #2080
     str x9, [x16, x10, lsl #3]
     movz x9, #0x0, lsl #0
     movz x10, #0xc, lsl #0
-    adrp x16, #0x63000
+    adrp x16, #0x65000
     add x16, x16, #2080
     str x9, [x16, x10, lsl #3]
     movz x9, #0x0, lsl #0
     movz x10, #0xd, lsl #0
-    adrp x16, #0x63000
+    adrp x16, #0x65000
     add x16, x16, #2080
     str x9, [x16, x10, lsl #3]
     movz x9, #0x0, lsl #0
     movz x10, #0xe, lsl #0
-    adrp x16, #0x63000
+    adrp x16, #0x65000
     add x16, x16, #2080
     str x9, [x16, x10, lsl #3]
     movz x9, #0x0, lsl #0
     movz x10, #0xf, lsl #0
-    adrp x16, #0x63000
+    adrp x16, #0x65000
     add x16, x16, #2080
     str x9, [x16, x10, lsl #3]
     movz x9, #0xe00, lsl #0
     movz x10, #0x4, lsl #0
-    adrp x16, #0x63000
+    adrp x16, #0x65000
     add x16, x16, #2080
     str x9, [x16, x10, lsl #3]
     movz x9, #0x2329, lsl #0
     movz x10, #0x5, lsl #0
-    adrp x16, #0x63000
+    adrp x16, #0x65000
     add x16, x16, #2080
     str x9, [x16, x10, lsl #3]
     // call admin_cmd
@@ -2180,7 +2264,7 @@ net_init:
     ldp x29, x30, [sp, #64]
     add sp, sp, #80
     ret
-    // fn setup_rxq  meaning 5d6a52a9e006  intents N-4
+    // fn setup_rxq  meaning 3c7236be103e  intents N-4
 setup_rxq:
     sub sp, sp, #80
     stp x29, x30, [sp, #64]
@@ -2191,83 +2275,90 @@ setup_rxq:
     stp x25, x26, [sp, #48]
     movz x9, #0x0, lsl #0
     movz x10, #0x1, lsl #0
-    adrp x16, #0x63000
+    adrp x16, #0x65000
     add x16, x16, #2080
     str x9, [x16, x10, lsl #3]
     movz x9, #0x0, lsl #0
     movz x10, #0x2, lsl #0
-    adrp x16, #0x63000
+    adrp x16, #0x65000
     add x16, x16, #2080
     str x9, [x16, x10, lsl #3]
     movz x9, #0x0, lsl #0
     movz x10, #0x3, lsl #0
-    adrp x16, #0x63000
+    adrp x16, #0x65000
     add x16, x16, #2080
     str x9, [x16, x10, lsl #3]
     movz x9, #0x0, lsl #0
     movz x10, #0x4, lsl #0
-    adrp x16, #0x63000
+    adrp x16, #0x65000
     add x16, x16, #2080
     str x9, [x16, x10, lsl #3]
     movz x9, #0x0, lsl #0
     movz x10, #0x5, lsl #0
-    adrp x16, #0x63000
+    adrp x16, #0x65000
     add x16, x16, #2080
     str x9, [x16, x10, lsl #3]
     movz x9, #0x0, lsl #0
     movz x10, #0x6, lsl #0
-    adrp x16, #0x63000
+    adrp x16, #0x65000
     add x16, x16, #2080
     str x9, [x16, x10, lsl #3]
     movz x9, #0x0, lsl #0
     movz x10, #0x7, lsl #0
-    adrp x16, #0x63000
+    adrp x16, #0x65000
     add x16, x16, #2080
     str x9, [x16, x10, lsl #3]
     movz x9, #0x0, lsl #0
     movz x10, #0x8, lsl #0
-    adrp x16, #0x63000
+    adrp x16, #0x65000
     add x16, x16, #2080
     str x9, [x16, x10, lsl #3]
     movz x9, #0x0, lsl #0
     movz x10, #0x9, lsl #0
-    adrp x16, #0x63000
+    adrp x16, #0x65000
     add x16, x16, #2080
     str x9, [x16, x10, lsl #3]
     movz x9, #0x0, lsl #0
     movz x10, #0xa, lsl #0
-    adrp x16, #0x63000
+    adrp x16, #0x65000
     add x16, x16, #2080
     str x9, [x16, x10, lsl #3]
     movz x9, #0x0, lsl #0
     movz x10, #0xb, lsl #0
-    adrp x16, #0x63000
+    adrp x16, #0x65000
     add x16, x16, #2080
     str x9, [x16, x10, lsl #3]
     movz x9, #0x0, lsl #0
     movz x10, #0xc, lsl #0
-    adrp x16, #0x63000
+    adrp x16, #0x65000
     add x16, x16, #2080
     str x9, [x16, x10, lsl #3]
     movz x9, #0x0, lsl #0
     movz x10, #0xd, lsl #0
-    adrp x16, #0x63000
+    adrp x16, #0x65000
     add x16, x16, #2080
     str x9, [x16, x10, lsl #3]
     movz x9, #0x0, lsl #0
     movz x10, #0xe, lsl #0
-    adrp x16, #0x63000
+    adrp x16, #0x65000
     add x16, x16, #2080
     str x9, [x16, x10, lsl #3]
     movz x9, #0x0, lsl #0
     movz x10, #0xf, lsl #0
-    adrp x16, #0x63000
+    adrp x16, #0x65000
     add x16, x16, #2080
     str x9, [x16, x10, lsl #3]
-    movz x9, #0x400, lsl #0
+    movz x9, #0x420, lsl #0
     movk x9, #0x100, lsl #16
     movz x10, #0x1, lsl #0
-    adrp x16, #0x63000
+    adrp x16, #0x65000
+    add x16, x16, #2080
+    str x9, [x16, x10, lsl #3]
+    movz x9, #0x1, lsl #0
+    ldr x16, [x18, #352]
+    ldr x9, [x16, x9, lsl #3]
+    movz x10, #0x2, lsl #0
+    adrp x16, #0x65000
     add x16, x16, #2080
     str x9, [x16, x10, lsl #3]
     movz x9, #0x0, lsl #0
@@ -2278,7 +2369,7 @@ setup_rxq:
     movk x10, #0xffff, lsl #16
     and x9, x9, x10
     movz x10, #0x3, lsl #0
-    adrp x16, #0x63000
+    adrp x16, #0x65000
     add x16, x16, #2080
     str x9, [x16, x10, lsl #3]
     movz x9, #0x0, lsl #0
@@ -2290,15 +2381,15 @@ setup_rxq:
     movz x10, #0xffff, lsl #0
     and x9, x9, x10
     movz x10, #0x4, lsl #0
-    adrp x16, #0x63000
+    adrp x16, #0x65000
     add x16, x16, #2080
     str x9, [x16, x10, lsl #3]
     // call admin_cmd
     movz x9, #0x3, lsl #0
     mov x0, x9
     bl admin_cmd
-    mov x24, x0
-    cmp x24, #0
+    mov x25, x0
+    cmp x25, #0
     b.eq .Lendif18
     movz x9, #0x0, lsl #0
     mov x0, x9
@@ -2306,7 +2397,7 @@ setup_rxq:
     // e = ...
 .Lendif18:
     movz x9, #0x1, lsl #0
-    adrp x16, #0x63000
+    adrp x16, #0x65000
     add x16, x16, #2064
     ldr x9, [x16, x9, lsl #3]
     movz x10, #0xffff, lsl #0
@@ -2316,17 +2407,17 @@ setup_rxq:
     and x9, x9, x10
     movz x10, #0x10, lsl #0
     mul x9, x9, x10
-    mov x21, x9
+    mov x19, x9
     // cqidx = ...
-    add x9, x21, #2
-    adrp x16, #0x62000
+    add x9, x19, #2
+    adrp x16, #0x64000
     add x16, x16, #0
     ldr w9, [x16, x9, lsl #2]
     movz x10, #0xffff, lsl #0
     and x9, x9, x10
-    mov x23, x9
-    add x9, x21, #2
-    adrp x16, #0x62000
+    mov x24, x9
+    add x9, x19, #2
+    adrp x16, #0x64000
     add x16, x16, #0
     ldr w9, [x16, x9, lsl #2]
     movz x10, #0x10, lsl #0
@@ -2340,19 +2431,19 @@ setup_rxq:
     b .Lepi_setup_rxq
     // cqdb = ...
 .Lendif20:
-    add x9, x21, #4
-    adrp x16, #0x62000
+    add x9, x19, #4
+    adrp x16, #0x64000
     add x16, x16, #0
     ldr w9, [x16, x9, lsl #2]
     movz x10, #0xffff, lsl #0
     movk x10, #0xffff, lsl #16
     and x9, x9, x10
-    mov x20, x9
+    mov x21, x9
     movz x10, #0x1, lsl #16
-    cmp x20, x10
+    cmp x21, x10
     b.ge .Ls23
     movz x10, #0x3, lsl #0
-    and x9, x20, x10
+    and x9, x21, x10
     cmp x9, #0
     b.eq .Lendif22
 .Ls23:
@@ -2361,81 +2452,105 @@ setup_rxq:
     b .Lepi_setup_rxq
 .Lendif22:
     movz x10, #0x5, lsl #0
-    ldr x16, [x18, #96]
-    str x20, [x16, x10, lsl #3]
+    ldr x16, [x18, #104]
+    str x21, [x16, x10, lsl #3]
+    // um = ...
+    add x9, x19, #5
+    adrp x16, #0x64000
+    add x16, x16, #0
+    ldr w9, [x16, x9, lsl #2]
+    movz x10, #0xffff, lsl #0
+    movk x10, #0xffff, lsl #16
+    and x9, x9, x10
+    mov x22, x9
+    movz x10, #0x1, lsl #16
+    cmp x22, x10
+    b.ge .Ls26
+    movz x10, #0x3, lsl #0
+    and x9, x22, x10
+    cmp x9, #0
+    b.eq .Lendif25
+.Ls26:
+    movz x9, #0x0, lsl #0
+    mov x0, x9
+    b .Lepi_setup_rxq
+.Lendif25:
+    movz x10, #0x0, lsl #0
+    ldr x16, [x18, #352]
+    str x22, [x16, x10, lsl #3]
     movz x9, #0x0, lsl #0
     movz x10, #0x1, lsl #0
-    adrp x16, #0x63000
+    adrp x16, #0x65000
     add x16, x16, #2080
     str x9, [x16, x10, lsl #3]
     movz x9, #0x0, lsl #0
     movz x10, #0x2, lsl #0
-    adrp x16, #0x63000
+    adrp x16, #0x65000
     add x16, x16, #2080
     str x9, [x16, x10, lsl #3]
     movz x9, #0x0, lsl #0
     movz x10, #0x3, lsl #0
-    adrp x16, #0x63000
+    adrp x16, #0x65000
     add x16, x16, #2080
     str x9, [x16, x10, lsl #3]
     movz x9, #0x0, lsl #0
     movz x10, #0x4, lsl #0
-    adrp x16, #0x63000
+    adrp x16, #0x65000
     add x16, x16, #2080
     str x9, [x16, x10, lsl #3]
     movz x9, #0x0, lsl #0
     movz x10, #0x5, lsl #0
-    adrp x16, #0x63000
+    adrp x16, #0x65000
     add x16, x16, #2080
     str x9, [x16, x10, lsl #3]
     movz x9, #0x0, lsl #0
     movz x10, #0x6, lsl #0
-    adrp x16, #0x63000
+    adrp x16, #0x65000
     add x16, x16, #2080
     str x9, [x16, x10, lsl #3]
     movz x9, #0x0, lsl #0
     movz x10, #0x7, lsl #0
-    adrp x16, #0x63000
+    adrp x16, #0x65000
     add x16, x16, #2080
     str x9, [x16, x10, lsl #3]
     movz x9, #0x0, lsl #0
     movz x10, #0x8, lsl #0
-    adrp x16, #0x63000
+    adrp x16, #0x65000
     add x16, x16, #2080
     str x9, [x16, x10, lsl #3]
     movz x9, #0x0, lsl #0
     movz x10, #0x9, lsl #0
-    adrp x16, #0x63000
+    adrp x16, #0x65000
     add x16, x16, #2080
     str x9, [x16, x10, lsl #3]
     movz x9, #0x0, lsl #0
     movz x10, #0xa, lsl #0
-    adrp x16, #0x63000
+    adrp x16, #0x65000
     add x16, x16, #2080
     str x9, [x16, x10, lsl #3]
     movz x9, #0x0, lsl #0
     movz x10, #0xb, lsl #0
-    adrp x16, #0x63000
+    adrp x16, #0x65000
     add x16, x16, #2080
     str x9, [x16, x10, lsl #3]
     movz x9, #0x0, lsl #0
     movz x10, #0xc, lsl #0
-    adrp x16, #0x63000
+    adrp x16, #0x65000
     add x16, x16, #2080
     str x9, [x16, x10, lsl #3]
     movz x9, #0x0, lsl #0
     movz x10, #0xd, lsl #0
-    adrp x16, #0x63000
+    adrp x16, #0x65000
     add x16, x16, #2080
     str x9, [x16, x10, lsl #3]
     movz x9, #0x0, lsl #0
     movz x10, #0xe, lsl #0
-    adrp x16, #0x63000
+    adrp x16, #0x65000
     add x16, x16, #2080
     str x9, [x16, x10, lsl #3]
     movz x9, #0x0, lsl #0
     movz x10, #0xf, lsl #0
-    adrp x16, #0x63000
+    adrp x16, #0x65000
     add x16, x16, #2080
     str x9, [x16, x10, lsl #3]
     movz x9, #0x40, lsl #0
@@ -2443,28 +2558,28 @@ setup_rxq:
     movz x10, #0x0, lsl #0
     orr x9, x9, x10
     movz x10, #0x1, lsl #0
-    adrp x16, #0x63000
+    adrp x16, #0x65000
     add x16, x16, #2080
     str x9, [x16, x10, lsl #3]
     movz x10, #0x100, lsl #16
-    orr x9, x23, x10
+    orr x9, x24, x10
     movz x10, #0x2, lsl #0
-    adrp x16, #0x63000
+    adrp x16, #0x65000
     add x16, x16, #2080
     str x9, [x16, x10, lsl #3]
     movz x9, #0x0, lsl #0
-    ldr x16, [x18, #608]
+    ldr x16, [x18, #632]
     add x16, x16, x9, lsl #2
     mov x9, x16
     movz x10, #0xffff, lsl #0
     movk x10, #0xffff, lsl #16
     and x9, x9, x10
     movz x10, #0x3, lsl #0
-    adrp x16, #0x63000
+    adrp x16, #0x65000
     add x16, x16, #2080
     str x9, [x16, x10, lsl #3]
     movz x9, #0x0, lsl #0
-    ldr x16, [x18, #608]
+    ldr x16, [x18, #632]
     add x16, x16, x9, lsl #2
     mov x9, x16
     movz x10, #0x20, lsl #0
@@ -2472,23 +2587,23 @@ setup_rxq:
     movz x10, #0xffff, lsl #0
     and x9, x9, x10
     movz x10, #0x4, lsl #0
-    adrp x16, #0x63000
+    adrp x16, #0x65000
     add x16, x16, #2080
     str x9, [x16, x10, lsl #3]
     // call admin_cmd
     movz x9, #0x1, lsl #0
     mov x0, x9
     bl admin_cmd
-    mov x25, x0
-    cmp x25, #0
-    b.eq .Lendif25
+    mov x26, x0
+    cmp x26, #0
+    b.eq .Lendif28
     movz x9, #0x0, lsl #0
     mov x0, x9
     b .Lepi_setup_rxq
     // e2 = ...
-.Lendif25:
+.Lendif28:
     movz x9, #0x1, lsl #0
-    adrp x16, #0x63000
+    adrp x16, #0x65000
     add x16, x16, #2064
     ldr x9, [x16, x9, lsl #3]
     movz x10, #0xffff, lsl #0
@@ -2498,41 +2613,41 @@ setup_rxq:
     and x9, x9, x10
     movz x10, #0x10, lsl #0
     mul x9, x9, x10
-    mov x22, x9
+    mov x23, x9
     // sqdb = ...
-    add x9, x22, #3
-    adrp x16, #0x62000
+    add x9, x23, #3
+    adrp x16, #0x64000
     add x16, x16, #0
     ldr w9, [x16, x9, lsl #2]
     movz x10, #0xffff, lsl #0
     movk x10, #0xffff, lsl #16
     and x9, x9, x10
-    mov x19, x9
+    mov x20, x9
     movz x10, #0x1, lsl #16
-    cmp x19, x10
-    b.ge .Ls28
+    cmp x20, x10
+    b.ge .Ls31
     movz x10, #0x3, lsl #0
-    and x9, x19, x10
+    and x9, x20, x10
     cmp x9, #0
-    b.ne .Ls28
-    cmp x19, #0
-    b.ne .Lendif27
-.Ls28:
+    b.ne .Ls31
+    cmp x20, #0
+    b.ne .Lendif30
+.Ls31:
     movz x9, #0x0, lsl #0
     mov x0, x9
     b .Lepi_setup_rxq
-.Lendif27:
+.Lendif30:
     movz x10, #0x4, lsl #0
-    ldr x16, [x18, #96]
-    str x19, [x16, x10, lsl #3]
-    add x9, x22, #2
-    adrp x16, #0x62000
+    ldr x16, [x18, #104]
+    str x20, [x16, x10, lsl #3]
+    add x9, x23, #2
+    adrp x16, #0x64000
     add x16, x16, #0
     ldr w9, [x16, x9, lsl #2]
     movz x10, #0xffff, lsl #0
     and x9, x9, x10
     movz x10, #0x11, lsl #0
-    ldr x16, [x18, #96]
+    ldr x16, [x18, #104]
     str x9, [x16, x10, lsl #3]
     movz x9, #0x1, lsl #0
     mov x0, x9
@@ -2556,83 +2671,83 @@ setup_txq:
     stp x25, x26, [sp, #48]
     movz x9, #0x0, lsl #0
     movz x10, #0x1, lsl #0
-    adrp x16, #0x63000
+    adrp x16, #0x65000
     add x16, x16, #2080
     str x9, [x16, x10, lsl #3]
     movz x9, #0x0, lsl #0
     movz x10, #0x2, lsl #0
-    adrp x16, #0x63000
+    adrp x16, #0x65000
     add x16, x16, #2080
     str x9, [x16, x10, lsl #3]
     movz x9, #0x0, lsl #0
     movz x10, #0x3, lsl #0
-    adrp x16, #0x63000
+    adrp x16, #0x65000
     add x16, x16, #2080
     str x9, [x16, x10, lsl #3]
     movz x9, #0x0, lsl #0
     movz x10, #0x4, lsl #0
-    adrp x16, #0x63000
+    adrp x16, #0x65000
     add x16, x16, #2080
     str x9, [x16, x10, lsl #3]
     movz x9, #0x0, lsl #0
     movz x10, #0x5, lsl #0
-    adrp x16, #0x63000
+    adrp x16, #0x65000
     add x16, x16, #2080
     str x9, [x16, x10, lsl #3]
     movz x9, #0x0, lsl #0
     movz x10, #0x6, lsl #0
-    adrp x16, #0x63000
+    adrp x16, #0x65000
     add x16, x16, #2080
     str x9, [x16, x10, lsl #3]
     movz x9, #0x0, lsl #0
     movz x10, #0x7, lsl #0
-    adrp x16, #0x63000
+    adrp x16, #0x65000
     add x16, x16, #2080
     str x9, [x16, x10, lsl #3]
     movz x9, #0x0, lsl #0
     movz x10, #0x8, lsl #0
-    adrp x16, #0x63000
+    adrp x16, #0x65000
     add x16, x16, #2080
     str x9, [x16, x10, lsl #3]
     movz x9, #0x0, lsl #0
     movz x10, #0x9, lsl #0
-    adrp x16, #0x63000
+    adrp x16, #0x65000
     add x16, x16, #2080
     str x9, [x16, x10, lsl #3]
     movz x9, #0x0, lsl #0
     movz x10, #0xa, lsl #0
-    adrp x16, #0x63000
+    adrp x16, #0x65000
     add x16, x16, #2080
     str x9, [x16, x10, lsl #3]
     movz x9, #0x0, lsl #0
     movz x10, #0xb, lsl #0
-    adrp x16, #0x63000
+    adrp x16, #0x65000
     add x16, x16, #2080
     str x9, [x16, x10, lsl #3]
     movz x9, #0x0, lsl #0
     movz x10, #0xc, lsl #0
-    adrp x16, #0x63000
+    adrp x16, #0x65000
     add x16, x16, #2080
     str x9, [x16, x10, lsl #3]
     movz x9, #0x0, lsl #0
     movz x10, #0xd, lsl #0
-    adrp x16, #0x63000
+    adrp x16, #0x65000
     add x16, x16, #2080
     str x9, [x16, x10, lsl #3]
     movz x9, #0x0, lsl #0
     movz x10, #0xe, lsl #0
-    adrp x16, #0x63000
+    adrp x16, #0x65000
     add x16, x16, #2080
     str x9, [x16, x10, lsl #3]
     movz x9, #0x0, lsl #0
     movz x10, #0xf, lsl #0
-    adrp x16, #0x63000
+    adrp x16, #0x65000
     add x16, x16, #2080
     str x9, [x16, x10, lsl #3]
     movz x9, #0x200, lsl #0
     movk x9, #0x400, lsl #16
     movz x10, #0x1, lsl #0
-    adrp x16, #0x63000
+    adrp x16, #0x65000
     add x16, x16, #2080
     str x9, [x16, x10, lsl #3]
     movz x9, #0x0, lsl #0
@@ -2643,7 +2758,7 @@ setup_txq:
     movk x10, #0xffff, lsl #16
     and x9, x9, x10
     movz x10, #0x3, lsl #0
-    adrp x16, #0x63000
+    adrp x16, #0x65000
     add x16, x16, #2080
     str x9, [x16, x10, lsl #3]
     movz x9, #0x0, lsl #0
@@ -2655,7 +2770,7 @@ setup_txq:
     movz x10, #0xffff, lsl #0
     and x9, x9, x10
     movz x10, #0x4, lsl #0
-    adrp x16, #0x63000
+    adrp x16, #0x65000
     add x16, x16, #2080
     str x9, [x16, x10, lsl #3]
     // call admin_cmd
@@ -2664,14 +2779,14 @@ setup_txq:
     bl admin_cmd
     mov x24, x0
     cmp x24, #0
-    b.eq .Lendif30
+    b.eq .Lendif33
     movz x9, #0x0, lsl #0
     mov x0, x9
     b .Lepi_setup_txq
     // e = ...
-.Lendif30:
+.Lendif33:
     movz x9, #0x1, lsl #0
-    adrp x16, #0x63000
+    adrp x16, #0x65000
     add x16, x16, #2064
     ldr x9, [x16, x9, lsl #3]
     movz x10, #0xffff, lsl #0
@@ -2684,14 +2799,14 @@ setup_txq:
     mov x21, x9
     // cqidx = ...
     add x9, x21, #2
-    adrp x16, #0x62000
+    adrp x16, #0x64000
     add x16, x16, #0
     ldr w9, [x16, x9, lsl #2]
     movz x10, #0xffff, lsl #0
     and x9, x9, x10
     mov x22, x9
     add x9, x21, #2
-    adrp x16, #0x62000
+    adrp x16, #0x64000
     add x16, x16, #0
     ldr w9, [x16, x9, lsl #2]
     movz x10, #0x10, lsl #0
@@ -2699,14 +2814,14 @@ setup_txq:
     movz x10, #0xffff, lsl #0
     and x9, x9, x10
     cmp x9, #1024
-    b.eq .Lendif32
+    b.eq .Lendif35
     movz x9, #0x0, lsl #0
     mov x0, x9
     b .Lepi_setup_txq
     // cqdb = ...
-.Lendif32:
+.Lendif35:
     add x9, x21, #4
-    adrp x16, #0x62000
+    adrp x16, #0x64000
     add x16, x16, #0
     ldr w9, [x16, x9, lsl #2]
     movz x10, #0xffff, lsl #0
@@ -2715,92 +2830,92 @@ setup_txq:
     mov x20, x9
     movz x10, #0x1, lsl #16
     cmp x20, x10
-    b.ge .Ls35
+    b.ge .Ls38
     movz x10, #0x3, lsl #0
     and x9, x20, x10
     cmp x9, #0
-    b.eq .Lendif34
-.Ls35:
+    b.eq .Lendif37
+.Ls38:
     movz x9, #0x0, lsl #0
     mov x0, x9
     b .Lepi_setup_txq
-.Lendif34:
+.Lendif37:
     movz x10, #0x7, lsl #0
-    ldr x16, [x18, #96]
+    ldr x16, [x18, #104]
     str x20, [x16, x10, lsl #3]
     movz x9, #0x0, lsl #0
     movz x10, #0x1, lsl #0
-    adrp x16, #0x63000
+    adrp x16, #0x65000
     add x16, x16, #2080
     str x9, [x16, x10, lsl #3]
     movz x9, #0x0, lsl #0
     movz x10, #0x2, lsl #0
-    adrp x16, #0x63000
+    adrp x16, #0x65000
     add x16, x16, #2080
     str x9, [x16, x10, lsl #3]
     movz x9, #0x0, lsl #0
     movz x10, #0x3, lsl #0
-    adrp x16, #0x63000
+    adrp x16, #0x65000
     add x16, x16, #2080
     str x9, [x16, x10, lsl #3]
     movz x9, #0x0, lsl #0
     movz x10, #0x4, lsl #0
-    adrp x16, #0x63000
+    adrp x16, #0x65000
     add x16, x16, #2080
     str x9, [x16, x10, lsl #3]
     movz x9, #0x0, lsl #0
     movz x10, #0x5, lsl #0
-    adrp x16, #0x63000
+    adrp x16, #0x65000
     add x16, x16, #2080
     str x9, [x16, x10, lsl #3]
     movz x9, #0x0, lsl #0
     movz x10, #0x6, lsl #0
-    adrp x16, #0x63000
+    adrp x16, #0x65000
     add x16, x16, #2080
     str x9, [x16, x10, lsl #3]
     movz x9, #0x0, lsl #0
     movz x10, #0x7, lsl #0
-    adrp x16, #0x63000
+    adrp x16, #0x65000
     add x16, x16, #2080
     str x9, [x16, x10, lsl #3]
     movz x9, #0x0, lsl #0
     movz x10, #0x8, lsl #0
-    adrp x16, #0x63000
+    adrp x16, #0x65000
     add x16, x16, #2080
     str x9, [x16, x10, lsl #3]
     movz x9, #0x0, lsl #0
     movz x10, #0x9, lsl #0
-    adrp x16, #0x63000
+    adrp x16, #0x65000
     add x16, x16, #2080
     str x9, [x16, x10, lsl #3]
     movz x9, #0x0, lsl #0
     movz x10, #0xa, lsl #0
-    adrp x16, #0x63000
+    adrp x16, #0x65000
     add x16, x16, #2080
     str x9, [x16, x10, lsl #3]
     movz x9, #0x0, lsl #0
     movz x10, #0xb, lsl #0
-    adrp x16, #0x63000
+    adrp x16, #0x65000
     add x16, x16, #2080
     str x9, [x16, x10, lsl #3]
     movz x9, #0x0, lsl #0
     movz x10, #0xc, lsl #0
-    adrp x16, #0x63000
+    adrp x16, #0x65000
     add x16, x16, #2080
     str x9, [x16, x10, lsl #3]
     movz x9, #0x0, lsl #0
     movz x10, #0xd, lsl #0
-    adrp x16, #0x63000
+    adrp x16, #0x65000
     add x16, x16, #2080
     str x9, [x16, x10, lsl #3]
     movz x9, #0x0, lsl #0
     movz x10, #0xe, lsl #0
-    adrp x16, #0x63000
+    adrp x16, #0x65000
     add x16, x16, #2080
     str x9, [x16, x10, lsl #3]
     movz x9, #0x0, lsl #0
     movz x10, #0xf, lsl #0
-    adrp x16, #0x63000
+    adrp x16, #0x65000
     add x16, x16, #2080
     str x9, [x16, x10, lsl #3]
     movz x9, #0x20, lsl #0
@@ -2808,28 +2923,28 @@ setup_txq:
     movz x10, #0x0, lsl #0
     orr x9, x9, x10
     movz x10, #0x1, lsl #0
-    adrp x16, #0x63000
+    adrp x16, #0x65000
     add x16, x16, #2080
     str x9, [x16, x10, lsl #3]
     movz x10, #0x400, lsl #16
     orr x9, x22, x10
     movz x10, #0x2, lsl #0
-    adrp x16, #0x63000
+    adrp x16, #0x65000
     add x16, x16, #2080
     str x9, [x16, x10, lsl #3]
     movz x9, #0x0, lsl #0
-    ldr x16, [x18, #616]
+    ldr x16, [x18, #640]
     add x16, x16, x9, lsl #2
     mov x9, x16
     movz x10, #0xffff, lsl #0
     movk x10, #0xffff, lsl #16
     and x9, x9, x10
     movz x10, #0x3, lsl #0
-    adrp x16, #0x63000
+    adrp x16, #0x65000
     add x16, x16, #2080
     str x9, [x16, x10, lsl #3]
     movz x9, #0x0, lsl #0
-    ldr x16, [x18, #616]
+    ldr x16, [x18, #640]
     add x16, x16, x9, lsl #2
     mov x9, x16
     movz x10, #0x20, lsl #0
@@ -2837,7 +2952,7 @@ setup_txq:
     movz x10, #0xffff, lsl #0
     and x9, x9, x10
     movz x10, #0x4, lsl #0
-    adrp x16, #0x63000
+    adrp x16, #0x65000
     add x16, x16, #2080
     str x9, [x16, x10, lsl #3]
     // call admin_cmd
@@ -2846,14 +2961,14 @@ setup_txq:
     bl admin_cmd
     mov x25, x0
     cmp x25, #0
-    b.eq .Lendif37
+    b.eq .Lendif40
     movz x9, #0x0, lsl #0
     mov x0, x9
     b .Lepi_setup_txq
     // e2 = ...
-.Lendif37:
+.Lendif40:
     movz x9, #0x1, lsl #0
-    adrp x16, #0x63000
+    adrp x16, #0x65000
     add x16, x16, #2064
     ldr x9, [x16, x9, lsl #3]
     movz x10, #0xffff, lsl #0
@@ -2866,7 +2981,7 @@ setup_txq:
     mov x23, x9
     // sqdb = ...
     add x9, x23, #3
-    adrp x16, #0x62000
+    adrp x16, #0x64000
     add x16, x16, #0
     ldr w9, [x16, x9, lsl #2]
     movz x10, #0xffff, lsl #0
@@ -2875,20 +2990,20 @@ setup_txq:
     mov x19, x9
     movz x10, #0x1, lsl #16
     cmp x19, x10
-    b.ge .Ls40
+    b.ge .Ls43
     movz x10, #0x3, lsl #0
     and x9, x19, x10
     cmp x9, #0
-    b.ne .Ls40
+    b.ne .Ls43
     cmp x19, #0
-    b.ne .Lendif39
-.Ls40:
+    b.ne .Lendif42
+.Ls43:
     movz x9, #0x0, lsl #0
     mov x0, x9
     b .Lepi_setup_txq
-.Lendif39:
+.Lendif42:
     movz x10, #0x6, lsl #0
-    ldr x16, [x18, #96]
+    ldr x16, [x18, #104]
     str x19, [x16, x10, lsl #3]
     movz x9, #0x1, lsl #0
     mov x0, x9
@@ -2914,7 +3029,7 @@ rx_poll:
     dmb sy
     // hd = ...
     movz x9, #0x1, lsl #0
-    ldr x16, [x18, #96]
+    ldr x16, [x18, #104]
     ldr x9, [x16, x9, lsl #3]
     movz x10, #0xffff, lsl #0
     and x9, x9, x10
@@ -2943,12 +3058,12 @@ rx_poll:
     and x11, x11, x12
     sub x10, x10, x11
     cmp x9, x10
-    b.eq .Lendif42
+    b.eq .Lendif45
     movz x9, #0x0, lsl #0
     mov x0, x9
     b .Lepi_rx_poll
     // primitive dmb
-.Lendif42:
+.Lendif45:
     dmb sy
     // w1 = ...
     add x9, x22, #1
@@ -2972,28 +3087,28 @@ rx_poll:
     movz x10, #0xffff, lsl #0
     and x9, x9, x10
     movz x10, #0x1, lsl #0
-    ldr x16, [x18, #96]
+    ldr x16, [x18, #104]
     str x9, [x16, x10, lsl #3]
     // n = ...
     movz x9, #0x0, lsl #0
     mov x24, x9
     cmp x19, #256
-    b.ge .Lendif44
-    ldr x16, [x18, #584]
+    b.ge .Lendif47
+    ldr x16, [x18, #600]
     ldrb w9, [x16, x19]
     cmp x9, #1
-    b.ne .Lendif44
+    b.ne .Lendif47
     movz x10, #0x1a, lsl #0
     lsr x9, x25, x10
     movz x10, #0x3, lsl #0
     and x9, x9, x10
     cmp x9, #3
-    b.ne .Lendif44
+    b.ne .Lendif47
     movz x9, #0x0, lsl #0
-    ldr x16, [x18, #584]
+    ldr x16, [x18, #600]
     strb w9, [x16, x19]
     cmp x23, #2036
-    b.gt .Lendif46
+    b.gt .Lendif49
     // n = ...
     mov x24, x23
     // inlined rx_copy  meaning 01c00b367a6b
@@ -3003,43 +3118,43 @@ rx_poll:
     movz x9, #0x0, lsl #0
     mov x0, x9
     // loop (bound 254, proved)
-.Lloop48:
+.Lloop51:
     add x9, x0, #8
     cmp x9, x1
-    b.gt .Ldone49
+    b.gt .Ldone52
     movz x10, #0x800, lsl #0
     mul x9, x2, x10
     add x9, x9, x0
-    ldr x16, [x18, #560]
+    ldr x16, [x18, #576]
     ldr x9, [x16, x9]
-    ldr x16, [x18, #568]
+    ldr x16, [x18, #584]
     str x9, [x16, x0]
     // j@rx_copy1 = ...
     add x9, x0, #8
     mov x0, x9
-    b .Lloop48
+    b .Lloop51
     // loop (bound 7, proved)
-.Ldone49:
-.Lloop50:
+.Ldone52:
+.Lloop53:
     cmp x0, x1
-    b.ge .Ldone51
+    b.ge .Ldone54
     movz x10, #0x800, lsl #0
     mul x9, x2, x10
     add x9, x9, x0
-    ldr x16, [x18, #560]
+    ldr x16, [x18, #576]
     ldrb w9, [x16, x9]
-    ldr x16, [x18, #568]
+    ldr x16, [x18, #584]
     strb w9, [x16, x0]
     // j@rx_copy1 = ...
     add x9, x0, #1
     mov x0, x9
-    b .Lloop50
+    b .Lloop53
     // tl = ...
-.Ldone51:
-.Linl47:
-.Lendif46:
+.Ldone54:
+.Linl50:
+.Lendif49:
     movz x9, #0x0, lsl #0
-    ldr x16, [x18, #96]
+    ldr x16, [x18, #104]
     ldr x9, [x16, x9, lsl #3]
     movz x10, #0xffff, lsl #0
     and x9, x9, x10
@@ -3060,18 +3175,18 @@ rx_poll:
     and x10, x20, x11
     movz x11, #0x4, lsl #0
     mul x10, x10, x11
-    ldr x16, [x18, #608]
+    ldr x16, [x18, #632]
     str w9, [x16, x10, lsl #2]
     movz x11, #0xff, lsl #0
     and x10, x20, x11
     movz x11, #0x4, lsl #0
     mul x10, x10, x11
     add x10, x10, #1
-    ldr x16, [x18, #608]
+    ldr x16, [x18, #632]
     str w19, [x16, x10, lsl #2]
     movz x10, #0x800, lsl #0
     mul x9, x19, x10
-    ldr x16, [x18, #560]
+    ldr x16, [x18, #576]
     add x16, x16, x9
     mov x9, x16
     movz x10, #0xffff, lsl #0
@@ -3082,11 +3197,11 @@ rx_poll:
     movz x11, #0x4, lsl #0
     mul x10, x10, x11
     add x10, x10, #2
-    ldr x16, [x18, #608]
+    ldr x16, [x18, #632]
     str w9, [x16, x10, lsl #2]
     movz x10, #0x800, lsl #0
     mul x9, x19, x10
-    ldr x16, [x18, #560]
+    ldr x16, [x18, #576]
     add x16, x16, x9
     mov x9, x16
     movz x10, #0x20, lsl #0
@@ -3098,18 +3213,18 @@ rx_poll:
     movz x11, #0x4, lsl #0
     mul x10, x10, x11
     add x10, x10, #3
-    ldr x16, [x18, #608]
+    ldr x16, [x18, #632]
     str w9, [x16, x10, lsl #2]
     movz x9, #0x1, lsl #0
-    ldr x16, [x18, #584]
+    ldr x16, [x18, #600]
     strb w9, [x16, x19]
     add x9, x20, #1
     movz x10, #0xffff, lsl #0
     and x9, x9, x10
     movz x10, #0x0, lsl #0
-    ldr x16, [x18, #96]
+    ldr x16, [x18, #104]
     str x9, [x16, x10, lsl #3]
-.Lendif44:
+.Lendif47:
     mov x0, x24
     b .Lepi_rx_poll
 .Lepi_rx_poll:
@@ -3133,14 +3248,14 @@ tx_reclaim:
     movz x9, #0x0, lsl #0
     mov x22, x9
     // loop (bound 32, proved)
-.Lloop52:
+.Lloop55:
     cmp x22, #32
-    b.ge .Ldone53
+    b.ge .Ldone56
     // primitive dmb
     dmb sy
     // hd = ...
     movz x9, #0x3, lsl #0
-    ldr x16, [x18, #96]
+    ldr x16, [x18, #104]
     ldr x9, [x16, x9, lsl #3]
     movz x10, #0xffff, lsl #0
     and x9, x9, x10
@@ -3169,25 +3284,25 @@ tx_reclaim:
     and x11, x11, x12
     sub x10, x10, x11
     cmp x9, x10
-    b.eq .Lendif55
-    b .Ldone53
+    b.eq .Lendif58
+    b .Ldone56
     // id = ...
-.Lendif55:
+.Lendif58:
     movz x10, #0xffff, lsl #0
     and x9, x25, x10
     mov x20, x9
     cmp x20, #1024
-    b.ge .Lendif57
+    b.ge .Lendif60
     movz x9, #0x0, lsl #0
     add x9, x9, x20
-    ldr x16, [x18, #712]
+    ldr x16, [x18, #752]
     ldrb w9, [x16, x9]
     cmp x9, #1
-    b.ne .Lendif57
+    b.ne .Lendif60
     movz x9, #0x0, lsl #0
     movz x10, #0x0, lsl #0
     add x10, x10, x20
-    ldr x16, [x18, #712]
+    ldr x16, [x18, #752]
     strb w9, [x16, x10]
     // pm = ...
     add x9, x20, #1023
@@ -3196,23 +3311,23 @@ tx_reclaim:
     mov x24, x9
     movz x9, #0x0, lsl #0
     add x9, x9, x24
-    ldr x16, [x18, #712]
+    ldr x16, [x18, #752]
     ldrb w9, [x16, x9]
     cmp x9, #2
-    b.ne .Lendif59
+    b.ne .Lendif62
     movz x9, #0x0, lsl #0
     movz x10, #0x0, lsl #0
     add x10, x10, x24
-    ldr x16, [x18, #712]
+    ldr x16, [x18, #752]
     strb w9, [x16, x10]
     // f = ...
-.Lendif59:
+.Lendif62:
     movz x9, #0x1, lsl #0
     mov x21, x9
     // loop (bound 3, proved)
-.Lloop60:
+.Lloop63:
     cmp x21, #3
-    b.gt .Ldone61
+    b.gt .Ldone64
     // e = ...
     add x9, x20, x21
     movz x10, #0x3ff, lsl #0
@@ -3220,16 +3335,16 @@ tx_reclaim:
     mov x19, x9
     movz x9, #0x0, lsl #0
     add x9, x9, x19
-    ldr x16, [x18, #712]
+    ldr x16, [x18, #752]
     ldrb w9, [x16, x9]
     cmp x9, #3
-    b.eq .Lendif63
-    b .Ldone61
-.Lendif63:
+    b.eq .Lendif66
+    b .Ldone64
+.Lendif66:
     movz x9, #0x0, lsl #0
     movz x10, #0x0, lsl #0
     add x10, x10, x19
-    ldr x16, [x18, #712]
+    ldr x16, [x18, #752]
     strb w9, [x16, x10]
     movn x9, #0x0, lsl #0
     movz x10, #0x0, lsl #0
@@ -3239,44 +3354,44 @@ tx_reclaim:
     // f = ...
     add x9, x21, #1
     mov x21, x9
-    b .Lloop60
-.Ldone61:
-.Lendif57:
+    b .Lloop63
+.Ldone64:
+.Lendif60:
     add x9, x23, #1
     movz x10, #0xffff, lsl #0
     and x9, x9, x10
     movz x10, #0x3, lsl #0
-    ldr x16, [x18, #96]
+    ldr x16, [x18, #104]
     str x9, [x16, x10, lsl #3]
     // k = ...
     add x9, x22, #1
     mov x22, x9
-    b .Lloop52
-.Ldone53:
+    b .Lloop55
+.Ldone56:
     cmp x22, #0
-    b.le .Lendif65
+    b.le .Lendif68
     movz x9, #0x7, lsl #0
-    ldr x16, [x18, #96]
+    ldr x16, [x18, #104]
     ldr x9, [x16, x9, lsl #3]
     cmp x9, #0
-    b.eq .Lendif65
+    b.eq .Lendif68
     // primitive dev_w32
     movz x9, #0x3, lsl #0
-    ldr x16, [x18, #96]
+    ldr x16, [x18, #104]
     ldr x9, [x16, x9, lsl #3]
     movz x10, #0xffff, lsl #0
     and x9, x9, x10
     movz x10, #0x7, lsl #0
-    ldr x16, [x18, #96]
+    ldr x16, [x18, #104]
     ldr x10, [x16, x10, lsl #3]
     movz x11, #0xfffc, lsl #0
     and x10, x10, x11
-    adrp x16, #0x6b000
-    add x16, x16, #536
+    adrp x16, #0x90000
+    add x16, x16, #8
     ldr x16, [x16, #0]
     add x16, x16, x10
     str w9, [x16]
-.Lendif65:
+.Lendif68:
 .Lepi_tx_reclaim:
     ldp x19, x20, [sp, #0]
     ldp x21, x22, [sp, #16]
@@ -3300,37 +3415,37 @@ tx_send:
     bl tx_reclaim
     // tl = ...
     movz x9, #0x2, lsl #0
-    ldr x16, [x18, #96]
+    ldr x16, [x18, #104]
     ldr x9, [x16, x9, lsl #3]
     movz x10, #0xffff, lsl #0
     and x9, x9, x10
     mov x24, x9
     // pr = ...
     movz x9, #0x17, lsl #0
-    ldr x16, [x18, #496]
+    ldr x16, [x18, #512]
     ldrb w9, [x16, x9]
     mov x27, x9
     // off = ...
     movz x9, #0x0, lsl #0
     cmp x25, #54
-    b.lt .Lf66
+    b.lt .Lf69
     movz x10, #0xc, lsl #0
-    ldr x16, [x18, #496]
+    ldr x16, [x18, #512]
     ldrb w10, [x16, x10]
     cmp x10, #8
-    b.ne .Lf66
+    b.ne .Lf69
     movz x10, #0xd, lsl #0
-    ldr x16, [x18, #496]
+    ldr x16, [x18, #512]
     ldrb w10, [x16, x10]
     cmp x10, #0
-    b.ne .Lf66
+    b.ne .Lf69
     cmp x27, #6
-    b.eq .Ls67
+    b.eq .Ls70
     cmp x27, #17
-    b.ne .Lf66
-.Ls67:
+    b.ne .Lf69
+.Ls70:
     movz x9, #0x1, lsl #0
-.Lf66:
+.Lf69:
     mov x20, x9
     // ms = ...
     movz x10, #0x3ff, lsl #0
@@ -3341,66 +3456,66 @@ tx_send:
     movz x10, #0x3ff, lsl #0
     and x9, x9, x10
     mov x19, x9
-    ldr x16, [x18, #712]
+    ldr x16, [x18, #752]
     ldrb w9, [x16, x19]
     cmp x9, #0
-    b.eq .Lendif69
+    b.eq .Lendif72
     movz x9, #0x0, lsl #0
     mov x0, x9
     b .Lepi_tx_send
-.Lendif69:
+.Lendif72:
     cmp x20, #1
-    b.ne .Lendif71
-    ldr x16, [x18, #712]
+    b.ne .Lendif74
+    ldr x16, [x18, #752]
     ldrb w9, [x16, x26]
     cmp x9, #0
-    b.eq .Lendif71
+    b.eq .Lendif74
     movz x9, #0x0, lsl #0
     mov x0, x9
     b .Lepi_tx_send
     // inlined tx_fill  meaning 90164cfa091b
-.Lendif71:
+.Lendif74:
     mov x2, x19
     mov x1, x25
     // j@tx_fill2 = ...
     movz x9, #0x0, lsl #0
     mov x0, x9
     // loop (bound 200, proved)
-.Lloop73:
+.Lloop76:
     add x9, x0, #8
     cmp x9, x1
-    b.gt .Ldone74
-    ldr x16, [x18, #496]
+    b.gt .Ldone77
+    ldr x16, [x18, #512]
     ldr x9, [x16, x0]
     movz x11, #0x2400, lsl #0
     mul x10, x2, x11
     add x10, x10, x0
-    ldr x16, [x18, #704]
+    ldr x16, [x18, #744]
     str x9, [x16, x10]
     // j@tx_fill2 = ...
     add x9, x0, #8
     mov x0, x9
-    b .Lloop73
+    b .Lloop76
     // loop (bound 7, proved)
-.Ldone74:
-.Lloop75:
+.Ldone77:
+.Lloop78:
     cmp x0, x1
-    b.ge .Ldone76
-    ldr x16, [x18, #496]
+    b.ge .Ldone79
+    ldr x16, [x18, #512]
     ldrb w9, [x16, x0]
     movz x11, #0x2400, lsl #0
     mul x10, x2, x11
     add x10, x10, x0
-    ldr x16, [x18, #704]
+    ldr x16, [x18, #744]
     strb w9, [x16, x10]
     // j@tx_fill2 = ...
     add x9, x0, #1
     mov x0, x9
-    b .Lloop75
-.Ldone76:
-.Linl72:
+    b .Lloop78
+.Ldone79:
+.Linl75:
     cmp x20, #1
-    b.ne .Lendif78
+    b.ne .Lendif81
     // m = ...
     movz x10, #0x4, lsl #0
     mul x9, x26, x10
@@ -3416,30 +3531,30 @@ tx_send:
     movz x11, #0x18, lsl #0
     lsl x10, x10, x11
     orr x9, x9, x10
-    ldr x16, [x18, #616]
+    ldr x16, [x18, #640]
     str w9, [x16, x22, lsl #2]
     movz x9, #0x0, lsl #0
     add x10, x22, #1
-    ldr x16, [x18, #616]
+    ldr x16, [x18, #640]
     str w9, [x16, x10, lsl #2]
     movz x9, #0xe14, lsl #0
     movk x9, #0x5, lsl #16
     add x10, x22, #2
-    ldr x16, [x18, #616]
+    ldr x16, [x18, #640]
     str w9, [x16, x10, lsl #2]
     movz x9, #0x0, lsl #0
     add x10, x22, #3
-    ldr x16, [x18, #616]
+    ldr x16, [x18, #640]
     str w9, [x16, x10, lsl #2]
     movz x9, #0x2, lsl #0
-    ldr x16, [x18, #712]
+    ldr x16, [x18, #752]
     strb w9, [x16, x26]
     movz x9, #0x1, lsl #0
     movz x10, #0xa, lsl #0
-    ldr x16, [x18, #96]
+    ldr x16, [x18, #104]
     str x9, [x16, x10, lsl #3]
     // dt = ...
-.Lendif78:
+.Lendif81:
     add x9, x24, x20
     movz x10, #0xffff, lsl #0
     and x9, x9, x10
@@ -3447,7 +3562,7 @@ tx_send:
     // a = ...
     movz x10, #0x2400, lsl #0
     mul x9, x19, x10
-    ldr x16, [x18, #704]
+    ldr x16, [x18, #744]
     add x16, x16, x9
     mov x9, x16
     mov x28, x9
@@ -3462,7 +3577,7 @@ tx_send:
     movz x9, #0x0, lsl #0
     str x9, [sp, #8]
     cmp x20, #1
-    b.ne .Lendif80
+    b.ne .Lendif83
     // first = ...
     movz x9, #0x0, lsl #0
     str x9, [sp, #0]
@@ -3479,7 +3594,7 @@ tx_send:
     lsl x10, x10, x11
     orr x9, x9, x10
     str x9, [sp, #8]
-.Lendif80:
+.Lendif83:
     ldr x10, [sp, #0]
     movz x11, #0x1800, lsl #16
     orr x10, x10, x11
@@ -3493,36 +3608,36 @@ tx_send:
     movz x11, #0x18, lsl #0
     lsl x10, x10, x11
     orr x9, x9, x10
-    ldr x16, [x18, #616]
+    ldr x16, [x18, #640]
     str w9, [x16, x23, lsl #2]
     movz x10, #0x16, lsl #0
     lsl x9, x19, x10
     ldr x10, [sp, #8]
     orr x9, x9, x10
     add x10, x23, #1
-    ldr x16, [x18, #616]
+    ldr x16, [x18, #640]
     str w9, [x16, x10, lsl #2]
     movz x10, #0xffff, lsl #0
     movk x10, #0xffff, lsl #16
     and x9, x28, x10
     add x10, x23, #2
-    ldr x16, [x18, #616]
+    ldr x16, [x18, #640]
     str w9, [x16, x10, lsl #2]
     movz x10, #0x20, lsl #0
     lsr x9, x28, x10
     movz x10, #0xffff, lsl #0
     and x9, x9, x10
     add x10, x23, #3
-    ldr x16, [x18, #616]
+    ldr x16, [x18, #640]
     str w9, [x16, x10, lsl #2]
     movz x9, #0x1, lsl #0
-    ldr x16, [x18, #712]
+    ldr x16, [x18, #752]
     strb w9, [x16, x19]
     add x9, x21, #1
     movz x10, #0xffff, lsl #0
     and x9, x9, x10
     movz x10, #0x2, lsl #0
-    ldr x16, [x18, #96]
+    ldr x16, [x18, #104]
     str x9, [x16, x10, lsl #3]
     // primitive dsb
     dsb sy
@@ -3531,12 +3646,12 @@ tx_send:
     movz x10, #0xffff, lsl #0
     and x9, x9, x10
     movz x10, #0x6, lsl #0
-    ldr x16, [x18, #96]
+    ldr x16, [x18, #104]
     ldr x10, [x16, x10, lsl #3]
     movz x11, #0xfffc, lsl #0
     and x10, x10, x11
-    adrp x16, #0x6b000
-    add x16, x16, #536
+    adrp x16, #0x90000
+    add x16, x16, #8
     ldr x16, [x16, #0]
     add x16, x16, x10
     str w9, [x16]
@@ -3544,7 +3659,7 @@ tx_send:
     movz x10, #0xffff, lsl #0
     and x9, x9, x10
     movz x10, #0x8, lsl #0
-    ldr x16, [x18, #96]
+    ldr x16, [x18, #104]
     str x9, [x16, x10, lsl #3]
     movz x9, #0x1, lsl #0
     mov x0, x9
@@ -3566,47 +3681,47 @@ arp_in:
     stp x19, x20, [sp, #0]
     mov x19, x0
     cmp x19, #42
-    b.ge .Lendif82
+    b.ge .Lendif85
     b .Lepi_arp_in
-.Lendif82:
+.Lendif85:
     movz x9, #0xe, lsl #0
-    ldr x16, [x18, #568]
+    ldr x16, [x18, #584]
     add x16, x16, x9
     ldrb w9, [x16]
     ldrb w10, [x16, #1]
     orr x9, x10, x9, lsl #8
     cmp x9, #1
-    b.ne .Ls85
+    b.ne .Ls88
     movz x9, #0xe, lsl #0
-    ldr x16, [x18, #568]
+    ldr x16, [x18, #584]
     add x16, x16, x9
     ldrb w9, [x16, #2]
     ldrb w10, [x16, #3]
     orr x9, x10, x9, lsl #8
     cmp x9, #2048
-    b.ne .Ls85
+    b.ne .Ls88
     movz x9, #0xe, lsl #0
-    ldr x16, [x18, #568]
+    ldr x16, [x18, #584]
     add x16, x16, x9
     ldrb w9, [x16, #4]
     cmp x9, #6
-    b.ne .Ls86
+    b.ne .Ls89
     movz x9, #0xe, lsl #0
-    ldr x16, [x18, #568]
+    ldr x16, [x18, #584]
     add x16, x16, x9
     ldrb w9, [x16, #5]
     cmp x9, #4
-    b.ne .Ls86
+    b.ne .Ls89
     movz x9, #0xe, lsl #0
-    ldr x16, [x18, #568]
+    ldr x16, [x18, #584]
     add x16, x16, x9
     ldrb w9, [x16, #6]
     ldrb w10, [x16, #7]
     orr x9, x10, x9, lsl #8
     cmp x9, #1
-    b.ne .Ls87
+    b.ne .Ls90
     movz x9, #0xe, lsl #0
-    ldr x16, [x18, #568]
+    ldr x16, [x18, #584]
     add x16, x16, x9
     ldrb w9, [x16, #24]
     ldrb w10, [x16, #25]
@@ -3618,15 +3733,15 @@ arp_in:
     movz x10, #0x216, lsl #0
     movk x10, #0xac1f, lsl #16
     cmp x9, x10
-    b.eq .Lendif84
-.Ls87:
-.Ls86:
-.Ls85:
+    b.eq .Lendif87
+.Ls90:
+.Ls89:
+.Ls88:
     b .Lepi_arp_in
     // Eth.dst_hi in REPLY = ...
-.Lendif84:
+.Lendif87:
     movz x9, #0x0, lsl #0
-    ldr x16, [x18, #568]
+    ldr x16, [x18, #584]
     add x16, x16, x9
     ldrb w9, [x16, #6]
     ldrb w10, [x16, #7]
@@ -3636,7 +3751,7 @@ arp_in:
     ldrb w10, [x16, #9]
     orr x9, x10, x9, lsl #8
     movz x10, #0x0, lsl #0
-    ldr x16, [x18, #496]
+    ldr x16, [x18, #512]
     add x16, x16, x10
     lsr x11, x9, #24
     strb w11, [x16]
@@ -3647,26 +3762,26 @@ arp_in:
     strb w9, [x16, #3]
     // Eth.dst_lo in REPLY = ...
     movz x9, #0x0, lsl #0
-    ldr x16, [x18, #568]
+    ldr x16, [x18, #584]
     add x16, x16, x9
     ldrb w9, [x16, #10]
     ldrb w10, [x16, #11]
     orr x9, x10, x9, lsl #8
     movz x10, #0x0, lsl #0
-    ldr x16, [x18, #496]
+    ldr x16, [x18, #512]
     add x16, x16, x10
     lsr x11, x9, #8
     strb w11, [x16, #4]
     strb w9, [x16, #5]
     // Eth.src_hi in REPLY = ...
     movz x9, #0x1, lsl #0
-    ldr x16, [x18, #416]
+    ldr x16, [x18, #432]
     ldr x9, [x16, x9, lsl #3]
     movz x10, #0xffff, lsl #0
     movk x10, #0xffff, lsl #16
     and x9, x9, x10
     movz x10, #0x0, lsl #0
-    ldr x16, [x18, #496]
+    ldr x16, [x18, #512]
     add x16, x16, x10
     lsr x11, x9, #24
     strb w11, [x16, #6]
@@ -3677,12 +3792,12 @@ arp_in:
     strb w9, [x16, #9]
     // Eth.src_lo in REPLY = ...
     movz x9, #0x2, lsl #0
-    ldr x16, [x18, #416]
+    ldr x16, [x18, #432]
     ldr x9, [x16, x9, lsl #3]
     movz x10, #0xffff, lsl #0
     and x9, x9, x10
     movz x10, #0x0, lsl #0
-    ldr x16, [x18, #496]
+    ldr x16, [x18, #512]
     add x16, x16, x10
     lsr x11, x9, #8
     strb w11, [x16, #10]
@@ -3690,7 +3805,7 @@ arp_in:
     // Eth.etype in REPLY = ...
     movz x9, #0x806, lsl #0
     movz x10, #0x0, lsl #0
-    ldr x16, [x18, #496]
+    ldr x16, [x18, #512]
     add x16, x16, x10
     lsr x11, x9, #8
     strb w11, [x16, #12]
@@ -3698,7 +3813,7 @@ arp_in:
     // Arp.htype in REPLY = ...
     movz x9, #0x1, lsl #0
     movz x10, #0xe, lsl #0
-    ldr x16, [x18, #496]
+    ldr x16, [x18, #512]
     add x16, x16, x10
     lsr x11, x9, #8
     strb w11, [x16]
@@ -3706,7 +3821,7 @@ arp_in:
     // Arp.ptype in REPLY = ...
     movz x9, #0x800, lsl #0
     movz x10, #0xe, lsl #0
-    ldr x16, [x18, #496]
+    ldr x16, [x18, #512]
     add x16, x16, x10
     lsr x11, x9, #8
     strb w11, [x16, #2]
@@ -3714,32 +3829,32 @@ arp_in:
     // Arp.hlen in REPLY = ...
     movz x9, #0x6, lsl #0
     movz x10, #0xe, lsl #0
-    ldr x16, [x18, #496]
+    ldr x16, [x18, #512]
     add x16, x16, x10
     strb w9, [x16, #4]
     // Arp.plen in REPLY = ...
     movz x9, #0x4, lsl #0
     movz x10, #0xe, lsl #0
-    ldr x16, [x18, #496]
+    ldr x16, [x18, #512]
     add x16, x16, x10
     strb w9, [x16, #5]
     // Arp.oper in REPLY = ...
     movz x9, #0x2, lsl #0
     movz x10, #0xe, lsl #0
-    ldr x16, [x18, #496]
+    ldr x16, [x18, #512]
     add x16, x16, x10
     lsr x11, x9, #8
     strb w11, [x16, #6]
     strb w9, [x16, #7]
     // Arp.sha_hi in REPLY = ...
     movz x9, #0x1, lsl #0
-    ldr x16, [x18, #416]
+    ldr x16, [x18, #432]
     ldr x9, [x16, x9, lsl #3]
     movz x10, #0xffff, lsl #0
     movk x10, #0xffff, lsl #16
     and x9, x9, x10
     movz x10, #0xe, lsl #0
-    ldr x16, [x18, #496]
+    ldr x16, [x18, #512]
     add x16, x16, x10
     lsr x11, x9, #24
     strb w11, [x16, #8]
@@ -3750,12 +3865,12 @@ arp_in:
     strb w9, [x16, #11]
     // Arp.sha_lo in REPLY = ...
     movz x9, #0x2, lsl #0
-    ldr x16, [x18, #416]
+    ldr x16, [x18, #432]
     ldr x9, [x16, x9, lsl #3]
     movz x10, #0xffff, lsl #0
     and x9, x9, x10
     movz x10, #0xe, lsl #0
-    ldr x16, [x18, #496]
+    ldr x16, [x18, #512]
     add x16, x16, x10
     lsr x11, x9, #8
     strb w11, [x16, #12]
@@ -3764,7 +3879,7 @@ arp_in:
     movz x9, #0x216, lsl #0
     movk x9, #0xac1f, lsl #16
     movz x10, #0xe, lsl #0
-    ldr x16, [x18, #496]
+    ldr x16, [x18, #512]
     add x16, x16, x10
     lsr x11, x9, #24
     strb w11, [x16, #14]
@@ -3775,7 +3890,7 @@ arp_in:
     strb w9, [x16, #17]
     // Arp.tha_hi in REPLY = ...
     movz x9, #0xe, lsl #0
-    ldr x16, [x18, #568]
+    ldr x16, [x18, #584]
     add x16, x16, x9
     ldrb w9, [x16, #8]
     ldrb w10, [x16, #9]
@@ -3785,7 +3900,7 @@ arp_in:
     ldrb w10, [x16, #11]
     orr x9, x10, x9, lsl #8
     movz x10, #0xe, lsl #0
-    ldr x16, [x18, #496]
+    ldr x16, [x18, #512]
     add x16, x16, x10
     lsr x11, x9, #24
     strb w11, [x16, #18]
@@ -3796,20 +3911,20 @@ arp_in:
     strb w9, [x16, #21]
     // Arp.tha_lo in REPLY = ...
     movz x9, #0xe, lsl #0
-    ldr x16, [x18, #568]
+    ldr x16, [x18, #584]
     add x16, x16, x9
     ldrb w9, [x16, #12]
     ldrb w10, [x16, #13]
     orr x9, x10, x9, lsl #8
     movz x10, #0xe, lsl #0
-    ldr x16, [x18, #496]
+    ldr x16, [x18, #512]
     add x16, x16, x10
     lsr x11, x9, #8
     strb w11, [x16, #22]
     strb w9, [x16, #23]
     // Arp.tpa in REPLY = ...
     movz x9, #0xe, lsl #0
-    ldr x16, [x18, #568]
+    ldr x16, [x18, #584]
     add x16, x16, x9
     ldrb w9, [x16, #14]
     ldrb w10, [x16, #15]
@@ -3819,7 +3934,7 @@ arp_in:
     ldrb w10, [x16, #17]
     orr x9, x10, x9, lsl #8
     movz x10, #0xe, lsl #0
-    ldr x16, [x18, #496]
+    ldr x16, [x18, #512]
     add x16, x16, x10
     lsr x11, x9, #24
     strb w11, [x16, #24]
@@ -3849,29 +3964,29 @@ icmp_in:
     stp x25, x26, [sp, #48]
     mov x20, x0
     cmp x20, #28
-    b.lt .Ls90
+    b.lt .Ls93
     add x9, x20, #14
     cmp x9, #1600
-    b.le .Lendif89
-.Ls90:
+    b.le .Lendif92
+.Ls93:
     b .Lepi_icmp_in
-.Lendif89:
+.Lendif92:
     movz x9, #0x22, lsl #0
-    ldr x16, [x18, #568]
+    ldr x16, [x18, #584]
     add x16, x16, x9
     ldrb w9, [x16]
     cmp x9, #8
-    b.ne .Ls93
+    b.ne .Ls96
     movz x9, #0x22, lsl #0
-    ldr x16, [x18, #568]
+    ldr x16, [x18, #584]
     add x16, x16, x9
     ldrb w9, [x16, #1]
     cmp x9, #0
-    b.eq .Lendif92
-.Ls93:
+    b.eq .Lendif95
+.Ls96:
     b .Lepi_icmp_in
     // inlined csum_rx  meaning 49fb6bad6e13
-.Lendif92:
+.Lendif95:
     sub x9, x20, #20
     mov x2, x9
     // s@csum_rx3 = ...
@@ -3885,14 +4000,14 @@ icmp_in:
     sdiv x9, x2, x10
     mov x3, x9
     // loop (bound 1018, proved)
-.Lloop95:
+.Lloop98:
     cmp x1, x3
-    b.ge .Ldone96
+    b.ge .Ldone99
     // s@csum_rx3 = ...
     movz x11, #0x2, lsl #0
     mul x10, x1, x11
     add x10, x10, #34
-    ldr x16, [x18, #568]
+    ldr x16, [x18, #584]
     add x16, x16, x10
     ldrb w10, [x16]
     ldrb w11, [x16, #1]
@@ -3902,23 +4017,23 @@ icmp_in:
     // k@csum_rx3 = ...
     add x9, x1, #1
     mov x1, x9
-    b .Lloop95
-.Ldone96:
+    b .Lloop98
+.Ldone99:
     movz x10, #0x1, lsl #0
     and x9, x2, x10
     cmp x9, #0
-    b.eq .Lendif98
+    b.eq .Lendif101
     // s@csum_rx3 = ...
     sub x10, x2, #1
     add x10, x10, #34
-    ldr x16, [x18, #568]
+    ldr x16, [x18, #584]
     ldrb w10, [x16, x10]
     movz x11, #0x8, lsl #0
     lsl x10, x10, x11
     add x9, x0, x10
     mov x0, x9
     // s@csum_rx3 = ...
-.Lendif98:
+.Lendif101:
     movz x10, #0xffff, lsl #0
     and x9, x0, x10
     movz x11, #0x10, lsl #0
@@ -3934,35 +4049,35 @@ icmp_in:
     mov x0, x9
     mov x9, x0
     mov x22, x9
-    b .Linl94
-.Linl94:
+    b .Linl97
+.Linl97:
     movz x10, #0xffff, lsl #0
     cmp x22, x10
-    b.eq .Lendif100
+    b.eq .Lendif103
     b .Lepi_icmp_in
     // len = ...
-.Lendif100:
+.Lendif103:
     add x9, x20, #14
     mov x21, x9
     // j = ...
     movz x9, #0x0, lsl #0
     mov x19, x9
     // loop (bound 1600, proved)
-.Lloop101:
+.Lloop104:
     cmp x19, x21
-    b.ge .Ldone102
-    ldr x16, [x18, #568]
+    b.ge .Ldone105
+    ldr x16, [x18, #584]
     ldrb w9, [x16, x19]
-    ldr x16, [x18, #496]
+    ldr x16, [x18, #512]
     strb w9, [x16, x19]
     // j = ...
     add x9, x19, #1
     mov x19, x9
-    b .Lloop101
+    b .Lloop104
     // Eth.dst_hi in REPLY = ...
-.Ldone102:
+.Ldone105:
     movz x9, #0x0, lsl #0
-    ldr x16, [x18, #568]
+    ldr x16, [x18, #584]
     add x16, x16, x9
     ldrb w9, [x16, #6]
     ldrb w10, [x16, #7]
@@ -3972,7 +4087,7 @@ icmp_in:
     ldrb w10, [x16, #9]
     orr x9, x10, x9, lsl #8
     movz x10, #0x0, lsl #0
-    ldr x16, [x18, #496]
+    ldr x16, [x18, #512]
     add x16, x16, x10
     lsr x11, x9, #24
     strb w11, [x16]
@@ -3983,26 +4098,26 @@ icmp_in:
     strb w9, [x16, #3]
     // Eth.dst_lo in REPLY = ...
     movz x9, #0x0, lsl #0
-    ldr x16, [x18, #568]
+    ldr x16, [x18, #584]
     add x16, x16, x9
     ldrb w9, [x16, #10]
     ldrb w10, [x16, #11]
     orr x9, x10, x9, lsl #8
     movz x10, #0x0, lsl #0
-    ldr x16, [x18, #496]
+    ldr x16, [x18, #512]
     add x16, x16, x10
     lsr x11, x9, #8
     strb w11, [x16, #4]
     strb w9, [x16, #5]
     // Eth.src_hi in REPLY = ...
     movz x9, #0x1, lsl #0
-    ldr x16, [x18, #416]
+    ldr x16, [x18, #432]
     ldr x9, [x16, x9, lsl #3]
     movz x10, #0xffff, lsl #0
     movk x10, #0xffff, lsl #16
     and x9, x9, x10
     movz x10, #0x0, lsl #0
-    ldr x16, [x18, #496]
+    ldr x16, [x18, #512]
     add x16, x16, x10
     lsr x11, x9, #24
     strb w11, [x16, #6]
@@ -4013,12 +4128,12 @@ icmp_in:
     strb w9, [x16, #9]
     // Eth.src_lo in REPLY = ...
     movz x9, #0x2, lsl #0
-    ldr x16, [x18, #416]
+    ldr x16, [x18, #432]
     ldr x9, [x16, x9, lsl #3]
     movz x10, #0xffff, lsl #0
     and x9, x9, x10
     movz x10, #0x0, lsl #0
-    ldr x16, [x18, #496]
+    ldr x16, [x18, #512]
     add x16, x16, x10
     lsr x11, x9, #8
     strb w11, [x16, #10]
@@ -4026,14 +4141,14 @@ icmp_in:
     // Eth.etype in REPLY = ...
     movz x9, #0x800, lsl #0
     movz x10, #0x0, lsl #0
-    ldr x16, [x18, #496]
+    ldr x16, [x18, #512]
     add x16, x16, x10
     lsr x11, x9, #8
     strb w11, [x16, #12]
     strb w9, [x16, #13]
     // Ip4.dst in REPLY = ...
     movz x9, #0xe, lsl #0
-    ldr x16, [x18, #568]
+    ldr x16, [x18, #584]
     add x16, x16, x9
     ldrb w9, [x16, #12]
     ldrb w10, [x16, #13]
@@ -4043,7 +4158,7 @@ icmp_in:
     ldrb w10, [x16, #15]
     orr x9, x10, x9, lsl #8
     movz x10, #0xe, lsl #0
-    ldr x16, [x18, #496]
+    ldr x16, [x18, #512]
     add x16, x16, x10
     lsr x11, x9, #24
     strb w11, [x16, #16]
@@ -4056,7 +4171,7 @@ icmp_in:
     movz x9, #0x216, lsl #0
     movk x9, #0xac1f, lsl #16
     movz x10, #0xe, lsl #0
-    ldr x16, [x18, #496]
+    ldr x16, [x18, #512]
     add x16, x16, x10
     lsr x11, x9, #24
     strb w11, [x16, #12]
@@ -4068,13 +4183,13 @@ icmp_in:
     // Ip4.ttl in REPLY = ...
     movz x9, #0x40, lsl #0
     movz x10, #0xe, lsl #0
-    ldr x16, [x18, #496]
+    ldr x16, [x18, #512]
     add x16, x16, x10
     strb w9, [x16, #8]
     // Ip4.csum in REPLY = ...
     movz x9, #0x0, lsl #0
     movz x10, #0xe, lsl #0
-    ldr x16, [x18, #496]
+    ldr x16, [x18, #512]
     add x16, x16, x10
     lsr x11, x9, #8
     strb w11, [x16, #10]
@@ -4092,14 +4207,14 @@ icmp_in:
     sdiv x9, x9, x10
     mov x2, x9
     // loop (bound 800, proved)
-.Lloop104:
+.Lloop107:
     cmp x1, x2
-    b.ge .Ldone105
+    b.ge .Ldone108
     // s@csum_reply4 = ...
     movz x11, #0x2, lsl #0
     mul x10, x1, x11
     add x10, x10, #14
-    ldr x16, [x18, #496]
+    ldr x16, [x18, #512]
     add x16, x16, x10
     ldrb w10, [x16]
     ldrb w11, [x16, #1]
@@ -4109,25 +4224,25 @@ icmp_in:
     // k@csum_reply4 = ...
     add x9, x1, #1
     mov x1, x9
-    b .Lloop104
-.Ldone105:
+    b .Lloop107
+.Ldone108:
     movz x9, #0x14, lsl #0
     movz x10, #0x1, lsl #0
     and x9, x9, x10
     cmp x9, #0
-    b.eq .Lendif107
+    b.eq .Lendif110
     // s@csum_reply4 = ...
     movz x10, #0x14, lsl #0
     sub x10, x10, #1
     add x10, x10, #14
-    ldr x16, [x18, #496]
+    ldr x16, [x18, #512]
     ldrb w10, [x16, x10]
     movz x11, #0x8, lsl #0
     lsl x10, x10, x11
     add x9, x0, x10
     mov x0, x9
     // s@csum_reply4 = ...
-.Lendif107:
+.Lendif110:
     movz x10, #0xffff, lsl #0
     and x9, x0, x10
     movz x11, #0x10, lsl #0
@@ -4143,13 +4258,13 @@ icmp_in:
     mov x0, x9
     mov x9, x0
     mov x23, x9
-    b .Linl103
+    b .Linl106
     // Ip4.csum in REPLY = ...
-.Linl103:
+.Linl106:
     movz x9, #0xffff, lsl #0
     sub x9, x9, x23
     movz x10, #0xe, lsl #0
-    ldr x16, [x18, #496]
+    ldr x16, [x18, #512]
     add x16, x16, x10
     lsr x11, x9, #8
     strb w11, [x16, #10]
@@ -4157,13 +4272,13 @@ icmp_in:
     // Icmp.type in REPLY = ...
     movz x9, #0x0, lsl #0
     movz x10, #0x22, lsl #0
-    ldr x16, [x18, #496]
+    ldr x16, [x18, #512]
     add x16, x16, x10
     strb w9, [x16]
     // Icmp.csum in REPLY = ...
     movz x9, #0x0, lsl #0
     movz x10, #0x22, lsl #0
-    ldr x16, [x18, #496]
+    ldr x16, [x18, #512]
     add x16, x16, x10
     lsr x11, x9, #8
     strb w11, [x16, #2]
@@ -4182,14 +4297,14 @@ icmp_in:
     sdiv x9, x2, x10
     mov x3, x9
     // loop (bound 800, proved)
-.Lloop109:
+.Lloop112:
     cmp x1, x3
-    b.ge .Ldone110
+    b.ge .Ldone113
     // s@csum_reply5 = ...
     movz x11, #0x2, lsl #0
     mul x10, x1, x11
     add x10, x10, #34
-    ldr x16, [x18, #496]
+    ldr x16, [x18, #512]
     add x16, x16, x10
     ldrb w10, [x16]
     ldrb w11, [x16, #1]
@@ -4199,23 +4314,23 @@ icmp_in:
     // k@csum_reply5 = ...
     add x9, x1, #1
     mov x1, x9
-    b .Lloop109
-.Ldone110:
+    b .Lloop112
+.Ldone113:
     movz x10, #0x1, lsl #0
     and x9, x2, x10
     cmp x9, #0
-    b.eq .Lendif112
+    b.eq .Lendif115
     // s@csum_reply5 = ...
     sub x10, x2, #1
     add x10, x10, #34
-    ldr x16, [x18, #496]
+    ldr x16, [x18, #512]
     ldrb w10, [x16, x10]
     movz x11, #0x8, lsl #0
     lsl x10, x10, x11
     add x9, x0, x10
     mov x0, x9
     // s@csum_reply5 = ...
-.Lendif112:
+.Lendif115:
     movz x10, #0xffff, lsl #0
     and x9, x0, x10
     movz x11, #0x10, lsl #0
@@ -4231,13 +4346,13 @@ icmp_in:
     mov x0, x9
     mov x9, x0
     mov x24, x9
-    b .Linl108
+    b .Linl111
     // Icmp.csum in REPLY = ...
-.Linl108:
+.Linl111:
     movz x9, #0xffff, lsl #0
     sub x9, x9, x24
     movz x10, #0x22, lsl #0
-    ldr x16, [x18, #496]
+    ldr x16, [x18, #512]
     add x16, x16, x10
     lsr x11, x9, #8
     strb w11, [x16, #2]
@@ -4299,14 +4414,14 @@ tcsum_rx:
     movz x9, #0x0, lsl #0
     mov x22, x9
     // loop (bound 254, proved)
-.Lloop113:
+.Lloop116:
     cmp x22, x21
-    b.ge .Ldone114
+    b.ge .Ldone117
     // w = ...
     movz x11, #0x8, lsl #0
     mul x10, x22, x11
     add x9, x24, x10
-    ldr x16, [x18, #568]
+    ldr x16, [x18, #584]
     ldr x9, [x16, x9]
     mov x26, x9
     // s = ...
@@ -4321,24 +4436,24 @@ tcsum_rx:
     // k = ...
     add x9, x22, #1
     mov x22, x9
-    b .Lloop113
+    b .Lloop116
     // j = ...
-.Ldone114:
+.Ldone117:
     movz x10, #0x8, lsl #0
     mul x9, x21, x10
     mov x20, x9
     // loop (bound 8, proved)
-.Lloop115:
+.Lloop118:
     add x9, x20, #1
     cmp x9, x23
-    b.ge .Ldone116
+    b.ge .Ldone119
     // s = ...
     add x10, x24, x20
-    ldr x16, [x18, #568]
+    ldr x16, [x18, #584]
     ldrb w10, [x16, x10]
     add x11, x24, x20
     add x11, x11, #1
-    ldr x16, [x18, #568]
+    ldr x16, [x18, #584]
     ldrb w11, [x16, x11]
     movz x12, #0x8, lsl #0
     lsl x11, x11, x12
@@ -4348,18 +4463,18 @@ tcsum_rx:
     // j = ...
     add x9, x20, #2
     mov x20, x9
-    b .Lloop115
-.Ldone116:
+    b .Lloop118
+.Ldone119:
     cmp x20, x23
-    b.ge .Lendif118
+    b.ge .Lendif121
     // s = ...
     add x10, x24, x20
-    ldr x16, [x18, #568]
+    ldr x16, [x18, #584]
     ldrb w10, [x16, x10]
     add x9, x19, x10
     mov x19, x9
     // s = ...
-.Lendif118:
+.Lendif121:
     movz x10, #0xffff, lsl #0
     and x9, x19, x10
     movz x11, #0x10, lsl #0
@@ -4421,23 +4536,23 @@ tcp_rst:
     mov x22, x1
     // fl = ...
     movz x9, #0x22, lsl #0
-    ldr x16, [x18, #568]
+    ldr x16, [x18, #584]
     add x16, x16, x9
     ldrb w9, [x16, #13]
     mov x19, x9
     movz x10, #0x4, lsl #0
     and x9, x19, x10
     cmp x9, #0
-    b.eq .Lendif120
+    b.eq .Lendif123
     b .Lepi_tcp_rst
     // seglen = ...
-.Lendif120:
+.Lendif123:
     sub x9, x21, #20
     sub x9, x9, x22
     mov x25, x9
     // src = ...
     movz x9, #0xe, lsl #0
-    ldr x16, [x18, #568]
+    ldr x16, [x18, #584]
     add x16, x16, x9
     ldrb w9, [x16, #12]
     ldrb w10, [x16, #13]
@@ -4449,7 +4564,7 @@ tcp_rst:
     mov x20, x9
     // Eth.dst_hi in REPLY = ...
     movz x9, #0x0, lsl #0
-    ldr x16, [x18, #568]
+    ldr x16, [x18, #584]
     add x16, x16, x9
     ldrb w9, [x16, #6]
     ldrb w10, [x16, #7]
@@ -4459,7 +4574,7 @@ tcp_rst:
     ldrb w10, [x16, #9]
     orr x9, x10, x9, lsl #8
     movz x10, #0x0, lsl #0
-    ldr x16, [x18, #496]
+    ldr x16, [x18, #512]
     add x16, x16, x10
     lsr x11, x9, #24
     strb w11, [x16]
@@ -4470,26 +4585,26 @@ tcp_rst:
     strb w9, [x16, #3]
     // Eth.dst_lo in REPLY = ...
     movz x9, #0x0, lsl #0
-    ldr x16, [x18, #568]
+    ldr x16, [x18, #584]
     add x16, x16, x9
     ldrb w9, [x16, #10]
     ldrb w10, [x16, #11]
     orr x9, x10, x9, lsl #8
     movz x10, #0x0, lsl #0
-    ldr x16, [x18, #496]
+    ldr x16, [x18, #512]
     add x16, x16, x10
     lsr x11, x9, #8
     strb w11, [x16, #4]
     strb w9, [x16, #5]
     // Eth.src_hi in REPLY = ...
     movz x9, #0x1, lsl #0
-    ldr x16, [x18, #416]
+    ldr x16, [x18, #432]
     ldr x9, [x16, x9, lsl #3]
     movz x10, #0xffff, lsl #0
     movk x10, #0xffff, lsl #16
     and x9, x9, x10
     movz x10, #0x0, lsl #0
-    ldr x16, [x18, #496]
+    ldr x16, [x18, #512]
     add x16, x16, x10
     lsr x11, x9, #24
     strb w11, [x16, #6]
@@ -4500,12 +4615,12 @@ tcp_rst:
     strb w9, [x16, #9]
     // Eth.src_lo in REPLY = ...
     movz x9, #0x2, lsl #0
-    ldr x16, [x18, #416]
+    ldr x16, [x18, #432]
     ldr x9, [x16, x9, lsl #3]
     movz x10, #0xffff, lsl #0
     and x9, x9, x10
     movz x10, #0x0, lsl #0
-    ldr x16, [x18, #496]
+    ldr x16, [x18, #512]
     add x16, x16, x10
     lsr x11, x9, #8
     strb w11, [x16, #10]
@@ -4513,7 +4628,7 @@ tcp_rst:
     // Eth.etype in REPLY = ...
     movz x9, #0x800, lsl #0
     movz x10, #0x0, lsl #0
-    ldr x16, [x18, #496]
+    ldr x16, [x18, #512]
     add x16, x16, x10
     lsr x11, x9, #8
     strb w11, [x16, #12]
@@ -4521,19 +4636,19 @@ tcp_rst:
     // Ip4.vihl in REPLY = ...
     movz x9, #0x45, lsl #0
     movz x10, #0xe, lsl #0
-    ldr x16, [x18, #496]
+    ldr x16, [x18, #512]
     add x16, x16, x10
     strb w9, [x16]
     // Ip4.tos in REPLY = ...
     movz x9, #0x0, lsl #0
     movz x10, #0xe, lsl #0
-    ldr x16, [x18, #496]
+    ldr x16, [x18, #512]
     add x16, x16, x10
     strb w9, [x16, #1]
     // Ip4.tlen in REPLY = ...
     movz x9, #0x28, lsl #0
     movz x10, #0xe, lsl #0
-    ldr x16, [x18, #496]
+    ldr x16, [x18, #512]
     add x16, x16, x10
     lsr x11, x9, #8
     strb w11, [x16, #2]
@@ -4541,7 +4656,7 @@ tcp_rst:
     // Ip4.ident in REPLY = ...
     movz x9, #0x0, lsl #0
     movz x10, #0xe, lsl #0
-    ldr x16, [x18, #496]
+    ldr x16, [x18, #512]
     add x16, x16, x10
     lsr x11, x9, #8
     strb w11, [x16, #4]
@@ -4549,7 +4664,7 @@ tcp_rst:
     // Ip4.frag in REPLY = ...
     movz x9, #0x4000, lsl #0
     movz x10, #0xe, lsl #0
-    ldr x16, [x18, #496]
+    ldr x16, [x18, #512]
     add x16, x16, x10
     lsr x11, x9, #8
     strb w11, [x16, #6]
@@ -4557,19 +4672,19 @@ tcp_rst:
     // Ip4.ttl in REPLY = ...
     movz x9, #0x40, lsl #0
     movz x10, #0xe, lsl #0
-    ldr x16, [x18, #496]
+    ldr x16, [x18, #512]
     add x16, x16, x10
     strb w9, [x16, #8]
     // Ip4.proto in REPLY = ...
     movz x9, #0x6, lsl #0
     movz x10, #0xe, lsl #0
-    ldr x16, [x18, #496]
+    ldr x16, [x18, #512]
     add x16, x16, x10
     strb w9, [x16, #9]
     // Ip4.csum in REPLY = ...
     movz x9, #0x0, lsl #0
     movz x10, #0xe, lsl #0
-    ldr x16, [x18, #496]
+    ldr x16, [x18, #512]
     add x16, x16, x10
     lsr x11, x9, #8
     strb w11, [x16, #10]
@@ -4578,7 +4693,7 @@ tcp_rst:
     movz x9, #0x216, lsl #0
     movk x9, #0xac1f, lsl #16
     movz x10, #0xe, lsl #0
-    ldr x16, [x18, #496]
+    ldr x16, [x18, #512]
     add x16, x16, x10
     lsr x11, x9, #24
     strb w11, [x16, #12]
@@ -4589,7 +4704,7 @@ tcp_rst:
     strb w9, [x16, #15]
     // Ip4.dst in REPLY = ...
     movz x10, #0xe, lsl #0
-    ldr x16, [x18, #496]
+    ldr x16, [x18, #512]
     add x16, x16, x10
     lsr x11, x20, #24
     strb w11, [x16, #16]
@@ -4611,14 +4726,14 @@ tcp_rst:
     sdiv x9, x9, x10
     mov x2, x9
     // loop (bound 800, proved)
-.Lloop122:
+.Lloop125:
     cmp x1, x2
-    b.ge .Ldone123
+    b.ge .Ldone126
     // s@csum_reply6 = ...
     movz x11, #0x2, lsl #0
     mul x10, x1, x11
     add x10, x10, #14
-    ldr x16, [x18, #496]
+    ldr x16, [x18, #512]
     add x16, x16, x10
     ldrb w10, [x16]
     ldrb w11, [x16, #1]
@@ -4628,25 +4743,25 @@ tcp_rst:
     // k@csum_reply6 = ...
     add x9, x1, #1
     mov x1, x9
-    b .Lloop122
-.Ldone123:
+    b .Lloop125
+.Ldone126:
     movz x9, #0x14, lsl #0
     movz x10, #0x1, lsl #0
     and x9, x9, x10
     cmp x9, #0
-    b.eq .Lendif125
+    b.eq .Lendif128
     // s@csum_reply6 = ...
     movz x10, #0x14, lsl #0
     sub x10, x10, #1
     add x10, x10, #14
-    ldr x16, [x18, #496]
+    ldr x16, [x18, #512]
     ldrb w10, [x16, x10]
     movz x11, #0x8, lsl #0
     lsl x10, x10, x11
     add x9, x0, x10
     mov x0, x9
     // s@csum_reply6 = ...
-.Lendif125:
+.Lendif128:
     movz x10, #0xffff, lsl #0
     and x9, x0, x10
     movz x11, #0x10, lsl #0
@@ -4662,39 +4777,39 @@ tcp_rst:
     mov x0, x9
     mov x9, x0
     mov x23, x9
-    b .Linl121
+    b .Linl124
     // Ip4.csum in REPLY = ...
-.Linl121:
+.Linl124:
     movz x9, #0xffff, lsl #0
     sub x9, x9, x23
     movz x10, #0xe, lsl #0
-    ldr x16, [x18, #496]
+    ldr x16, [x18, #512]
     add x16, x16, x10
     lsr x11, x9, #8
     strb w11, [x16, #10]
     strb w9, [x16, #11]
     // Tcp.sport in REPLY = ...
     movz x9, #0x22, lsl #0
-    ldr x16, [x18, #568]
+    ldr x16, [x18, #584]
     add x16, x16, x9
     ldrb w9, [x16, #2]
     ldrb w10, [x16, #3]
     orr x9, x10, x9, lsl #8
     movz x10, #0x22, lsl #0
-    ldr x16, [x18, #496]
+    ldr x16, [x18, #512]
     add x16, x16, x10
     lsr x11, x9, #8
     strb w11, [x16]
     strb w9, [x16, #1]
     // Tcp.dport in REPLY = ...
     movz x9, #0x22, lsl #0
-    ldr x16, [x18, #568]
+    ldr x16, [x18, #584]
     add x16, x16, x9
     ldrb w9, [x16]
     ldrb w10, [x16, #1]
     orr x9, x10, x9, lsl #8
     movz x10, #0x22, lsl #0
-    ldr x16, [x18, #496]
+    ldr x16, [x18, #512]
     add x16, x16, x10
     lsr x11, x9, #8
     strb w11, [x16, #2]
@@ -4702,10 +4817,10 @@ tcp_rst:
     movz x10, #0x10, lsl #0
     and x9, x19, x10
     cmp x9, #0
-    b.eq .Lelse126
+    b.eq .Lelse129
     // Tcp.seq in REPLY = ...
     movz x9, #0x22, lsl #0
-    ldr x16, [x18, #568]
+    ldr x16, [x18, #584]
     add x16, x16, x9
     ldrb w9, [x16, #8]
     ldrb w10, [x16, #9]
@@ -4715,7 +4830,7 @@ tcp_rst:
     ldrb w10, [x16, #11]
     orr x9, x10, x9, lsl #8
     movz x10, #0x22, lsl #0
-    ldr x16, [x18, #496]
+    ldr x16, [x18, #512]
     add x16, x16, x10
     lsr x11, x9, #24
     strb w11, [x16, #4]
@@ -4727,7 +4842,7 @@ tcp_rst:
     // Tcp.ack in REPLY = ...
     movz x9, #0x0, lsl #0
     movz x10, #0x22, lsl #0
-    ldr x16, [x18, #496]
+    ldr x16, [x18, #512]
     add x16, x16, x10
     lsr x11, x9, #24
     strb w11, [x16, #8]
@@ -4739,15 +4854,15 @@ tcp_rst:
     // Tcp.flags in REPLY = ...
     movz x9, #0x4, lsl #0
     movz x10, #0x22, lsl #0
-    ldr x16, [x18, #496]
+    ldr x16, [x18, #512]
     add x16, x16, x10
     strb w9, [x16, #13]
-    b .Lendif127
+    b .Lendif130
     // Tcp.seq in REPLY = ...
-.Lelse126:
+.Lelse129:
     movz x9, #0x0, lsl #0
     movz x10, #0x22, lsl #0
-    ldr x16, [x18, #496]
+    ldr x16, [x18, #512]
     add x16, x16, x10
     lsr x11, x9, #24
     strb w11, [x16, #4]
@@ -4758,7 +4873,7 @@ tcp_rst:
     strb w9, [x16, #7]
     // Tcp.ack in REPLY = ...
     movz x9, #0x22, lsl #0
-    ldr x16, [x18, #568]
+    ldr x16, [x18, #584]
     add x16, x16, x9
     ldrb w9, [x16, #4]
     ldrb w10, [x16, #5]
@@ -4780,7 +4895,7 @@ tcp_rst:
     movk x10, #0xffff, lsl #16
     and x9, x9, x10
     movz x10, #0x22, lsl #0
-    ldr x16, [x18, #496]
+    ldr x16, [x18, #512]
     add x16, x16, x10
     lsr x11, x9, #24
     strb w11, [x16, #8]
@@ -4792,20 +4907,20 @@ tcp_rst:
     // Tcp.flags in REPLY = ...
     movz x9, #0x14, lsl #0
     movz x10, #0x22, lsl #0
-    ldr x16, [x18, #496]
+    ldr x16, [x18, #512]
     add x16, x16, x10
     strb w9, [x16, #13]
     // Tcp.offx in REPLY = ...
-.Lendif127:
+.Lendif130:
     movz x9, #0x50, lsl #0
     movz x10, #0x22, lsl #0
-    ldr x16, [x18, #496]
+    ldr x16, [x18, #512]
     add x16, x16, x10
     strb w9, [x16, #12]
     // Tcp.win in REPLY = ...
     movz x9, #0x0, lsl #0
     movz x10, #0x22, lsl #0
-    ldr x16, [x18, #496]
+    ldr x16, [x18, #512]
     add x16, x16, x10
     lsr x11, x9, #8
     strb w11, [x16, #14]
@@ -4813,7 +4928,7 @@ tcp_rst:
     // Tcp.csum in REPLY = ...
     movz x9, #0x0, lsl #0
     movz x10, #0x22, lsl #0
-    ldr x16, [x18, #496]
+    ldr x16, [x18, #512]
     add x16, x16, x10
     lsr x11, x9, #8
     strb w11, [x16, #16]
@@ -4821,7 +4936,7 @@ tcp_rst:
     // Tcp.urg in REPLY = ...
     movz x9, #0x0, lsl #0
     movz x10, #0x22, lsl #0
-    ldr x16, [x18, #496]
+    ldr x16, [x18, #512]
     add x16, x16, x10
     lsr x11, x9, #8
     strb w11, [x16, #18]
@@ -4863,13 +4978,13 @@ tcp_rst:
     movz x9, #0xffff, lsl #0
     sub x9, x9, x0
     mov x24, x9
-    b .Linl128
+    b .Linl131
     // Tcp.csum in REPLY = ...
-.Linl128:
+.Linl131:
     movz x9, #0xffff, lsl #0
     sub x9, x9, x24
     movz x10, #0x22, lsl #0
-    ldr x16, [x18, #496]
+    ldr x16, [x18, #512]
     add x16, x16, x10
     lsr x11, x9, #8
     strb w11, [x16, #16]
@@ -4899,9 +5014,9 @@ put_hex:
     // k = ...
     mov x19, x21
     // loop (bound 16, proved)
-.Lloop129:
+.Lloop132:
     cmp x19, #0
-    b.le .Ldone130
+    b.le .Ldone133
     // k = ...
     sub x9, x19, #1
     mov x19, x9
@@ -4913,20 +5028,20 @@ put_hex:
     and x9, x9, x10
     mov x20, x9
     cmp x20, #10
-    b.ge .Lelse131
+    b.ge .Lelse134
     // call uart_putc
     add x9, x20, #48
     mov x0, x9
     bl uart_putc
-    b .Lendif132
+    b .Lendif135
     // call uart_putc
-.Lelse131:
+.Lelse134:
     add x9, x20, #87
     mov x0, x9
     bl uart_putc
-.Lendif132:
-    b .Lloop129
-.Ldone130:
+.Lendif135:
+    b .Lloop132
+.Ldone133:
 .Lepi_put_hex:
     ldp x19, x20, [sp, #0]
     ldp x21, x22, [sp, #16]
@@ -5007,12 +5122,12 @@ put_msg:
     movz x9, #0x0, lsl #0
     mov x19, x9
     // loop (bound 84, proved)
-.Lloop133:
+.Lloop136:
     cmp x19, x20
-    b.ge .Ldone134
+    b.ge .Ldone137
     // call uart_putc
     add x9, x21, x19
-    adrp x16, #0x29000
+    adrp x16, #0x2b000
     add x16, x16, #2448
     ldrb w9, [x16, x9]
     mov x0, x9
@@ -5020,8 +5135,8 @@ put_msg:
     // j = ...
     add x9, x19, #1
     mov x19, x9
-    b .Lloop133
-.Ldone134:
+    b .Lloop136
+.Ldone137:
 .Lepi_put_msg:
     ldp x19, x20, [sp, #0]
     ldp x21, x22, [sp, #16]
@@ -5037,97 +5152,97 @@ class_of:
     mov x19, x0
     movz x10, #0x4543, lsl #0
     cmp x19, x10
-    b.ge .Lelse135
+    b.ge .Lelse138
     movz x9, #0x0, lsl #0
     mov x0, x9
     b .Lepi_class_of
-    b .Lendif136
-.Lelse135:
+    b .Lendif139
+.Lelse138:
     movz x10, #0x67e4, lsl #0
     cmp x19, x10
-    b.ge .Lelse137
+    b.ge .Lelse140
     movz x9, #0x1, lsl #0
     mov x0, x9
     b .Lepi_class_of
-    b .Lendif138
-.Lelse137:
+    b .Lendif141
+.Lelse140:
     movz x10, #0x81dd, lsl #0
     cmp x19, x10
-    b.ge .Lelse139
+    b.ge .Lelse142
     movz x9, #0x2, lsl #0
     mov x0, x9
     b .Lepi_class_of
-    b .Lendif140
-.Lelse139:
+    b .Lendif143
+.Lelse142:
     movz x10, #0x932d, lsl #0
     cmp x19, x10
-    b.ge .Lelse141
+    b.ge .Lelse144
     movz x9, #0x3, lsl #0
     mov x0, x9
     b .Lepi_class_of
-    b .Lendif142
-.Lelse141:
+    b .Lendif145
+.Lelse144:
     movz x10, #0x9d90, lsl #0
     cmp x19, x10
-    b.ge .Lelse143
+    b.ge .Lelse146
     movz x9, #0x4, lsl #0
     mov x0, x9
     b .Lepi_class_of
-    b .Lendif144
-.Lelse143:
+    b .Lendif147
+.Lelse146:
     movz x10, #0xa47d, lsl #0
     cmp x19, x10
-    b.ge .Lelse145
+    b.ge .Lelse148
     movz x9, #0x5, lsl #0
     mov x0, x9
     b .Lepi_class_of
-    b .Lendif146
-.Lelse145:
+    b .Lendif149
+.Lelse148:
     movz x10, #0xa8d1, lsl #0
     cmp x19, x10
-    b.ge .Lelse147
+    b.ge .Lelse150
     movz x9, #0x6, lsl #0
     mov x0, x9
     b .Lepi_class_of
-    b .Lendif148
-.Lelse147:
+    b .Lendif151
+.Lelse150:
     movz x10, #0xab69, lsl #0
     cmp x19, x10
-    b.ge .Lelse149
+    b.ge .Lelse152
     movz x9, #0x7, lsl #0
     mov x0, x9
     b .Lepi_class_of
-    b .Lendif150
-.Lelse149:
+    b .Lendif153
+.Lelse152:
     movz x10, #0xac9f, lsl #0
     cmp x19, x10
-    b.ge .Lelse151
+    b.ge .Lelse154
     movz x9, #0x8, lsl #0
     mov x0, x9
     b .Lepi_class_of
-    b .Lendif152
-.Lelse151:
+    b .Lendif155
+.Lelse154:
     movz x10, #0xad0d, lsl #0
     cmp x19, x10
-    b.ge .Lelse153
+    b.ge .Lelse156
     movz x9, #0x9, lsl #0
     mov x0, x9
     b .Lepi_class_of
-    b .Lendif154
-.Lelse153:
+    b .Lendif157
+.Lelse156:
     movz x9, #0xa, lsl #0
     mov x0, x9
     b .Lepi_class_of
-.Lendif154:
-.Lendif152:
-.Lendif150:
-.Lendif148:
-.Lendif146:
-.Lendif144:
-.Lendif142:
-.Lendif140:
-.Lendif138:
-.Lendif136:
+.Lendif157:
+.Lendif155:
+.Lendif153:
+.Lendif151:
+.Lendif149:
+.Lendif147:
+.Lendif145:
+.Lendif143:
+.Lendif141:
+.Lendif139:
 .Lepi_class_of:
     ldp x19, x20, [sp, #0]
     ldp x29, x30, [sp, #16]
@@ -5141,102 +5256,102 @@ class_for:
     stp x19, x20, [sp, #0]
     mov x19, x0
     cmp x19, #64
-    b.gt .Lelse155
+    b.gt .Lelse158
     movz x9, #0x0, lsl #0
     mov x0, x9
     b .Lepi_class_for
-    b .Lendif156
-.Lelse155:
+    b .Lendif159
+.Lelse158:
     cmp x19, #128
-    b.gt .Lelse157
+    b.gt .Lelse160
     movz x9, #0x1, lsl #0
     mov x0, x9
     b .Lepi_class_for
-    b .Lendif158
-.Lelse157:
+    b .Lendif161
+.Lelse160:
     cmp x19, #256
-    b.gt .Lelse159
+    b.gt .Lelse162
     movz x9, #0x2, lsl #0
     mov x0, x9
     b .Lepi_class_for
-    b .Lendif160
-.Lelse159:
+    b .Lendif163
+.Lelse162:
     cmp x19, #512
-    b.gt .Lelse161
+    b.gt .Lelse164
     movz x9, #0x3, lsl #0
     mov x0, x9
     b .Lepi_class_for
-    b .Lendif162
-.Lelse161:
+    b .Lendif165
+.Lelse164:
     cmp x19, #1024
-    b.gt .Lelse163
+    b.gt .Lelse166
     movz x9, #0x4, lsl #0
     mov x0, x9
     b .Lepi_class_for
-    b .Lendif164
-.Lelse163:
+    b .Lendif167
+.Lelse166:
     cmp x19, #2048
-    b.gt .Lelse165
+    b.gt .Lelse168
     movz x9, #0x5, lsl #0
     mov x0, x9
     b .Lepi_class_for
-    b .Lendif166
-.Lelse165:
+    b .Lendif169
+.Lelse168:
     movz x10, #0x1000, lsl #0
     cmp x19, x10
-    b.gt .Lelse167
+    b.gt .Lelse170
     movz x9, #0x6, lsl #0
     mov x0, x9
     b .Lepi_class_for
-    b .Lendif168
-.Lelse167:
+    b .Lendif171
+.Lelse170:
     movz x10, #0x4000, lsl #0
     cmp x19, x10
-    b.gt .Lelse169
+    b.gt .Lelse172
     movz x9, #0x7, lsl #0
     mov x0, x9
     b .Lepi_class_for
-    b .Lendif170
-.Lelse169:
+    b .Lendif173
+.Lelse172:
     movz x10, #0x1, lsl #16
     cmp x19, x10
-    b.gt .Lelse171
+    b.gt .Lelse174
     movz x9, #0x8, lsl #0
     mov x0, x9
     b .Lepi_class_for
-    b .Lendif172
-.Lelse171:
+    b .Lendif175
+.Lelse174:
     movz x10, #0x4, lsl #16
     cmp x19, x10
-    b.gt .Lelse173
+    b.gt .Lelse176
     movz x9, #0x9, lsl #0
     mov x0, x9
     b .Lepi_class_for
-    b .Lendif174
-.Lelse173:
+    b .Lendif177
+.Lelse176:
     movz x10, #0xfc, lsl #0
     movk x10, #0x10, lsl #16
     cmp x19, x10
-    b.gt .Lelse175
+    b.gt .Lelse178
     movz x9, #0xa, lsl #0
     mov x0, x9
     b .Lepi_class_for
-    b .Lendif176
-.Lelse175:
+    b .Lendif179
+.Lelse178:
     movn x9, #0x0, lsl #0
     mov x0, x9
     b .Lepi_class_for
-.Lendif176:
-.Lendif174:
-.Lendif172:
-.Lendif170:
-.Lendif168:
-.Lendif166:
-.Lendif164:
-.Lendif162:
-.Lendif160:
-.Lendif158:
-.Lendif156:
+.Lendif179:
+.Lendif177:
+.Lendif175:
+.Lendif173:
+.Lendif171:
+.Lendif169:
+.Lendif167:
+.Lendif165:
+.Lendif163:
+.Lendif161:
+.Lendif159:
 .Lepi_class_for:
     ldp x19, x20, [sp, #0]
     ldp x29, x30, [sp, #16]
@@ -5253,7 +5368,7 @@ class_slot:
     mov x21, x1
     mov x19, x2
     cmp x20, #0
-    b.ne .Lelse177
+    b.ne .Lelse180
     movz x10, #0x0, lsl #0
     movz x12, #0x4543, lsl #0
     sdiv x17, x21, x12
@@ -5262,10 +5377,10 @@ class_slot:
     add x9, x19, x10
     mov x0, x9
     b .Lepi_class_slot
-    b .Lendif178
-.Lelse177:
+    b .Lendif181
+.Lelse180:
     cmp x20, #1
-    b.ne .Lelse179
+    b.ne .Lelse182
     movz x10, #0x4543, lsl #0
     movz x12, #0x22a1, lsl #0
     sdiv x17, x21, x12
@@ -5274,10 +5389,10 @@ class_slot:
     add x9, x19, x10
     mov x0, x9
     b .Lepi_class_slot
-    b .Lendif180
-.Lelse179:
+    b .Lendif183
+.Lelse182:
     cmp x20, #2
-    b.ne .Lelse181
+    b.ne .Lelse184
     movz x10, #0x67e4, lsl #0
     movz x12, #0x19f9, lsl #0
     sdiv x17, x21, x12
@@ -5286,10 +5401,10 @@ class_slot:
     add x9, x19, x10
     mov x0, x9
     b .Lepi_class_slot
-    b .Lendif182
-.Lelse181:
+    b .Lendif185
+.Lelse184:
     cmp x20, #3
-    b.ne .Lelse183
+    b.ne .Lelse186
     movz x10, #0x81dd, lsl #0
     movz x12, #0x1150, lsl #0
     sdiv x17, x21, x12
@@ -5298,10 +5413,10 @@ class_slot:
     add x9, x19, x10
     mov x0, x9
     b .Lepi_class_slot
-    b .Lendif184
-.Lelse183:
+    b .Lendif187
+.Lelse186:
     cmp x20, #4
-    b.ne .Lelse185
+    b.ne .Lelse188
     movz x10, #0x932d, lsl #0
     movz x12, #0xa63, lsl #0
     sdiv x17, x21, x12
@@ -5310,10 +5425,10 @@ class_slot:
     add x9, x19, x10
     mov x0, x9
     b .Lepi_class_slot
-    b .Lendif186
-.Lelse185:
+    b .Lendif189
+.Lelse188:
     cmp x20, #5
-    b.ne .Lelse187
+    b.ne .Lelse190
     movz x10, #0x9d90, lsl #0
     movz x12, #0x6ed, lsl #0
     sdiv x17, x21, x12
@@ -5322,10 +5437,10 @@ class_slot:
     add x9, x19, x10
     mov x0, x9
     b .Lepi_class_slot
-    b .Lendif188
-.Lelse187:
+    b .Lendif191
+.Lelse190:
     cmp x20, #6
-    b.ne .Lelse189
+    b.ne .Lelse192
     movz x10, #0xa47d, lsl #0
     movz x12, #0x454, lsl #0
     sdiv x17, x21, x12
@@ -5334,10 +5449,10 @@ class_slot:
     add x9, x19, x10
     mov x0, x9
     b .Lepi_class_slot
-    b .Lendif190
-.Lelse189:
+    b .Lendif193
+.Lelse192:
     cmp x20, #7
-    b.ne .Lelse191
+    b.ne .Lelse194
     movz x10, #0xa8d1, lsl #0
     movz x12, #0x298, lsl #0
     sdiv x17, x21, x12
@@ -5346,10 +5461,10 @@ class_slot:
     add x9, x19, x10
     mov x0, x9
     b .Lepi_class_slot
-    b .Lendif192
-.Lelse191:
+    b .Lendif195
+.Lelse194:
     cmp x20, #8
-    b.ne .Lelse193
+    b.ne .Lelse196
     movz x10, #0xab69, lsl #0
     movz x12, #0x136, lsl #0
     sdiv x17, x21, x12
@@ -5358,10 +5473,10 @@ class_slot:
     add x9, x19, x10
     mov x0, x9
     b .Lepi_class_slot
-    b .Lendif194
-.Lelse193:
+    b .Lendif197
+.Lelse196:
     cmp x20, #9
-    b.ne .Lelse195
+    b.ne .Lelse198
     movz x10, #0xac9f, lsl #0
     movz x12, #0x6e, lsl #0
     sdiv x17, x21, x12
@@ -5370,10 +5485,10 @@ class_slot:
     add x9, x19, x10
     mov x0, x9
     b .Lepi_class_slot
-    b .Lendif196
-.Lelse195:
+    b .Lendif199
+.Lelse198:
     cmp x20, #10
-    b.ne .Lelse197
+    b.ne .Lelse200
     movz x10, #0xad0d, lsl #0
     movz x12, #0x16, lsl #0
     sdiv x17, x21, x12
@@ -5382,21 +5497,21 @@ class_slot:
     add x9, x19, x10
     mov x0, x9
     b .Lepi_class_slot
-    b .Lendif198
-.Lelse197:
+    b .Lendif201
+.Lelse200:
     mov x0, x19
     b .Lepi_class_slot
-.Lendif198:
-.Lendif196:
-.Lendif194:
-.Lendif192:
-.Lendif190:
-.Lendif188:
-.Lendif186:
-.Lendif184:
-.Lendif182:
-.Lendif180:
-.Lendif178:
+.Lendif201:
+.Lendif199:
+.Lendif197:
+.Lendif195:
+.Lendif193:
+.Lendif191:
+.Lendif189:
+.Lendif187:
+.Lendif185:
+.Lendif183:
+.Lendif181:
 .Lepi_class_slot:
     ldp x19, x20, [sp, #0]
     ldp x21, x22, [sp, #16]
@@ -5422,7 +5537,7 @@ mc_say:
     and x9, x9, x10
     mov x24, x9
     // w = ...
-    ldr x16, [x18, #696]
+    ldr x16, [x18, #736]
     ldr w9, [x16, x24, lsl #2]
     mov x26, x9
     // rb = ...
@@ -5438,93 +5553,93 @@ mc_say:
     sub x9, x9, x25
     mov x20, x9
     cmp x20, x21
-    b.le .Lendif200
+    b.le .Lendif203
     // r1 = ...
     mov x20, x21
     // u = ...
-.Lendif200:
+.Lendif203:
     movz x9, #0x0, lsl #0
     mov x19, x9
     // loop (bound 8, proved)
-.Lloop201:
+.Lloop204:
     add x9, x19, #8
     cmp x9, x20
-    b.gt .Ldone202
+    b.gt .Ldone205
     add x9, x22, x19
-    adrp x16, #0x2b000
+    adrp x16, #0x2d000
     add x16, x16, #1072
     ldr x9, [x16, x9]
     add x10, x23, x25
     add x10, x10, x19
-    ldr x16, [x18, #720]
+    ldr x16, [x18, #760]
     str x9, [x16, x10]
     // u = ...
     add x9, x19, #8
     mov x19, x9
-    b .Lloop201
+    b .Lloop204
     // loop (bound 7, proved)
-.Ldone202:
-.Lloop203:
+.Ldone205:
+.Lloop206:
     cmp x19, x20
-    b.ge .Ldone204
+    b.ge .Ldone207
     add x9, x22, x19
-    adrp x16, #0x2b000
+    adrp x16, #0x2c000
     add x16, x16, #1072
     ldrb w9, [x16, x9]
     add x10, x23, x25
     add x10, x10, x19
-    ldr x16, [x18, #720]
+    ldr x16, [x18, #760]
     strb w9, [x16, x10]
     // u = ...
     add x9, x19, #1
     mov x19, x9
-    b .Lloop203
+    b .Lloop206
     // u = ...
-.Ldone204:
+.Ldone207:
     movz x9, #0x0, lsl #0
     mov x19, x9
     // loop (bound 8, proved)
-.Lloop205:
+.Lloop208:
     add x9, x19, #8
     sub x10, x21, x20
     cmp x9, x10
-    b.gt .Ldone206
+    b.gt .Ldone209
     add x9, x22, x20
     add x9, x9, x19
-    adrp x16, #0x2b000
+    adrp x16, #0x2c000
     add x16, x16, #1072
     ldr x9, [x16, x9]
     add x10, x23, x19
-    ldr x16, [x18, #720]
+    ldr x16, [x18, #760]
     str x9, [x16, x10]
     // u = ...
     add x9, x19, #8
     mov x19, x9
-    b .Lloop205
+    b .Lloop208
     // loop (bound 7, proved)
-.Ldone206:
-.Lloop207:
+.Ldone209:
+.Lloop210:
     sub x10, x21, x20
     cmp x19, x10
-    b.ge .Ldone208
+    b.ge .Ldone211
     add x9, x22, x20
     add x9, x9, x19
-    adrp x16, #0x2b000
+    adrp x16, #0x2c000
     add x16, x16, #1072
     ldrb w9, [x16, x9]
     add x10, x23, x19
-    ldr x16, [x18, #720]
+    ldr x16, [x18, #760]
     strb w9, [x16, x10]
     // u = ...
     add x9, x19, #1
     mov x19, x9
-    b .Lloop207
-.Ldone208:
+    b .Lloop210
+.Ldone211:
     add x9, x26, x21
     movz x10, #0xffff, lsl #0
     movk x10, #0xffff, lsl #16
     and x9, x9, x10
-    ldr x16, [x18, #696]
+    ldr x16, [x18, #736]
     str w9, [x16, x24, lsl #2]
 .Lepi_mc_say:
     ldp x19, x20, [sp, #0]
@@ -5551,9 +5666,9 @@ put_dec:
     movz x9, #0x14, lsl #0
     mov x20, x9
     // loop (bound 20, proved)
-.Lloop209:
+.Lloop212:
     cmp x20, #0
-    b.le .Ldone210
+    b.le .Ldone213
     // k = ...
     sub x9, x20, #1
     mov x20, x9
@@ -5568,12 +5683,12 @@ put_dec:
     sdiv x9, x22, x10
     mov x22, x9
     cmp x22, #0
-    b.ne .Lendif212
-    b .Ldone210
-.Lendif212:
-    b .Lloop209
+    b.ne .Lendif215
+    b .Ldone213
+.Lendif215:
+    b .Lloop212
     // c = ...
-.Ldone210:
+.Ldone213:
     movz x9, #0x0, lsl #0
     ldr x16, [x18, #72]
     ldr x9, [x16, x9, lsl #3]
@@ -5581,7 +5696,7 @@ put_dec:
     and x9, x9, x10
     mov x24, x9
     // w = ...
-    ldr x16, [x18, #696]
+    ldr x16, [x18, #736]
     ldr w9, [x16, x24, lsl #2]
     mov x26, x9
     // rb = ...
@@ -5599,97 +5714,97 @@ put_dec:
     movz x10, #0x14, lsl #0
     sub x10, x10, x20
     cmp x21, x10
-    b.le .Lendif214
+    b.le .Lendif217
     // r1 = ...
     movz x9, #0x14, lsl #0
     sub x9, x9, x20
     mov x21, x9
     // u = ...
-.Lendif214:
+.Lendif217:
     movz x9, #0x0, lsl #0
     mov x19, x9
     // loop (bound 2, proved)
-.Lloop215:
+.Lloop218:
     add x9, x19, #8
     cmp x9, x21
-    b.gt .Ldone216
+    b.gt .Ldone219
     add x9, x20, x19
     ldr x16, [x18, #80]
     ldr x9, [x16, x9]
     add x10, x23, x25
     add x10, x10, x19
-    ldr x16, [x18, #720]
+    ldr x16, [x18, #760]
     str x9, [x16, x10]
     // u = ...
     add x9, x19, #8
     mov x19, x9
-    b .Lloop215
+    b .Lloop218
     // loop (bound 7, proved)
-.Ldone216:
-.Lloop217:
+.Ldone219:
+.Lloop220:
     cmp x19, x21
-    b.ge .Ldone218
+    b.ge .Ldone221
     add x9, x20, x19
     ldr x16, [x18, #80]
     ldrb w9, [x16, x9]
     add x10, x23, x25
     add x10, x10, x19
-    ldr x16, [x18, #720]
+    ldr x16, [x18, #760]
     strb w9, [x16, x10]
     // u = ...
     add x9, x19, #1
     mov x19, x9
-    b .Lloop217
+    b .Lloop220
     // u = ...
-.Ldone218:
+.Ldone221:
     movz x9, #0x0, lsl #0
     mov x19, x9
     // loop (bound 2, proved)
-.Lloop219:
+.Lloop222:
     add x9, x19, #8
     movz x10, #0x14, lsl #0
     sub x10, x10, x20
     sub x10, x10, x21
     cmp x9, x10
-    b.gt .Ldone220
+    b.gt .Ldone223
     add x9, x20, x21
     add x9, x9, x19
     ldr x16, [x18, #80]
     ldr x9, [x16, x9]
     add x10, x23, x19
-    ldr x16, [x18, #720]
+    ldr x16, [x18, #760]
     str x9, [x16, x10]
     // u = ...
     add x9, x19, #8
     mov x19, x9
-    b .Lloop219
+    b .Lloop222
     // loop (bound 7, proved)
-.Ldone220:
-.Lloop221:
+.Ldone223:
+.Lloop224:
     movz x10, #0x14, lsl #0
     sub x10, x10, x20
     sub x10, x10, x21
     cmp x19, x10
-    b.ge .Ldone222
+    b.ge .Ldone225
     add x9, x20, x21
     add x9, x9, x19
     ldr x16, [x18, #80]
     ldrb w9, [x16, x9]
     add x10, x23, x19
-    ldr x16, [x18, #720]
+    ldr x16, [x18, #760]
     strb w9, [x16, x10]
     // u = ...
     add x9, x19, #1
     mov x19, x9
-    b .Lloop221
-.Ldone222:
+    b .Lloop224
+.Ldone225:
     movz x10, #0x14, lsl #0
     sub x10, x10, x20
     add x9, x26, x10
     movz x10, #0xffff, lsl #0
     movk x10, #0xffff, lsl #16
     and x9, x9, x10
-    ldr x16, [x18, #696]
+    ldr x16, [x18, #736]
     str w9, [x16, x24, lsl #2]
 .Lepi_put_dec:
     ldp x19, x20, [sp, #0]
@@ -5718,7 +5833,7 @@ out_key:
     and x9, x9, x10
     mov x23, x9
     // w = ...
-    ldr x16, [x18, #696]
+    ldr x16, [x18, #736]
     ldr w9, [x16, x23, lsl #2]
     mov x25, x9
     // rb = ...
@@ -5734,93 +5849,93 @@ out_key:
     sub x9, x9, x24
     mov x20, x9
     cmp x20, x21
-    b.le .Lendif224
+    b.le .Lendif227
     // r1 = ...
     mov x20, x21
     // u = ...
-.Lendif224:
+.Lendif227:
     movz x9, #0x0, lsl #0
     mov x19, x9
     // loop (bound 31, proved)
-.Lloop225:
+.Lloop228:
     add x9, x19, #8
     cmp x9, x20
-    b.gt .Ldone226
+    b.gt .Ldone229
     movz x9, #0x0, lsl #0
     add x9, x9, x19
-    ldr x16, [x18, #344]
+    ldr x16, [x18, #360]
     ldr x9, [x16, x9]
     add x10, x22, x24
     add x10, x10, x19
-    ldr x16, [x18, #720]
+    ldr x16, [x18, #760]
     str x9, [x16, x10]
     // u = ...
     add x9, x19, #8
     mov x19, x9
-    b .Lloop225
+    b .Lloop228
     // loop (bound 7, proved)
-.Ldone226:
-.Lloop227:
+.Ldone229:
+.Lloop230:
     cmp x19, x20
-    b.ge .Ldone228
+    b.ge .Ldone231
     movz x9, #0x0, lsl #0
     add x9, x9, x19
-    ldr x16, [x18, #344]
+    ldr x16, [x18, #360]
     ldrb w9, [x16, x9]
     add x10, x22, x24
     add x10, x10, x19
-    ldr x16, [x18, #720]
+    ldr x16, [x18, #760]
     strb w9, [x16, x10]
     // u = ...
     add x9, x19, #1
     mov x19, x9
-    b .Lloop227
+    b .Lloop230
     // u = ...
-.Ldone228:
+.Ldone231:
     movz x9, #0x0, lsl #0
     mov x19, x9
     // loop (bound 31, proved)
-.Lloop229:
+.Lloop232:
     add x9, x19, #8
     sub x10, x21, x20
     cmp x9, x10
-    b.gt .Ldone230
+    b.gt .Ldone233
     movz x9, #0x0, lsl #0
     add x9, x9, x20
     add x9, x9, x19
-    ldr x16, [x18, #344]
+    ldr x16, [x18, #360]
     ldr x9, [x16, x9]
     add x10, x22, x19
-    ldr x16, [x18, #720]
+    ldr x16, [x18, #760]
     str x9, [x16, x10]
     // u = ...
     add x9, x19, #8
     mov x19, x9
-    b .Lloop229
+    b .Lloop232
     // loop (bound 7, proved)
-.Ldone230:
-.Lloop231:
+.Ldone233:
+.Lloop234:
     sub x10, x21, x20
     cmp x19, x10
-    b.ge .Ldone232
+    b.ge .Ldone235
     movz x9, #0x0, lsl #0
     add x9, x9, x20
     add x9, x9, x19
-    ldr x16, [x18, #344]
+    ldr x16, [x18, #360]
     ldrb w9, [x16, x9]
     add x10, x22, x19
-    ldr x16, [x18, #720]
+    ldr x16, [x18, #760]
     strb w9, [x16, x10]
     // u = ...
     add x9, x19, #1
     mov x19, x9
-    b .Lloop231
-.Ldone232:
+    b .Lloop234
+.Ldone235:
     add x9, x25, x21
     movz x10, #0xffff, lsl #0
     movk x10, #0xffff, lsl #16
     and x9, x9, x10
-    ldr x16, [x18, #696]
+    ldr x16, [x18, #736]
     str w9, [x16, x23, lsl #2]
 .Lepi_out_key:
     ldp x19, x20, [sp, #0]
@@ -5849,7 +5964,7 @@ out_data:
     and x9, x9, x10
     mov x24, x9
     // w = ...
-    ldr x16, [x18, #696]
+    ldr x16, [x18, #736]
     ldr w9, [x16, x24, lsl #2]
     mov x26, x9
     // rb = ...
@@ -5865,97 +5980,97 @@ out_data:
     sub x9, x9, x25
     mov x20, x9
     cmp x20, x21
-    b.le .Lendif234
+    b.le .Lendif237
     // r1 = ...
     mov x20, x21
     // u = ...
-.Lendif234:
+.Lendif237:
     movz x9, #0x0, lsl #0
     mov x19, x9
     // loop (bound 128, proved)
-.Lloop235:
+.Lloop238:
     add x9, x19, #8
     cmp x9, x20
-    b.gt .Ldone236
+    b.gt .Ldone239
     add x9, x22, x19
-    adrp x16, #0x358000
-    add x16, x16, #1432
+    adrp x16, #0x37d000
+    add x16, x16, #1496
     ldr x16, [x16, #0]
     ldr x9, [x16, x9]
     add x10, x23, x25
     add x10, x10, x19
-    ldr x16, [x18, #720]
+    ldr x16, [x18, #760]
     str x9, [x16, x10]
     // u = ...
     add x9, x19, #8
     mov x19, x9
-    b .Lloop235
+    b .Lloop238
     // loop (bound 7, proved)
-.Ldone236:
-.Lloop237:
+.Ldone239:
+.Lloop240:
     cmp x19, x20
-    b.ge .Ldone238
+    b.ge .Ldone241
     add x9, x22, x19
-    adrp x16, #0x358000
-    add x16, x16, #1432
+    adrp x16, #0x37d000
+    add x16, x16, #1496
     ldr x16, [x16, #0]
     ldrb w9, [x16, x9]
     add x10, x23, x25
     add x10, x10, x19
-    ldr x16, [x18, #720]
+    ldr x16, [x18, #760]
     strb w9, [x16, x10]
     // u = ...
     add x9, x19, #1
     mov x19, x9
-    b .Lloop237
+    b .Lloop240
     // u = ...
-.Ldone238:
+.Ldone241:
     movz x9, #0x0, lsl #0
     mov x19, x9
     // loop (bound 128, proved)
-.Lloop239:
+.Lloop242:
     add x9, x19, #8
     sub x10, x21, x20
     cmp x9, x10
-    b.gt .Ldone240
+    b.gt .Ldone243
     add x9, x22, x20
     add x9, x9, x19
-    adrp x16, #0x358000
-    add x16, x16, #1432
+    adrp x16, #0x37d000
+    add x16, x16, #1496
     ldr x16, [x16, #0]
     ldr x9, [x16, x9]
     add x10, x23, x19
-    ldr x16, [x18, #720]
+    ldr x16, [x18, #760]
     str x9, [x16, x10]
     // u = ...
     add x9, x19, #8
     mov x19, x9
-    b .Lloop239
+    b .Lloop242
     // loop (bound 7, proved)
-.Ldone240:
-.Lloop241:
+.Ldone243:
+.Lloop244:
     sub x10, x21, x20
     cmp x19, x10
-    b.ge .Ldone242
+    b.ge .Ldone245
     add x9, x22, x20
     add x9, x9, x19
-    adrp x16, #0x358000
-    add x16, x16, #1432
+    adrp x16, #0x37d000
+    add x16, x16, #1496
     ldr x16, [x16, #0]
     ldrb w9, [x16, x9]
     add x10, x23, x19
-    ldr x16, [x18, #720]
+    ldr x16, [x18, #760]
     strb w9, [x16, x10]
     // u = ...
     add x9, x19, #1
     mov x19, x9
-    b .Lloop241
-.Ldone242:
+    b .Lloop244
+.Ldone245:
     add x9, x26, x21
     movz x10, #0xffff, lsl #0
     movk x10, #0xffff, lsl #16
     and x9, x9, x10
-    ldr x16, [x18, #696]
+    ldr x16, [x18, #736]
     str w9, [x16, x24, lsl #2]
 .Lepi_out_data:
     ldp x19, x20, [sp, #0]
@@ -5975,41 +6090,41 @@ flush_inline:
     stp x23, x24, [sp, #32]
     mov x19, x0
     // n = ...
-    ldr x16, [x18, #696]
+    ldr x16, [x18, #736]
     ldr w9, [x16, x19, lsl #2]
-    ldr x16, [x18, #688]
+    ldr x16, [x18, #728]
     ldr w10, [x16, x19, lsl #2]
     sub x9, x9, x10
     movz x10, #0xffff, lsl #0
     movk x10, #0xffff, lsl #16
     and x9, x9, x10
     mov x21, x9
-    ldr x16, [x18, #696]
+    ldr x16, [x18, #736]
     ldr w9, [x16, x19, lsl #2]
-    ldr x16, [x18, #688]
+    ldr x16, [x18, #728]
     str w9, [x16, x19, lsl #2]
     cmp x21, #0
-    b.ne .Lendif244
+    b.ne .Lendif247
     b .Lepi_flush_inline
     // cnt = ...
-.Lendif244:
-    ldr x16, [x18, #432]
+.Lendif247:
+    ldr x16, [x18, #448]
     ldr w9, [x16, x19, lsl #2]
     mov x20, x9
     // h = ...
-    ldr x16, [x18, #440]
+    ldr x16, [x18, #456]
     ldr w9, [x16, x19, lsl #2]
     mov x24, x9
-    ldr x16, [x18, #600]
+    ldr x16, [x18, #616]
     ldr w9, [x16, x19, lsl #2]
     add x9, x9, x21
     movz x10, #0xffff, lsl #0
     movk x10, #0xffff, lsl #16
     and x9, x9, x10
-    ldr x16, [x18, #600]
+    ldr x16, [x18, #616]
     str w9, [x16, x19, lsl #2]
     cmp x20, #0
-    b.le .Lendif246
+    b.le .Lendif249
     // tail = ...
     movz x10, #0x20, lsl #0
     mul x9, x19, x10
@@ -6019,24 +6134,24 @@ flush_inline:
     and x10, x10, x11
     add x9, x9, x10
     mov x23, x9
-    ldr x16, [x18, #464]
+    ldr x16, [x18, #480]
     ldr x9, [x16, x23, lsl #3]
     movn x10, #0x0, lsl #0
     cmp x9, x10
-    b.ne .Lendif248
-    ldr x16, [x18, #472]
+    b.ne .Lendif251
+    ldr x16, [x18, #488]
     ldr w9, [x16, x23, lsl #2]
     add x9, x9, x21
     movz x10, #0xffff, lsl #0
     movk x10, #0xffff, lsl #16
     and x9, x9, x10
-    ldr x16, [x18, #472]
+    ldr x16, [x18, #488]
     str w9, [x16, x23, lsl #2]
     b .Lepi_flush_inline
-.Lendif248:
-.Lendif246:
+.Lendif251:
+.Lendif249:
     cmp x20, #32
-    b.ge .Lendif250
+    b.ge .Lendif253
     // s = ...
     movz x10, #0x20, lsl #0
     mul x9, x19, x10
@@ -6046,17 +6161,17 @@ flush_inline:
     add x9, x9, x10
     mov x22, x9
     movn x9, #0x0, lsl #0
-    ldr x16, [x18, #464]
+    ldr x16, [x18, #480]
     str x9, [x16, x22, lsl #3]
     movz x9, #0x0, lsl #0
-    ldr x16, [x18, #480]
+    ldr x16, [x18, #496]
     str w9, [x16, x22, lsl #2]
-    ldr x16, [x18, #472]
+    ldr x16, [x18, #488]
     str w21, [x16, x22, lsl #2]
     add x9, x20, #1
-    ldr x16, [x18, #432]
+    ldr x16, [x18, #448]
     str w9, [x16, x19, lsl #2]
-.Lendif250:
+.Lendif253:
 .Lepi_flush_inline:
     ldp x19, x20, [sp, #0]
     ldp x21, x22, [sp, #16]
@@ -6076,27 +6191,27 @@ renew_pieces:
     movz x9, #0x0, lsl #0
     mov x19, x9
     // loop (bound 4096, proved)
-.Lloop251:
+.Lloop254:
     movz x10, #0x1000, lsl #0
     cmp x19, x10
-    b.ge .Ldone252
+    b.ge .Ldone255
     // q = ...
-    ldr x16, [x18, #464]
+    ldr x16, [x18, #480]
     ldr x9, [x16, x19, lsl #3]
     mov x20, x9
     movn x10, #0x0, lsl #0
     cmp x20, x10
-    b.eq .Lendif254
+    b.eq .Lendif257
     movz x10, #0x0, lsl #0
-    ldr x16, [x18, #328]
+    ldr x16, [x18, #336]
     ldrb w10, [x16, x10]
     sub x10, x10, #1
     movz x11, #0xad23, lsl #0
     mul x10, x10, x11
     cmp x20, x10
-    b.lt .Lendif256
+    b.lt .Lendif259
     movz x10, #0x0, lsl #0
-    ldr x16, [x18, #328]
+    ldr x16, [x18, #336]
     ldrb w10, [x16, x10]
     sub x10, x10, #1
     movz x11, #0xad23, lsl #0
@@ -6104,30 +6219,30 @@ renew_pieces:
     movz x11, #0xad23, lsl #0
     add x10, x10, x11
     cmp x20, x10
-    b.ge .Lendif256
-    ldr x16, [x18, #448]
+    b.ge .Lendif259
+    ldr x16, [x18, #464]
     ldr w9, [x16, x20, lsl #2]
     cmp x9, #256
-    b.lt .Lendif256
-    ldr x16, [x18, #448]
+    b.lt .Lendif259
+    ldr x16, [x18, #464]
     ldr w9, [x16, x20, lsl #2]
     cmp x9, x21
-    b.eq .Lendif258
+    b.eq .Lendif261
     // inlined raise_piece  meaning fd3f316a8a40
     mov x1, x20
     mov x0, x21
     mov x2, x19
-    ldr x16, [x18, #448]
+    ldr x16, [x18, #464]
     str w0, [x16, x1, lsl #2]
     // k = ...
-.Linl259:
-.Lendif258:
-.Lendif256:
-.Lendif254:
+.Linl262:
+.Lendif261:
+.Lendif259:
+.Lendif257:
     add x9, x19, #1
     mov x19, x9
-    b .Lloop251
-.Ldone252:
+    b .Lloop254
+.Ldone255:
 .Lepi_renew_pieces:
     ldp x19, x20, [sp, #0]
     ldp x21, x22, [sp, #16]
@@ -6146,26 +6261,26 @@ renew_descs:
     movz x9, #0x0, lsl #0
     mov x19, x9
     // loop (bound 1024, proved)
-.Lloop260:
+.Lloop263:
     cmp x19, #1024
-    b.ge .Ldone261
+    b.ge .Ldone264
     // q = ...
     ldr x16, [x18, #88]
     ldr x9, [x16, x19, lsl #3]
     mov x20, x9
     movn x10, #0x0, lsl #0
     cmp x20, x10
-    b.eq .Lendif263
+    b.eq .Lendif266
     movz x10, #0x0, lsl #0
-    ldr x16, [x18, #328]
+    ldr x16, [x18, #336]
     ldrb w10, [x16, x10]
     sub x10, x10, #1
     movz x11, #0xad23, lsl #0
     mul x10, x10, x11
     cmp x20, x10
-    b.lt .Lendif265
+    b.lt .Lendif268
     movz x10, #0x0, lsl #0
-    ldr x16, [x18, #328]
+    ldr x16, [x18, #336]
     ldrb w10, [x16, x10]
     sub x10, x10, #1
     movz x11, #0xad23, lsl #0
@@ -6173,30 +6288,30 @@ renew_descs:
     movz x11, #0xad23, lsl #0
     add x10, x10, x11
     cmp x20, x10
-    b.ge .Lendif265
-    ldr x16, [x18, #448]
+    b.ge .Lendif268
+    ldr x16, [x18, #464]
     ldr w9, [x16, x20, lsl #2]
     cmp x9, #256
-    b.lt .Lendif265
-    ldr x16, [x18, #448]
+    b.lt .Lendif268
+    ldr x16, [x18, #464]
     ldr w9, [x16, x20, lsl #2]
     cmp x9, x21
-    b.eq .Lendif267
+    b.eq .Lendif270
     // inlined raise_desc  meaning 8630efb353a0
     mov x1, x20
     mov x0, x21
     mov x2, x19
-    ldr x16, [x18, #448]
+    ldr x16, [x18, #464]
     str w0, [x16, x1, lsl #2]
     // k = ...
-.Linl268:
-.Lendif267:
-.Lendif265:
-.Lendif263:
+.Linl271:
+.Lendif270:
+.Lendif268:
+.Lendif266:
     add x9, x19, #1
     mov x19, x9
-    b .Lloop260
-.Ldone261:
+    b .Lloop263
+.Ldone264:
 .Lepi_renew_descs:
     ldp x19, x20, [sp, #0]
     ldp x21, x22, [sp, #16]
@@ -6213,7 +6328,7 @@ clear_pins:
     mov x21, x0
     // x0 = ...
     movz x9, #0x0, lsl #0
-    ldr x16, [x18, #328]
+    ldr x16, [x18, #336]
     ldrb w9, [x16, x9]
     sub x9, x9, #1
     movz x10, #0xad23, lsl #0
@@ -6222,32 +6337,32 @@ clear_pins:
     // x = ...
     mov x19, x20
     // loop (bound 44323, proved)
-.Lloop269:
+.Lloop272:
     movz x11, #0xad23, lsl #0
     add x10, x20, x11
     cmp x19, x10
-    b.ge .Ldone270
+    b.ge .Ldone273
     // v = ...
-    ldr x16, [x18, #448]
+    ldr x16, [x18, #464]
     ldr w9, [x16, x19, lsl #2]
     mov x22, x9
     cmp x22, #256
-    b.lt .Lendif272
+    b.lt .Lendif275
     cmp x22, x21
-    b.eq .Lendif272
+    b.eq .Lendif275
     // inlined drop_pin  meaning ff45f68f3f0d
     mov x0, x19
     mov x1, x21
     movz x9, #0x0, lsl #0
-    ldr x16, [x18, #448]
+    ldr x16, [x18, #464]
     str w9, [x16, x0, lsl #2]
     // x = ...
-.Linl273:
-.Lendif272:
+.Linl276:
+.Lendif275:
     add x9, x19, #1
     mov x19, x9
-    b .Lloop269
-.Ldone270:
+    b .Lloop272
+.Ldone273:
 .Lepi_clear_pins:
     ldp x19, x20, [sp, #0]
     ldp x21, x22, [sp, #16]
@@ -6263,13 +6378,13 @@ repin:
     stp x21, x22, [sp, #16]
     // ks = ...
     movz x9, #0x0, lsl #0
-    ldr x16, [x18, #328]
+    ldr x16, [x18, #336]
     ldrb w9, [x16, x9]
     sub x9, x9, #1
     mov x20, x9
     // nm = ...
     movz x9, #0x1, lsl #0
-    ldr x16, [x18, #408]
+    ldr x16, [x18, #424]
     ldr x10, [x16, x20, lsl #3]
     movz x11, #0x1, lsl #0
     and x10, x10, x11
@@ -6288,7 +6403,7 @@ repin:
     // call clear_pins
     mov x0, x19
     bl clear_pins
-    ldr x16, [x18, #408]
+    ldr x16, [x18, #424]
     str x21, [x16, x20, lsl #3]
 .Lepi_repin:
     ldp x19, x20, [sp, #0]
@@ -6312,49 +6427,49 @@ push_item:
     mov x0, x19
     bl flush_inline
     // cnt = ...
-    ldr x16, [x18, #432]
+    ldr x16, [x18, #448]
     ldr w9, [x16, x19, lsl #2]
     mov x21, x9
     cmp x21, #32
-    b.ge .Lendif275
+    b.ge .Lendif278
     // s = ...
     movz x10, #0x20, lsl #0
     mul x9, x19, x10
-    ldr x16, [x18, #440]
+    ldr x16, [x18, #456]
     ldr w10, [x16, x19, lsl #2]
     add x10, x10, x21
     movz x11, #0x1f, lsl #0
     and x10, x10, x11
     add x9, x9, x10
     mov x20, x9
-    ldr x16, [x18, #464]
-    str x22, [x16, x20, lsl #3]
     ldr x16, [x18, #480]
+    str x22, [x16, x20, lsl #3]
+    ldr x16, [x18, #496]
     str w23, [x16, x20, lsl #2]
-    ldr x16, [x18, #472]
+    ldr x16, [x18, #488]
     str w24, [x16, x20, lsl #2]
-    adrp x16, #0x358000
-    add x16, x16, #1408
+    adrp x16, #0x37d000
+    add x16, x16, #1472
     ldr x16, [x16, #0]
     movz x17, #0x30, lsl #0
     mul x17, x22, x17
     add x16, x16, x17
     ldr x9, [x16, #8]
     add x9, x9, x23
-    ldr x16, [x18, #424]
+    ldr x16, [x18, #440]
     str x9, [x16, x20, lsl #3]
     add x9, x21, #1
-    ldr x16, [x18, #432]
+    ldr x16, [x18, #448]
     str w9, [x16, x19, lsl #2]
-    ldr x16, [x18, #600]
+    ldr x16, [x18, #616]
     ldr w9, [x16, x19, lsl #2]
     add x9, x9, x24
     movz x10, #0xffff, lsl #0
     movk x10, #0xffff, lsl #16
     and x9, x9, x10
-    ldr x16, [x18, #600]
+    ldr x16, [x18, #616]
     str w9, [x16, x19, lsl #2]
-.Lendif275:
+.Lendif278:
 .Lepi_push_item:
     ldp x19, x20, [sp, #0]
     ldp x21, x22, [sp, #16]
@@ -6378,12 +6493,12 @@ key_hash:
     movz x9, #0x0, lsl #0
     mov x20, x9
     // loop (bound 31, proved)
-.Lloop276:
+.Lloop279:
     add x9, x20, #8
     cmp x9, x21
-    b.gt .Ldone277
+    b.gt .Ldone280
     // w = ...
-    ldr x16, [x18, #344]
+    ldr x16, [x18, #360]
     ldr x9, [x16, x20]
     mov x22, x9
     // h = ...
@@ -6412,14 +6527,14 @@ key_hash:
     // j = ...
     add x9, x20, #8
     mov x20, x9
-    b .Lloop276
+    b .Lloop279
     // loop (bound 7, proved)
-.Ldone277:
-.Lloop278:
+.Ldone280:
+.Lloop281:
     cmp x20, x21
-    b.ge .Ldone279
+    b.ge .Ldone282
     // h = ...
-    ldr x16, [x18, #344]
+    ldr x16, [x18, #360]
     ldrb w10, [x16, x20]
     eor x9, x19, x10
     movz x10, #0x193, lsl #0
@@ -6432,9 +6547,9 @@ key_hash:
     // j = ...
     add x9, x20, #1
     mov x20, x9
-    b .Lloop278
+    b .Lloop281
     // h = ...
-.Ldone279:
+.Ldone282:
     movz x11, #0x10, lsl #0
     lsr x10, x19, x11
     eor x9, x19, x10
@@ -6482,18 +6597,18 @@ unlink:
     stp x21, x22, [sp, #16]
     mov x20, x0
     // x = ...
-    adrp x16, #0x358000
-    add x16, x16, #1440
+    adrp x16, #0x37d000
+    add x16, x16, #1504
     ldr x16, [x16, #0]
     ldr x9, [x16, x20, lsl #3]
     mov x19, x9
     movn x9, #0x0, lsl #0
-    adrp x16, #0x358000
-    add x16, x16, #1440
+    adrp x16, #0x37d000
+    add x16, x16, #1504
     ldr x16, [x16, #0]
     str x9, [x16, x20, lsl #3]
     movz x10, #0x0, lsl #0
-    ldr x16, [x18, #328]
+    ldr x16, [x18, #336]
     ldrb w10, [x16, x10]
     sub x10, x10, #1
     movz x11, #0xad23, lsl #0
@@ -6501,15 +6616,15 @@ unlink:
     movz x11, #0x9d90, lsl #0
     add x10, x10, x11
     cmp x19, x10
-    b.ge .Lelse280
+    b.ge .Lelse283
     movz x9, #0x0, lsl #0
-    adrp x16, #0x358000
-    add x16, x16, #1416
+    adrp x16, #0x37d000
+    add x16, x16, #1480
     ldr x16, [x16, #0]
     strb w9, [x16, x19]
     // call class_of
     movz x10, #0x0, lsl #0
-    ldr x16, [x18, #328]
+    ldr x16, [x18, #336]
     ldrb w10, [x16, x10]
     sub x10, x10, #1
     movz x11, #0xad23, lsl #0
@@ -6519,33 +6634,33 @@ unlink:
     bl class_of
     mov x21, x0
     // free ITEM (partition)
-    ldr x17, [x18, #328]
+    ldr x17, [x18, #336]
     ldrb w17, [x17]
     sub x17, x17, #1
     movz x13, #0xb, lsl #0
     mul x17, x17, x13
     add x13, x21, x17
-    adrp x16, #0x31d000
-    add x16, x16, #2816
+    adrp x16, #0x342000
+    add x16, x16, #2304
     add x16, x16, x13, lsl #3
     ldr x11, [x16, #0]
-    adrp x17, #0x31d000
-    add x17, x17, #3520
+    adrp x17, #0x342000
+    add x17, x17, #3008
     ldr x12, [x17, x13, lsl #3]
     add x12, x12, x11
-    adrp x17, #0x69000
-    add x17, x17, #576
+    adrp x17, #0x8e000
+    add x17, x17, #64
     str x19, [x17, x12, lsl #3]
     add x11, x11, #1
     str x11, [x16, #0]
-    b .Lendif281
-.Lelse280:
+    b .Lendif284
+.Lelse283:
     movz x9, #0x3, lsl #0
-    adrp x16, #0x358000
-    add x16, x16, #1416
+    adrp x16, #0x37d000
+    add x16, x16, #1480
     ldr x16, [x16, #0]
     strb w9, [x16, x19]
-.Lendif281:
+.Lendif284:
 .Lepi_unlink:
     ldp x19, x20, [sp, #0]
     ldp x21, x22, [sp, #16]
@@ -6560,86 +6675,86 @@ reclaim:
     stp x19, x20, [sp, #0]
     stp x21, x22, [sp, #16]
     mov x19, x0
-    adrp x16, #0x358000
-    add x16, x16, #1416
+    adrp x16, #0x37d000
+    add x16, x16, #1480
     ldr x16, [x16, #0]
     ldrb w9, [x16, x19]
     cmp x9, #3
-    b.eq .Lendif283
+    b.eq .Lendif286
     movz x9, #0x0, lsl #0
     mov x0, x9
     b .Lepi_reclaim
     // p = ...
-.Lendif283:
+.Lendif286:
     movz x9, #0x0, lsl #0
     mov x21, x9
     // loop (bound 4096, proved)
-.Lloop284:
+.Lloop287:
     movz x10, #0x1000, lsl #0
     cmp x21, x10
-    b.ge .Ldone285
-    ldr x16, [x18, #464]
+    b.ge .Ldone288
+    ldr x16, [x18, #480]
     ldr x9, [x16, x21, lsl #3]
     cmp x9, x19
-    b.ne .Lendif287
+    b.ne .Lendif290
     movz x9, #0x0, lsl #0
     mov x0, x9
     b .Lepi_reclaim
     // p = ...
-.Lendif287:
+.Lendif290:
     add x9, x21, #1
     mov x21, x9
-    b .Lloop284
+    b .Lloop287
     // e = ...
-.Ldone285:
+.Ldone288:
     movz x9, #0x0, lsl #0
     mov x20, x9
     // loop (bound 1024, proved)
-.Lloop288:
+.Lloop291:
     cmp x20, #1024
-    b.ge .Ldone289
+    b.ge .Ldone292
     ldr x16, [x18, #88]
     ldr x9, [x16, x20, lsl #3]
     cmp x9, x19
-    b.ne .Lendif291
+    b.ne .Lendif294
     movz x9, #0x0, lsl #0
     mov x0, x9
     b .Lepi_reclaim
     // e = ...
-.Lendif291:
+.Lendif294:
     add x9, x20, #1
     mov x20, x9
-    b .Lloop288
-.Ldone289:
+    b .Lloop291
+.Ldone292:
     movz x9, #0x0, lsl #0
-    ldr x16, [x18, #448]
+    ldr x16, [x18, #464]
     str w9, [x16, x19, lsl #2]
-    ldr x16, [x18, #456]
+    ldr x16, [x18, #472]
     ldr w9, [x16, x19, lsl #2]
     cmp x9, #1
-    b.lt .Ls295
-    ldr x16, [x18, #456]
+    b.lt .Ls298
+    ldr x16, [x18, #472]
     ldr w9, [x16, x19, lsl #2]
     cmp x9, #128
-    b.le .Ls294
-.Ls295:
-    ldr x16, [x18, #456]
+    b.le .Ls297
+.Ls298:
+    ldr x16, [x18, #472]
     ldr w9, [x16, x19, lsl #2]
     cmp x9, #256
-    b.lt .Lendif293
-.Ls294:
+    b.lt .Lendif296
+.Ls297:
     movz x9, #0x0, lsl #0
     mov x0, x9
     b .Lepi_reclaim
-.Lendif293:
+.Lendif296:
     movz x9, #0x0, lsl #0
-    adrp x16, #0x358000
-    add x16, x16, #1416
+    adrp x16, #0x37d000
+    add x16, x16, #1480
     ldr x16, [x16, #0]
     strb w9, [x16, x19]
     // call class_of
     movz x10, #0x0, lsl #0
-    ldr x16, [x18, #328]
+    ldr x16, [x18, #336]
     ldrb w10, [x16, x10]
     sub x10, x10, #1
     movz x11, #0xad23, lsl #0
@@ -6649,22 +6764,22 @@ reclaim:
     bl class_of
     mov x22, x0
     // free ITEM (partition)
-    ldr x17, [x18, #328]
+    ldr x17, [x18, #336]
     ldrb w17, [x17]
     sub x17, x17, #1
     movz x13, #0xb, lsl #0
     mul x17, x17, x13
     add x13, x22, x17
-    adrp x16, #0x31d000
-    add x16, x16, #2816
+    adrp x16, #0x342000
+    add x16, x16, #2304
     add x16, x16, x13, lsl #3
     ldr x11, [x16, #0]
-    adrp x17, #0x31d000
-    add x17, x17, #3520
+    adrp x17, #0x342000
+    add x17, x17, #3008
     ldr x12, [x17, x13, lsl #3]
     add x12, x12, x11
-    adrp x17, #0x69000
-    add x17, x17, #576
+    adrp x17, #0x8e000
+    add x17, x17, #64
     str x19, [x17, x12, lsl #3]
     add x11, x11, #1
     str x11, [x16, #0]
@@ -6690,7 +6805,7 @@ reap:
     mov x24, x0
     // hk = ...
     movz x9, #0x0, lsl #0
-    ldr x16, [x18, #328]
+    ldr x16, [x18, #336]
     ldrb w9, [x16, x9]
     sub x9, x9, #1
     movz x10, #0xb, lsl #0
@@ -6699,14 +6814,14 @@ reap:
     mov x25, x9
     // ib = ...
     movz x9, #0x0, lsl #0
-    ldr x16, [x18, #328]
+    ldr x16, [x18, #336]
     ldrb w9, [x16, x9]
     sub x9, x9, #1
     movz x10, #0xad23, lsl #0
     mul x9, x9, x10
     mov x26, x9
     // zh = ...
-    adrp x16, #0x28000
+    adrp x16, #0x2a000
     add x16, x16, #3496
     ldr x9, [x16, x25, lsl #3]
     movz x10, #0xffff, lsl #0
@@ -6723,9 +6838,9 @@ reap:
     movn x9, #0x0, lsl #0
     mov x23, x9
     // loop (bound 32, proved)
-.Lloop296:
+.Lloop299:
     cmp x20, #32
-    b.ge .Ldone297
+    b.ge .Ldone300
     // call class_slot
     mov x0, x24
     mov x1, x21
@@ -6738,63 +6853,63 @@ reap:
     movk x10, #0xffff, lsl #16
     and x9, x9, x10
     mov x21, x9
-    adrp x16, #0x358000
-    add x16, x16, #1416
+    adrp x16, #0x37c000
+    add x16, x16, #1480
     ldr x16, [x16, #0]
     ldrb w9, [x16, x22]
     cmp x9, #3
-    b.ne .Lendif299
+    b.ne .Lendif302
     movn x10, #0x0, lsl #0
     cmp x19, x10
-    b.ne .Lelse300
+    b.ne .Lelse303
     // y1 = ...
     mov x19, x22
-    b .Lendif301
-.Lelse300:
+    b .Lendif304
+.Lelse303:
     cmp x22, x19
-    b.eq .Lendif303
+    b.eq .Lendif306
     // y2 = ...
     mov x23, x22
-    b .Ldone297
+    b .Ldone300
     // t = ...
-.Lendif303:
-.Lendif301:
-.Lendif299:
+.Lendif306:
+.Lendif304:
+.Lendif302:
     add x9, x20, #1
     mov x20, x9
-    b .Lloop296
-.Ldone297:
-    adrp x16, #0x28000
+    b .Lloop299
+.Ldone300:
+    adrp x16, #0x29000
     add x16, x16, #3496
     str x21, [x16, x25, lsl #3]
     movn x10, #0x0, lsl #0
     cmp x19, x10
-    b.eq .Lendif305
+    b.eq .Lendif308
     // call reclaim
     mov x0, x19
     bl reclaim
     mov x27, x0
     cmp x27, #1
-    b.ne .Lendif307
+    b.ne .Lendif310
     movz x9, #0x1, lsl #0
     mov x0, x9
     b .Lepi_reap
-.Lendif307:
-.Lendif305:
+.Lendif310:
+.Lendif308:
     movn x10, #0x0, lsl #0
     cmp x23, x10
-    b.eq .Lendif309
+    b.eq .Lendif312
     // call reclaim
     mov x0, x23
     bl reclaim
     mov x27, x0
     cmp x27, #1
-    b.ne .Lendif311
+    b.ne .Lendif314
     movz x9, #0x1, lsl #0
     mov x0, x9
     b .Lepi_reap
-.Lendif311:
-.Lendif309:
+.Lendif314:
+.Lendif312:
     movz x9, #0x0, lsl #0
     mov x0, x9
     b .Lepi_reap
@@ -6824,23 +6939,23 @@ sweep:
     str x0, [sp, #32]
     ldr x9, [sp, #32]
     cmp x9, #1
-    b.ne .Lendif313
+    b.ne .Lendif316
     movz x9, #0x1, lsl #0
     mov x0, x9
     b .Lepi_sweep
     // inlined clock_now  meaning b6b274efcf14
     // primitive mrs
-.Lendif313:
+.Lendif316:
     mrs x9, cntvct_el0
     mov x0, x9
     movn x10, #0xff00, lsl #48
     and x9, x0, x10
     mov x28, x9
-    b .Linl314
+    b .Linl317
     // hk = ...
-.Linl314:
+.Linl317:
     movz x9, #0x0, lsl #0
-    ldr x16, [x18, #328]
+    ldr x16, [x18, #336]
     ldrb w9, [x16, x9]
     sub x9, x9, #1
     movz x10, #0xb, lsl #0
@@ -6849,14 +6964,14 @@ sweep:
     mov x24, x9
     // ib = ...
     movz x9, #0x0, lsl #0
-    ldr x16, [x18, #328]
+    ldr x16, [x18, #336]
     ldrb w9, [x16, x9]
     sub x9, x9, #1
     movz x10, #0xad23, lsl #0
     mul x9, x9, x10
     mov x27, x9
     // h = ...
-    adrp x16, #0x28000
+    adrp x16, #0x29000
     add x16, x16, #2792
     ldr x9, [x16, x24, lsl #3]
     movz x10, #0xffff, lsl #0
@@ -6876,9 +6991,9 @@ sweep:
     movz x9, #0x0, lsl #0
     mov x21, x9
     // loop (bound 32, proved)
-.Lloop315:
+.Lloop318:
     cmp x21, #32
-    b.ge .Ldone316
+    b.ge .Ldone319
     // call class_slot
     mov x0, x23
     mov x1, x22
@@ -6892,8 +7007,8 @@ sweep:
     and x9, x9, x10
     mov x22, x9
     // st = ...
-    adrp x16, #0x357000
-    add x16, x16, #1416
+    adrp x16, #0x37c000
+    add x16, x16, #1480
     ldr x16, [x16, #0]
     ldrb w9, [x16, x19]
     str x9, [sp, #8]
@@ -6904,38 +7019,38 @@ sweep:
     str x9, [sp, #24]
     ldr x9, [sp, #8]
     cmp x9, #2
-    b.ne .Lendif318
-    adrp x16, #0x357000
-    add x16, x16, #1408
+    b.ne .Lendif321
+    adrp x16, #0x37c000
+    add x16, x16, #1472
     ldr x16, [x16, #0]
     movz x17, #0x30, lsl #0
     mul x17, x19, x17
     add x16, x16, x17
     ldr x9, [x16, #16]
     cmp x9, #0
-    b.eq .Ls322
-    adrp x16, #0x357000
-    add x16, x16, #1408
+    b.eq .Ls325
+    adrp x16, #0x37c000
+    add x16, x16, #1472
     ldr x16, [x16, #0]
     movz x17, #0x30, lsl #0
     mul x17, x19, x17
     add x16, x16, x17
     ldr x10, [x16, #16]
     cmp x28, x10
-    b.ge .Ls321
-.Ls322:
-    adrp x16, #0x357000
-    add x16, x16, #1424
+    b.ge .Ls324
+.Ls325:
+    adrp x16, #0x37c000
+    add x16, x16, #1488
     ldr x16, [x16, #0]
     ldrb w9, [x16, x19]
     cmp x9, #0
-    b.eq .Ls321
+    b.eq .Ls324
     cmp x21, #16
-    b.lt .Lelse319
+    b.lt .Lelse322
     // small = ...
-.Ls321:
+.Ls324:
     movz x10, #0x0, lsl #0
-    ldr x16, [x18, #328]
+    ldr x16, [x18, #336]
     ldrb w10, [x16, x10]
     sub x10, x10, #1
     movz x11, #0xad23, lsl #0
@@ -6946,8 +7061,8 @@ sweep:
     cset x9, lt
     str x9, [sp, #16]
     // call unlink
-    adrp x16, #0x357000
-    add x16, x16, #1408
+    adrp x16, #0x37c000
+    add x16, x16, #1472
     ldr x16, [x16, #0]
     movz x17, #0x30, lsl #0
     mul x17, x19, x17
@@ -6957,86 +7072,86 @@ sweep:
     bl unlink
     ldr x9, [sp, #16]
     cmp x9, #1
-    b.ne .Lendif324
+    b.ne .Lendif327
     // done = ...
     movz x9, #0x1, lsl #0
     mov x26, x9
-    b .Ldone316
+    b .Ldone319
     // zombie = ...
-.Lendif324:
+.Lendif327:
     movz x9, #0x1, lsl #0
     str x9, [sp, #24]
-    b .Lendif320
-.Lelse319:
+    b .Lendif323
+.Lelse322:
     movz x9, #0x0, lsl #0
-    adrp x16, #0x357000
-    add x16, x16, #1424
+    adrp x16, #0x37c000
+    add x16, x16, #1488
     ldr x16, [x16, #0]
     strb w9, [x16, x19]
-.Lendif320:
-.Lendif318:
+.Lendif323:
+.Lendif321:
     ldr x9, [sp, #24]
     cmp x9, #1
-    b.ne .Lendif326
+    b.ne .Lendif329
     movn x10, #0x0, lsl #0
     cmp x20, x10
-    b.ne .Lelse327
+    b.ne .Lelse330
     // z1 = ...
     mov x20, x19
-    b .Lendif328
-.Lelse327:
+    b .Lendif331
+.Lelse330:
     cmp x19, x20
-    b.eq .Lendif330
+    b.eq .Lendif333
     // z2 = ...
     mov x25, x19
-    b .Ldone316
+    b .Ldone319
     // s = ...
-.Lendif330:
-.Lendif328:
-.Lendif326:
+.Lendif333:
+.Lendif331:
+.Lendif329:
     add x9, x21, #1
     mov x21, x9
-    b .Lloop315
-.Ldone316:
-    adrp x16, #0x27000
+    b .Lloop318
+.Ldone319:
+    adrp x16, #0x29000
     add x16, x16, #2792
     str x22, [x16, x24, lsl #3]
     cmp x26, #1
-    b.ne .Lendif332
+    b.ne .Lendif335
     movz x9, #0x1, lsl #0
     mov x0, x9
     b .Lepi_sweep
-.Lendif332:
+.Lendif335:
     movn x10, #0x0, lsl #0
     cmp x20, x10
-    b.eq .Lendif334
+    b.eq .Lendif337
     // call reclaim
     mov x0, x20
     bl reclaim
     str x0, [sp, #0]
     ldr x9, [sp, #0]
     cmp x9, #1
-    b.ne .Lendif336
+    b.ne .Lendif339
     movz x9, #0x1, lsl #0
     mov x0, x9
     b .Lepi_sweep
-.Lendif336:
-.Lendif334:
+.Lendif339:
+.Lendif337:
     movn x10, #0x0, lsl #0
     cmp x25, x10
-    b.eq .Lendif338
+    b.eq .Lendif341
     // call reclaim
     mov x0, x25
     bl reclaim
     str x0, [sp, #0]
     ldr x9, [sp, #0]
     cmp x9, #1
-    b.ne .Lendif340
+    b.ne .Lendif343
     movz x9, #0x1, lsl #0
     mov x0, x9
     b .Lepi_sweep
-.Lendif340:
-.Lendif338:
+.Lendif343:
+.Lendif341:
     movz x9, #0x0, lsl #0
     mov x0, x9
     b .Lepi_sweep
@@ -7078,60 +7193,60 @@ mc_find:
     movz x9, #0x0, lsl #0
     mov x22, x9
     // loop (bound 8, proved)
-.Lloop341:
+.Lloop344:
     cmp x22, #8
-    b.ge .Ldone342
+    b.ge .Ldone345
     // cell = ...
     add x9, x28, x22
     mov x24, x9
     // t = ...
-    adrp x16, #0x357000
-    add x16, x16, #1440
+    adrp x16, #0x37c000
+    add x16, x16, #1504
     ldr x16, [x16, #0]
     ldr x9, [x16, x24, lsl #3]
     mov x25, x9
     movn x10, #0x0, lsl #0
     cmp x25, x10
-    b.ne .Lelse343
+    b.ne .Lelse346
     movn x10, #0x0, lsl #0
     cmp x20, x10
-    b.ne .Lendif346
+    b.ne .Lendif349
     // ic = ...
     mov x20, x24
-.Lendif346:
-    b .Lendif344
-.Lelse343:
-    adrp x16, #0x357000
-    add x16, x16, #1408
+.Lendif349:
+    b .Lendif347
+.Lelse346:
+    adrp x16, #0x37c000
+    add x16, x16, #1472
     ldr x16, [x16, #0]
     movz x17, #0x30, lsl #0
     mul x17, x25, x17
     add x16, x16, x17
     ldr w9, [x16, #24]
     cmp x9, x21
-    b.ne .Lendif348
-    adrp x16, #0x357000
-    add x16, x16, #1408
+    b.ne .Lendif351
+    adrp x16, #0x37c000
+    add x16, x16, #1472
     ldr x16, [x16, #0]
     movz x17, #0x30, lsl #0
     mul x17, x25, x17
     add x16, x16, x17
     ldrb w9, [x16, #42]
     cmp x9, x23
-    b.ne .Lendif348
+    b.ne .Lendif351
     // cand = ...
     mov x19, x24
-    b .Ldone342
+    b .Ldone345
     // w = ...
-.Lendif348:
-.Lendif344:
+.Lendif351:
+.Lendif347:
     add x9, x22, #1
     mov x22, x9
-    b .Lloop341
-.Ldone342:
+    b .Lloop344
+.Ldone345:
     movn x10, #0x0, lsl #0
     cmp x19, x10
-    b.ne .Lendif350
+    b.ne .Lendif353
     movn x9, #0x0, lsl #0
     movn x12, #0x0, lsl #0
     mov x0, x9
@@ -7140,21 +7255,21 @@ mc_find:
     mov x3, x12
     b .Lepi_mc_find
     // x = ...
-.Lendif350:
-    adrp x16, #0x357000
-    add x16, x16, #1440
+.Lendif353:
+    adrp x16, #0x37c000
+    add x16, x16, #1504
     ldr x16, [x16, #0]
     ldr x9, [x16, x19, lsl #3]
     mov x26, x9
-    adrp x16, #0x357000
-    add x16, x16, #1408
+    adrp x16, #0x37c000
+    add x16, x16, #1472
     ldr x16, [x16, #0]
     movz x17, #0x30, lsl #0
     mul x17, x26, x17
     add x16, x16, x17
     ldrb w9, [x16, #42]
     cmp x9, x23
-    b.eq .Lendif352
+    b.eq .Lendif355
     movn x9, #0x0, lsl #0
     movn x12, #0x0, lsl #0
     mov x0, x9
@@ -7163,9 +7278,9 @@ mc_find:
     mov x3, x12
     b .Lepi_mc_find
     // inlined key_eq  meaning f3b018216fce
-.Lendif352:
-    adrp x16, #0x357000
-    add x16, x16, #1408
+.Lendif355:
+    adrp x16, #0x37c000
+    add x16, x16, #1472
     ldr x16, [x16, #0]
     movz x17, #0x30, lsl #0
     mul x17, x26, x17
@@ -7177,57 +7292,57 @@ mc_find:
     movz x9, #0x0, lsl #0
     mov x0, x9
     // loop (bound 31, proved)
-.Lloop354:
+.Lloop357:
     add x9, x0, #8
     cmp x9, x1
-    b.gt .Ldone355
+    b.gt .Ldone358
     add x9, x2, x0
-    adrp x16, #0x357000
-    add x16, x16, #1432
+    adrp x16, #0x37c000
+    add x16, x16, #1496
     ldr x16, [x16, #0]
     ldr x9, [x16, x9]
-    ldr x16, [x18, #344]
+    ldr x16, [x18, #360]
     ldr x10, [x16, x0]
     cmp x9, x10
-    b.eq .Lendif357
+    b.eq .Lendif360
     movz x9, #0x0, lsl #0
     str x9, [sp, #8]
-    b .Linl353
+    b .Linl356
     // j@key_eq12 = ...
-.Lendif357:
+.Lendif360:
     add x9, x0, #8
     mov x0, x9
-    b .Lloop354
+    b .Lloop357
     // loop (bound 7, proved)
-.Ldone355:
-.Lloop358:
+.Ldone358:
+.Lloop361:
     cmp x0, x1
-    b.ge .Ldone359
+    b.ge .Ldone362
     add x9, x2, x0
-    adrp x16, #0x357000
-    add x16, x16, #1432
+    adrp x16, #0x37c000
+    add x16, x16, #1496
     ldr x16, [x16, #0]
     ldrb w9, [x16, x9]
-    ldr x16, [x18, #344]
+    ldr x16, [x18, #360]
     ldrb w10, [x16, x0]
     cmp x9, x10
-    b.eq .Lendif361
+    b.eq .Lendif364
     movz x9, #0x0, lsl #0
     str x9, [sp, #8]
-    b .Linl353
+    b .Linl356
     // j@key_eq12 = ...
-.Lendif361:
+.Lendif364:
     add x9, x0, #1
     mov x0, x9
-    b .Lloop358
-.Ldone359:
+    b .Lloop361
+.Ldone362:
     movz x9, #0x1, lsl #0
     str x9, [sp, #8]
-    b .Linl353
-.Linl353:
+    b .Linl356
+.Linl356:
     ldr x9, [sp, #8]
     cmp x9, #0
-    b.ne .Lendif363
+    b.ne .Lendif366
     movn x9, #0x0, lsl #0
     mov x0, x9
     mov x1, x20
@@ -7235,9 +7350,9 @@ mc_find:
     mov x3, x19
     b .Lepi_mc_find
     // ex = ...
-.Lendif363:
-    adrp x16, #0x357000
-    add x16, x16, #1408
+.Lendif366:
+    adrp x16, #0x37c000
+    add x16, x16, #1472
     ldr x16, [x16, #0]
     movz x17, #0x30, lsl #0
     mul x17, x26, x17
@@ -7245,7 +7360,7 @@ mc_find:
     ldr x9, [x16, #16]
     mov x27, x9
     cmp x27, #0
-    b.eq .Lendif365
+    b.eq .Lendif368
     // inlined clock_now  meaning b6b274efcf14
     // primitive mrs
     mrs x9, cntvct_el0
@@ -7253,11 +7368,11 @@ mc_find:
     movn x10, #0xff00, lsl #48
     and x9, x0, x10
     str x9, [sp, #0]
-    b .Linl366
-.Linl366:
+    b .Linl369
+.Linl369:
     ldr x9, [sp, #0]
     cmp x9, x27
-    b.lt .Lendif368
+    b.lt .Lendif371
     // call unlink
     mov x0, x19
     bl unlink
@@ -7268,8 +7383,8 @@ mc_find:
     mov x2, x21
     mov x3, x12
     b .Lepi_mc_find
+.Lendif371:
 .Lendif368:
-.Lendif365:
     movn x12, #0x0, lsl #0
     mov x0, x19
     mov x1, x20
@@ -7298,21 +7413,21 @@ mc_tokens:
     movz x9, #0x0, lsl #0
     mov x21, x9
     // loop (bound 15, proved)
-.Lloop369:
+.Lloop372:
     cmp x21, #15
-    b.ge .Ldone370
+    b.ge .Ldone373
     movz x9, #0x0, lsl #0
-    ldr x16, [x18, #664]
+    ldr x16, [x18, #704]
     str x9, [x16, x21, lsl #3]
     movz x9, #0x0, lsl #0
-    ldr x16, [x18, #656]
+    ldr x16, [x18, #696]
     str x9, [x16, x21, lsl #3]
     // t = ...
     add x9, x21, #1
     mov x21, x9
-    b .Lloop369
+    b .Lloop372
     // k = ...
-.Ldone370:
+.Ldone373:
     movz x9, #0x0, lsl #0
     mov x19, x9
     // i = ...
@@ -7325,66 +7440,66 @@ mc_tokens:
     movz x9, #0x0, lsl #0
     mov x22, x9
     // loop (bound 2048, proved)
-.Lloop371:
+.Lloop374:
     cmp x20, x23
-    b.ge .Ldone372
+    b.ge .Ldone375
     ldr x16, [x18, #24]
     ldrb w9, [x16, x20]
     cmp x9, #32
-    b.ne .Lelse373
+    b.ne .Lelse376
     cmp x24, #1
-    b.ne .Lendif376
+    b.ne .Lendif379
     cmp x19, #15
-    b.ge .Lendif378
-    ldr x16, [x18, #664]
+    b.ge .Lendif381
+    ldr x16, [x18, #704]
     str x22, [x16, x19, lsl #3]
     sub x9, x20, x22
-    ldr x16, [x18, #656]
+    ldr x16, [x18, #696]
     str x9, [x16, x19, lsl #3]
-.Lendif378:
+.Lendif381:
     cmp x19, #15
-    b.gt .Lendif380
+    b.gt .Lendif383
     // k = ...
     add x9, x19, #1
     mov x19, x9
     // inw = ...
-.Lendif380:
+.Lendif383:
     movz x9, #0x0, lsl #0
     mov x24, x9
-.Lendif376:
-    b .Lendif374
-.Lelse373:
+.Lendif379:
+    b .Lendif377
+.Lelse376:
     cmp x24, #0
-    b.ne .Lendif382
+    b.ne .Lendif385
     // st = ...
     mov x22, x20
     // inw = ...
     movz x9, #0x1, lsl #0
     mov x24, x9
     // i = ...
-.Lendif382:
-.Lendif374:
+.Lendif385:
+.Lendif377:
     add x9, x20, #1
     mov x20, x9
-    b .Lloop371
-.Ldone372:
+    b .Lloop374
+.Ldone375:
     cmp x24, #1
-    b.ne .Lendif384
+    b.ne .Lendif387
     cmp x19, #15
-    b.ge .Lendif386
-    ldr x16, [x18, #664]
+    b.ge .Lendif389
+    ldr x16, [x18, #704]
     str x22, [x16, x19, lsl #3]
     sub x9, x23, x22
-    ldr x16, [x18, #656]
+    ldr x16, [x18, #696]
     str x9, [x16, x19, lsl #3]
-.Lendif386:
+.Lendif389:
     cmp x19, #15
-    b.gt .Lendif388
+    b.gt .Lendif391
     // k = ...
     add x9, x19, #1
     mov x19, x9
-.Lendif388:
-.Lendif384:
+.Lendif391:
+.Lendif387:
     mov x0, x19
     b .Lepi_mc_tokens
 .Lepi_mc_tokens:
@@ -7413,66 +7528,66 @@ mc_num:
     movz x9, #0x1, lsl #0
     mov x23, x9
     cmp x25, #1
-    b.ne .Lendif390
+    b.ne .Lendif393
     cmp x20, #1
-    b.le .Lendif390
+    b.le .Lendif393
     ldr x16, [x18, #24]
     ldrb w9, [x16, x24]
     cmp x9, #45
-    b.ne .Lendif390
+    b.ne .Lendif393
     // i = ...
     movz x9, #0x1, lsl #0
     mov x19, x9
     // sign = ...
     movn x9, #0x0, lsl #0
     mov x23, x9
-.Lendif390:
+.Lendif393:
     cmp x20, x19
-    b.eq .Ls393
+    b.eq .Ls396
     sub x9, x20, x19
     cmp x9, #10
-    b.le .Lendif392
-.Ls393:
+    b.le .Lendif395
+.Ls396:
     movz x9, #0x0, lsl #0
     movz x10, #0x0, lsl #0
     mov x0, x9
     mov x1, x10
     b .Lepi_mc_num
     // v = ...
-.Lendif392:
+.Lendif395:
     movz x9, #0x0, lsl #0
     mov x21, x9
     // loop (bound 11, proved)
-.Lloop394:
+.Lloop397:
     cmp x19, x20
-    b.ge .Ldone395
+    b.ge .Ldone398
     // d = ...
     add x9, x24, x19
     ldr x16, [x18, #24]
     ldrb w9, [x16, x9]
     mov x22, x9
     cmp x22, #48
-    b.lt .Ls398
+    b.lt .Ls401
     cmp x22, #57
-    b.le .Lendif397
-.Ls398:
+    b.le .Lendif400
+.Ls401:
     movz x9, #0x0, lsl #0
     movz x10, #0x0, lsl #0
     mov x0, x9
     mov x1, x10
     b .Lepi_mc_num
-.Lendif397:
+.Lendif400:
     movz x10, #0xc9ff, lsl #0
     movk x10, #0x3b9a, lsl #16
     cmp x21, x10
-    b.le .Lendif400
+    b.le .Lendif403
     movz x9, #0x0, lsl #0
     movz x10, #0x0, lsl #0
     mov x0, x9
     mov x1, x10
     b .Lepi_mc_num
     // v = ...
-.Lendif400:
+.Lendif403:
     movz x10, #0xa, lsl #0
     mul x9, x21, x10
     sub x10, x22, #48
@@ -7481,8 +7596,8 @@ mc_num:
     // i = ...
     add x9, x19, #1
     mov x19, x9
-    b .Lloop394
-.Ldone395:
+    b .Lloop397
+.Ldone398:
     movz x9, #0x1, lsl #0
     mul x10, x23, x21
     mov x0, x9
@@ -7509,9 +7624,9 @@ mc_get:
     mov x21, x0
     mov x23, x1
     movz x9, #0x8000, lsl #0
-    ldr x16, [x18, #696]
+    ldr x16, [x18, #736]
     ldr w10, [x16, x21, lsl #2]
-    ldr x16, [x18, #680]
+    ldr x16, [x18, #720]
     ldr w11, [x16, x21, lsl #2]
     sub x10, x10, x11
     movz x11, #0xffff, lsl #0
@@ -7520,50 +7635,50 @@ mc_get:
     sub x9, x9, x10
     movz x10, #0x28d0, lsl #0
     cmp x9, x10
-    b.lt .Ls403
-    ldr x16, [x18, #432]
+    b.lt .Ls406
+    ldr x16, [x18, #448]
     ldr w9, [x16, x21, lsl #2]
     add x9, x9, #17
     cmp x9, #32
-    b.le .Lendif402
-.Ls403:
+    b.le .Lendif405
+.Ls406:
     movz x9, #0x2, lsl #0
     mov x0, x9
     b .Lepi_mc_get
     // t = ...
-.Lendif402:
-    ldr x16, [x18, #176]
+.Lendif405:
+    ldr x16, [x18, #184]
     ldrb w9, [x16, x21]
     mov x20, x9
     cmp x20, #1
-    b.ge .Lendif405
+    b.ge .Lendif408
     // t = ...
     movz x9, #0x1, lsl #0
     mov x20, x9
-.Lendif405:
+.Lendif408:
     cmp x20, x23
-    b.le .Lendif407
+    b.le .Lendif410
     // t = ...
     mov x20, x23
     // stop = ...
-.Lendif407:
+.Lendif410:
     add x9, x20, #8
     mov x24, x9
     cmp x24, x23
-    b.le .Lendif409
+    b.le .Lendif412
     // stop = ...
     mov x24, x23
     // loop (bound 8, proved)
-.Lendif409:
-.Lloop410:
+.Lendif412:
+.Lloop413:
     cmp x20, x24
-    b.ge .Ldone411
+    b.ge .Ldone414
     // kl = ...
-    ldr x16, [x18, #656]
+    ldr x16, [x18, #696]
     ldr x9, [x16, x20, lsl #3]
     mov x22, x9
     cmp x22, #250
-    b.le .Lendif413
+    b.le .Lendif416
     // call mc_say
     movz x9, #0x3d, lsl #0
     movz x10, #0x26, lsl #0
@@ -7571,16 +7686,16 @@ mc_get:
     mov x1, x10
     bl mc_say
     movz x9, #0x0, lsl #0
-    ldr x16, [x18, #176]
+    ldr x16, [x18, #184]
     strb w9, [x16, x21]
     movz x9, #0x0, lsl #0
     mov x0, x9
     b .Lepi_mc_get
-.Lendif413:
+.Lendif416:
     cmp x22, #1
-    b.lt .Lendif415
+    b.lt .Lendif418
     // inlined copy_key  meaning 34da93880d75
-    ldr x16, [x18, #664]
+    ldr x16, [x18, #704]
     ldr x9, [x16, x20, lsl #3]
     mov x2, x9
     mov x1, x22
@@ -7588,36 +7703,36 @@ mc_get:
     movz x9, #0x0, lsl #0
     mov x0, x9
     // loop (bound 31, proved)
-.Lloop417:
+.Lloop420:
     add x9, x0, #8
     cmp x9, x1
-    b.gt .Ldone418
+    b.gt .Ldone421
     add x9, x2, x0
     ldr x16, [x18, #24]
     ldr x9, [x16, x9]
-    ldr x16, [x18, #344]
+    ldr x16, [x18, #360]
     str x9, [x16, x0]
     // j@copy_key14 = ...
     add x9, x0, #8
     mov x0, x9
-    b .Lloop417
+    b .Lloop420
     // loop (bound 7, proved)
-.Ldone418:
-.Lloop419:
+.Ldone421:
+.Lloop422:
     cmp x0, x1
-    b.ge .Ldone420
+    b.ge .Ldone423
     add x9, x2, x0
     ldr x16, [x18, #24]
     ldrb w9, [x16, x9]
-    ldr x16, [x18, #344]
+    ldr x16, [x18, #360]
     strb w9, [x16, x0]
     // j@copy_key14 = ...
     add x9, x0, #1
     mov x0, x9
-    b .Lloop419
+    b .Lloop422
     // call key_hash
-.Ldone420:
-.Linl416:
+.Ldone423:
+.Linl419:
     mov x0, x22
     bl key_hash
     mov x25, x0
@@ -7627,17 +7742,17 @@ mc_get:
     and x10, x25, x11
     movz x11, #0xe, lsl #0
     lsr x10, x10, x11
-    adrp x16, #0x28000
+    adrp x16, #0x2a000
     add x16, x16, #192
     add x16, x16, x10, lsl #6
     movz x17, #0x1, lsl #0
-.Lspin421:
+.Lspin424:
     ldaxr x9, [x16]
-    cbnz x9, .Lspin421
+    cbnz x9, .Lspin424
     stxr w9, x17, [x16]
-    cbnz x9, .Lspin421
+    cbnz x9, .Lspin424
     add x11, x10, #1
-    ldr x16, [x18, #328]
+    ldr x16, [x18, #336]
     strb w11, [x16]
     // call mc_find
     mov x0, x22
@@ -7649,39 +7764,39 @@ mc_get:
     str x3, [sp, #8]
     movn x10, #0x0, lsl #0
     cmp x27, x10
-    b.ne .Lelse422
-    // boundary counters: off (on: b .Lhookb425)
-.Lhook424:
-    nop
-    // boundary log: off (on: b .Lhookb428)
-.Lhookr426:
+    b.ne .Lelse425
+    // boundary counters: off (on: b .Lhookb428)
 .Lhook427:
     nop
+    // boundary log: off (on: b .Lhookb431)
 .Lhookr429:
-    b .Lendif423
-    // boundary counters: off (on: b .Lhookb431)
-.Lelse422:
 .Lhook430:
     nop
 .Lhookr432:
-.Lendif423:
+    b .Lendif426
+    // boundary counters: off (on: b .Lhookb434)
+.Lelse425:
+.Lhook433:
+    nop
+.Lhookr435:
+.Lendif426:
     movn x10, #0x0, lsl #0
     cmp x27, x10
-    b.eq .Lendif434
+    b.eq .Lendif437
     // x = ...
-    adrp x16, #0x357000
-    add x16, x16, #1440
+    adrp x16, #0x37c000
+    add x16, x16, #1504
     ldr x16, [x16, #0]
     ldr x9, [x16, x27, lsl #3]
     mov x19, x9
     movz x9, #0x1, lsl #0
-    adrp x16, #0x357000
-    add x16, x16, #1424
+    adrp x16, #0x37c000
+    add x16, x16, #1488
     ldr x16, [x16, #0]
     strb w9, [x16, x19]
     // vn = ...
-    adrp x16, #0x357000
-    add x16, x16, #1408
+    adrp x16, #0x37c000
+    add x16, x16, #1472
     ldr x16, [x16, #0]
     movz x17, #0x30, lsl #0
     mul x17, x19, x17
@@ -7689,8 +7804,8 @@ mc_get:
     ldr w9, [x16, #28]
     mov x26, x9
     // xb = ...
-    adrp x16, #0x357000
-    add x16, x16, #1408
+    adrp x16, #0x37c000
+    add x16, x16, #1472
     ldr x16, [x16, #0]
     movz x17, #0x30, lsl #0
     mul x17, x19, x17
@@ -7698,19 +7813,19 @@ mc_get:
     ldr x9, [x16, #8]
     str x9, [sp, #0]
     // xk = ...
-    adrp x16, #0x357000
-    add x16, x16, #1408
+    adrp x16, #0x37c000
+    add x16, x16, #1472
     ldr x16, [x16, #0]
     movz x17, #0x30, lsl #0
     mul x17, x19, x17
     add x16, x16, x17
     ldrb w9, [x16, #42]
     mov x28, x9
-    // boundary log: off (on: b .Lhookb436)
-.Lhook435:
+    // boundary log: off (on: b .Lhookb439)
+.Lhook438:
     nop
     // call mc_say
-.Lhookr437:
+.Lhookr440:
     movz x9, #0x34, lsl #0
     movz x10, #0x6, lsl #0
     mov x0, x9
@@ -7726,8 +7841,8 @@ mc_get:
     mov x1, x10
     bl mc_say
     // call put_dec
-    adrp x16, #0x357000
-    add x16, x16, #1408
+    adrp x16, #0x37c000
+    add x16, x16, #1472
     ldr x16, [x16, #0]
     movz x17, #0x30, lsl #0
     mul x17, x19, x17
@@ -7751,7 +7866,7 @@ mc_get:
     mov x1, x10
     bl mc_say
     movz x10, #0x0, lsl #0
-    ldr x16, [x18, #328]
+    ldr x16, [x18, #336]
     ldrb w10, [x16, x10]
     sub x10, x10, #1
     movz x11, #0xad23, lsl #0
@@ -7759,7 +7874,7 @@ mc_get:
     movz x11, #0x9d90, lsl #0
     add x10, x10, x11
     cmp x19, x10
-    b.ge .Lelse438
+    b.ge .Lelse441
     // call out_data
     ldr x9, [sp, #0]
     add x9, x9, x28
@@ -7767,32 +7882,32 @@ mc_get:
     mov x0, x9
     mov x1, x10
     bl out_data
-    b .Lendif439
-.Lelse438:
-    ldr x16, [x18, #448]
+    b .Lendif442
+.Lelse441:
+    ldr x16, [x18, #464]
     ldr w9, [x16, x19, lsl #2]
     cmp x9, #0
-    b.eq .Ls442
-    ldr x16, [x18, #448]
+    b.eq .Ls445
+    ldr x16, [x18, #464]
     ldr w9, [x16, x19, lsl #2]
     cmp x9, #128
-    b.le .Lendif441
+    b.le .Lendif444
     // inlined pin_item  meaning c29cb72a44a0
-.Ls442:
+.Ls445:
     mov x0, x19
     movz x9, #0x0, lsl #0
-    ldr x16, [x18, #328]
+    ldr x16, [x18, #336]
     ldrb w9, [x16, x9]
     sub x9, x9, #1
-    ldr x16, [x18, #408]
+    ldr x16, [x18, #424]
     ldr x9, [x16, x9, lsl #3]
     movz x10, #0x1, lsl #0
     and x9, x9, x10
     add x9, x9, #256
-    ldr x16, [x18, #448]
+    ldr x16, [x18, #464]
     str w9, [x16, x0, lsl #2]
     // call push_item
-.Linl443:
+.Linl446:
     add x12, x26, #2
     mov x0, x21
     mov x1, x19
@@ -7800,33 +7915,33 @@ mc_get:
     mov x3, x12
     bl push_item
     // release lock s, the stripe held
-.Lendif441:
-.Lendif439:
-.Lendif434:
-    ldr x16, [x18, #328]
+.Lendif444:
+.Lendif442:
+.Lendif437:
+    ldr x16, [x18, #336]
     ldrb w9, [x16]
     sub x9, x9, #1
-    adrp x17, #0x28000
+    adrp x17, #0x2a000
     add x17, x17, #192
     add x17, x17, x9, lsl #6
     stlr xzr, [x17]
     strb wzr, [x16]
     // t = ...
-.Lendif415:
+.Lendif418:
     add x9, x20, #1
     mov x20, x9
-    b .Lloop410
-.Ldone411:
+    b .Lloop413
+.Ldone414:
     cmp x20, x23
-    b.ge .Lendif445
-    ldr x16, [x18, #176]
+    b.ge .Lendif448
+    ldr x16, [x18, #184]
     strb w20, [x16, x21]
     movz x9, #0x3, lsl #0
     mov x0, x9
     b .Lepi_mc_get
-.Lendif445:
+.Lendif448:
     movz x9, #0x0, lsl #0
-    ldr x16, [x18, #176]
+    ldr x16, [x18, #184]
     strb w9, [x16, x21]
     // call mc_say
     movz x9, #0x28, lsl #0
@@ -7847,34 +7962,34 @@ mc_get:
     add sp, sp, #128
     ret
     // boundary counters: body
-.Lhookb425:
+.Lhookb428:
     movz x9, #0x0, lsl #0
-    ldr x16, [x18, #328]
+    ldr x16, [x18, #336]
     ldrb w9, [x16, x9]
     sub x9, x9, #1
     movz x10, #0x18, lsl #0
     mul x9, x9, x10
     add x9, x9, #1
-    adrp x16, #0x29000
+    adrp x16, #0x2b000
     add x16, x16, #2456
     ldr x9, [x16, x9, lsl #3]
     movn x10, #0xffff, lsl #48
     and x9, x9, x10
     add x9, x9, #1
     movz x10, #0x0, lsl #0
-    ldr x16, [x18, #328]
+    ldr x16, [x18, #336]
     ldrb w10, [x16, x10]
     sub x10, x10, #1
     movz x11, #0x18, lsl #0
     mul x10, x10, x11
     add x10, x10, #1
-    adrp x16, #0x29000
+    adrp x16, #0x2b000
     add x16, x16, #2456
     str x9, [x16, x10, lsl #3]
-    b .Lhookr426
+    b .Lhookr429
     // boundary log: body
     // call log_rec
-.Lhookb428:
+.Lhookb431:
     movz x9, #0x1, lsl #0
     movz x11, #0xffff, lsl #0
     and x10, x22, x11
@@ -7887,36 +8002,36 @@ mc_get:
     mov x2, x11
     mov x3, x12
     bl log_rec
-    b .Lhookr429
+    b .Lhookr432
     // boundary counters: body
-.Lhookb431:
+.Lhookb434:
     movz x9, #0x0, lsl #0
-    ldr x16, [x18, #328]
+    ldr x16, [x18, #336]
     ldrb w9, [x16, x9]
     sub x9, x9, #1
     movz x10, #0x18, lsl #0
     mul x9, x9, x10
     add x9, x9, #0
-    adrp x16, #0x29000
+    adrp x16, #0x2b000
     add x16, x16, #2456
     ldr x9, [x16, x9, lsl #3]
     movn x10, #0xffff, lsl #48
     and x9, x9, x10
     add x9, x9, #1
     movz x10, #0x0, lsl #0
-    ldr x16, [x18, #328]
+    ldr x16, [x18, #336]
     ldrb w10, [x16, x10]
     sub x10, x10, #1
     movz x11, #0x18, lsl #0
     mul x10, x10, x11
     add x10, x10, #0
-    adrp x16, #0x29000
+    adrp x16, #0x2b000
     add x16, x16, #2456
     str x9, [x16, x10, lsl #3]
-    b .Lhookr432
+    b .Lhookr435
     // boundary log: body
     // call log_rec
-.Lhookb436:
+.Lhookb439:
     movz x9, #0x101, lsl #0
     movz x11, #0xffff, lsl #0
     and x10, x22, x11
@@ -7931,7 +8046,7 @@ mc_get:
     mov x2, x11
     mov x3, x12
     bl log_rec
-    b .Lhookr437
+    b .Lhookr440
     // fn mc_delete  meaning 815253c093b8  intents C-1
 mc_delete:
     sub sp, sp, #112
@@ -7947,7 +8062,7 @@ mc_delete:
     movz x9, #0x0, lsl #0
     mov x24, x9
     cmp x20, #4
-    b.le .Lendif447
+    b.le .Lendif450
     // call mc_say
     movz x9, #0x2d, lsl #0
     movz x10, #0x7, lsl #0
@@ -7955,106 +8070,106 @@ mc_delete:
     mov x1, x10
     bl mc_say
     b .Lepi_mc_delete
-.Lendif447:
+.Lendif450:
     cmp x20, #3
-    b.ne .Lendif449
+    b.ne .Lendif452
     // inlined mc_word  meaning 774f56047414
     movz x9, #0x2, lsl #0
-    ldr x16, [x18, #664]
+    ldr x16, [x18, #704]
     ldr x9, [x16, x9, lsl #3]
     mov x2, x9
     movz x9, #0x2, lsl #0
-    ldr x16, [x18, #656]
+    ldr x16, [x18, #696]
     ldr x9, [x16, x9, lsl #3]
     mov x1, x9
     cmp x1, #1
-    b.eq .Lendif452
+    b.eq .Lendif455
     movz x9, #0x0, lsl #0
     mov x26, x9
-    b .Linl450
+    b .Linl453
     // j@mc_word16 = ...
-.Lendif452:
+.Lendif455:
     movz x9, #0x0, lsl #0
     mov x0, x9
     // loop (bound 70, proved)
-.Lloop453:
+.Lloop456:
     cmp x0, x1
-    b.ge .Ldone454
+    b.ge .Ldone457
     add x9, x2, x0
     ldr x16, [x18, #24]
     ldrb w9, [x16, x9]
     add x10, x0, #424
-    adrp x16, #0x29000
+    adrp x16, #0x2b000
     add x16, x16, #1072
     ldrb w10, [x16, x10]
     cmp x9, x10
-    b.eq .Lendif456
+    b.eq .Lendif459
     movz x9, #0x0, lsl #0
     mov x26, x9
-    b .Linl450
+    b .Linl453
     // j@mc_word16 = ...
-.Lendif456:
+.Lendif459:
     add x9, x0, #1
     mov x0, x9
-    b .Lloop453
-.Ldone454:
+    b .Lloop456
+.Ldone457:
     movz x9, #0x1, lsl #0
     mov x26, x9
-    b .Linl450
+    b .Linl453
     // inlined mc_word  meaning 774f56047414
-.Linl450:
+.Linl453:
     movz x9, #0x2, lsl #0
-    ldr x16, [x18, #664]
+    ldr x16, [x18, #704]
     ldr x9, [x16, x9, lsl #3]
     mov x2, x9
     movz x9, #0x2, lsl #0
-    ldr x16, [x18, #656]
+    ldr x16, [x18, #696]
     ldr x9, [x16, x9, lsl #3]
     mov x1, x9
     cmp x1, #7
-    b.eq .Lendif459
+    b.eq .Lendif462
     movz x9, #0x0, lsl #0
     mov x25, x9
-    b .Linl457
+    b .Linl460
     // j@mc_word17 = ...
-.Lendif459:
+.Lendif462:
     movz x9, #0x0, lsl #0
     mov x0, x9
     // loop (bound 70, proved)
-.Lloop460:
+.Lloop463:
     cmp x0, x1
-    b.ge .Ldone461
+    b.ge .Ldone464
     add x9, x2, x0
     ldr x16, [x18, #24]
     ldrb w9, [x16, x9]
     add x10, x0, #417
-    adrp x16, #0x29000
+    adrp x16, #0x2a000
     add x16, x16, #1072
     ldrb w10, [x16, x10]
     cmp x9, x10
-    b.eq .Lendif463
+    b.eq .Lendif466
     movz x9, #0x0, lsl #0
     mov x25, x9
-    b .Linl457
+    b .Linl460
     // j@mc_word17 = ...
-.Lendif463:
+.Lendif466:
     add x9, x0, #1
     mov x0, x9
-    b .Lloop460
-.Ldone461:
+    b .Lloop463
+.Ldone464:
     movz x9, #0x1, lsl #0
     mov x25, x9
-    b .Linl457
-.Linl457:
+    b .Linl460
+.Linl460:
     cmp x25, #1
-    b.ne .Lelse464
+    b.ne .Lelse467
     // noreply = ...
     movz x9, #0x1, lsl #0
     mov x24, x9
-    b .Lendif465
-.Lelse464:
+    b .Lendif468
+.Lelse467:
     cmp x26, #0
-    b.ne .Lendif467
+    b.ne .Lendif470
     // call mc_say
     movz x9, #0xd4, lsl #0
     movz x10, #0x46, lsl #0
@@ -8062,109 +8177,109 @@ mc_delete:
     mov x1, x10
     bl mc_say
     b .Lepi_mc_delete
-.Lendif467:
-.Lendif465:
-.Lendif449:
+.Lendif470:
+.Lendif468:
+.Lendif452:
     cmp x20, #4
-    b.ne .Lendif469
+    b.ne .Lendif472
     // inlined mc_word  meaning 774f56047414
     movz x9, #0x2, lsl #0
-    ldr x16, [x18, #664]
+    ldr x16, [x18, #704]
     ldr x9, [x16, x9, lsl #3]
     mov x2, x9
     movz x9, #0x2, lsl #0
-    ldr x16, [x18, #656]
+    ldr x16, [x18, #696]
     ldr x9, [x16, x9, lsl #3]
     mov x1, x9
     cmp x1, #1
-    b.eq .Lendif472
+    b.eq .Lendif475
     movz x9, #0x0, lsl #0
     mov x26, x9
-    b .Linl470
+    b .Linl473
     // j@mc_word18 = ...
-.Lendif472:
+.Lendif475:
     movz x9, #0x0, lsl #0
     mov x0, x9
     // loop (bound 70, proved)
-.Lloop473:
+.Lloop476:
     cmp x0, x1
-    b.ge .Ldone474
+    b.ge .Ldone477
     add x9, x2, x0
     ldr x16, [x18, #24]
     ldrb w9, [x16, x9]
     add x10, x0, #424
-    adrp x16, #0x29000
+    adrp x16, #0x2a000
     add x16, x16, #1072
     ldrb w10, [x16, x10]
     cmp x9, x10
-    b.eq .Lendif476
+    b.eq .Lendif479
     movz x9, #0x0, lsl #0
     mov x26, x9
-    b .Linl470
+    b .Linl473
     // j@mc_word18 = ...
-.Lendif476:
+.Lendif479:
     add x9, x0, #1
     mov x0, x9
-    b .Lloop473
-.Ldone474:
+    b .Lloop476
+.Ldone477:
     movz x9, #0x1, lsl #0
     mov x26, x9
-    b .Linl470
+    b .Linl473
     // inlined mc_word  meaning 774f56047414
-.Linl470:
+.Linl473:
     movz x9, #0x3, lsl #0
-    ldr x16, [x18, #664]
+    ldr x16, [x18, #704]
     ldr x9, [x16, x9, lsl #3]
     mov x2, x9
     movz x9, #0x3, lsl #0
-    ldr x16, [x18, #656]
+    ldr x16, [x18, #696]
     ldr x9, [x16, x9, lsl #3]
     mov x1, x9
     cmp x1, #7
-    b.eq .Lendif479
+    b.eq .Lendif482
     movz x9, #0x0, lsl #0
     mov x25, x9
-    b .Linl477
+    b .Linl480
     // j@mc_word19 = ...
-.Lendif479:
+.Lendif482:
     movz x9, #0x0, lsl #0
     mov x0, x9
     // loop (bound 70, proved)
-.Lloop480:
+.Lloop483:
     cmp x0, x1
-    b.ge .Ldone481
+    b.ge .Ldone484
     add x9, x2, x0
     ldr x16, [x18, #24]
     ldrb w9, [x16, x9]
     add x10, x0, #417
-    adrp x16, #0x29000
+    adrp x16, #0x2a000
     add x16, x16, #1072
     ldrb w10, [x16, x10]
     cmp x9, x10
-    b.eq .Lendif483
+    b.eq .Lendif486
     movz x9, #0x0, lsl #0
     mov x25, x9
-    b .Linl477
+    b .Linl480
     // j@mc_word19 = ...
-.Lendif483:
+.Lendif486:
     add x9, x0, #1
     mov x0, x9
-    b .Lloop480
-.Ldone481:
+    b .Lloop483
+.Ldone484:
     movz x9, #0x1, lsl #0
     mov x25, x9
-    b .Linl477
-.Linl477:
+    b .Linl480
+.Linl480:
     cmp x26, #1
-    b.ne .Lelse484
+    b.ne .Lelse487
     cmp x25, #1
-    b.ne .Lelse484
+    b.ne .Lelse487
     // noreply = ...
     movz x9, #0x1, lsl #0
     mov x24, x9
-    b .Lendif485
+    b .Lendif488
     // call mc_say
-.Lelse484:
+.Lelse487:
     movz x9, #0xd4, lsl #0
     movz x10, #0x46, lsl #0
     mov x0, x9
@@ -8172,33 +8287,33 @@ mc_delete:
     bl mc_say
     b .Lepi_mc_delete
     // kl = ...
-.Lendif485:
-.Lendif469:
+.Lendif488:
+.Lendif472:
     movz x9, #0x1, lsl #0
-    ldr x16, [x18, #656]
+    ldr x16, [x18, #696]
     ldr x9, [x16, x9, lsl #3]
     mov x19, x9
     cmp x19, #250
-    b.le .Lendif487
+    b.le .Lendif490
     cmp x24, #0
-    b.ne .Lendif489
+    b.ne .Lendif492
     // call mc_say
     movz x9, #0x3d, lsl #0
     movz x10, #0x26, lsl #0
     mov x0, x9
     mov x1, x10
     bl mc_say
-.Lendif489:
+.Lendif492:
     b .Lepi_mc_delete
     // found = ...
-.Lendif487:
+.Lendif490:
     movz x9, #0x0, lsl #0
     mov x23, x9
     cmp x19, #1
-    b.lt .Lendif491
+    b.lt .Lendif494
     // inlined copy_key  meaning 34da93880d75
     movz x9, #0x1, lsl #0
-    ldr x16, [x18, #664]
+    ldr x16, [x18, #704]
     ldr x9, [x16, x9, lsl #3]
     mov x2, x9
     mov x1, x19
@@ -8206,36 +8321,36 @@ mc_delete:
     movz x9, #0x0, lsl #0
     mov x0, x9
     // loop (bound 31, proved)
-.Lloop493:
+.Lloop496:
     add x9, x0, #8
     cmp x9, x1
-    b.gt .Ldone494
+    b.gt .Ldone497
     add x9, x2, x0
     ldr x16, [x18, #24]
     ldr x9, [x16, x9]
-    ldr x16, [x18, #344]
+    ldr x16, [x18, #360]
     str x9, [x16, x0]
     // j@copy_key20 = ...
     add x9, x0, #8
     mov x0, x9
-    b .Lloop493
+    b .Lloop496
     // loop (bound 7, proved)
-.Ldone494:
-.Lloop495:
+.Ldone497:
+.Lloop498:
     cmp x0, x1
-    b.ge .Ldone496
+    b.ge .Ldone499
     add x9, x2, x0
     ldr x16, [x18, #24]
     ldrb w9, [x16, x9]
-    ldr x16, [x18, #344]
+    ldr x16, [x18, #360]
     strb w9, [x16, x0]
     // j@copy_key20 = ...
     add x9, x0, #1
     mov x0, x9
-    b .Lloop495
+    b .Lloop498
     // call key_hash
-.Ldone496:
-.Linl492:
+.Ldone499:
+.Linl495:
     mov x0, x19
     bl key_hash
     mov x21, x0
@@ -8245,17 +8360,17 @@ mc_delete:
     and x10, x21, x11
     movz x11, #0xe, lsl #0
     lsr x10, x10, x11
-    adrp x16, #0x27000
+    adrp x16, #0x29000
     add x16, x16, #192
     add x16, x16, x10, lsl #6
     movz x17, #0x1, lsl #0
-.Lspin497:
+.Lspin500:
     ldaxr x9, [x16]
-    cbnz x9, .Lspin497
+    cbnz x9, .Lspin500
     stxr w9, x17, [x16]
-    cbnz x9, .Lspin497
+    cbnz x9, .Lspin500
     add x11, x10, #1
-    ldr x16, [x18, #328]
+    ldr x16, [x18, #336]
     strb w11, [x16]
     // call mc_find
     mov x0, x19
@@ -8267,49 +8382,49 @@ mc_delete:
     mov x27, x3
     movn x10, #0x0, lsl #0
     cmp x22, x10
-    b.eq .Lendif499
+    b.eq .Lendif502
     // call unlink
     mov x0, x22
     bl unlink
     // found = ...
     movz x9, #0x1, lsl #0
     mov x23, x9
-    // boundary log: off (on: b .Lhookb501)
-.Lendif499:
-.Lhook500:
+    // boundary log: off (on: b .Lhookb504)
+.Lendif502:
+.Lhook503:
     nop
     // release lock s, the stripe held
-.Lhookr502:
-    ldr x16, [x18, #328]
+.Lhookr505:
+    ldr x16, [x18, #336]
     ldrb w9, [x16]
     sub x9, x9, #1
-    adrp x17, #0x27000
+    adrp x17, #0x29000
     add x17, x17, #192
     add x17, x17, x9, lsl #6
     stlr xzr, [x17]
     strb wzr, [x16]
-.Lendif491:
+.Lendif494:
     cmp x24, #1
-    b.ne .Lendif504
+    b.ne .Lendif507
     b .Lepi_mc_delete
-.Lendif504:
+.Lendif507:
     cmp x23, #1
-    b.ne .Lelse505
+    b.ne .Lelse508
     // call mc_say
     movz x9, #0x14, lsl #0
     movz x10, #0x9, lsl #0
     mov x0, x9
     mov x1, x10
     bl mc_say
-    b .Lendif506
+    b .Lendif509
     // call mc_say
-.Lelse505:
+.Lelse508:
     movz x9, #0x1d, lsl #0
     movz x10, #0xb, lsl #0
     mov x0, x9
     mov x1, x10
     bl mc_say
-.Lendif506:
+.Lendif509:
 .Lepi_mc_delete:
     ldp x19, x20, [sp, #16]
     ldp x21, x22, [sp, #32]
@@ -8321,7 +8436,7 @@ mc_delete:
     ret
     // boundary log: body
     // call log_rec
-.Lhookb501:
+.Lhookb504:
     movz x9, #0x5, lsl #0
     movz x11, #0x8, lsl #0
     lsl x10, x23, x11
@@ -8337,7 +8452,7 @@ mc_delete:
     mov x2, x11
     mov x3, x12
     bl log_rec
-    b .Lhookr502
+    b .Lhookr505
     // fn mc_update  meaning 63382c00dcb0  intents C-1, C-2, C-3, C-4
 mc_update:
     sub sp, sp, #176
@@ -8356,129 +8471,129 @@ mc_update:
     mov x19, x9
     ldr x9, [sp, #0]
     cmp x9, #6
-    b.ne .Lendif508
+    b.ne .Lendif511
     // inlined mc_word  meaning 774f56047414
     movz x9, #0x5, lsl #0
-    ldr x16, [x18, #664]
+    ldr x16, [x18, #704]
     ldr x9, [x16, x9, lsl #3]
     mov x2, x9
     movz x9, #0x5, lsl #0
-    ldr x16, [x18, #656]
+    ldr x16, [x18, #696]
     ldr x9, [x16, x9, lsl #3]
     mov x1, x9
     cmp x1, #7
-    b.eq .Lendif511
+    b.eq .Lendif514
     movz x9, #0x0, lsl #0
     mov x19, x9
-    b .Linl509
+    b .Linl512
     // j@mc_word21 = ...
-.Lendif511:
+.Lendif514:
     movz x9, #0x0, lsl #0
     mov x0, x9
     // loop (bound 70, proved)
-.Lloop512:
+.Lloop515:
     cmp x0, x1
-    b.ge .Ldone513
+    b.ge .Ldone516
     add x9, x2, x0
     ldr x16, [x18, #24]
     ldrb w9, [x16, x9]
     add x10, x0, #417
-    adrp x16, #0x28000
+    adrp x16, #0x2a000
     add x16, x16, #1072
     ldrb w10, [x16, x10]
     cmp x9, x10
-    b.eq .Lendif515
+    b.eq .Lendif518
     movz x9, #0x0, lsl #0
     mov x19, x9
-    b .Linl509
+    b .Linl512
     // j@mc_word21 = ...
-.Lendif515:
+.Lendif518:
     add x9, x0, #1
     mov x0, x9
-    b .Lloop512
-.Ldone513:
+    b .Lloop515
+.Ldone516:
     movz x9, #0x1, lsl #0
     mov x19, x9
-    b .Linl509
+    b .Linl512
     // kl = ...
-.Linl509:
-.Lendif508:
+.Linl512:
+.Lendif511:
     movz x9, #0x1, lsl #0
-    ldr x16, [x18, #656]
+    ldr x16, [x18, #696]
     ldr x9, [x16, x9, lsl #3]
     mov x20, x9
     cmp x20, #250
-    b.le .Lendif517
+    b.le .Lendif520
     cmp x19, #0
-    b.ne .Lendif519
+    b.ne .Lendif522
     // call mc_say
     movz x9, #0x3d, lsl #0
     movz x10, #0x26, lsl #0
     mov x0, x9
     mov x1, x10
     bl mc_say
-.Lendif519:
+.Lendif522:
     movz x9, #0x0, lsl #0
     mov x0, x9
     b .Lepi_mc_update
     // inlined mc_flags  meaning f7f9546b3866
-.Lendif517:
+.Lendif520:
     movz x9, #0x2, lsl #0
-    ldr x16, [x18, #664]
+    ldr x16, [x18, #704]
     ldr x9, [x16, x9, lsl #3]
     mov x5, x9
     movz x9, #0x2, lsl #0
-    ldr x16, [x18, #656]
+    ldr x16, [x18, #696]
     ldr x9, [x16, x9, lsl #3]
     mov x1, x9
     // i@mc_flags22 = ...
     movz x9, #0x0, lsl #0
     mov x0, x9
     cmp x1, #1
-    b.le .Lendif522
+    b.le .Lendif525
     ldr x16, [x18, #24]
     ldrb w9, [x16, x5]
     cmp x9, #43
-    b.ne .Lendif522
+    b.ne .Lendif525
     // i@mc_flags22 = ...
     movz x9, #0x1, lsl #0
     mov x0, x9
-.Lendif522:
+.Lendif525:
     cmp x1, x0
-    b.ne .Lendif524
+    b.ne .Lendif527
     movz x9, #0x0, lsl #0
     movz x10, #0x0, lsl #0
     str x9, [sp, #64]
     str x10, [sp, #16]
-    b .Linl520
+    b .Linl523
     // lo@mc_flags22 = ...
-.Lendif524:
+.Lendif527:
     movz x9, #0x0, lsl #0
     mov x4, x9
     // hi@mc_flags22 = ...
     movz x9, #0x0, lsl #0
     mov x3, x9
     // loop (bound 2048, proved)
-.Lloop525:
+.Lloop528:
     cmp x0, x1
-    b.ge .Ldone526
+    b.ge .Ldone529
     // d@mc_flags22 = ...
     add x9, x5, x0
     ldr x16, [x18, #24]
     ldrb w9, [x16, x9]
     mov x2, x9
     cmp x2, #48
-    b.lt .Ls529
+    b.lt .Ls532
     cmp x2, #57
-    b.le .Lendif528
-.Ls529:
+    b.le .Lendif531
+.Ls532:
     movz x9, #0x0, lsl #0
     movz x10, #0x0, lsl #0
     str x9, [sp, #64]
     str x10, [sp, #16]
-    b .Linl520
+    b .Linl523
     // t@mc_flags22 = ...
-.Lendif528:
+.Lendif531:
     movz x10, #0xa, lsl #0
     mul x9, x4, x10
     sub x10, x2, #48
@@ -8499,30 +8614,30 @@ mc_update:
     movz x10, #0xffff, lsl #0
     movk x10, #0xffff, lsl #16
     cmp x3, x10
-    b.le .Lendif531
+    b.le .Lendif534
     movz x9, #0x0, lsl #0
     movz x10, #0x0, lsl #0
     str x9, [sp, #64]
     str x10, [sp, #16]
-    b .Linl520
+    b .Linl523
     // i@mc_flags22 = ...
-.Lendif531:
+.Lendif534:
     add x9, x0, #1
     mov x0, x9
-    b .Lloop525
-.Ldone526:
+    b .Lloop528
+.Ldone529:
     movz x9, #0x1, lsl #0
     mov x10, x4
     str x9, [sp, #64]
     str x10, [sp, #16]
-    b .Linl520
+    b .Linl523
     // call mc_num
-.Linl520:
+.Linl523:
     movz x9, #0x3, lsl #0
-    ldr x16, [x18, #664]
+    ldr x16, [x18, #704]
     ldr x9, [x16, x9, lsl #3]
     movz x10, #0x3, lsl #0
-    ldr x16, [x18, #656]
+    ldr x16, [x18, #696]
     ldr x10, [x16, x10, lsl #3]
     movz x11, #0x1, lsl #0
     mov x0, x9
@@ -8533,10 +8648,10 @@ mc_update:
     mov x22, x1
     // call mc_num
     movz x9, #0x4, lsl #0
-    ldr x16, [x18, #664]
+    ldr x16, [x18, #704]
     ldr x9, [x16, x9, lsl #3]
     movz x10, #0x4, lsl #0
-    ldr x16, [x18, #656]
+    ldr x16, [x18, #696]
     ldr x10, [x16, x10, lsl #3]
     movz x11, #0x0, lsl #0
     mov x0, x9
@@ -8547,32 +8662,32 @@ mc_update:
     mov x21, x1
     ldr x9, [sp, #64]
     cmp x9, #0
-    b.eq .Ls534
+    b.eq .Ls537
     ldr x9, [sp, #56]
     cmp x9, #0
-    b.eq .Ls534
+    b.eq .Ls537
     ldr x9, [sp, #48]
     cmp x9, #0
-    b.ne .Lendif533
-.Ls534:
-    cmp x19, #0
     b.ne .Lendif536
+.Ls537:
+    cmp x19, #0
+    b.ne .Lendif539
     // call mc_say
     movz x9, #0x3d, lsl #0
     movz x10, #0x26, lsl #0
     mov x0, x9
     mov x1, x10
     bl mc_say
-.Lendif536:
+.Lendif539:
     movz x9, #0x0, lsl #0
     mov x0, x9
     b .Lepi_mc_update
     // swallow = ...
-.Lendif533:
+.Lendif536:
     add x9, x21, #2
     mov x23, x9
     cmp x20, #1
-    b.ge .Lendif538
+    b.ge .Lendif541
     // call mc_say
     movz x9, #0x2d, lsl #0
     movz x10, #0x7, lsl #0
@@ -8582,23 +8697,23 @@ mc_update:
     movz x9, #0x0, lsl #0
     mov x0, x9
     b .Lepi_mc_update
-.Lendif538:
+.Lendif541:
     movz x10, #0x10, lsl #16
     cmp x21, x10
-    b.le .Lendif540
+    b.le .Lendif543
     cmp x19, #0
-    b.ne .Lendif542
+    b.ne .Lendif545
     // call mc_say
     movz x9, #0x80, lsl #0
     movz x10, #0x29, lsl #0
     mov x0, x9
     mov x1, x10
     bl mc_say
-.Lendif542:
+.Lendif545:
     mov x0, x23
     b .Lepi_mc_update
     // call class_for
-.Lendif540:
+.Lendif543:
     add x9, x20, x21
     add x9, x9, #2
     mov x0, x9
@@ -8606,46 +8721,46 @@ mc_update:
     mov x27, x0
     movn x10, #0x0, lsl #0
     cmp x27, x10
-    b.ne .Lendif544
+    b.ne .Lendif547
     cmp x19, #0
-    b.ne .Lendif546
+    b.ne .Lendif549
     // call mc_say
     movz x9, #0x80, lsl #0
     movz x10, #0x29, lsl #0
     mov x0, x9
     mov x1, x10
     bl mc_say
-.Lendif546:
+.Lendif549:
     mov x0, x23
     b .Lepi_mc_update
-.Lendif544:
+.Lendif547:
     movz x10, #0x8d00, lsl #0
     movk x10, #0x27, lsl #16
     cmp x22, x10
-    b.le .Lendif548
+    b.le .Lendif551
     cmp x19, #0
-    b.ne .Lendif550
+    b.ne .Lendif553
     // call mc_say
     movz x9, #0x136, lsl #0
     movz x10, #0x36, lsl #0
     mov x0, x9
     mov x1, x10
     bl mc_say
-.Lendif550:
+.Lendif553:
     mov x0, x23
     b .Lepi_mc_update
     // deadline = ...
-.Lendif548:
+.Lendif551:
     movz x9, #0x0, lsl #0
     str x9, [sp, #8]
     cmp x22, #0
-    b.ge .Lendif552
+    b.ge .Lendif555
     // deadline = ...
     movz x9, #0x1, lsl #0
     str x9, [sp, #8]
-.Lendif552:
+.Lendif555:
     cmp x22, #0
-    b.le .Lendif554
+    b.le .Lendif557
     // inlined clock_now  meaning b6b274efcf14
     // primitive mrs
     mrs x9, cntvct_el0
@@ -8653,12 +8768,12 @@ mc_update:
     movn x10, #0xff00, lsl #48
     and x9, x0, x10
     str x9, [sp, #32]
-    b .Linl555
+    b .Linl558
     // deadline = ...
-.Linl555:
+.Linl558:
     ldr x9, [sp, #32]
     movz x11, #0x2, lsl #0
-    adrp x16, #0x16000
+    adrp x16, #0x18000
     add x16, x16, #888
     ldr x11, [x16, x11, lsl #3]
     movz x12, #0xffff, lsl #0
@@ -8668,14 +8783,14 @@ mc_update:
     add x9, x9, x10
     str x9, [sp, #8]
     // mn = ...
-.Lendif554:
+.Lendif557:
     movz x11, #0x4, lsl #0
     mul x10, x19, x11
     add x9, x25, x10
     str x9, [sp, #24]
     // inlined copy_key  meaning 34da93880d75
     movz x9, #0x1, lsl #0
-    ldr x16, [x18, #664]
+    ldr x16, [x18, #704]
     ldr x9, [x16, x9, lsl #3]
     mov x2, x9
     mov x1, x20
@@ -8683,36 +8798,36 @@ mc_update:
     movz x9, #0x0, lsl #0
     mov x0, x9
     // loop (bound 31, proved)
-.Lloop557:
+.Lloop560:
     add x9, x0, #8
     cmp x9, x1
-    b.gt .Ldone558
+    b.gt .Ldone561
     add x9, x2, x0
     ldr x16, [x18, #24]
     ldr x9, [x16, x9]
-    ldr x16, [x18, #344]
+    ldr x16, [x18, #360]
     str x9, [x16, x0]
     // j@copy_key24 = ...
     add x9, x0, #8
     mov x0, x9
-    b .Lloop557
+    b .Lloop560
     // loop (bound 7, proved)
-.Ldone558:
-.Lloop559:
+.Ldone561:
+.Lloop562:
     cmp x0, x1
-    b.ge .Ldone560
+    b.ge .Ldone563
     add x9, x2, x0
     ldr x16, [x18, #24]
     ldrb w9, [x16, x9]
-    ldr x16, [x18, #344]
+    ldr x16, [x18, #360]
     strb w9, [x16, x0]
     // j@copy_key24 = ...
     add x9, x0, #1
     mov x0, x9
-    b .Lloop559
+    b .Lloop562
     // call key_hash
-.Ldone560:
-.Linl556:
+.Ldone563:
+.Linl559:
     mov x0, x20
     bl key_hash
     mov x26, x0
@@ -8724,17 +8839,17 @@ mc_update:
     lsr x9, x9, x10
     mov x28, x9
     // acquire lock s, a stripe
-    adrp x16, #0x27000
+    adrp x16, #0x29000
     add x16, x16, #192
     add x16, x16, x28, lsl #6
     movz x17, #0x1, lsl #0
-.Lspin561:
+.Lspin564:
     ldaxr x9, [x16]
-    cbnz x9, .Lspin561
+    cbnz x9, .Lspin564
     stxr w9, x17, [x16]
-    cbnz x9, .Lspin561
+    cbnz x9, .Lspin564
     add x11, x28, #1
-    ldr x16, [x18, #328]
+    ldr x16, [x18, #336]
     strb w11, [x16]
     // call mc_alloc
     ldr x12, [sp, #16]
@@ -8749,35 +8864,35 @@ mc_update:
     bl mc_alloc
     str x0, [sp, #40]
     // release lock s, the stripe held
-    ldr x16, [x18, #328]
+    ldr x16, [x18, #336]
     ldrb w9, [x16]
     sub x9, x9, #1
-    adrp x17, #0x27000
+    adrp x17, #0x29000
     add x17, x17, #192
     add x17, x17, x9, lsl #6
     stlr xzr, [x17]
     strb wzr, [x16]
-    ldr x16, [x18, #152]
+    ldr x16, [x18, #160]
     str x28, [x16, x24, lsl #3]
     ldr x9, [sp, #40]
     cmp x9, #0
-    b.ne .Lendif563
-    // boundary log: off (on: b .Lhookb565)
-.Lhook564:
+    b.ne .Lendif566
+    // boundary log: off (on: b .Lhookb568)
+.Lhook567:
     nop
-.Lhookr566:
+.Lhookr569:
     cmp x19, #0
-    b.ne .Lendif568
+    b.ne .Lendif571
     // call mc_say
     movz x9, #0xa9, lsl #0
     movz x10, #0x2b, lsl #0
     mov x0, x9
     mov x1, x10
     bl mc_say
-.Lendif568:
+.Lendif571:
     mov x0, x23
     b .Lepi_mc_update
-.Lendif563:
+.Lendif566:
     movz x9, #0x0, lsl #0
     mov x0, x9
     b .Lepi_mc_update
@@ -8792,7 +8907,7 @@ mc_update:
     ret
     // boundary log: body
     // call log_rec
-.Lhookb565:
+.Lhookb568:
     add x9, x25, #2
     add x9, x9, #512
     movz x11, #0xffff, lsl #0
@@ -8808,7 +8923,7 @@ mc_update:
     mov x2, x11
     mov x3, x12
     bl log_rec
-    b .Lhookr566
+    b .Lhookr569
     // fn mc_alloc  meaning 38a2d6fe1378  intents C-3, C-4, C-5
 mc_alloc:
     sub sp, sp, #176
@@ -8827,100 +8942,100 @@ mc_alloc:
     str x5, [sp, #0]
     // ks = ...
     movz x9, #0x1, lsl #0
-    ldr x16, [x18, #664]
+    ldr x16, [x18, #704]
     ldr x9, [x16, x9, lsl #3]
     str x9, [sp, #32]
     // kl = ...
     movz x9, #0x1, lsl #0
-    ldr x16, [x18, #656]
+    ldr x16, [x18, #696]
     ldr x9, [x16, x9, lsl #3]
     mov x24, x9
-    // boundary counters: off (on: b .Lhookb570)
-.Lhook569:
-    nop
-    // boundary sizes: off (on: b .Lhookb573)
-.Lhookr571:
+    // boundary counters: off (on: b .Lhookb573)
 .Lhook572:
     nop
-    // x = alloc ITEM (partition)
+    // boundary sizes: off (on: b .Lhookb576)
 .Lhookr574:
-    ldr x17, [x18, #328]
+.Lhook575:
+    nop
+    // x = alloc ITEM (partition)
+.Lhookr577:
+    ldr x17, [x18, #336]
     ldrb w17, [x17]
     sub x17, x17, #1
     movz x12, #0xb, lsl #0
     mul x17, x17, x12
     add x12, x19, x17
-    adrp x16, #0x31b000
-    add x16, x16, #2816
+    adrp x16, #0x340000
+    add x16, x16, #2304
     add x16, x16, x12, lsl #3
     ldr x11, [x16, #0]
-    cbz x11, .Lempty575
+    cbz x11, .Lempty578
     sub x11, x11, #1
     str x11, [x16, #0]
-    adrp x17, #0x31b000
-    add x17, x17, #3520
+    adrp x17, #0x340000
+    add x17, x17, #3008
     ldr x10, [x17, x12, lsl #3]
     add x11, x11, x10
-    adrp x17, #0x67000
-    add x17, x17, #576
+    adrp x17, #0x8c000
+    add x17, x17, #64
     ldr x10, [x17, x11, lsl #3]
-    b .Lalloc576
-.Lempty575:
+    b .Lalloc579
+.Lempty578:
     movn x10, #0x0, lsl #0
-.Lalloc576:
+.Lalloc579:
     mov x20, x10
     movn x10, #0x0, lsl #0
     cmp x20, x10
-    b.ne .Lendif578
-    // boundary counters: off (on: b .Lhookb580)
-.Lhook579:
+    b.ne .Lendif581
+    // boundary counters: off (on: b .Lhookb583)
+.Lhook582:
     nop
     // call sweep
-.Lhookr581:
+.Lhookr584:
     mov x0, x19
     bl sweep
     str x0, [sp, #64]
     ldr x9, [sp, #64]
     cmp x9, #1
-    b.ne .Lendif583
+    b.ne .Lendif586
     // x = alloc ITEM (partition)
-    ldr x17, [x18, #328]
+    ldr x17, [x18, #336]
     ldrb w17, [x17]
     sub x17, x17, #1
     movz x12, #0xb, lsl #0
     mul x17, x17, x12
     add x12, x19, x17
-    adrp x16, #0x31b000
-    add x16, x16, #2816
+    adrp x16, #0x340000
+    add x16, x16, #2304
     add x16, x16, x12, lsl #3
     ldr x11, [x16, #0]
-    cbz x11, .Lempty584
+    cbz x11, .Lempty587
     sub x11, x11, #1
     str x11, [x16, #0]
-    adrp x17, #0x31b000
-    add x17, x17, #3520
+    adrp x17, #0x340000
+    add x17, x17, #3008
     ldr x10, [x17, x12, lsl #3]
     add x11, x11, x10
-    adrp x17, #0x67000
-    add x17, x17, #576
+    adrp x17, #0x8c000
+    add x17, x17, #64
     ldr x10, [x17, x11, lsl #3]
-    b .Lalloc585
-.Lempty584:
+    b .Lalloc588
+.Lempty587:
     movn x10, #0x0, lsl #0
-.Lalloc585:
+.Lalloc588:
     mov x20, x10
-.Lendif583:
-.Lendif578:
+.Lendif586:
+.Lendif581:
     movn x10, #0x0, lsl #0
     cmp x20, x10
-    b.ne .Lendif587
+    b.ne .Lendif590
     movz x9, #0x0, lsl #0
     mov x0, x9
     b .Lepi_mc_alloc
     // pi_ = ...
-.Lendif587:
+.Lendif590:
     movz x10, #0x0, lsl #0
-    ldr x16, [x18, #328]
+    ldr x16, [x18, #336]
     ldrb w10, [x16, x10]
     sub x10, x10, #1
     movz x11, #0xad23, lsl #0
@@ -8929,7 +9044,7 @@ mc_alloc:
     mov x23, x9
     // pd_ = ...
     movz x9, #0x0, lsl #0
-    ldr x16, [x18, #328]
+    ldr x16, [x18, #336]
     ldrb w9, [x16, x9]
     sub x9, x9, #1
     movz x10, #0x83e8, lsl #0
@@ -8937,7 +9052,7 @@ mc_alloc:
     mul x9, x9, x10
     mov x22, x9
     cmp x19, #0
-    b.ne .Lelse588
+    b.ne .Lelse591
     // base = ...
     movz x10, #0x0, lsl #0
     sub x11, x23, #0
@@ -8949,10 +9064,10 @@ mc_alloc:
     // cap = ...
     movz x9, #0x40, lsl #0
     str x9, [sp, #56]
-    b .Lendif589
-.Lelse588:
+    b .Lendif592
+.Lelse591:
     cmp x19, #1
-    b.ne .Lelse590
+    b.ne .Lelse593
     // base = ...
     movz x10, #0x50c0, lsl #0
     movk x10, #0x11, lsl #16
@@ -8966,10 +9081,10 @@ mc_alloc:
     // cap = ...
     movz x9, #0x80, lsl #0
     str x9, [sp, #56]
-    b .Lendif591
-.Lelse590:
+    b .Lendif594
+.Lelse593:
     cmp x19, #2
-    b.ne .Lelse592
+    b.ne .Lelse595
     // base = ...
     movz x10, #0xa140, lsl #0
     movk x10, #0x22, lsl #16
@@ -8983,10 +9098,10 @@ mc_alloc:
     // cap = ...
     movz x9, #0x100, lsl #0
     str x9, [sp, #56]
-    b .Lendif593
-.Lelse592:
+    b .Lendif596
+.Lelse595:
     cmp x19, #3
-    b.ne .Lelse594
+    b.ne .Lelse597
     // base = ...
     movz x10, #0x9a40, lsl #0
     movk x10, #0x3c, lsl #16
@@ -9000,10 +9115,10 @@ mc_alloc:
     // cap = ...
     movz x9, #0x200, lsl #0
     str x9, [sp, #56]
-    b .Lendif595
-.Lelse594:
+    b .Lendif598
+.Lelse597:
     cmp x19, #4
-    b.ne .Lelse596
+    b.ne .Lelse599
     // base = ...
     movz x10, #0x3a40, lsl #0
     movk x10, #0x5f, lsl #16
@@ -9017,10 +9132,10 @@ mc_alloc:
     // cap = ...
     movz x9, #0x400, lsl #0
     str x9, [sp, #56]
-    b .Lendif597
-.Lelse596:
+    b .Lendif600
+.Lelse599:
     cmp x19, #5
-    b.ne .Lelse598
+    b.ne .Lelse601
     // base = ...
     movz x10, #0xc640, lsl #0
     movk x10, #0x88, lsl #16
@@ -9034,10 +9149,10 @@ mc_alloc:
     // cap = ...
     movz x9, #0x800, lsl #0
     str x9, [sp, #56]
-    b .Lendif599
-.Lelse598:
+    b .Lendif602
+.Lelse601:
     cmp x19, #6
-    b.ne .Lelse600
+    b.ne .Lelse603
     // base = ...
     movz x10, #0x2e40, lsl #0
     movk x10, #0xc0, lsl #16
@@ -9051,10 +9166,10 @@ mc_alloc:
     // cap = ...
     movz x9, #0x1000, lsl #0
     str x9, [sp, #56]
-    b .Lendif601
-.Lelse600:
+    b .Lendif604
+.Lelse603:
     cmp x19, #7
-    b.ne .Lelse602
+    b.ne .Lelse605
     // base = ...
     movz x10, #0x6e40, lsl #0
     movk x10, #0x105, lsl #16
@@ -9068,10 +9183,10 @@ mc_alloc:
     // cap = ...
     movz x9, #0x4000, lsl #0
     str x9, [sp, #56]
-    b .Lendif603
-.Lelse602:
+    b .Lendif606
+.Lelse605:
     cmp x19, #8
-    b.ne .Lelse604
+    b.ne .Lelse607
     // base = ...
     movz x10, #0x6e40, lsl #0
     movk x10, #0x1ab, lsl #16
@@ -9085,10 +9200,10 @@ mc_alloc:
     // cap = ...
     movz x9, #0x1, lsl #16
     str x9, [sp, #56]
-    b .Lendif605
-.Lelse604:
+    b .Lendif608
+.Lelse607:
     cmp x19, #9
-    b.ne .Lelse606
+    b.ne .Lelse609
     // base = ...
     movz x10, #0x6e40, lsl #0
     movk x10, #0x2e1, lsl #16
@@ -9102,10 +9217,10 @@ mc_alloc:
     // cap = ...
     movz x9, #0x4, lsl #16
     str x9, [sp, #56]
-    b .Lendif607
-.Lelse606:
+    b .Lendif610
+.Lelse609:
     cmp x19, #10
-    b.ne .Lelse608
+    b.ne .Lelse611
     // base = ...
     movz x10, #0x6e40, lsl #0
     movk x10, #0x499, lsl #16
@@ -9121,28 +9236,28 @@ mc_alloc:
     movz x9, #0xfc, lsl #0
     movk x9, #0x10, lsl #16
     str x9, [sp, #56]
-    b .Lendif609
+    b .Lendif612
     // base = ...
-.Lelse608:
+.Lelse611:
     movz x9, #0x0, lsl #0
     mov x28, x9
     // cap = ...
     movz x9, #0x0, lsl #0
     str x9, [sp, #56]
     // ITEM[...].base = ...
-.Lendif609:
-.Lendif607:
-.Lendif605:
-.Lendif603:
-.Lendif601:
-.Lendif599:
-.Lendif597:
-.Lendif595:
-.Lendif593:
-.Lendif591:
-.Lendif589:
-    adrp x16, #0x356000
-    add x16, x16, #1408
+.Lendif612:
+.Lendif610:
+.Lendif608:
+.Lendif606:
+.Lendif604:
+.Lendif602:
+.Lendif600:
+.Lendif598:
+.Lendif596:
+.Lendif594:
+.Lendif592:
+    adrp x16, #0x37b000
+    add x16, x16, #1472
     ldr x16, [x16, #0]
     movz x17, #0x30, lsl #0
     mul x17, x20, x17
@@ -9150,24 +9265,24 @@ mc_alloc:
     str x28, [x16, #8]
     // ITEM[...].cap = ...
     ldr x9, [sp, #56]
-    adrp x16, #0x356000
-    add x16, x16, #1408
+    adrp x16, #0x37b000
+    add x16, x16, #1472
     ldr x16, [x16, #0]
     movz x17, #0x30, lsl #0
     mul x17, x20, x17
     add x16, x16, x17
     str w9, [x16, #36]
     // ITEM[...].klen = ...
-    adrp x16, #0x356000
-    add x16, x16, #1408
+    adrp x16, #0x37b000
+    add x16, x16, #1472
     ldr x16, [x16, #0]
     movz x17, #0x30, lsl #0
     mul x17, x20, x17
     add x16, x16, x17
     strb w24, [x16, #42]
     // ITEM[...].vlen = ...
-    adrp x16, #0x356000
-    add x16, x16, #1408
+    adrp x16, #0x37b000
+    add x16, x16, #1472
     ldr x16, [x16, #0]
     movz x17, #0x30, lsl #0
     mul x17, x20, x17
@@ -9175,8 +9290,8 @@ mc_alloc:
     str w26, [x16, #28]
     // ITEM[...].flags = ...
     ldr x9, [sp, #40]
-    adrp x16, #0x356000
-    add x16, x16, #1408
+    adrp x16, #0x37b000
+    add x16, x16, #1472
     ldr x16, [x16, #0]
     movz x17, #0x30, lsl #0
     mul x17, x20, x17
@@ -9184,16 +9299,16 @@ mc_alloc:
     str w9, [x16, #32]
     // ITEM[...].expires = ...
     ldr x9, [sp, #48]
-    adrp x16, #0x356000
-    add x16, x16, #1408
+    adrp x16, #0x37b000
+    add x16, x16, #1472
     ldr x16, [x16, #0]
     movz x17, #0x30, lsl #0
     mul x17, x20, x17
     add x16, x16, x17
     str x9, [x16, #16]
     // ITEM[...].owner = ...
-    adrp x16, #0x356000
-    add x16, x16, #1408
+    adrp x16, #0x37b000
+    add x16, x16, #1472
     ldr x16, [x16, #0]
     movz x17, #0x30, lsl #0
     mul x17, x20, x17
@@ -9203,8 +9318,8 @@ mc_alloc:
     ldr x9, [sp, #0]
     movz x10, #0x3, lsl #0
     and x9, x9, x10
-    adrp x16, #0x356000
-    add x16, x16, #1408
+    adrp x16, #0x37b000
+    add x16, x16, #1472
     ldr x16, [x16, #0]
     movz x17, #0x30, lsl #0
     mul x17, x20, x17
@@ -9214,8 +9329,8 @@ mc_alloc:
     ldr x9, [sp, #0]
     movz x10, #0x2, lsl #0
     lsr x9, x9, x10
-    adrp x16, #0x356000
-    add x16, x16, #1408
+    adrp x16, #0x37b000
+    add x16, x16, #1472
     ldr x16, [x16, #0]
     movz x17, #0x30, lsl #0
     mul x17, x20, x17
@@ -9223,8 +9338,8 @@ mc_alloc:
     strb w9, [x16, #44]
     // ITEM[...].home = ...
     movn x9, #0x0, lsl #0
-    adrp x16, #0x356000
-    add x16, x16, #1408
+    adrp x16, #0x37b000
+    add x16, x16, #1472
     ldr x16, [x16, #0]
     movz x17, #0x30, lsl #0
     mul x17, x20, x17
@@ -9232,8 +9347,8 @@ mc_alloc:
     str x9, [x16]
     // ITEM[...].hash = ...
     movz x9, #0x0, lsl #0
-    adrp x16, #0x356000
-    add x16, x16, #1408
+    adrp x16, #0x37b000
+    add x16, x16, #1472
     ldr x16, [x16, #0]
     movz x17, #0x30, lsl #0
     mul x17, x20, x17
@@ -9243,89 +9358,89 @@ mc_alloc:
     movz x9, #0x0, lsl #0
     mov x21, x9
     // loop (bound 31, proved)
-.Lloop610:
+.Lloop613:
     add x9, x21, #8
     cmp x9, x24
-    b.gt .Ldone611
+    b.gt .Ldone614
     ldr x9, [sp, #32]
     add x9, x9, x21
     ldr x16, [x18, #24]
     ldr x9, [x16, x9]
     add x10, x28, x21
-    adrp x16, #0x356000
-    add x16, x16, #1432
+    adrp x16, #0x37b000
+    add x16, x16, #1496
     ldr x16, [x16, #0]
     str x9, [x16, x10]
     // j = ...
     add x9, x21, #8
     mov x21, x9
-    b .Lloop610
+    b .Lloop613
     // loop (bound 7, proved)
-.Ldone611:
-.Lloop612:
+.Ldone614:
+.Lloop615:
     cmp x21, x24
-    b.ge .Ldone613
+    b.ge .Ldone616
     ldr x9, [sp, #32]
     add x9, x9, x21
     ldr x16, [x18, #24]
     ldrb w9, [x16, x9]
     add x10, x28, x21
-    adrp x16, #0x356000
-    add x16, x16, #1432
+    adrp x16, #0x37b000
+    add x16, x16, #1496
     ldr x16, [x16, #0]
     strb w9, [x16, x10]
     // j = ...
     add x9, x21, #1
     mov x21, x9
-    b .Lloop612
-.Ldone613:
+    b .Lloop615
+.Ldone616:
     movz x9, #0x1, lsl #0
-    adrp x16, #0x356000
-    add x16, x16, #1416
+    adrp x16, #0x37b000
+    add x16, x16, #1480
     ldr x16, [x16, #0]
     strb w9, [x16, x20]
     ldr x9, [sp, #0]
     cmp x9, #8
-    b.lt .Lendif615
+    b.lt .Lendif618
     movz x9, #0xd, lsl #0
     add x10, x28, x24
     add x10, x10, x26
-    adrp x16, #0x356000
-    add x16, x16, #1432
+    adrp x16, #0x37a000
+    add x16, x16, #1496
     ldr x16, [x16, #0]
     strb w9, [x16, x10]
     movz x9, #0xa, lsl #0
     add x10, x28, x24
     add x10, x10, x26
     add x10, x10, #1
-    adrp x16, #0x356000
-    add x16, x16, #1432
+    adrp x16, #0x37a000
+    add x16, x16, #1496
     ldr x16, [x16, #0]
     strb w9, [x16, x10]
     // inlined fill_pin  meaning 79bd0ffe2c79
-.Lendif615:
+.Lendif618:
     mov x0, x27
     mov x1, x20
     add x9, x0, #1
-    ldr x16, [x18, #448]
+    ldr x16, [x18, #464]
     str w9, [x16, x1, lsl #2]
-    ldr x16, [x18, #112]
+    ldr x16, [x18, #120]
     str x1, [x16, x0, lsl #3]
-.Linl616:
+.Linl619:
     movz x9, #0x0, lsl #0
-    ldr x16, [x18, #104]
+    ldr x16, [x18, #112]
     str w9, [x16, x27, lsl #2]
     ldr x9, [sp, #0]
     cmp x9, #8
-    b.lt .Lelse617
-    ldr x16, [x18, #120]
+    b.lt .Lelse620
+    ldr x16, [x18, #128]
     str w26, [x16, x27, lsl #2]
-    b .Lendif618
-.Lelse617:
+    b .Lendif621
+.Lelse620:
     add x9, x26, #2
-    ldr x16, [x18, #120]
+    ldr x16, [x18, #128]
     str w9, [x16, x27, lsl #2]
-.Lendif618:
+.Lendif621:
     movz x9, #0x1, lsl #0
     mov x0, x9
     b .Lepi_mc_alloc
@@ -9339,9 +9454,9 @@ mc_alloc:
     add sp, sp, #176
     ret
     // boundary counters: body
-.Lhookb570:
+.Lhookb573:
     movz x9, #0x0, lsl #0
-    ldr x16, [x18, #328]
+    ldr x16, [x18, #336]
     ldrb w9, [x16, x9]
     sub x9, x9, #1
     movz x10, #0x18, lsl #0
@@ -9349,14 +9464,14 @@ mc_alloc:
     movz x10, #0x2, lsl #0
     add x10, x10, x19
     add x9, x9, x10
-    adrp x16, #0x28000
+    adrp x16, #0x29000
     add x16, x16, #2456
     ldr x9, [x16, x9, lsl #3]
     movn x10, #0xffff, lsl #48
     and x9, x9, x10
     add x9, x9, #1
     movz x10, #0x0, lsl #0
-    ldr x16, [x18, #328]
+    ldr x16, [x18, #336]
     ldrb w10, [x16, x10]
     sub x10, x10, #1
     movz x11, #0x18, lsl #0
@@ -9364,13 +9479,13 @@ mc_alloc:
     movz x11, #0x2, lsl #0
     add x11, x11, x19
     add x10, x10, x11
-    adrp x16, #0x28000
+    adrp x16, #0x29000
     add x16, x16, #2456
     str x9, [x16, x10, lsl #3]
-    b .Lhookr571
+    b .Lhookr574
     // boundary sizes: body
     // hsz = ...
-.Lhookb573:
+.Lhookb576:
     add x9, x24, x26
     add x9, x9, #2
     str x9, [sp, #24]
@@ -9381,12 +9496,12 @@ mc_alloc:
     ldr x9, [sp, #24]
     str x9, [sp, #16]
     // loop (bound 20, proved)
-.Lloop619:
+.Lloop622:
     ldr x9, [sp, #16]
     cmp x9, #1
-    b.le .Ldone620
+    b.le .Ldone623
     cmp x25, #20
-    b.ge .Ldone620
+    b.ge .Ldone623
     // ht = ...
     ldr x9, [sp, #16]
     movz x10, #0x1, lsl #0
@@ -9395,14 +9510,14 @@ mc_alloc:
     // hp = ...
     add x9, x25, #1
     mov x25, x9
-    b .Lloop619
+    b .Lloop622
     // hb = ...
-.Ldone620:
+.Ldone623:
     movz x10, #0x4, lsl #0
     mul x9, x25, x10
     str x9, [sp, #8]
     cmp x25, #2
-    b.lt .Lendif622
+    b.lt .Lendif625
     // hb = ...
     ldr x9, [sp, #8]
     ldr x10, [sp, #24]
@@ -9413,9 +9528,9 @@ mc_alloc:
     add x9, x9, x10
     str x9, [sp, #8]
     // hb = ...
-.Lendif622:
+.Lendif625:
     movz x9, #0x0, lsl #0
-    ldr x16, [x18, #328]
+    ldr x16, [x18, #336]
     ldrb w9, [x16, x9]
     sub x9, x9, #1
     movz x10, #0x54, lsl #0
@@ -9424,21 +9539,21 @@ mc_alloc:
     add x9, x9, x10
     str x9, [sp, #8]
     ldr x9, [sp, #8]
-    adrp x16, #0x27000
+    adrp x16, #0x29000
     add x16, x16, #4072
     ldr x9, [x16, x9, lsl #3]
     movn x10, #0xffff, lsl #48
     and x9, x9, x10
     add x9, x9, #1
     ldr x10, [sp, #8]
-    adrp x16, #0x27000
+    adrp x16, #0x29000
     add x16, x16, #4072
     str x9, [x16, x10, lsl #3]
-    b .Lhookr574
+    b .Lhookr577
     // boundary counters: body
-.Lhookb580:
+.Lhookb583:
     movz x9, #0x0, lsl #0
-    ldr x16, [x18, #328]
+    ldr x16, [x18, #336]
     ldrb w9, [x16, x9]
     sub x9, x9, #1
     movz x10, #0x18, lsl #0
@@ -9446,14 +9561,14 @@ mc_alloc:
     movz x10, #0xd, lsl #0
     add x10, x10, x19
     add x9, x9, x10
-    adrp x16, #0x27000
+    adrp x16, #0x29000
     add x16, x16, #2456
     ldr x9, [x16, x9, lsl #3]
     movn x10, #0xffff, lsl #48
     and x9, x9, x10
     add x9, x9, #1
     movz x10, #0x0, lsl #0
-    ldr x16, [x18, #328]
+    ldr x16, [x18, #336]
     ldrb w10, [x16, x10]
     sub x10, x10, #1
     movz x11, #0x18, lsl #0
@@ -9461,10 +9576,10 @@ mc_alloc:
     movz x11, #0xd, lsl #0
     add x11, x11, x19
     add x10, x10, x11
-    adrp x16, #0x27000
+    adrp x16, #0x29000
     add x16, x16, #2456
     str x9, [x16, x10, lsl #3]
-    b .Lhookr581
+    b .Lhookr584
     // fn drop_fill  meaning 85cdb20f3482  intents C-5
 drop_fill:
     sub sp, sp, #48
@@ -9474,23 +9589,23 @@ drop_fill:
     stp x21, x22, [sp, #16]
     mov x20, x0
     // x = ...
-    ldr x16, [x18, #112]
+    ldr x16, [x18, #120]
     ldr x9, [x16, x20, lsl #3]
     mov x19, x9
     movn x9, #0x0, lsl #0
-    ldr x16, [x18, #112]
+    ldr x16, [x18, #120]
     str x9, [x16, x20, lsl #3]
     movz x9, #0x0, lsl #0
-    ldr x16, [x18, #448]
+    ldr x16, [x18, #464]
     str w9, [x16, x19, lsl #2]
     movz x9, #0x0, lsl #0
-    adrp x16, #0x355000
-    add x16, x16, #1416
+    adrp x16, #0x37a000
+    add x16, x16, #1480
     ldr x16, [x16, #0]
     strb w9, [x16, x19]
     // call class_of
     movz x10, #0x0, lsl #0
-    ldr x16, [x18, #328]
+    ldr x16, [x18, #336]
     ldrb w10, [x16, x10]
     sub x10, x10, #1
     movz x11, #0xad23, lsl #0
@@ -9500,22 +9615,22 @@ drop_fill:
     bl class_of
     mov x21, x0
     // free ITEM (partition)
-    ldr x17, [x18, #328]
+    ldr x17, [x18, #336]
     ldrb w17, [x17]
     sub x17, x17, #1
     movz x13, #0xb, lsl #0
     mul x17, x17, x13
     add x13, x21, x17
-    adrp x16, #0x31a000
-    add x16, x16, #2816
+    adrp x16, #0x33f000
+    add x16, x16, #2304
     add x16, x16, x13, lsl #3
     ldr x11, [x16, #0]
-    adrp x17, #0x31a000
-    add x17, x17, #3520
+    adrp x17, #0x33f000
+    add x17, x17, #3008
     ldr x12, [x17, x13, lsl #3]
     add x12, x12, x11
-    adrp x17, #0x66000
-    add x17, x17, #576
+    adrp x17, #0x8b000
+    add x17, x17, #64
     str x19, [x17, x12, lsl #3]
     add x11, x11, #1
     str x11, [x16, #0]
@@ -9539,29 +9654,29 @@ free_cell:
     mov x23, x3
     movn x10, #0x0, lsl #0
     cmp x19, x10
-    b.eq .Lendif624
+    b.eq .Lendif627
     // call unlink
     mov x0, x19
     bl unlink
     mov x0, x19
     b .Lepi_free_cell
-.Lendif624:
+.Lendif627:
     movn x10, #0x0, lsl #0
     cmp x20, x10
-    b.eq .Lendif626
+    b.eq .Lendif629
     // call unlink
     mov x0, x20
     bl unlink
     mov x0, x20
     b .Lepi_free_cell
-.Lendif626:
+.Lendif629:
     movn x10, #0x0, lsl #0
     cmp x22, x10
-    b.eq .Lendif628
+    b.eq .Lendif631
     mov x0, x22
     b .Lepi_free_cell
     // cell = ...
-.Lendif628:
+.Lendif631:
     movz x10, #0xffff, lsl #0
     movk x10, #0x1, lsl #16
     and x9, x23, x10
@@ -9573,16 +9688,16 @@ free_cell:
     and x10, x10, x11
     add x9, x9, x10
     mov x21, x9
-    adrp x16, #0x355000
-    add x16, x16, #1440
+    adrp x16, #0x37a000
+    add x16, x16, #1504
     ldr x16, [x16, #0]
     ldr x9, [x16, x21, lsl #3]
     cmp x9, #0
-    b.lt .Lendif630
+    b.lt .Lendif633
     // call unlink
     mov x0, x21
     bl unlink
-.Lendif630:
+.Lendif633:
     mov x0, x21
     b .Lepi_free_cell
 .Lepi_free_cell:
@@ -9604,12 +9719,12 @@ mc_commit:
     stp x27, x28, [sp, #112]
     mov x23, x0
     // x = ...
-    ldr x16, [x18, #112]
+    ldr x16, [x18, #120]
     ldr x9, [x16, x23, lsl #3]
     mov x24, x9
     // b = ...
-    adrp x16, #0x355000
-    add x16, x16, #1408
+    adrp x16, #0x37a000
+    add x16, x16, #1472
     ldr x16, [x16, #0]
     movz x17, #0x30, lsl #0
     mul x17, x24, x17
@@ -9617,8 +9732,8 @@ mc_commit:
     ldr x9, [x16, #8]
     mov x26, x9
     // kl = ...
-    adrp x16, #0x355000
-    add x16, x16, #1408
+    adrp x16, #0x37a000
+    add x16, x16, #1472
     ldr x16, [x16, #0]
     movz x17, #0x30, lsl #0
     mul x17, x24, x17
@@ -9626,8 +9741,8 @@ mc_commit:
     ldrb w9, [x16, #42]
     mov x20, x9
     // vn = ...
-    adrp x16, #0x355000
-    add x16, x16, #1408
+    adrp x16, #0x37a000
+    add x16, x16, #1472
     ldr x16, [x16, #0]
     movz x17, #0x30, lsl #0
     mul x17, x24, x17
@@ -9635,8 +9750,8 @@ mc_commit:
     ldr w9, [x16, #28]
     mov x28, x9
     // noreply = ...
-    adrp x16, #0x355000
-    add x16, x16, #1408
+    adrp x16, #0x37a000
+    add x16, x16, #1472
     ldr x16, [x16, #0]
     movz x17, #0x30, lsl #0
     mul x17, x24, x17
@@ -9644,8 +9759,8 @@ mc_commit:
     ldrb w9, [x16, #44]
     mov x22, x9
     // mode = ...
-    adrp x16, #0x355000
-    add x16, x16, #1408
+    adrp x16, #0x37a000
+    add x16, x16, #1472
     ldr x16, [x16, #0]
     movz x17, #0x30, lsl #0
     mul x17, x24, x17
@@ -9657,76 +9772,76 @@ mc_commit:
     add x9, x9, x28
     str x9, [sp, #0]
     ldr x9, [sp, #0]
-    adrp x16, #0x355000
-    add x16, x16, #1432
+    adrp x16, #0x37a000
+    add x16, x16, #1496
     ldr x16, [x16, #0]
     ldrb w9, [x16, x9]
     cmp x9, #13
-    b.ne .Ls633
+    b.ne .Ls636
     ldr x9, [sp, #0]
     add x9, x9, #1
-    adrp x16, #0x355000
-    add x16, x16, #1432
+    adrp x16, #0x37a000
+    add x16, x16, #1496
     ldr x16, [x16, #0]
     ldrb w9, [x16, x9]
     cmp x9, #10
-    b.eq .Lendif632
+    b.eq .Lendif635
     // call drop_fill
-.Ls633:
+.Ls636:
     mov x0, x23
     bl drop_fill
     cmp x22, #0
-    b.ne .Lendif635
+    b.ne .Lendif638
     // call mc_say
     movz x9, #0x63, lsl #0
     movz x10, #0x1d, lsl #0
     mov x0, x9
     mov x1, x10
     bl mc_say
-.Lendif635:
+.Lendif638:
     b .Lepi_mc_commit
     // j = ...
-.Lendif632:
+.Lendif635:
     movz x9, #0x0, lsl #0
     mov x19, x9
     // loop (bound 31, proved)
-.Lloop636:
+.Lloop639:
     add x9, x19, #8
     cmp x9, x20
-    b.gt .Ldone637
+    b.gt .Ldone640
     add x9, x26, x19
-    adrp x16, #0x355000
-    add x16, x16, #1432
+    adrp x16, #0x37a000
+    add x16, x16, #1496
     ldr x16, [x16, #0]
     ldr x9, [x16, x9]
     movz x10, #0x0, lsl #0
     add x10, x10, x19
-    ldr x16, [x18, #344]
+    ldr x16, [x18, #360]
     str x9, [x16, x10]
     // j = ...
     add x9, x19, #8
     mov x19, x9
-    b .Lloop636
+    b .Lloop639
     // loop (bound 7, proved)
-.Ldone637:
-.Lloop638:
+.Ldone640:
+.Lloop641:
     cmp x19, x20
-    b.ge .Ldone639
+    b.ge .Ldone642
     add x9, x26, x19
-    adrp x16, #0x355000
-    add x16, x16, #1432
+    adrp x16, #0x37a000
+    add x16, x16, #1496
     ldr x16, [x16, #0]
     ldrb w9, [x16, x9]
     movz x10, #0x0, lsl #0
     add x10, x10, x19
-    ldr x16, [x18, #344]
+    ldr x16, [x18, #360]
     strb w9, [x16, x10]
     // j = ...
     add x9, x19, #1
     mov x19, x9
-    b .Lloop638
+    b .Lloop641
     // call key_hash
-.Ldone639:
+.Ldone642:
     mov x0, x20
     bl key_hash
     mov x21, x0
@@ -9736,26 +9851,26 @@ mc_commit:
     movz x10, #0xe, lsl #0
     lsr x9, x9, x10
     movz x10, #0x0, lsl #0
-    ldr x16, [x18, #328]
+    ldr x16, [x18, #336]
     ldrb w10, [x16, x10]
     sub x10, x10, #1
     cmp x9, x10
-    b.eq .Lendif641
+    b.eq .Lendif644
     // call drop_fill
     mov x0, x23
     bl drop_fill
     cmp x22, #0
-    b.ne .Lendif643
+    b.ne .Lendif646
     // call mc_say
     movz x9, #0x8, lsl #0
     movz x10, #0xc, lsl #0
     mov x0, x9
     mov x1, x10
     bl mc_say
-.Lendif643:
+.Lendif646:
     b .Lepi_mc_commit
     // call mc_find
-.Lendif641:
+.Lendif644:
     mov x0, x20
     mov x1, x21
     bl mc_find
@@ -9764,36 +9879,36 @@ mc_commit:
     str x2, [sp, #32]
     str x3, [sp, #16]
     cmp x25, #1
-    b.ne .Ls647
+    b.ne .Ls650
     movn x10, #0x0, lsl #0
     cmp x27, x10
-    b.ne .Ls646
-.Ls647:
+    b.ne .Ls649
+.Ls650:
     cmp x25, #2
-    b.ne .Lendif645
+    b.ne .Lendif648
     movn x10, #0x0, lsl #0
     cmp x27, x10
-    b.ne .Lendif645
-    // boundary log: off (on: b .Lhookb649)
-.Ls646:
-.Lhook648:
+    b.ne .Lendif648
+    // boundary log: off (on: b .Lhookb652)
+.Ls649:
+.Lhook651:
     nop
     // call drop_fill
-.Lhookr650:
+.Lhookr653:
     mov x0, x23
     bl drop_fill
     cmp x22, #0
-    b.ne .Lendif652
+    b.ne .Lendif655
     // call mc_say
     movz x9, #0x8, lsl #0
     movz x10, #0xc, lsl #0
     mov x0, x9
     mov x1, x10
     bl mc_say
-.Lendif652:
+.Lendif655:
     b .Lepi_mc_commit
     // call free_cell
-.Lendif645:
+.Lendif648:
     ldr x10, [sp, #24]
     ldr x11, [sp, #16]
     mov x0, x27
@@ -9808,61 +9923,61 @@ mc_commit:
     mov x2, x9
     mov x3, x21
     // x@link_fill26 = ...
-    ldr x16, [x18, #112]
+    ldr x16, [x18, #120]
     ldr x9, [x16, x1, lsl #3]
     mov x0, x9
     // ITEM[...].home = ...
-    adrp x16, #0x355000
-    add x16, x16, #1408
+    adrp x16, #0x37a000
+    add x16, x16, #1472
     ldr x16, [x16, #0]
     movz x17, #0x30, lsl #0
     mul x17, x0, x17
     add x16, x16, x17
     str x2, [x16]
     // ITEM[...].hash = ...
-    adrp x16, #0x355000
-    add x16, x16, #1408
+    adrp x16, #0x37a000
+    add x16, x16, #1472
     ldr x16, [x16, #0]
     movz x17, #0x30, lsl #0
     mul x17, x0, x17
     add x16, x16, x17
     str w3, [x16, #24]
     movz x9, #0x2, lsl #0
-    adrp x16, #0x355000
-    add x16, x16, #1416
+    adrp x16, #0x37a000
+    add x16, x16, #1480
     ldr x16, [x16, #0]
     strb w9, [x16, x0]
-    adrp x16, #0x355000
-    add x16, x16, #1440
+    adrp x16, #0x37a000
+    add x16, x16, #1504
     ldr x16, [x16, #0]
     str x0, [x16, x2, lsl #3]
     movz x9, #0x1, lsl #0
-    adrp x16, #0x355000
-    add x16, x16, #1424
+    adrp x16, #0x37a000
+    add x16, x16, #1488
     ldr x16, [x16, #0]
     strb w9, [x16, x0]
     movn x9, #0x0, lsl #0
-    ldr x16, [x18, #112]
+    ldr x16, [x18, #120]
     str x9, [x16, x1, lsl #3]
     movz x9, #0x0, lsl #0
-    ldr x16, [x18, #448]
+    ldr x16, [x18, #464]
     str w9, [x16, x0, lsl #2]
-    // boundary log: off (on: b .Lhookb655)
-.Linl653:
-.Lhook654:
+    // boundary log: off (on: b .Lhookb658)
+.Linl656:
+.Lhook657:
     nop
-.Lhookr656:
+.Lhookr659:
     cmp x22, #0
-    b.ne .Lendif658
+    b.ne .Lendif661
     // call mc_say
     movz x9, #0x0, lsl #0
     movz x10, #0x8, lsl #0
     mov x0, x9
     mov x1, x10
     bl mc_say
-.Lendif658:
+.Lendif661:
     cmp x22, #2
-    b.lt .Lendif660
+    b.lt .Lendif663
     // call mc_say
     movz x9, #0x2d0, lsl #0
     movz x10, #0x19, lsl #0
@@ -9870,7 +9985,7 @@ mc_commit:
     mov x1, x10
     bl mc_say
     cmp x22, #3
-    b.ne .Lendif662
+    b.ne .Lendif665
     // call mc_say
     movz x9, #0x3b4, lsl #0
     movz x10, #0x13, lsl #0
@@ -9878,13 +9993,13 @@ mc_commit:
     mov x1, x10
     bl mc_say
     // call mc_say
-.Lendif662:
+.Lendif665:
     movz x9, #0x3b, lsl #0
     movz x10, #0x2, lsl #0
     mov x0, x9
     mov x1, x10
     bl mc_say
-.Lendif660:
+.Lendif663:
 .Lepi_mc_commit:
     ldp x19, x20, [sp, #48]
     ldp x21, x22, [sp, #64]
@@ -9896,7 +10011,7 @@ mc_commit:
     ret
     // boundary log: body
     // call log_rec
-.Lhookb649:
+.Lhookb652:
     add x9, x25, #2
     add x9, x9, #0
     movz x11, #0xffff, lsl #0
@@ -9912,10 +10027,10 @@ mc_commit:
     mov x2, x11
     mov x3, x12
     bl log_rec
-    b .Lhookr650
+    b .Lhookr653
     // boundary log: body
     // call log_rec
-.Lhookb655:
+.Lhookb658:
     add x9, x25, #2
     add x9, x9, #256
     movz x11, #0xffff, lsl #0
@@ -9931,7 +10046,7 @@ mc_commit:
     mov x2, x11
     mov x3, x12
     bl log_rec
-    b .Lhookr656
+    b .Lhookr659
     // fn mc_stats  meaning 37abdf2c4ea1  intents C-9
 mc_stats:
     sub sp, sp, #64
@@ -9942,9 +10057,9 @@ mc_stats:
     stp x23, x24, [sp, #32]
     mov x22, x0
     movz x9, #0x8000, lsl #0
-    ldr x16, [x18, #696]
+    ldr x16, [x18, #736]
     ldr w10, [x16, x22, lsl #2]
-    ldr x16, [x18, #680]
+    ldr x16, [x18, #720]
     ldr w11, [x16, x22, lsl #2]
     sub x10, x10, x11
     movz x11, #0xffff, lsl #0
@@ -9953,76 +10068,76 @@ mc_stats:
     sub x9, x9, x10
     movz x10, #0x2000, lsl #0
     cmp x9, x10
-    b.ge .Lendif664
+    b.ge .Lendif667
     movz x9, #0x2, lsl #0
     mov x0, x9
     b .Lepi_mc_stats
     // i = ...
-.Lendif664:
+.Lendif667:
     movz x9, #0x0, lsl #0
     mov x19, x9
     // loop (bound 24, proved)
-.Lloop665:
+.Lloop668:
     cmp x19, #24
-    b.ge .Ldone666
+    b.ge .Ldone669
     movz x9, #0x0, lsl #0
-    ldr x16, [x18, #632]
+    ldr x16, [x18, #656]
     str x9, [x16, x19, lsl #3]
     // i = ...
     add x9, x19, #1
     mov x19, x9
-    b .Lloop665
+    b .Lloop668
     // i = ...
-.Ldone666:
+.Ldone669:
     movz x9, #0x0, lsl #0
     mov x19, x9
     // loop (bound 84, proved)
-.Lloop667:
+.Lloop670:
     cmp x19, #84
-    b.ge .Ldone668
+    b.ge .Ldone671
     movz x9, #0x0, lsl #0
-    ldr x16, [x18, #624]
+    ldr x16, [x18, #648]
     str x9, [x16, x19, lsl #3]
     // i = ...
     add x9, x19, #1
     mov x19, x9
-    b .Lloop667
+    b .Lloop670
     // k = ...
-.Ldone668:
+.Ldone671:
     movz x9, #0x0, lsl #0
     mov x20, x9
     // loop (bound 8, proved)
-.Lloop669:
+.Lloop672:
     cmp x20, #8
-    b.ge .Ldone670
+    b.ge .Ldone673
     // acquire lock s, a stripe
-    adrp x16, #0x26000
+    adrp x16, #0x28000
     add x16, x16, #192
     add x16, x16, x20, lsl #6
     movz x17, #0x1, lsl #0
-.Lspin671:
+.Lspin674:
     ldaxr x9, [x16]
-    cbnz x9, .Lspin671
+    cbnz x9, .Lspin674
     stxr w9, x17, [x16]
-    cbnz x9, .Lspin671
+    cbnz x9, .Lspin674
     add x11, x20, #1
-    ldr x16, [x18, #328]
+    ldr x16, [x18, #336]
     strb w11, [x16]
     // i = ...
     movz x9, #0x0, lsl #0
     mov x19, x9
     // loop (bound 24, proved)
-.Lloop672:
+.Lloop675:
     cmp x19, #24
-    b.ge .Ldone673
-    ldr x16, [x18, #632]
+    b.ge .Ldone676
+    ldr x16, [x18, #656]
     ldr x9, [x16, x19, lsl #3]
     movn x10, #0xffff, lsl #48
     and x9, x9, x10
     movz x11, #0x18, lsl #0
     mul x10, x20, x11
     add x10, x10, x19
-    adrp x16, #0x27000
+    adrp x16, #0x29000
     add x16, x16, #2456
     ldr x10, [x16, x10, lsl #3]
     movn x11, #0xffff, lsl #48
@@ -10030,28 +10145,28 @@ mc_stats:
     add x9, x9, x10
     movn x10, #0xffff, lsl #48
     and x9, x9, x10
-    ldr x16, [x18, #632]
+    ldr x16, [x18, #656]
     str x9, [x16, x19, lsl #3]
     // i = ...
     add x9, x19, #1
     mov x19, x9
-    b .Lloop672
+    b .Lloop675
     // i = ...
-.Ldone673:
+.Ldone676:
     movz x9, #0x0, lsl #0
     mov x19, x9
     // loop (bound 84, proved)
-.Lloop674:
+.Lloop677:
     cmp x19, #84
-    b.ge .Ldone675
-    ldr x16, [x18, #624]
+    b.ge .Ldone678
+    ldr x16, [x18, #648]
     ldr x9, [x16, x19, lsl #3]
     movn x10, #0xffff, lsl #48
     and x9, x9, x10
     movz x11, #0x54, lsl #0
     mul x10, x20, x11
     add x10, x10, x19
-    adrp x16, #0x27000
+    adrp x16, #0x29000
     add x16, x16, #4072
     ldr x10, [x16, x10, lsl #3]
     movn x11, #0xffff, lsl #48
@@ -10059,18 +10174,18 @@ mc_stats:
     add x9, x9, x10
     movn x10, #0xffff, lsl #48
     and x9, x9, x10
-    ldr x16, [x18, #624]
+    ldr x16, [x18, #648]
     str x9, [x16, x19, lsl #3]
     // i = ...
     add x9, x19, #1
     mov x19, x9
-    b .Lloop674
+    b .Lloop677
     // release lock s, the stripe held
-.Ldone675:
-    ldr x16, [x18, #328]
+.Ldone678:
+    ldr x16, [x18, #336]
     ldrb w9, [x16]
     sub x9, x9, #1
-    adrp x17, #0x26000
+    adrp x17, #0x28000
     add x17, x17, #192
     add x17, x17, x9, lsl #6
     stlr xzr, [x17]
@@ -10078,9 +10193,9 @@ mc_stats:
     // k = ...
     add x9, x20, #1
     mov x20, x9
-    b .Lloop669
+    b .Lloop672
     // call mc_say
-.Ldone670:
+.Ldone673:
     movz x9, #0x1ae, lsl #0
     movz x10, #0xe, lsl #0
     mov x0, x9
@@ -10088,7 +10203,7 @@ mc_stats:
     bl mc_say
     // call put_dec
     movz x9, #0x0, lsl #0
-    ldr x16, [x18, #632]
+    ldr x16, [x18, #656]
     ldr x9, [x16, x9, lsl #3]
     movn x10, #0xffff, lsl #48
     and x9, x9, x10
@@ -10108,7 +10223,7 @@ mc_stats:
     bl mc_say
     // call put_dec
     movz x9, #0x1, lsl #0
-    ldr x16, [x18, #632]
+    ldr x16, [x18, #656]
     ldr x9, [x16, x9, lsl #3]
     movn x10, #0xffff, lsl #48
     and x9, x9, x10
@@ -10191,7 +10306,7 @@ mc_stats:
     bl mc_say
     // call put_dec
     movz x9, #0x2, lsl #0
-    ldr x16, [x18, #632]
+    ldr x16, [x18, #656]
     ldr x9, [x16, x9, lsl #3]
     movn x10, #0xffff, lsl #48
     and x9, x9, x10
@@ -10221,7 +10336,7 @@ mc_stats:
     bl mc_say
     // call put_dec
     movz x9, #0xd, lsl #0
-    ldr x16, [x18, #632]
+    ldr x16, [x18, #656]
     ldr x9, [x16, x9, lsl #3]
     movn x10, #0xffff, lsl #48
     and x9, x9, x10
@@ -10304,7 +10419,7 @@ mc_stats:
     bl mc_say
     // call put_dec
     movz x9, #0x3, lsl #0
-    ldr x16, [x18, #632]
+    ldr x16, [x18, #656]
     ldr x9, [x16, x9, lsl #3]
     movn x10, #0xffff, lsl #48
     and x9, x9, x10
@@ -10334,7 +10449,7 @@ mc_stats:
     bl mc_say
     // call put_dec
     movz x9, #0xe, lsl #0
-    ldr x16, [x18, #632]
+    ldr x16, [x18, #656]
     ldr x9, [x16, x9, lsl #3]
     movn x10, #0xffff, lsl #48
     and x9, x9, x10
@@ -10416,7 +10531,7 @@ mc_stats:
     bl mc_say
     // call put_dec
     movz x9, #0x4, lsl #0
-    ldr x16, [x18, #632]
+    ldr x16, [x18, #656]
     ldr x9, [x16, x9, lsl #3]
     movn x10, #0xffff, lsl #48
     and x9, x9, x10
@@ -10446,7 +10561,7 @@ mc_stats:
     bl mc_say
     // call put_dec
     movz x9, #0xf, lsl #0
-    ldr x16, [x18, #632]
+    ldr x16, [x18, #656]
     ldr x9, [x16, x9, lsl #3]
     movn x10, #0xffff, lsl #48
     and x9, x9, x10
@@ -10528,7 +10643,7 @@ mc_stats:
     bl mc_say
     // call put_dec
     movz x9, #0x5, lsl #0
-    ldr x16, [x18, #632]
+    ldr x16, [x18, #656]
     ldr x9, [x16, x9, lsl #3]
     movn x10, #0xffff, lsl #48
     and x9, x9, x10
@@ -10558,7 +10673,7 @@ mc_stats:
     bl mc_say
     // call put_dec
     movz x9, #0x10, lsl #0
-    ldr x16, [x18, #632]
+    ldr x16, [x18, #656]
     ldr x9, [x16, x9, lsl #3]
     movn x10, #0xffff, lsl #48
     and x9, x9, x10
@@ -10640,7 +10755,7 @@ mc_stats:
     bl mc_say
     // call put_dec
     movz x9, #0x6, lsl #0
-    ldr x16, [x18, #632]
+    ldr x16, [x18, #656]
     ldr x9, [x16, x9, lsl #3]
     movn x10, #0xffff, lsl #48
     and x9, x9, x10
@@ -10670,7 +10785,7 @@ mc_stats:
     bl mc_say
     // call put_dec
     movz x9, #0x11, lsl #0
-    ldr x16, [x18, #632]
+    ldr x16, [x18, #656]
     ldr x9, [x16, x9, lsl #3]
     movn x10, #0xffff, lsl #48
     and x9, x9, x10
@@ -10752,7 +10867,7 @@ mc_stats:
     bl mc_say
     // call put_dec
     movz x9, #0x7, lsl #0
-    ldr x16, [x18, #632]
+    ldr x16, [x18, #656]
     ldr x9, [x16, x9, lsl #3]
     movn x10, #0xffff, lsl #48
     and x9, x9, x10
@@ -10782,7 +10897,7 @@ mc_stats:
     bl mc_say
     // call put_dec
     movz x9, #0x12, lsl #0
-    ldr x16, [x18, #632]
+    ldr x16, [x18, #656]
     ldr x9, [x16, x9, lsl #3]
     movn x10, #0xffff, lsl #48
     and x9, x9, x10
@@ -10864,7 +10979,7 @@ mc_stats:
     bl mc_say
     // call put_dec
     movz x9, #0x8, lsl #0
-    ldr x16, [x18, #632]
+    ldr x16, [x18, #656]
     ldr x9, [x16, x9, lsl #3]
     movn x10, #0xffff, lsl #48
     and x9, x9, x10
@@ -10894,7 +11009,7 @@ mc_stats:
     bl mc_say
     // call put_dec
     movz x9, #0x13, lsl #0
-    ldr x16, [x18, #632]
+    ldr x16, [x18, #656]
     ldr x9, [x16, x9, lsl #3]
     movn x10, #0xffff, lsl #48
     and x9, x9, x10
@@ -10976,7 +11091,7 @@ mc_stats:
     bl mc_say
     // call put_dec
     movz x9, #0x9, lsl #0
-    ldr x16, [x18, #632]
+    ldr x16, [x18, #656]
     ldr x9, [x16, x9, lsl #3]
     movn x10, #0xffff, lsl #48
     and x9, x9, x10
@@ -11006,7 +11121,7 @@ mc_stats:
     bl mc_say
     // call put_dec
     movz x9, #0x14, lsl #0
-    ldr x16, [x18, #632]
+    ldr x16, [x18, #656]
     ldr x9, [x16, x9, lsl #3]
     movn x10, #0xffff, lsl #48
     and x9, x9, x10
@@ -11088,7 +11203,7 @@ mc_stats:
     bl mc_say
     // call put_dec
     movz x9, #0xa, lsl #0
-    ldr x16, [x18, #632]
+    ldr x16, [x18, #656]
     ldr x9, [x16, x9, lsl #3]
     movn x10, #0xffff, lsl #48
     and x9, x9, x10
@@ -11118,7 +11233,7 @@ mc_stats:
     bl mc_say
     // call put_dec
     movz x9, #0x15, lsl #0
-    ldr x16, [x18, #632]
+    ldr x16, [x18, #656]
     ldr x9, [x16, x9, lsl #3]
     movn x10, #0xffff, lsl #48
     and x9, x9, x10
@@ -11200,7 +11315,7 @@ mc_stats:
     bl mc_say
     // call put_dec
     movz x9, #0xb, lsl #0
-    ldr x16, [x18, #632]
+    ldr x16, [x18, #656]
     ldr x9, [x16, x9, lsl #3]
     movn x10, #0xffff, lsl #48
     and x9, x9, x10
@@ -11230,7 +11345,7 @@ mc_stats:
     bl mc_say
     // call put_dec
     movz x9, #0x16, lsl #0
-    ldr x16, [x18, #632]
+    ldr x16, [x18, #656]
     ldr x9, [x16, x9, lsl #3]
     movn x10, #0xffff, lsl #48
     and x9, x9, x10
@@ -11313,7 +11428,7 @@ mc_stats:
     bl mc_say
     // call put_dec
     movz x9, #0xc, lsl #0
-    ldr x16, [x18, #632]
+    ldr x16, [x18, #656]
     ldr x9, [x16, x9, lsl #3]
     movn x10, #0xffff, lsl #48
     and x9, x9, x10
@@ -11343,7 +11458,7 @@ mc_stats:
     bl mc_say
     // call put_dec
     movz x9, #0x17, lsl #0
-    ldr x16, [x18, #632]
+    ldr x16, [x18, #656]
     ldr x9, [x16, x9, lsl #3]
     movn x10, #0xffff, lsl #48
     and x9, x9, x10
@@ -11370,7 +11485,7 @@ mc_stats:
     and x9, x9, x10
     mov x0, x9
     // w@out_putc27 = ...
-    ldr x16, [x18, #696]
+    ldr x16, [x18, #736]
     ldr w9, [x16, x0, lsl #2]
     mov x1, x9
     movz x9, #0x72, lsl #0
@@ -11381,17 +11496,17 @@ mc_stats:
     movz x12, #0x7fff, lsl #0
     and x11, x1, x12
     add x10, x10, x11
-    ldr x16, [x18, #720]
+    ldr x16, [x18, #760]
     strb w9, [x16, x10]
     add x9, x1, #1
     movz x10, #0xffff, lsl #0
     movk x10, #0xffff, lsl #16
     and x9, x9, x10
-    ldr x16, [x18, #696]
+    ldr x16, [x18, #736]
     str w9, [x16, x0, lsl #2]
     // inlined out_putc  meaning 1ccec56db7ef
     // c@out_putc28 = ...
-.Linl676:
+.Linl679:
     movz x9, #0x0, lsl #0
     ldr x16, [x18, #72]
     ldr x9, [x16, x9, lsl #3]
@@ -11399,7 +11514,7 @@ mc_stats:
     and x9, x9, x10
     mov x0, x9
     // w@out_putc28 = ...
-    ldr x16, [x18, #696]
+    ldr x16, [x18, #736]
     ldr w9, [x16, x0, lsl #2]
     mov x1, x9
     movz x9, #0x78, lsl #0
@@ -11410,17 +11525,17 @@ mc_stats:
     movz x12, #0x7fff, lsl #0
     and x11, x1, x12
     add x10, x10, x11
-    ldr x16, [x18, #720]
+    ldr x16, [x18, #760]
     strb w9, [x16, x10]
     add x9, x1, #1
     movz x10, #0xffff, lsl #0
     movk x10, #0xffff, lsl #16
     and x9, x9, x10
-    ldr x16, [x18, #696]
+    ldr x16, [x18, #736]
     str w9, [x16, x0, lsl #2]
     // inlined out_putc  meaning 1ccec56db7ef
     // c@out_putc29 = ...
-.Linl677:
+.Linl680:
     movz x9, #0x0, lsl #0
     ldr x16, [x18, #72]
     ldr x9, [x16, x9, lsl #3]
@@ -11428,7 +11543,7 @@ mc_stats:
     and x9, x9, x10
     mov x0, x9
     // w@out_putc29 = ...
-    ldr x16, [x18, #696]
+    ldr x16, [x18, #736]
     ldr w9, [x16, x0, lsl #2]
     mov x1, x9
     movz x9, #0x70, lsl #0
@@ -11439,17 +11554,17 @@ mc_stats:
     movz x12, #0x7fff, lsl #0
     and x11, x1, x12
     add x10, x10, x11
-    ldr x16, [x18, #720]
+    ldr x16, [x18, #760]
     strb w9, [x16, x10]
     add x9, x1, #1
     movz x10, #0xffff, lsl #0
     movk x10, #0xffff, lsl #16
     and x9, x9, x10
-    ldr x16, [x18, #696]
+    ldr x16, [x18, #736]
     str w9, [x16, x0, lsl #2]
     // inlined out_putc  meaning 1ccec56db7ef
     // c@out_putc30 = ...
-.Linl678:
+.Linl681:
     movz x9, #0x0, lsl #0
     ldr x16, [x18, #72]
     ldr x9, [x16, x9, lsl #3]
@@ -11457,7 +11572,7 @@ mc_stats:
     and x9, x9, x10
     mov x0, x9
     // w@out_putc30 = ...
-    ldr x16, [x18, #696]
+    ldr x16, [x18, #736]
     ldr w9, [x16, x0, lsl #2]
     mov x1, x9
     movz x9, #0x6f, lsl #0
@@ -11468,17 +11583,17 @@ mc_stats:
     movz x12, #0x7fff, lsl #0
     and x11, x1, x12
     add x10, x10, x11
-    ldr x16, [x18, #720]
+    ldr x16, [x18, #760]
     strb w9, [x16, x10]
     add x9, x1, #1
     movz x10, #0xffff, lsl #0
     movk x10, #0xffff, lsl #16
     and x9, x9, x10
-    ldr x16, [x18, #696]
+    ldr x16, [x18, #736]
     str w9, [x16, x0, lsl #2]
     // inlined out_putc  meaning 1ccec56db7ef
     // c@out_putc31 = ...
-.Linl679:
+.Linl682:
     movz x9, #0x0, lsl #0
     ldr x16, [x18, #72]
     ldr x9, [x16, x9, lsl #3]
@@ -11486,7 +11601,7 @@ mc_stats:
     and x9, x9, x10
     mov x0, x9
     // w@out_putc31 = ...
-    ldr x16, [x18, #696]
+    ldr x16, [x18, #736]
     ldr w9, [x16, x0, lsl #2]
     mov x1, x9
     movz x9, #0x6c, lsl #0
@@ -11497,17 +11612,17 @@ mc_stats:
     movz x12, #0x7fff, lsl #0
     and x11, x1, x12
     add x10, x10, x11
-    ldr x16, [x18, #720]
+    ldr x16, [x18, #760]
     strb w9, [x16, x10]
     add x9, x1, #1
     movz x10, #0xffff, lsl #0
     movk x10, #0xffff, lsl #16
     and x9, x9, x10
-    ldr x16, [x18, #696]
+    ldr x16, [x18, #736]
     str w9, [x16, x0, lsl #2]
     // inlined out_putc  meaning 1ccec56db7ef
     // c@out_putc32 = ...
-.Linl680:
+.Linl683:
     movz x9, #0x0, lsl #0
     ldr x16, [x18, #72]
     ldr x9, [x16, x9, lsl #3]
@@ -11515,7 +11630,7 @@ mc_stats:
     and x9, x9, x10
     mov x0, x9
     // w@out_putc32 = ...
-    ldr x16, [x18, #696]
+    ldr x16, [x18, #736]
     ldr w9, [x16, x0, lsl #2]
     mov x1, x9
     movz x9, #0x6c, lsl #0
@@ -11526,17 +11641,17 @@ mc_stats:
     movz x12, #0x7fff, lsl #0
     and x11, x1, x12
     add x10, x10, x11
-    ldr x16, [x18, #720]
+    ldr x16, [x18, #760]
     strb w9, [x16, x10]
     add x9, x1, #1
     movz x10, #0xffff, lsl #0
     movk x10, #0xffff, lsl #16
     and x9, x9, x10
-    ldr x16, [x18, #696]
+    ldr x16, [x18, #736]
     str w9, [x16, x0, lsl #2]
     // inlined out_putc  meaning 1ccec56db7ef
     // c@out_putc33 = ...
-.Linl681:
+.Linl684:
     movz x9, #0x0, lsl #0
     ldr x16, [x18, #72]
     ldr x9, [x16, x9, lsl #3]
@@ -11544,7 +11659,7 @@ mc_stats:
     and x9, x9, x10
     mov x0, x9
     // w@out_putc33 = ...
-    ldr x16, [x18, #696]
+    ldr x16, [x18, #736]
     ldr w9, [x16, x0, lsl #2]
     mov x1, x9
     movz x9, #0x20, lsl #0
@@ -11555,18 +11670,18 @@ mc_stats:
     movz x12, #0x7fff, lsl #0
     and x11, x1, x12
     add x10, x10, x11
-    ldr x16, [x18, #720]
+    ldr x16, [x18, #760]
     strb w9, [x16, x10]
     add x9, x1, #1
     movz x10, #0xffff, lsl #0
     movk x10, #0xffff, lsl #16
     and x9, x9, x10
-    ldr x16, [x18, #696]
+    ldr x16, [x18, #736]
     str w9, [x16, x0, lsl #2]
     // call put_dec
-.Linl682:
+.Linl685:
     movz x9, #0x0, lsl #0
-    ldr x16, [x18, #648]
+    ldr x16, [x18, #688]
     ldr x9, [x16, x9, lsl #3]
     movn x10, #0xffff, lsl #48
     and x9, x9, x10
@@ -11593,7 +11708,7 @@ mc_stats:
     and x9, x9, x10
     mov x0, x9
     // w@out_putc34 = ...
-    ldr x16, [x18, #696]
+    ldr x16, [x18, #736]
     ldr w9, [x16, x0, lsl #2]
     mov x1, x9
     movz x9, #0x66, lsl #0
@@ -11604,17 +11719,17 @@ mc_stats:
     movz x12, #0x7fff, lsl #0
     and x11, x1, x12
     add x10, x10, x11
-    ldr x16, [x18, #720]
+    ldr x16, [x18, #760]
     strb w9, [x16, x10]
     add x9, x1, #1
     movz x10, #0xffff, lsl #0
     movk x10, #0xffff, lsl #16
     and x9, x9, x10
-    ldr x16, [x18, #696]
+    ldr x16, [x18, #736]
     str w9, [x16, x0, lsl #2]
     // inlined out_putc  meaning 1ccec56db7ef
     // c@out_putc35 = ...
-.Linl683:
+.Linl686:
     movz x9, #0x0, lsl #0
     ldr x16, [x18, #72]
     ldr x9, [x16, x9, lsl #3]
@@ -11622,7 +11737,7 @@ mc_stats:
     and x9, x9, x10
     mov x0, x9
     // w@out_putc35 = ...
-    ldr x16, [x18, #696]
+    ldr x16, [x18, #736]
     ldr w9, [x16, x0, lsl #2]
     mov x1, x9
     movz x9, #0x72, lsl #0
@@ -11633,17 +11748,17 @@ mc_stats:
     movz x12, #0x7fff, lsl #0
     and x11, x1, x12
     add x10, x10, x11
-    ldr x16, [x18, #720]
+    ldr x16, [x18, #760]
     strb w9, [x16, x10]
     add x9, x1, #1
     movz x10, #0xffff, lsl #0
     movk x10, #0xffff, lsl #16
     and x9, x9, x10
-    ldr x16, [x18, #696]
+    ldr x16, [x18, #736]
     str w9, [x16, x0, lsl #2]
     // inlined out_putc  meaning 1ccec56db7ef
     // c@out_putc36 = ...
-.Linl684:
+.Linl687:
     movz x9, #0x0, lsl #0
     ldr x16, [x18, #72]
     ldr x9, [x16, x9, lsl #3]
@@ -11651,7 +11766,7 @@ mc_stats:
     and x9, x9, x10
     mov x0, x9
     // w@out_putc36 = ...
-    ldr x16, [x18, #696]
+    ldr x16, [x18, #736]
     ldr w9, [x16, x0, lsl #2]
     mov x1, x9
     movz x9, #0x61, lsl #0
@@ -11662,17 +11777,17 @@ mc_stats:
     movz x12, #0x7fff, lsl #0
     and x11, x1, x12
     add x10, x10, x11
-    ldr x16, [x18, #720]
+    ldr x16, [x18, #760]
     strb w9, [x16, x10]
     add x9, x1, #1
     movz x10, #0xffff, lsl #0
     movk x10, #0xffff, lsl #16
     and x9, x9, x10
-    ldr x16, [x18, #696]
+    ldr x16, [x18, #736]
     str w9, [x16, x0, lsl #2]
     // inlined out_putc  meaning 1ccec56db7ef
     // c@out_putc37 = ...
-.Linl685:
+.Linl688:
     movz x9, #0x0, lsl #0
     ldr x16, [x18, #72]
     ldr x9, [x16, x9, lsl #3]
@@ -11680,7 +11795,7 @@ mc_stats:
     and x9, x9, x10
     mov x0, x9
     // w@out_putc37 = ...
-    ldr x16, [x18, #696]
+    ldr x16, [x18, #736]
     ldr w9, [x16, x0, lsl #2]
     mov x1, x9
     movz x9, #0x6d, lsl #0
@@ -11691,17 +11806,17 @@ mc_stats:
     movz x12, #0x7fff, lsl #0
     and x11, x1, x12
     add x10, x10, x11
-    ldr x16, [x18, #720]
+    ldr x16, [x18, #760]
     strb w9, [x16, x10]
     add x9, x1, #1
     movz x10, #0xffff, lsl #0
     movk x10, #0xffff, lsl #16
     and x9, x9, x10
-    ldr x16, [x18, #696]
+    ldr x16, [x18, #736]
     str w9, [x16, x0, lsl #2]
     // inlined out_putc  meaning 1ccec56db7ef
     // c@out_putc38 = ...
-.Linl686:
+.Linl689:
     movz x9, #0x0, lsl #0
     ldr x16, [x18, #72]
     ldr x9, [x16, x9, lsl #3]
@@ -11709,7 +11824,7 @@ mc_stats:
     and x9, x9, x10
     mov x0, x9
     // w@out_putc38 = ...
-    ldr x16, [x18, #696]
+    ldr x16, [x18, #736]
     ldr w9, [x16, x0, lsl #2]
     mov x1, x9
     movz x9, #0x65, lsl #0
@@ -11720,17 +11835,17 @@ mc_stats:
     movz x12, #0x7fff, lsl #0
     and x11, x1, x12
     add x10, x10, x11
-    ldr x16, [x18, #720]
+    ldr x16, [x18, #760]
     strb w9, [x16, x10]
     add x9, x1, #1
     movz x10, #0xffff, lsl #0
     movk x10, #0xffff, lsl #16
     and x9, x9, x10
-    ldr x16, [x18, #696]
+    ldr x16, [x18, #736]
     str w9, [x16, x0, lsl #2]
     // inlined out_putc  meaning 1ccec56db7ef
     // c@out_putc39 = ...
-.Linl687:
+.Linl690:
     movz x9, #0x0, lsl #0
     ldr x16, [x18, #72]
     ldr x9, [x16, x9, lsl #3]
@@ -11738,7 +11853,7 @@ mc_stats:
     and x9, x9, x10
     mov x0, x9
     // w@out_putc39 = ...
-    ldr x16, [x18, #696]
+    ldr x16, [x18, #736]
     ldr w9, [x16, x0, lsl #2]
     mov x1, x9
     movz x9, #0x20, lsl #0
@@ -11749,18 +11864,18 @@ mc_stats:
     movz x12, #0x7fff, lsl #0
     and x11, x1, x12
     add x10, x10, x11
-    ldr x16, [x18, #720]
+    ldr x16, [x18, #760]
     strb w9, [x16, x10]
     add x9, x1, #1
     movz x10, #0xffff, lsl #0
     movk x10, #0xffff, lsl #16
     and x9, x9, x10
-    ldr x16, [x18, #696]
+    ldr x16, [x18, #736]
     str w9, [x16, x0, lsl #2]
     // call put_dec
-.Linl688:
+.Linl691:
     movz x9, #0x1, lsl #0
-    ldr x16, [x18, #648]
+    ldr x16, [x18, #688]
     ldr x9, [x16, x9, lsl #3]
     movn x10, #0xffff, lsl #48
     and x9, x9, x10
@@ -11787,7 +11902,7 @@ mc_stats:
     and x9, x9, x10
     mov x0, x9
     // w@out_putc40 = ...
-    ldr x16, [x18, #696]
+    ldr x16, [x18, #736]
     ldr w9, [x16, x0, lsl #2]
     mov x1, x9
     movz x9, #0x63, lsl #0
@@ -11798,17 +11913,17 @@ mc_stats:
     movz x12, #0x7fff, lsl #0
     and x11, x1, x12
     add x10, x10, x11
-    ldr x16, [x18, #720]
+    ldr x16, [x18, #760]
     strb w9, [x16, x10]
     add x9, x1, #1
     movz x10, #0xffff, lsl #0
     movk x10, #0xffff, lsl #16
     and x9, x9, x10
-    ldr x16, [x18, #696]
+    ldr x16, [x18, #736]
     str w9, [x16, x0, lsl #2]
     // inlined out_putc  meaning 1ccec56db7ef
     // c@out_putc41 = ...
-.Linl689:
+.Linl692:
     movz x9, #0x0, lsl #0
     ldr x16, [x18, #72]
     ldr x9, [x16, x9, lsl #3]
@@ -11816,7 +11931,7 @@ mc_stats:
     and x9, x9, x10
     mov x0, x9
     // w@out_putc41 = ...
-    ldr x16, [x18, #696]
+    ldr x16, [x18, #736]
     ldr w9, [x16, x0, lsl #2]
     mov x1, x9
     movz x9, #0x6f, lsl #0
@@ -11827,17 +11942,17 @@ mc_stats:
     movz x12, #0x7fff, lsl #0
     and x11, x1, x12
     add x10, x10, x11
-    ldr x16, [x18, #720]
+    ldr x16, [x18, #760]
     strb w9, [x16, x10]
     add x9, x1, #1
     movz x10, #0xffff, lsl #0
     movk x10, #0xffff, lsl #16
     and x9, x9, x10
-    ldr x16, [x18, #696]
+    ldr x16, [x18, #736]
     str w9, [x16, x0, lsl #2]
     // inlined out_putc  meaning 1ccec56db7ef
     // c@out_putc42 = ...
-.Linl690:
+.Linl693:
     movz x9, #0x0, lsl #0
     ldr x16, [x18, #72]
     ldr x9, [x16, x9, lsl #3]
@@ -11845,7 +11960,7 @@ mc_stats:
     and x9, x9, x10
     mov x0, x9
     // w@out_putc42 = ...
-    ldr x16, [x18, #696]
+    ldr x16, [x18, #736]
     ldr w9, [x16, x0, lsl #2]
     mov x1, x9
     movz x9, #0x6e, lsl #0
@@ -11856,17 +11971,17 @@ mc_stats:
     movz x12, #0x7fff, lsl #0
     and x11, x1, x12
     add x10, x10, x11
-    ldr x16, [x18, #720]
+    ldr x16, [x18, #760]
     strb w9, [x16, x10]
     add x9, x1, #1
     movz x10, #0xffff, lsl #0
     movk x10, #0xffff, lsl #16
     and x9, x9, x10
-    ldr x16, [x18, #696]
+    ldr x16, [x18, #736]
     str w9, [x16, x0, lsl #2]
     // inlined out_putc  meaning 1ccec56db7ef
     // c@out_putc43 = ...
-.Linl691:
+.Linl694:
     movz x9, #0x0, lsl #0
     ldr x16, [x18, #72]
     ldr x9, [x16, x9, lsl #3]
@@ -11874,7 +11989,7 @@ mc_stats:
     and x9, x9, x10
     mov x0, x9
     // w@out_putc43 = ...
-    ldr x16, [x18, #696]
+    ldr x16, [x18, #736]
     ldr w9, [x16, x0, lsl #2]
     mov x1, x9
     movz x9, #0x6e, lsl #0
@@ -11885,17 +12000,17 @@ mc_stats:
     movz x12, #0x7fff, lsl #0
     and x11, x1, x12
     add x10, x10, x11
-    ldr x16, [x18, #720]
+    ldr x16, [x18, #760]
     strb w9, [x16, x10]
     add x9, x1, #1
     movz x10, #0xffff, lsl #0
     movk x10, #0xffff, lsl #16
     and x9, x9, x10
-    ldr x16, [x18, #696]
+    ldr x16, [x18, #736]
     str w9, [x16, x0, lsl #2]
     // inlined out_putc  meaning 1ccec56db7ef
     // c@out_putc44 = ...
-.Linl692:
+.Linl695:
     movz x9, #0x0, lsl #0
     ldr x16, [x18, #72]
     ldr x9, [x16, x9, lsl #3]
@@ -11903,7 +12018,7 @@ mc_stats:
     and x9, x9, x10
     mov x0, x9
     // w@out_putc44 = ...
-    ldr x16, [x18, #696]
+    ldr x16, [x18, #736]
     ldr w9, [x16, x0, lsl #2]
     mov x1, x9
     movz x9, #0x20, lsl #0
@@ -11914,18 +12029,18 @@ mc_stats:
     movz x12, #0x7fff, lsl #0
     and x11, x1, x12
     add x10, x10, x11
-    ldr x16, [x18, #720]
+    ldr x16, [x18, #760]
     strb w9, [x16, x10]
     add x9, x1, #1
     movz x10, #0xffff, lsl #0
     movk x10, #0xffff, lsl #16
     and x9, x9, x10
-    ldr x16, [x18, #696]
+    ldr x16, [x18, #736]
     str w9, [x16, x0, lsl #2]
     // call put_dec
-.Linl693:
+.Linl696:
     movz x9, #0x2, lsl #0
-    ldr x16, [x18, #648]
+    ldr x16, [x18, #688]
     ldr x9, [x16, x9, lsl #3]
     movn x10, #0xffff, lsl #48
     and x9, x9, x10
@@ -11952,7 +12067,7 @@ mc_stats:
     and x9, x9, x10
     mov x0, x9
     // w@out_putc45 = ...
-    ldr x16, [x18, #696]
+    ldr x16, [x18, #736]
     ldr w9, [x16, x0, lsl #2]
     mov x1, x9
     movz x9, #0x73, lsl #0
@@ -11963,17 +12078,17 @@ mc_stats:
     movz x12, #0x7fff, lsl #0
     and x11, x1, x12
     add x10, x10, x11
-    ldr x16, [x18, #720]
+    ldr x16, [x18, #760]
     strb w9, [x16, x10]
     add x9, x1, #1
     movz x10, #0xffff, lsl #0
     movk x10, #0xffff, lsl #16
     and x9, x9, x10
-    ldr x16, [x18, #696]
+    ldr x16, [x18, #736]
     str w9, [x16, x0, lsl #2]
     // inlined out_putc  meaning 1ccec56db7ef
     // c@out_putc46 = ...
-.Linl694:
+.Linl697:
     movz x9, #0x0, lsl #0
     ldr x16, [x18, #72]
     ldr x9, [x16, x9, lsl #3]
@@ -11981,7 +12096,7 @@ mc_stats:
     and x9, x9, x10
     mov x0, x9
     // w@out_putc46 = ...
-    ldr x16, [x18, #696]
+    ldr x16, [x18, #736]
     ldr w9, [x16, x0, lsl #2]
     mov x1, x9
     movz x9, #0x65, lsl #0
@@ -11992,17 +12107,17 @@ mc_stats:
     movz x12, #0x7fff, lsl #0
     and x11, x1, x12
     add x10, x10, x11
-    ldr x16, [x18, #720]
+    ldr x16, [x18, #760]
     strb w9, [x16, x10]
     add x9, x1, #1
     movz x10, #0xffff, lsl #0
     movk x10, #0xffff, lsl #16
     and x9, x9, x10
-    ldr x16, [x18, #696]
+    ldr x16, [x18, #736]
     str w9, [x16, x0, lsl #2]
     // inlined out_putc  meaning 1ccec56db7ef
     // c@out_putc47 = ...
-.Linl695:
+.Linl698:
     movz x9, #0x0, lsl #0
     ldr x16, [x18, #72]
     ldr x9, [x16, x9, lsl #3]
@@ -12010,7 +12125,7 @@ mc_stats:
     and x9, x9, x10
     mov x0, x9
     // w@out_putc47 = ...
-    ldr x16, [x18, #696]
+    ldr x16, [x18, #736]
     ldr w9, [x16, x0, lsl #2]
     mov x1, x9
     movz x9, #0x6e, lsl #0
@@ -12021,17 +12136,17 @@ mc_stats:
     movz x12, #0x7fff, lsl #0
     and x11, x1, x12
     add x10, x10, x11
-    ldr x16, [x18, #720]
+    ldr x16, [x18, #760]
     strb w9, [x16, x10]
     add x9, x1, #1
     movz x10, #0xffff, lsl #0
     movk x10, #0xffff, lsl #16
     and x9, x9, x10
-    ldr x16, [x18, #696]
+    ldr x16, [x18, #736]
     str w9, [x16, x0, lsl #2]
     // inlined out_putc  meaning 1ccec56db7ef
     // c@out_putc48 = ...
-.Linl696:
+.Linl699:
     movz x9, #0x0, lsl #0
     ldr x16, [x18, #72]
     ldr x9, [x16, x9, lsl #3]
@@ -12039,7 +12154,7 @@ mc_stats:
     and x9, x9, x10
     mov x0, x9
     // w@out_putc48 = ...
-    ldr x16, [x18, #696]
+    ldr x16, [x18, #736]
     ldr w9, [x16, x0, lsl #2]
     mov x1, x9
     movz x9, #0x64, lsl #0
@@ -12050,17 +12165,17 @@ mc_stats:
     movz x12, #0x7fff, lsl #0
     and x11, x1, x12
     add x10, x10, x11
-    ldr x16, [x18, #720]
+    ldr x16, [x18, #760]
     strb w9, [x16, x10]
     add x9, x1, #1
     movz x10, #0xffff, lsl #0
     movk x10, #0xffff, lsl #16
     and x9, x9, x10
-    ldr x16, [x18, #696]
+    ldr x16, [x18, #736]
     str w9, [x16, x0, lsl #2]
     // inlined out_putc  meaning 1ccec56db7ef
     // c@out_putc49 = ...
-.Linl697:
+.Linl700:
     movz x9, #0x0, lsl #0
     ldr x16, [x18, #72]
     ldr x9, [x16, x9, lsl #3]
@@ -12068,7 +12183,7 @@ mc_stats:
     and x9, x9, x10
     mov x0, x9
     // w@out_putc49 = ...
-    ldr x16, [x18, #696]
+    ldr x16, [x18, #736]
     ldr w9, [x16, x0, lsl #2]
     mov x1, x9
     movz x9, #0x20, lsl #0
@@ -12079,18 +12194,18 @@ mc_stats:
     movz x12, #0x7fff, lsl #0
     and x11, x1, x12
     add x10, x10, x11
-    ldr x16, [x18, #720]
+    ldr x16, [x18, #760]
     strb w9, [x16, x10]
     add x9, x1, #1
     movz x10, #0xffff, lsl #0
     movk x10, #0xffff, lsl #16
     and x9, x9, x10
-    ldr x16, [x18, #696]
+    ldr x16, [x18, #736]
     str w9, [x16, x0, lsl #2]
     // call put_dec
-.Linl698:
+.Linl701:
     movz x9, #0x3, lsl #0
-    ldr x16, [x18, #648]
+    ldr x16, [x18, #688]
     ldr x9, [x16, x9, lsl #3]
     movn x10, #0xffff, lsl #48
     and x9, x9, x10
@@ -12117,7 +12232,7 @@ mc_stats:
     and x9, x9, x10
     mov x0, x9
     // w@out_putc50 = ...
-    ldr x16, [x18, #696]
+    ldr x16, [x18, #736]
     ldr w9, [x16, x0, lsl #2]
     mov x1, x9
     movz x9, #0x63, lsl #0
@@ -12128,17 +12243,17 @@ mc_stats:
     movz x12, #0x7fff, lsl #0
     and x11, x1, x12
     add x10, x10, x11
-    ldr x16, [x18, #720]
+    ldr x16, [x18, #760]
     strb w9, [x16, x10]
     add x9, x1, #1
     movz x10, #0xffff, lsl #0
     movk x10, #0xffff, lsl #16
     and x9, x9, x10
-    ldr x16, [x18, #696]
+    ldr x16, [x18, #736]
     str w9, [x16, x0, lsl #2]
     // inlined out_putc  meaning 1ccec56db7ef
     // c@out_putc51 = ...
-.Linl699:
+.Linl702:
     movz x9, #0x0, lsl #0
     ldr x16, [x18, #72]
     ldr x9, [x16, x9, lsl #3]
@@ -12146,7 +12261,7 @@ mc_stats:
     and x9, x9, x10
     mov x0, x9
     // w@out_putc51 = ...
-    ldr x16, [x18, #696]
+    ldr x16, [x18, #736]
     ldr w9, [x16, x0, lsl #2]
     mov x1, x9
     movz x9, #0x6f, lsl #0
@@ -12157,17 +12272,17 @@ mc_stats:
     movz x12, #0x7fff, lsl #0
     and x11, x1, x12
     add x10, x10, x11
-    ldr x16, [x18, #720]
+    ldr x16, [x18, #760]
     strb w9, [x16, x10]
     add x9, x1, #1
     movz x10, #0xffff, lsl #0
     movk x10, #0xffff, lsl #16
     and x9, x9, x10
-    ldr x16, [x18, #696]
+    ldr x16, [x18, #736]
     str w9, [x16, x0, lsl #2]
     // inlined out_putc  meaning 1ccec56db7ef
     // c@out_putc52 = ...
-.Linl700:
+.Linl703:
     movz x9, #0x0, lsl #0
     ldr x16, [x18, #72]
     ldr x9, [x16, x9, lsl #3]
@@ -12175,7 +12290,7 @@ mc_stats:
     and x9, x9, x10
     mov x0, x9
     // w@out_putc52 = ...
-    ldr x16, [x18, #696]
+    ldr x16, [x18, #736]
     ldr w9, [x16, x0, lsl #2]
     mov x1, x9
     movz x9, #0x70, lsl #0
@@ -12186,17 +12301,17 @@ mc_stats:
     movz x12, #0x7fff, lsl #0
     and x11, x1, x12
     add x10, x10, x11
-    ldr x16, [x18, #720]
+    ldr x16, [x18, #760]
     strb w9, [x16, x10]
     add x9, x1, #1
     movz x10, #0xffff, lsl #0
     movk x10, #0xffff, lsl #16
     and x9, x9, x10
-    ldr x16, [x18, #696]
+    ldr x16, [x18, #736]
     str w9, [x16, x0, lsl #2]
     // inlined out_putc  meaning 1ccec56db7ef
     // c@out_putc53 = ...
-.Linl701:
+.Linl704:
     movz x9, #0x0, lsl #0
     ldr x16, [x18, #72]
     ldr x9, [x16, x9, lsl #3]
@@ -12204,7 +12319,7 @@ mc_stats:
     and x9, x9, x10
     mov x0, x9
     // w@out_putc53 = ...
-    ldr x16, [x18, #696]
+    ldr x16, [x18, #736]
     ldr w9, [x16, x0, lsl #2]
     mov x1, x9
     movz x9, #0x79, lsl #0
@@ -12215,17 +12330,17 @@ mc_stats:
     movz x12, #0x7fff, lsl #0
     and x11, x1, x12
     add x10, x10, x11
-    ldr x16, [x18, #720]
+    ldr x16, [x18, #760]
     strb w9, [x16, x10]
     add x9, x1, #1
     movz x10, #0xffff, lsl #0
     movk x10, #0xffff, lsl #16
     and x9, x9, x10
-    ldr x16, [x18, #696]
+    ldr x16, [x18, #736]
     str w9, [x16, x0, lsl #2]
     // inlined out_putc  meaning 1ccec56db7ef
     // c@out_putc54 = ...
-.Linl702:
+.Linl705:
     movz x9, #0x0, lsl #0
     ldr x16, [x18, #72]
     ldr x9, [x16, x9, lsl #3]
@@ -12233,7 +12348,7 @@ mc_stats:
     and x9, x9, x10
     mov x0, x9
     // w@out_putc54 = ...
-    ldr x16, [x18, #696]
+    ldr x16, [x18, #736]
     ldr w9, [x16, x0, lsl #2]
     mov x1, x9
     movz x9, #0x20, lsl #0
@@ -12244,18 +12359,18 @@ mc_stats:
     movz x12, #0x7fff, lsl #0
     and x11, x1, x12
     add x10, x10, x11
-    ldr x16, [x18, #720]
+    ldr x16, [x18, #760]
     strb w9, [x16, x10]
     add x9, x1, #1
     movz x10, #0xffff, lsl #0
     movk x10, #0xffff, lsl #16
     and x9, x9, x10
-    ldr x16, [x18, #696]
+    ldr x16, [x18, #736]
     str w9, [x16, x0, lsl #2]
     // call put_dec
-.Linl703:
+.Linl706:
     movz x9, #0x4, lsl #0
-    ldr x16, [x18, #648]
+    ldr x16, [x18, #688]
     ldr x9, [x16, x9, lsl #3]
     movn x10, #0xffff, lsl #48
     and x9, x9, x10
@@ -12282,7 +12397,7 @@ mc_stats:
     and x9, x9, x10
     mov x0, x9
     // w@out_putc55 = ...
-    ldr x16, [x18, #696]
+    ldr x16, [x18, #736]
     ldr w9, [x16, x0, lsl #2]
     mov x1, x9
     movz x9, #0x6b, lsl #0
@@ -12293,17 +12408,17 @@ mc_stats:
     movz x12, #0x7fff, lsl #0
     and x11, x1, x12
     add x10, x10, x11
-    ldr x16, [x18, #720]
+    ldr x16, [x18, #760]
     strb w9, [x16, x10]
     add x9, x1, #1
     movz x10, #0xffff, lsl #0
     movk x10, #0xffff, lsl #16
     and x9, x9, x10
-    ldr x16, [x18, #696]
+    ldr x16, [x18, #736]
     str w9, [x16, x0, lsl #2]
     // inlined out_putc  meaning 1ccec56db7ef
     // c@out_putc56 = ...
-.Linl704:
+.Linl707:
     movz x9, #0x0, lsl #0
     ldr x16, [x18, #72]
     ldr x9, [x16, x9, lsl #3]
@@ -12311,7 +12426,7 @@ mc_stats:
     and x9, x9, x10
     mov x0, x9
     // w@out_putc56 = ...
-    ldr x16, [x18, #696]
+    ldr x16, [x18, #736]
     ldr w9, [x16, x0, lsl #2]
     mov x1, x9
     movz x9, #0x69, lsl #0
@@ -12322,17 +12437,17 @@ mc_stats:
     movz x12, #0x7fff, lsl #0
     and x11, x1, x12
     add x10, x10, x11
-    ldr x16, [x18, #720]
+    ldr x16, [x18, #760]
     strb w9, [x16, x10]
     add x9, x1, #1
     movz x10, #0xffff, lsl #0
     movk x10, #0xffff, lsl #16
     and x9, x9, x10
-    ldr x16, [x18, #696]
+    ldr x16, [x18, #736]
     str w9, [x16, x0, lsl #2]
     // inlined out_putc  meaning 1ccec56db7ef
     // c@out_putc57 = ...
-.Linl705:
+.Linl708:
     movz x9, #0x0, lsl #0
     ldr x16, [x18, #72]
     ldr x9, [x16, x9, lsl #3]
@@ -12340,7 +12455,7 @@ mc_stats:
     and x9, x9, x10
     mov x0, x9
     // w@out_putc57 = ...
-    ldr x16, [x18, #696]
+    ldr x16, [x18, #736]
     ldr w9, [x16, x0, lsl #2]
     mov x1, x9
     movz x9, #0x63, lsl #0
@@ -12351,17 +12466,17 @@ mc_stats:
     movz x12, #0x7fff, lsl #0
     and x11, x1, x12
     add x10, x10, x11
-    ldr x16, [x18, #720]
+    ldr x16, [x18, #760]
     strb w9, [x16, x10]
     add x9, x1, #1
     movz x10, #0xffff, lsl #0
     movk x10, #0xffff, lsl #16
     and x9, x9, x10
-    ldr x16, [x18, #696]
+    ldr x16, [x18, #736]
     str w9, [x16, x0, lsl #2]
     // inlined out_putc  meaning 1ccec56db7ef
     // c@out_putc58 = ...
-.Linl706:
+.Linl709:
     movz x9, #0x0, lsl #0
     ldr x16, [x18, #72]
     ldr x9, [x16, x9, lsl #3]
@@ -12369,7 +12484,7 @@ mc_stats:
     and x9, x9, x10
     mov x0, x9
     // w@out_putc58 = ...
-    ldr x16, [x18, #696]
+    ldr x16, [x18, #736]
     ldr w9, [x16, x0, lsl #2]
     mov x1, x9
     movz x9, #0x6b, lsl #0
@@ -12380,17 +12495,17 @@ mc_stats:
     movz x12, #0x7fff, lsl #0
     and x11, x1, x12
     add x10, x10, x11
-    ldr x16, [x18, #720]
+    ldr x16, [x18, #760]
     strb w9, [x16, x10]
     add x9, x1, #1
     movz x10, #0xffff, lsl #0
     movk x10, #0xffff, lsl #16
     and x9, x9, x10
-    ldr x16, [x18, #696]
+    ldr x16, [x18, #736]
     str w9, [x16, x0, lsl #2]
     // inlined out_putc  meaning 1ccec56db7ef
     // c@out_putc59 = ...
-.Linl707:
+.Linl710:
     movz x9, #0x0, lsl #0
     ldr x16, [x18, #72]
     ldr x9, [x16, x9, lsl #3]
@@ -12398,7 +12513,7 @@ mc_stats:
     and x9, x9, x10
     mov x0, x9
     // w@out_putc59 = ...
-    ldr x16, [x18, #696]
+    ldr x16, [x18, #736]
     ldr w9, [x16, x0, lsl #2]
     mov x1, x9
     movz x9, #0x20, lsl #0
@@ -12409,18 +12524,18 @@ mc_stats:
     movz x12, #0x7fff, lsl #0
     and x11, x1, x12
     add x10, x10, x11
-    ldr x16, [x18, #720]
+    ldr x16, [x18, #760]
     strb w9, [x16, x10]
     add x9, x1, #1
     movz x10, #0xffff, lsl #0
     movk x10, #0xffff, lsl #16
     and x9, x9, x10
-    ldr x16, [x18, #696]
+    ldr x16, [x18, #736]
     str w9, [x16, x0, lsl #2]
     // call put_dec
-.Linl708:
+.Linl711:
     movz x9, #0x5, lsl #0
-    ldr x16, [x18, #648]
+    ldr x16, [x18, #688]
     ldr x9, [x16, x9, lsl #3]
     movn x10, #0xffff, lsl #48
     and x9, x9, x10
@@ -12447,7 +12562,7 @@ mc_stats:
     and x9, x9, x10
     mov x0, x9
     // w@out_putc60 = ...
-    ldr x16, [x18, #696]
+    ldr x16, [x18, #736]
     ldr w9, [x16, x0, lsl #2]
     mov x1, x9
     movz x9, #0x70, lsl #0
@@ -12458,17 +12573,17 @@ mc_stats:
     movz x12, #0x7fff, lsl #0
     and x11, x1, x12
     add x10, x10, x11
-    ldr x16, [x18, #720]
+    ldr x16, [x18, #760]
     strb w9, [x16, x10]
     add x9, x1, #1
     movz x10, #0xffff, lsl #0
     movk x10, #0xffff, lsl #16
     and x9, x9, x10
-    ldr x16, [x18, #696]
+    ldr x16, [x18, #736]
     str w9, [x16, x0, lsl #2]
     // inlined out_putc  meaning 1ccec56db7ef
     // c@out_putc61 = ...
-.Linl709:
+.Linl712:
     movz x9, #0x0, lsl #0
     ldr x16, [x18, #72]
     ldr x9, [x16, x9, lsl #3]
@@ -12476,7 +12591,7 @@ mc_stats:
     and x9, x9, x10
     mov x0, x9
     // w@out_putc61 = ...
-    ldr x16, [x18, #696]
+    ldr x16, [x18, #736]
     ldr w9, [x16, x0, lsl #2]
     mov x1, x9
     movz x9, #0x6f, lsl #0
@@ -12487,17 +12602,17 @@ mc_stats:
     movz x12, #0x7fff, lsl #0
     and x11, x1, x12
     add x10, x10, x11
-    ldr x16, [x18, #720]
+    ldr x16, [x18, #760]
     strb w9, [x16, x10]
     add x9, x1, #1
     movz x10, #0xffff, lsl #0
     movk x10, #0xffff, lsl #16
     and x9, x9, x10
-    ldr x16, [x18, #696]
+    ldr x16, [x18, #736]
     str w9, [x16, x0, lsl #2]
     // inlined out_putc  meaning 1ccec56db7ef
     // c@out_putc62 = ...
-.Linl710:
+.Linl713:
     movz x9, #0x0, lsl #0
     ldr x16, [x18, #72]
     ldr x9, [x16, x9, lsl #3]
@@ -12505,7 +12620,7 @@ mc_stats:
     and x9, x9, x10
     mov x0, x9
     // w@out_putc62 = ...
-    ldr x16, [x18, #696]
+    ldr x16, [x18, #736]
     ldr w9, [x16, x0, lsl #2]
     mov x1, x9
     movz x9, #0x6c, lsl #0
@@ -12516,17 +12631,17 @@ mc_stats:
     movz x12, #0x7fff, lsl #0
     and x11, x1, x12
     add x10, x10, x11
-    ldr x16, [x18, #720]
+    ldr x16, [x18, #760]
     strb w9, [x16, x10]
     add x9, x1, #1
     movz x10, #0xffff, lsl #0
     movk x10, #0xffff, lsl #16
     and x9, x9, x10
-    ldr x16, [x18, #696]
+    ldr x16, [x18, #736]
     str w9, [x16, x0, lsl #2]
     // inlined out_putc  meaning 1ccec56db7ef
     // c@out_putc63 = ...
-.Linl711:
+.Linl714:
     movz x9, #0x0, lsl #0
     ldr x16, [x18, #72]
     ldr x9, [x16, x9, lsl #3]
@@ -12534,7 +12649,7 @@ mc_stats:
     and x9, x9, x10
     mov x0, x9
     // w@out_putc63 = ...
-    ldr x16, [x18, #696]
+    ldr x16, [x18, #736]
     ldr w9, [x16, x0, lsl #2]
     mov x1, x9
     movz x9, #0x6c, lsl #0
@@ -12545,17 +12660,17 @@ mc_stats:
     movz x12, #0x7fff, lsl #0
     and x11, x1, x12
     add x10, x10, x11
-    ldr x16, [x18, #720]
+    ldr x16, [x18, #760]
     strb w9, [x16, x10]
     add x9, x1, #1
     movz x10, #0xffff, lsl #0
     movk x10, #0xffff, lsl #16
     and x9, x9, x10
-    ldr x16, [x18, #696]
+    ldr x16, [x18, #736]
     str w9, [x16, x0, lsl #2]
     // inlined out_putc  meaning 1ccec56db7ef
     // c@out_putc64 = ...
-.Linl712:
+.Linl715:
     movz x9, #0x0, lsl #0
     ldr x16, [x18, #72]
     ldr x9, [x16, x9, lsl #3]
@@ -12563,7 +12678,7 @@ mc_stats:
     and x9, x9, x10
     mov x0, x9
     // w@out_putc64 = ...
-    ldr x16, [x18, #696]
+    ldr x16, [x18, #736]
     ldr w9, [x16, x0, lsl #2]
     mov x1, x9
     movz x9, #0x20, lsl #0
@@ -12574,18 +12689,18 @@ mc_stats:
     movz x12, #0x7fff, lsl #0
     and x11, x1, x12
     add x10, x10, x11
-    ldr x16, [x18, #720]
+    ldr x16, [x18, #760]
     strb w9, [x16, x10]
     add x9, x1, #1
     movz x10, #0xffff, lsl #0
     movk x10, #0xffff, lsl #16
     and x9, x9, x10
-    ldr x16, [x18, #696]
+    ldr x16, [x18, #736]
     str w9, [x16, x0, lsl #2]
     // call put_dec
-.Linl713:
+.Linl716:
     movz x9, #0x6, lsl #0
-    ldr x16, [x18, #648]
+    ldr x16, [x18, #688]
     ldr x9, [x16, x9, lsl #3]
     movn x10, #0xffff, lsl #48
     and x9, x9, x10
@@ -12612,7 +12727,7 @@ mc_stats:
     and x9, x9, x10
     mov x0, x9
     // w@out_putc65 = ...
-    ldr x16, [x18, #696]
+    ldr x16, [x18, #736]
     ldr w9, [x16, x0, lsl #2]
     mov x1, x9
     movz x9, #0x75, lsl #0
@@ -12623,17 +12738,17 @@ mc_stats:
     movz x12, #0x7fff, lsl #0
     and x11, x1, x12
     add x10, x10, x11
-    ldr x16, [x18, #720]
+    ldr x16, [x18, #760]
     strb w9, [x16, x10]
     add x9, x1, #1
     movz x10, #0xffff, lsl #0
     movk x10, #0xffff, lsl #16
     and x9, x9, x10
-    ldr x16, [x18, #696]
+    ldr x16, [x18, #736]
     str w9, [x16, x0, lsl #2]
     // inlined out_putc  meaning 1ccec56db7ef
     // c@out_putc66 = ...
-.Linl714:
+.Linl717:
     movz x9, #0x0, lsl #0
     ldr x16, [x18, #72]
     ldr x9, [x16, x9, lsl #3]
@@ -12641,7 +12756,7 @@ mc_stats:
     and x9, x9, x10
     mov x0, x9
     // w@out_putc66 = ...
-    ldr x16, [x18, #696]
+    ldr x16, [x18, #736]
     ldr w9, [x16, x0, lsl #2]
     mov x1, x9
     movz x9, #0x61, lsl #0
@@ -12652,17 +12767,17 @@ mc_stats:
     movz x12, #0x7fff, lsl #0
     and x11, x1, x12
     add x10, x10, x11
-    ldr x16, [x18, #720]
+    ldr x16, [x18, #760]
     strb w9, [x16, x10]
     add x9, x1, #1
     movz x10, #0xffff, lsl #0
     movk x10, #0xffff, lsl #16
     and x9, x9, x10
-    ldr x16, [x18, #696]
+    ldr x16, [x18, #736]
     str w9, [x16, x0, lsl #2]
     // inlined out_putc  meaning 1ccec56db7ef
     // c@out_putc67 = ...
-.Linl715:
+.Linl718:
     movz x9, #0x0, lsl #0
     ldr x16, [x18, #72]
     ldr x9, [x16, x9, lsl #3]
@@ -12670,7 +12785,7 @@ mc_stats:
     and x9, x9, x10
     mov x0, x9
     // w@out_putc67 = ...
-    ldr x16, [x18, #696]
+    ldr x16, [x18, #736]
     ldr w9, [x16, x0, lsl #2]
     mov x1, x9
     movz x9, #0x72, lsl #0
@@ -12681,17 +12796,17 @@ mc_stats:
     movz x12, #0x7fff, lsl #0
     and x11, x1, x12
     add x10, x10, x11
-    ldr x16, [x18, #720]
+    ldr x16, [x18, #760]
     strb w9, [x16, x10]
     add x9, x1, #1
     movz x10, #0xffff, lsl #0
     movk x10, #0xffff, lsl #16
     and x9, x9, x10
-    ldr x16, [x18, #696]
+    ldr x16, [x18, #736]
     str w9, [x16, x0, lsl #2]
     // inlined out_putc  meaning 1ccec56db7ef
     // c@out_putc68 = ...
-.Linl716:
+.Linl719:
     movz x9, #0x0, lsl #0
     ldr x16, [x18, #72]
     ldr x9, [x16, x9, lsl #3]
@@ -12699,7 +12814,7 @@ mc_stats:
     and x9, x9, x10
     mov x0, x9
     // w@out_putc68 = ...
-    ldr x16, [x18, #696]
+    ldr x16, [x18, #736]
     ldr w9, [x16, x0, lsl #2]
     mov x1, x9
     movz x9, #0x74, lsl #0
@@ -12710,17 +12825,17 @@ mc_stats:
     movz x12, #0x7fff, lsl #0
     and x11, x1, x12
     add x10, x10, x11
-    ldr x16, [x18, #720]
+    ldr x16, [x18, #760]
     strb w9, [x16, x10]
     add x9, x1, #1
     movz x10, #0xffff, lsl #0
     movk x10, #0xffff, lsl #16
     and x9, x9, x10
-    ldr x16, [x18, #696]
+    ldr x16, [x18, #736]
     str w9, [x16, x0, lsl #2]
     // inlined out_putc  meaning 1ccec56db7ef
     // c@out_putc69 = ...
-.Linl717:
+.Linl720:
     movz x9, #0x0, lsl #0
     ldr x16, [x18, #72]
     ldr x9, [x16, x9, lsl #3]
@@ -12728,7 +12843,7 @@ mc_stats:
     and x9, x9, x10
     mov x0, x9
     // w@out_putc69 = ...
-    ldr x16, [x18, #696]
+    ldr x16, [x18, #736]
     ldr w9, [x16, x0, lsl #2]
     mov x1, x9
     movz x9, #0x20, lsl #0
@@ -12739,18 +12854,18 @@ mc_stats:
     movz x12, #0x7fff, lsl #0
     and x11, x1, x12
     add x10, x10, x11
-    ldr x16, [x18, #720]
+    ldr x16, [x18, #760]
     strb w9, [x16, x10]
     add x9, x1, #1
     movz x10, #0xffff, lsl #0
     movk x10, #0xffff, lsl #16
     and x9, x9, x10
-    ldr x16, [x18, #696]
+    ldr x16, [x18, #736]
     str w9, [x16, x0, lsl #2]
     // call put_dec
-.Linl718:
+.Linl721:
     movz x9, #0x7, lsl #0
-    ldr x16, [x18, #648]
+    ldr x16, [x18, #688]
     ldr x9, [x16, x9, lsl #3]
     movn x10, #0xffff, lsl #48
     and x9, x9, x10
@@ -12777,7 +12892,7 @@ mc_stats:
     and x9, x9, x10
     mov x0, x9
     // w@out_putc70 = ...
-    ldr x16, [x18, #696]
+    ldr x16, [x18, #736]
     ldr w9, [x16, x0, lsl #2]
     mov x1, x9
     movz x9, #0x70, lsl #0
@@ -12788,17 +12903,17 @@ mc_stats:
     movz x12, #0x7fff, lsl #0
     and x11, x1, x12
     add x10, x10, x11
-    ldr x16, [x18, #720]
+    ldr x16, [x18, #760]
     strb w9, [x16, x10]
     add x9, x1, #1
     movz x10, #0xffff, lsl #0
     movk x10, #0xffff, lsl #16
     and x9, x9, x10
-    ldr x16, [x18, #696]
+    ldr x16, [x18, #736]
     str w9, [x16, x0, lsl #2]
     // inlined out_putc  meaning 1ccec56db7ef
     // c@out_putc71 = ...
-.Linl719:
+.Linl722:
     movz x9, #0x0, lsl #0
     ldr x16, [x18, #72]
     ldr x9, [x16, x9, lsl #3]
@@ -12806,7 +12921,7 @@ mc_stats:
     and x9, x9, x10
     mov x0, x9
     // w@out_putc71 = ...
-    ldr x16, [x18, #696]
+    ldr x16, [x18, #736]
     ldr w9, [x16, x0, lsl #2]
     mov x1, x9
     movz x9, #0x61, lsl #0
@@ -12817,17 +12932,17 @@ mc_stats:
     movz x12, #0x7fff, lsl #0
     and x11, x1, x12
     add x10, x10, x11
-    ldr x16, [x18, #720]
+    ldr x16, [x18, #760]
     strb w9, [x16, x10]
     add x9, x1, #1
     movz x10, #0xffff, lsl #0
     movk x10, #0xffff, lsl #16
     and x9, x9, x10
-    ldr x16, [x18, #696]
+    ldr x16, [x18, #736]
     str w9, [x16, x0, lsl #2]
     // inlined out_putc  meaning 1ccec56db7ef
     // c@out_putc72 = ...
-.Linl720:
+.Linl723:
     movz x9, #0x0, lsl #0
     ldr x16, [x18, #72]
     ldr x9, [x16, x9, lsl #3]
@@ -12835,7 +12950,7 @@ mc_stats:
     and x9, x9, x10
     mov x0, x9
     // w@out_putc72 = ...
-    ldr x16, [x18, #696]
+    ldr x16, [x18, #736]
     ldr w9, [x16, x0, lsl #2]
     mov x1, x9
     movz x9, #0x73, lsl #0
@@ -12846,17 +12961,17 @@ mc_stats:
     movz x12, #0x7fff, lsl #0
     and x11, x1, x12
     add x10, x10, x11
-    ldr x16, [x18, #720]
+    ldr x16, [x18, #760]
     strb w9, [x16, x10]
     add x9, x1, #1
     movz x10, #0xffff, lsl #0
     movk x10, #0xffff, lsl #16
     and x9, x9, x10
-    ldr x16, [x18, #696]
+    ldr x16, [x18, #736]
     str w9, [x16, x0, lsl #2]
     // inlined out_putc  meaning 1ccec56db7ef
     // c@out_putc73 = ...
-.Linl721:
+.Linl724:
     movz x9, #0x0, lsl #0
     ldr x16, [x18, #72]
     ldr x9, [x16, x9, lsl #3]
@@ -12864,7 +12979,7 @@ mc_stats:
     and x9, x9, x10
     mov x0, x9
     // w@out_putc73 = ...
-    ldr x16, [x18, #696]
+    ldr x16, [x18, #736]
     ldr w9, [x16, x0, lsl #2]
     mov x1, x9
     movz x9, #0x73, lsl #0
@@ -12875,17 +12990,17 @@ mc_stats:
     movz x12, #0x7fff, lsl #0
     and x11, x1, x12
     add x10, x10, x11
-    ldr x16, [x18, #720]
+    ldr x16, [x18, #760]
     strb w9, [x16, x10]
     add x9, x1, #1
     movz x10, #0xffff, lsl #0
     movk x10, #0xffff, lsl #16
     and x9, x9, x10
-    ldr x16, [x18, #696]
+    ldr x16, [x18, #736]
     str w9, [x16, x0, lsl #2]
     // inlined out_putc  meaning 1ccec56db7ef
     // c@out_putc74 = ...
-.Linl722:
+.Linl725:
     movz x9, #0x0, lsl #0
     ldr x16, [x18, #72]
     ldr x9, [x16, x9, lsl #3]
@@ -12893,7 +13008,7 @@ mc_stats:
     and x9, x9, x10
     mov x0, x9
     // w@out_putc74 = ...
-    ldr x16, [x18, #696]
+    ldr x16, [x18, #736]
     ldr w9, [x16, x0, lsl #2]
     mov x1, x9
     movz x9, #0x65, lsl #0
@@ -12904,17 +13019,17 @@ mc_stats:
     movz x12, #0x7fff, lsl #0
     and x11, x1, x12
     add x10, x10, x11
-    ldr x16, [x18, #720]
+    ldr x16, [x18, #760]
     strb w9, [x16, x10]
     add x9, x1, #1
     movz x10, #0xffff, lsl #0
     movk x10, #0xffff, lsl #16
     and x9, x9, x10
-    ldr x16, [x18, #696]
+    ldr x16, [x18, #736]
     str w9, [x16, x0, lsl #2]
     // inlined out_putc  meaning 1ccec56db7ef
     // c@out_putc75 = ...
-.Linl723:
+.Linl726:
     movz x9, #0x0, lsl #0
     ldr x16, [x18, #72]
     ldr x9, [x16, x9, lsl #3]
@@ -12922,7 +13037,7 @@ mc_stats:
     and x9, x9, x10
     mov x0, x9
     // w@out_putc75 = ...
-    ldr x16, [x18, #696]
+    ldr x16, [x18, #736]
     ldr w9, [x16, x0, lsl #2]
     mov x1, x9
     movz x9, #0x73, lsl #0
@@ -12933,17 +13048,17 @@ mc_stats:
     movz x12, #0x7fff, lsl #0
     and x11, x1, x12
     add x10, x10, x11
-    ldr x16, [x18, #720]
+    ldr x16, [x18, #760]
     strb w9, [x16, x10]
     add x9, x1, #1
     movz x10, #0xffff, lsl #0
     movk x10, #0xffff, lsl #16
     and x9, x9, x10
-    ldr x16, [x18, #696]
+    ldr x16, [x18, #736]
     str w9, [x16, x0, lsl #2]
     // inlined out_putc  meaning 1ccec56db7ef
     // c@out_putc76 = ...
-.Linl724:
+.Linl727:
     movz x9, #0x0, lsl #0
     ldr x16, [x18, #72]
     ldr x9, [x16, x9, lsl #3]
@@ -12951,7 +13066,7 @@ mc_stats:
     and x9, x9, x10
     mov x0, x9
     // w@out_putc76 = ...
-    ldr x16, [x18, #696]
+    ldr x16, [x18, #736]
     ldr w9, [x16, x0, lsl #2]
     mov x1, x9
     movz x9, #0x20, lsl #0
@@ -12962,18 +13077,18 @@ mc_stats:
     movz x12, #0x7fff, lsl #0
     and x11, x1, x12
     add x10, x10, x11
-    ldr x16, [x18, #720]
+    ldr x16, [x18, #760]
     strb w9, [x16, x10]
     add x9, x1, #1
     movz x10, #0xffff, lsl #0
     movk x10, #0xffff, lsl #16
     and x9, x9, x10
-    ldr x16, [x18, #696]
+    ldr x16, [x18, #736]
     str w9, [x16, x0, lsl #2]
     // call put_dec
-.Linl725:
+.Linl728:
     movz x9, #0x8, lsl #0
-    ldr x16, [x18, #648]
+    ldr x16, [x18, #688]
     ldr x9, [x16, x9, lsl #3]
     movn x10, #0xffff, lsl #48
     and x9, x9, x10
@@ -13000,7 +13115,7 @@ mc_stats:
     and x9, x9, x10
     mov x0, x9
     // w@out_putc77 = ...
-    ldr x16, [x18, #696]
+    ldr x16, [x18, #736]
     ldr w9, [x16, x0, lsl #2]
     mov x1, x9
     movz x9, #0x74, lsl #0
@@ -13011,17 +13126,17 @@ mc_stats:
     movz x12, #0x7fff, lsl #0
     and x11, x1, x12
     add x10, x10, x11
-    ldr x16, [x18, #720]
+    ldr x16, [x18, #760]
     strb w9, [x16, x10]
     add x9, x1, #1
     movz x10, #0xffff, lsl #0
     movk x10, #0xffff, lsl #16
     and x9, x9, x10
-    ldr x16, [x18, #696]
+    ldr x16, [x18, #736]
     str w9, [x16, x0, lsl #2]
     // inlined out_putc  meaning 1ccec56db7ef
     // c@out_putc78 = ...
-.Linl726:
+.Linl729:
     movz x9, #0x0, lsl #0
     ldr x16, [x18, #72]
     ldr x9, [x16, x9, lsl #3]
@@ -13029,7 +13144,7 @@ mc_stats:
     and x9, x9, x10
     mov x0, x9
     // w@out_putc78 = ...
-    ldr x16, [x18, #696]
+    ldr x16, [x18, #736]
     ldr w9, [x16, x0, lsl #2]
     mov x1, x9
     movz x9, #0x78, lsl #0
@@ -13040,17 +13155,17 @@ mc_stats:
     movz x12, #0x7fff, lsl #0
     and x11, x1, x12
     add x10, x10, x11
-    ldr x16, [x18, #720]
+    ldr x16, [x18, #760]
     strb w9, [x16, x10]
     add x9, x1, #1
     movz x10, #0xffff, lsl #0
     movk x10, #0xffff, lsl #16
     and x9, x9, x10
-    ldr x16, [x18, #696]
+    ldr x16, [x18, #736]
     str w9, [x16, x0, lsl #2]
     // inlined out_putc  meaning 1ccec56db7ef
     // c@out_putc79 = ...
-.Linl727:
+.Linl730:
     movz x9, #0x0, lsl #0
     ldr x16, [x18, #72]
     ldr x9, [x16, x9, lsl #3]
@@ -13058,7 +13173,7 @@ mc_stats:
     and x9, x9, x10
     mov x0, x9
     // w@out_putc79 = ...
-    ldr x16, [x18, #696]
+    ldr x16, [x18, #736]
     ldr w9, [x16, x0, lsl #2]
     mov x1, x9
     movz x9, #0x66, lsl #0
@@ -13069,17 +13184,17 @@ mc_stats:
     movz x12, #0x7fff, lsl #0
     and x11, x1, x12
     add x10, x10, x11
-    ldr x16, [x18, #720]
+    ldr x16, [x18, #760]
     strb w9, [x16, x10]
     add x9, x1, #1
     movz x10, #0xffff, lsl #0
     movk x10, #0xffff, lsl #16
     and x9, x9, x10
-    ldr x16, [x18, #696]
+    ldr x16, [x18, #736]
     str w9, [x16, x0, lsl #2]
     // inlined out_putc  meaning 1ccec56db7ef
     // c@out_putc80 = ...
-.Linl728:
+.Linl731:
     movz x9, #0x0, lsl #0
     ldr x16, [x18, #72]
     ldr x9, [x16, x9, lsl #3]
@@ -13087,7 +13202,7 @@ mc_stats:
     and x9, x9, x10
     mov x0, x9
     // w@out_putc80 = ...
-    ldr x16, [x18, #696]
+    ldr x16, [x18, #736]
     ldr w9, [x16, x0, lsl #2]
     mov x1, x9
     movz x9, #0x75, lsl #0
@@ -13098,17 +13213,17 @@ mc_stats:
     movz x12, #0x7fff, lsl #0
     and x11, x1, x12
     add x10, x10, x11
-    ldr x16, [x18, #720]
+    ldr x16, [x18, #760]
     strb w9, [x16, x10]
     add x9, x1, #1
     movz x10, #0xffff, lsl #0
     movk x10, #0xffff, lsl #16
     and x9, x9, x10
-    ldr x16, [x18, #696]
+    ldr x16, [x18, #736]
     str w9, [x16, x0, lsl #2]
     // inlined out_putc  meaning 1ccec56db7ef
     // c@out_putc81 = ...
-.Linl729:
+.Linl732:
     movz x9, #0x0, lsl #0
     ldr x16, [x18, #72]
     ldr x9, [x16, x9, lsl #3]
@@ -13116,7 +13231,7 @@ mc_stats:
     and x9, x9, x10
     mov x0, x9
     // w@out_putc81 = ...
-    ldr x16, [x18, #696]
+    ldr x16, [x18, #736]
     ldr w9, [x16, x0, lsl #2]
     mov x1, x9
     movz x9, #0x6c, lsl #0
@@ -13127,17 +13242,17 @@ mc_stats:
     movz x12, #0x7fff, lsl #0
     and x11, x1, x12
     add x10, x10, x11
-    ldr x16, [x18, #720]
+    ldr x16, [x18, #760]
     strb w9, [x16, x10]
     add x9, x1, #1
     movz x10, #0xffff, lsl #0
     movk x10, #0xffff, lsl #16
     and x9, x9, x10
-    ldr x16, [x18, #696]
+    ldr x16, [x18, #736]
     str w9, [x16, x0, lsl #2]
     // inlined out_putc  meaning 1ccec56db7ef
     // c@out_putc82 = ...
-.Linl730:
+.Linl733:
     movz x9, #0x0, lsl #0
     ldr x16, [x18, #72]
     ldr x9, [x16, x9, lsl #3]
@@ -13145,7 +13260,7 @@ mc_stats:
     and x9, x9, x10
     mov x0, x9
     // w@out_putc82 = ...
-    ldr x16, [x18, #696]
+    ldr x16, [x18, #736]
     ldr w9, [x16, x0, lsl #2]
     mov x1, x9
     movz x9, #0x6c, lsl #0
@@ -13156,17 +13271,17 @@ mc_stats:
     movz x12, #0x7fff, lsl #0
     and x11, x1, x12
     add x10, x10, x11
-    ldr x16, [x18, #720]
+    ldr x16, [x18, #760]
     strb w9, [x16, x10]
     add x9, x1, #1
     movz x10, #0xffff, lsl #0
     movk x10, #0xffff, lsl #16
     and x9, x9, x10
-    ldr x16, [x18, #696]
+    ldr x16, [x18, #736]
     str w9, [x16, x0, lsl #2]
     // inlined out_putc  meaning 1ccec56db7ef
     // c@out_putc83 = ...
-.Linl731:
+.Linl734:
     movz x9, #0x0, lsl #0
     ldr x16, [x18, #72]
     ldr x9, [x16, x9, lsl #3]
@@ -13174,7 +13289,7 @@ mc_stats:
     and x9, x9, x10
     mov x0, x9
     // w@out_putc83 = ...
-    ldr x16, [x18, #696]
+    ldr x16, [x18, #736]
     ldr w9, [x16, x0, lsl #2]
     mov x1, x9
     movz x9, #0x20, lsl #0
@@ -13185,18 +13300,18 @@ mc_stats:
     movz x12, #0x7fff, lsl #0
     and x11, x1, x12
     add x10, x10, x11
-    ldr x16, [x18, #720]
+    ldr x16, [x18, #760]
     strb w9, [x16, x10]
     add x9, x1, #1
     movz x10, #0xffff, lsl #0
     movk x10, #0xffff, lsl #16
     and x9, x9, x10
-    ldr x16, [x18, #696]
+    ldr x16, [x18, #736]
     str w9, [x16, x0, lsl #2]
     // call put_dec
-.Linl732:
+.Linl735:
     movz x9, #0x9, lsl #0
-    ldr x16, [x18, #648]
+    ldr x16, [x18, #688]
     ldr x9, [x16, x9, lsl #3]
     movn x10, #0xffff, lsl #48
     and x9, x9, x10
@@ -13215,9 +13330,9 @@ mc_stats:
     movn x10, #0xff00, lsl #48
     and x9, x0, x10
     mov x24, x9
-    b .Linl733
+    b .Linl736
     // call mc_say
-.Linl733:
+.Linl736:
     movz x9, #0x1fa, lsl #0
     movz x10, #0xb, lsl #0
     mov x0, x9
@@ -13240,7 +13355,7 @@ mc_stats:
     bl mc_say
     // call put_dec
     movz x9, #0x2, lsl #0
-    adrp x16, #0x12000
+    adrp x16, #0x14000
     add x16, x16, #888
     ldr x9, [x16, x9, lsl #3]
     movn x10, #0xffff, lsl #48
@@ -13257,17 +13372,17 @@ mc_stats:
     movz x9, #0x0, lsl #0
     mov x21, x9
     // loop (bound 84, proved)
-.Lloop734:
+.Lloop737:
     cmp x21, #84
-    b.ge .Ldone735
+    b.ge .Ldone738
     // hv = ...
-    ldr x16, [x18, #624]
+    ldr x16, [x18, #648]
     ldr x9, [x16, x21, lsl #3]
     movn x10, #0xffff, lsl #48
     and x9, x9, x10
     mov x23, x9
     cmp x23, #0
-    b.le .Lendif737
+    b.le .Lendif740
     // call mc_say
     movz x9, #0x213, lsl #0
     movz x10, #0xa, lsl #0
@@ -13293,12 +13408,12 @@ mc_stats:
     mov x1, x10
     bl mc_say
     // hk = ...
-.Lendif737:
+.Lendif740:
     add x9, x21, #1
     mov x21, x9
-    b .Lloop734
+    b .Lloop737
     // call mc_say
-.Ldone735:
+.Ldone738:
     movz x9, #0x28, lsl #0
     movz x10, #0x5, lsl #0
     mov x0, x9
@@ -13326,9 +13441,9 @@ mc_execute:
     mov x21, x0
     mov x24, x1
     movz x9, #0x8000, lsl #0
-    ldr x16, [x18, #696]
+    ldr x16, [x18, #736]
     ldr w10, [x16, x21, lsl #2]
-    ldr x16, [x18, #680]
+    ldr x16, [x18, #720]
     ldr w11, [x16, x21, lsl #2]
     sub x10, x10, x11
     movz x11, #0xffff, lsl #0
@@ -13336,28 +13451,28 @@ mc_execute:
     and x10, x10, x11
     sub x9, x9, x10
     cmp x9, #512
-    b.lt .Ls740
-    ldr x16, [x18, #432]
+    b.lt .Ls743
+    ldr x16, [x18, #448]
     ldr w9, [x16, x21, lsl #2]
     cmp x9, #30
-    b.le .Lendif739
-.Ls740:
+    b.le .Lendif742
+.Ls743:
     movz x9, #0x2, lsl #0
     movz x10, #0x0, lsl #0
     mov x0, x9
     mov x1, x10
     b .Lepi_mc_execute
     // call mc_tokens
-.Lendif739:
+.Lendif742:
     mov x0, x24
     bl mc_tokens
     mov x19, x0
     cmp x19, #0
-    b.eq .Ls743
+    b.eq .Ls746
     cmp x19, #15
-    b.le .Lendif742
+    b.le .Lendif745
     // call mc_say
-.Ls743:
+.Ls746:
     movz x9, #0x2d, lsl #0
     movz x10, #0x7, lsl #0
     mov x0, x9
@@ -13369,54 +13484,54 @@ mc_execute:
     mov x1, x10
     b .Lepi_mc_execute
     // inlined mc_word  meaning 774f56047414
-.Lendif742:
+.Lendif745:
     movz x9, #0x0, lsl #0
-    ldr x16, [x18, #664]
+    ldr x16, [x18, #704]
     ldr x9, [x16, x9, lsl #3]
     mov x2, x9
     movz x9, #0x0, lsl #0
-    ldr x16, [x18, #656]
+    ldr x16, [x18, #696]
     ldr x9, [x16, x9, lsl #3]
     mov x1, x9
     cmp x1, #3
-    b.eq .Lendif746
+    b.eq .Lendif749
     movz x9, #0x0, lsl #0
     mov x20, x9
-    b .Linl744
+    b .Linl747
     // j@mc_word85 = ...
-.Lendif746:
+.Lendif749:
     movz x9, #0x0, lsl #0
     mov x0, x9
     // loop (bound 70, proved)
-.Lloop747:
+.Lloop750:
     cmp x0, x1
-    b.ge .Ldone748
+    b.ge .Ldone751
     add x9, x2, x0
     ldr x16, [x18, #24]
     ldrb w9, [x16, x9]
     add x10, x0, #384
-    adrp x16, #0x24000
+    adrp x16, #0x26000
     add x16, x16, #1072
     ldrb w10, [x16, x10]
     cmp x9, x10
-    b.eq .Lendif750
+    b.eq .Lendif753
     movz x9, #0x0, lsl #0
     mov x20, x9
-    b .Linl744
+    b .Linl747
     // j@mc_word85 = ...
-.Lendif750:
+.Lendif753:
     add x9, x0, #1
     mov x0, x9
-    b .Lloop747
-.Ldone748:
+    b .Lloop750
+.Ldone751:
     movz x9, #0x1, lsl #0
     mov x20, x9
-    b .Linl744
-.Linl744:
+    b .Linl747
+.Linl747:
     cmp x20, #1
-    b.ne .Lendif752
+    b.ne .Lendif755
     cmp x19, #2
-    b.ge .Lendif754
+    b.ge .Lendif757
     // call mc_say
     movz x9, #0x2d, lsl #0
     movz x10, #0x7, lsl #0
@@ -13429,7 +13544,7 @@ mc_execute:
     mov x1, x10
     b .Lepi_mc_execute
     // call mc_get
-.Lendif754:
+.Lendif757:
     mov x0, x21
     mov x1, x19
     bl mc_get
@@ -13439,167 +13554,167 @@ mc_execute:
     mov x1, x10
     b .Lepi_mc_execute
     // inlined mc_word  meaning 774f56047414
-.Lendif752:
+.Lendif755:
     movz x9, #0x0, lsl #0
-    ldr x16, [x18, #664]
+    ldr x16, [x18, #704]
     ldr x9, [x16, x9, lsl #3]
     mov x2, x9
     movz x9, #0x0, lsl #0
-    ldr x16, [x18, #656]
+    ldr x16, [x18, #696]
     ldr x9, [x16, x9, lsl #3]
     mov x1, x9
     cmp x1, #3
-    b.eq .Lendif757
+    b.eq .Lendif760
     movz x9, #0x0, lsl #0
     mov x20, x9
-    b .Linl755
+    b .Linl758
     // j@mc_word86 = ...
-.Lendif757:
+.Lendif760:
     movz x9, #0x0, lsl #0
     mov x0, x9
     // loop (bound 70, proved)
-.Lloop758:
+.Lloop761:
     cmp x0, x1
-    b.ge .Ldone759
+    b.ge .Ldone762
     add x9, x2, x0
     ldr x16, [x18, #24]
     ldrb w9, [x16, x9]
     add x10, x0, #387
-    adrp x16, #0x24000
+    adrp x16, #0x26000
     add x16, x16, #1072
     ldrb w10, [x16, x10]
     cmp x9, x10
-    b.eq .Lendif761
+    b.eq .Lendif764
     movz x9, #0x0, lsl #0
     mov x20, x9
-    b .Linl755
+    b .Linl758
     // j@mc_word86 = ...
-.Lendif761:
+.Lendif764:
     add x9, x0, #1
     mov x0, x9
-    b .Lloop758
-.Ldone759:
+    b .Lloop761
+.Ldone762:
     movz x9, #0x1, lsl #0
     mov x20, x9
-    b .Linl755
+    b .Linl758
     // mode = ...
-.Linl755:
+.Linl758:
     movn x9, #0x0, lsl #0
     mov x22, x9
     cmp x20, #1
-    b.ne .Lendif763
+    b.ne .Lendif766
     // mode = ...
     movz x9, #0x0, lsl #0
     mov x22, x9
     // inlined mc_word  meaning 774f56047414
-.Lendif763:
+.Lendif766:
     movz x9, #0x0, lsl #0
-    ldr x16, [x18, #664]
+    ldr x16, [x18, #704]
     ldr x9, [x16, x9, lsl #3]
     mov x2, x9
     movz x9, #0x0, lsl #0
-    ldr x16, [x18, #656]
+    ldr x16, [x18, #696]
     ldr x9, [x16, x9, lsl #3]
     mov x1, x9
     cmp x1, #3
-    b.eq .Lendif766
+    b.eq .Lendif769
     movz x9, #0x0, lsl #0
     mov x20, x9
-    b .Linl764
+    b .Linl767
     // j@mc_word87 = ...
-.Lendif766:
+.Lendif769:
     movz x9, #0x0, lsl #0
     mov x0, x9
     // loop (bound 70, proved)
-.Lloop767:
+.Lloop770:
     cmp x0, x1
-    b.ge .Ldone768
+    b.ge .Ldone771
     add x9, x2, x0
     ldr x16, [x18, #24]
     ldrb w9, [x16, x9]
     add x10, x0, #390
-    adrp x16, #0x24000
+    adrp x16, #0x26000
     add x16, x16, #1072
     ldrb w10, [x16, x10]
     cmp x9, x10
-    b.eq .Lendif770
+    b.eq .Lendif773
     movz x9, #0x0, lsl #0
     mov x20, x9
-    b .Linl764
+    b .Linl767
     // j@mc_word87 = ...
-.Lendif770:
+.Lendif773:
     add x9, x0, #1
     mov x0, x9
-    b .Lloop767
-.Ldone768:
+    b .Lloop770
+.Ldone771:
     movz x9, #0x1, lsl #0
     mov x20, x9
-    b .Linl764
-.Linl764:
+    b .Linl767
+.Linl767:
     cmp x20, #1
-    b.ne .Lendif772
+    b.ne .Lendif775
     // mode = ...
     movz x9, #0x1, lsl #0
     mov x22, x9
     // inlined mc_word  meaning 774f56047414
-.Lendif772:
+.Lendif775:
     movz x9, #0x0, lsl #0
-    ldr x16, [x18, #664]
+    ldr x16, [x18, #704]
     ldr x9, [x16, x9, lsl #3]
     mov x2, x9
     movz x9, #0x0, lsl #0
-    ldr x16, [x18, #656]
+    ldr x16, [x18, #696]
     ldr x9, [x16, x9, lsl #3]
     mov x1, x9
     cmp x1, #7
-    b.eq .Lendif775
+    b.eq .Lendif778
     movz x9, #0x0, lsl #0
     mov x20, x9
-    b .Linl773
+    b .Linl776
     // j@mc_word88 = ...
-.Lendif775:
+.Lendif778:
     movz x9, #0x0, lsl #0
     mov x0, x9
     // loop (bound 70, proved)
-.Lloop776:
+.Lloop779:
     cmp x0, x1
-    b.ge .Ldone777
+    b.ge .Ldone780
     add x9, x2, x0
     ldr x16, [x18, #24]
     ldrb w9, [x16, x9]
     add x10, x0, #393
-    adrp x16, #0x24000
+    adrp x16, #0x26000
     add x16, x16, #1072
     ldrb w10, [x16, x10]
     cmp x9, x10
-    b.eq .Lendif779
+    b.eq .Lendif782
     movz x9, #0x0, lsl #0
     mov x20, x9
-    b .Linl773
+    b .Linl776
     // j@mc_word88 = ...
-.Lendif779:
+.Lendif782:
     add x9, x0, #1
     mov x0, x9
-    b .Lloop776
-.Ldone777:
+    b .Lloop779
+.Ldone780:
     movz x9, #0x1, lsl #0
     mov x20, x9
-    b .Linl773
-.Linl773:
+    b .Linl776
+.Linl776:
     cmp x20, #1
-    b.ne .Lendif781
+    b.ne .Lendif784
     // mode = ...
     movz x9, #0x2, lsl #0
     mov x22, x9
-.Lendif781:
+.Lendif784:
     cmp x22, #0
-    b.lt .Lendif783
+    b.lt .Lendif786
     cmp x19, #5
-    b.lt .Ls786
+    b.lt .Ls789
     cmp x19, #6
-    b.le .Lendif785
+    b.le .Lendif788
     // call mc_say
-.Ls786:
+.Ls789:
     movz x9, #0x2d, lsl #0
     movz x10, #0x7, lsl #0
     mov x0, x9
@@ -13611,7 +13726,7 @@ mc_execute:
     mov x1, x10
     b .Lepi_mc_execute
     // call mc_update
-.Lendif785:
+.Lendif788:
     mov x0, x21
     mov x1, x19
     mov x2, x22
@@ -13622,120 +13737,120 @@ mc_execute:
     mov x1, x25
     b .Lepi_mc_execute
     // inlined mc_word  meaning 774f56047414
-.Lendif783:
+.Lendif786:
     movz x9, #0x0, lsl #0
-    ldr x16, [x18, #664]
+    ldr x16, [x18, #704]
     ldr x9, [x16, x9, lsl #3]
     mov x2, x9
     movz x9, #0x0, lsl #0
-    ldr x16, [x18, #656]
+    ldr x16, [x18, #696]
     ldr x9, [x16, x9, lsl #3]
     mov x1, x9
     cmp x1, #6
-    b.eq .Lendif789
+    b.eq .Lendif792
     movz x9, #0x0, lsl #0
     mov x20, x9
-    b .Linl787
+    b .Linl790
     // j@mc_word89 = ...
-.Lendif789:
+.Lendif792:
     movz x9, #0x0, lsl #0
     mov x0, x9
     // loop (bound 70, proved)
-.Lloop790:
+.Lloop793:
     cmp x0, x1
-    b.ge .Ldone791
+    b.ge .Ldone794
     add x9, x2, x0
     ldr x16, [x18, #24]
     ldrb w9, [x16, x9]
     add x10, x0, #400
-    adrp x16, #0x24000
+    adrp x16, #0x26000
     add x16, x16, #1072
     ldrb w10, [x16, x10]
     cmp x9, x10
-    b.eq .Lendif793
+    b.eq .Lendif796
     movz x9, #0x0, lsl #0
     mov x20, x9
-    b .Linl787
+    b .Linl790
     // j@mc_word89 = ...
-.Lendif793:
+.Lendif796:
     add x9, x0, #1
     mov x0, x9
-    b .Lloop790
-.Ldone791:
+    b .Lloop793
+.Ldone794:
     movz x9, #0x1, lsl #0
     mov x20, x9
-    b .Linl787
-.Linl787:
+    b .Linl790
+.Linl790:
     cmp x20, #1
-    b.ne .Lendif795
+    b.ne .Lendif798
     cmp x19, #2
-    b.ge .Lelse796
+    b.ge .Lelse799
     // call mc_say
     movz x9, #0x2d, lsl #0
     movz x10, #0x7, lsl #0
     mov x0, x9
     mov x1, x10
     bl mc_say
-    b .Lendif797
+    b .Lendif800
     // call mc_delete
-.Lelse796:
+.Lelse799:
     mov x0, x19
     bl mc_delete
-.Lendif797:
+.Lendif800:
     movz x9, #0x0, lsl #0
     movz x10, #0x0, lsl #0
     mov x0, x9
     mov x1, x10
     b .Lepi_mc_execute
     // inlined mc_word  meaning 774f56047414
-.Lendif795:
+.Lendif798:
     movz x9, #0x0, lsl #0
-    ldr x16, [x18, #664]
+    ldr x16, [x18, #704]
     ldr x9, [x16, x9, lsl #3]
     mov x2, x9
     movz x9, #0x0, lsl #0
-    ldr x16, [x18, #656]
+    ldr x16, [x18, #696]
     ldr x9, [x16, x9, lsl #3]
     mov x1, x9
     cmp x1, #7
-    b.eq .Lendif800
+    b.eq .Lendif803
     movz x9, #0x0, lsl #0
     mov x20, x9
-    b .Linl798
+    b .Linl801
     // j@mc_word90 = ...
-.Lendif800:
+.Lendif803:
     movz x9, #0x0, lsl #0
     mov x0, x9
     // loop (bound 70, proved)
-.Lloop801:
+.Lloop804:
     cmp x0, x1
-    b.ge .Ldone802
+    b.ge .Ldone805
     add x9, x2, x0
     ldr x16, [x18, #24]
     ldrb w9, [x16, x9]
     add x10, x0, #406
-    adrp x16, #0x24000
+    adrp x16, #0x26000
     add x16, x16, #1072
     ldrb w10, [x16, x10]
     cmp x9, x10
-    b.eq .Lendif804
+    b.eq .Lendif807
     movz x9, #0x0, lsl #0
     mov x20, x9
-    b .Linl798
+    b .Linl801
     // j@mc_word90 = ...
-.Lendif804:
+.Lendif807:
     add x9, x0, #1
     mov x0, x9
-    b .Lloop801
-.Ldone802:
+    b .Lloop804
+.Ldone805:
     movz x9, #0x1, lsl #0
     mov x20, x9
-    b .Linl798
-.Linl798:
+    b .Linl801
+.Linl801:
     cmp x20, #1
-    b.ne .Lendif806
+    b.ne .Lendif809
     cmp x19, #1
-    b.ne .Lendif806
+    b.ne .Lendif809
     // call mc_say
     movz x9, #0x16c, lsl #0
     movz x10, #0x14, lsl #0
@@ -13748,106 +13863,106 @@ mc_execute:
     mov x1, x10
     b .Lepi_mc_execute
     // inlined mc_word  meaning 774f56047414
-.Lendif806:
+.Lendif809:
     movz x9, #0x0, lsl #0
-    ldr x16, [x18, #664]
+    ldr x16, [x18, #704]
     ldr x9, [x16, x9, lsl #3]
     mov x2, x9
     movz x9, #0x0, lsl #0
-    ldr x16, [x18, #656]
+    ldr x16, [x18, #696]
     ldr x9, [x16, x9, lsl #3]
     mov x1, x9
     cmp x1, #4
-    b.eq .Lendif809
+    b.eq .Lendif812
     movz x9, #0x0, lsl #0
     mov x20, x9
-    b .Linl807
+    b .Linl810
     // j@mc_word91 = ...
-.Lendif809:
+.Lendif812:
     movz x9, #0x0, lsl #0
     mov x0, x9
     // loop (bound 70, proved)
-.Lloop810:
+.Lloop813:
     cmp x0, x1
-    b.ge .Ldone811
+    b.ge .Ldone814
     add x9, x2, x0
     ldr x16, [x18, #24]
     ldrb w9, [x16, x9]
     add x10, x0, #413
-    adrp x16, #0x24000
+    adrp x16, #0x26000
     add x16, x16, #1072
     ldrb w10, [x16, x10]
     cmp x9, x10
-    b.eq .Lendif813
+    b.eq .Lendif816
     movz x9, #0x0, lsl #0
     mov x20, x9
-    b .Linl807
+    b .Linl810
     // j@mc_word91 = ...
-.Lendif813:
+.Lendif816:
     add x9, x0, #1
     mov x0, x9
-    b .Lloop810
-.Ldone811:
+    b .Lloop813
+.Ldone814:
     movz x9, #0x1, lsl #0
     mov x20, x9
-    b .Linl807
-.Linl807:
+    b .Linl810
+.Linl810:
     cmp x20, #1
-    b.ne .Lendif815
+    b.ne .Lendif818
     movz x9, #0x1, lsl #0
     movz x10, #0x0, lsl #0
     mov x0, x9
     mov x1, x10
     b .Lepi_mc_execute
     // inlined mc_word  meaning 774f56047414
-.Lendif815:
+.Lendif818:
     movz x9, #0x0, lsl #0
-    ldr x16, [x18, #664]
+    ldr x16, [x18, #704]
     ldr x9, [x16, x9, lsl #3]
     mov x2, x9
     movz x9, #0x0, lsl #0
-    ldr x16, [x18, #656]
+    ldr x16, [x18, #696]
     ldr x9, [x16, x9, lsl #3]
     mov x1, x9
     cmp x1, #5
-    b.eq .Lendif818
+    b.eq .Lendif821
     movz x9, #0x0, lsl #0
     mov x20, x9
-    b .Linl816
+    b .Linl819
     // j@mc_word92 = ...
-.Lendif818:
+.Lendif821:
     movz x9, #0x0, lsl #0
     mov x0, x9
     // loop (bound 70, proved)
-.Lloop819:
+.Lloop822:
     cmp x0, x1
-    b.ge .Ldone820
+    b.ge .Ldone823
     add x9, x2, x0
     ldr x16, [x18, #24]
     ldrb w9, [x16, x9]
     add x10, x0, #425
-    adrp x16, #0x24000
+    adrp x16, #0x26000
     add x16, x16, #1072
     ldrb w10, [x16, x10]
     cmp x9, x10
-    b.eq .Lendif822
+    b.eq .Lendif825
     movz x9, #0x0, lsl #0
     mov x20, x9
-    b .Linl816
+    b .Linl819
     // j@mc_word92 = ...
-.Lendif822:
+.Lendif825:
     add x9, x0, #1
     mov x0, x9
-    b .Lloop819
-.Ldone820:
+    b .Lloop822
+.Ldone823:
     movz x9, #0x1, lsl #0
     mov x20, x9
-    b .Linl816
-.Linl816:
+    b .Linl819
+.Linl819:
     cmp x20, #1
-    b.ne .Lendif824
+    b.ne .Lendif827
     cmp x19, #1
-    b.ne .Lendif824
+    b.ne .Lendif827
     // call mc_stats
     mov x0, x21
     bl mc_stats
@@ -13857,7 +13972,7 @@ mc_execute:
     mov x1, x10
     b .Lepi_mc_execute
     // call mc_say
-.Lendif824:
+.Lendif827:
     movz x9, #0x2d, lsl #0
     movz x10, #0x7, lsl #0
     mov x0, x9
@@ -13888,23 +14003,23 @@ shift_rx:
     mov x19, x0
     mov x21, x1
     // ro = ...
-    ldr x16, [x18, #512]
+    ldr x16, [x18, #528]
     ldr w9, [x16, x19, lsl #2]
     movz x10, #0x7fff, lsl #0
     and x9, x9, x10
     mov x23, x9
     // rl = ...
-    ldr x16, [x18, #504]
+    ldr x16, [x18, #520]
     ldr w9, [x16, x19, lsl #2]
     mov x20, x9
     movz x10, #0x8000, lsl #0
     cmp x20, x10
-    b.le .Lendif826
+    b.le .Lendif829
     // rl = ...
     movz x9, #0x8000, lsl #0
     mov x20, x9
     // rb = ...
-.Lendif826:
+.Lendif829:
     movz x10, #0x8000, lsl #0
     mul x9, x19, x10
     mov x25, x9
@@ -13913,32 +14028,32 @@ shift_rx:
     sub x9, x9, x23
     mov x24, x9
     cmp x24, x20
-    b.le .Lendif828
+    b.le .Lendif831
     // run = ...
     mov x24, x20
-.Lendif828:
+.Lendif831:
     cmp x21, x20
-    b.le .Lendif830
+    b.le .Lendif833
     // k = ...
     mov x21, x20
     // rest = ...
-.Lendif830:
+.Lendif833:
     sub x9, x20, x21
     mov x22, x9
     cmp x22, #0
-    b.ne .Lelse831
+    b.ne .Lelse834
     movz x9, #0x0, lsl #0
-    ldr x16, [x18, #512]
+    ldr x16, [x18, #528]
     str w9, [x16, x19, lsl #2]
-    b .Lendif832
-.Lelse831:
+    b .Lendif835
+.Lelse834:
     add x9, x23, x21
     movz x10, #0x7fff, lsl #0
     and x9, x9, x10
-    ldr x16, [x18, #512]
+    ldr x16, [x18, #528]
     str w9, [x16, x19, lsl #2]
-.Lendif832:
-    ldr x16, [x18, #504]
+.Lendif835:
+    ldr x16, [x18, #520]
     str w22, [x16, x19, lsl #2]
 .Lepi_shift_rx:
     ldp x19, x20, [sp, #0]
@@ -13960,23 +14075,23 @@ rx_drain:
     stp x27, x28, [sp, #128]
     mov x20, x0
     // ro = ...
-    ldr x16, [x18, #512]
+    ldr x16, [x18, #528]
     ldr w9, [x16, x20, lsl #2]
     movz x10, #0x7fff, lsl #0
     and x9, x9, x10
     str x9, [sp, #8]
     // rl = ...
-    ldr x16, [x18, #504]
+    ldr x16, [x18, #520]
     ldr w9, [x16, x20, lsl #2]
     mov x27, x9
     movz x10, #0x8000, lsl #0
     cmp x27, x10
-    b.le .Lendif834
+    b.le .Lendif837
     // rl = ...
     movz x9, #0x8000, lsl #0
     mov x27, x9
     // rb = ...
-.Lendif834:
+.Lendif837:
     movz x10, #0x8000, lsl #0
     mul x9, x20, x10
     str x9, [sp, #48]
@@ -13987,24 +14102,24 @@ rx_drain:
     str x9, [sp, #24]
     ldr x9, [sp, #24]
     cmp x9, x27
-    b.le .Lendif836
+    b.le .Lendif839
     // run = ...
     str x27, [sp, #24]
     // avail = ...
-.Lendif836:
+.Lendif839:
     ldr x9, [sp, #24]
     mov x24, x9
     cmp x24, #0
-    b.ne .Lendif838
+    b.ne .Lendif841
     movz x9, #0x0, lsl #0
     mov x0, x9
     b .Lepi_rx_drain
-.Lendif838:
-    ldr x16, [x18, #112]
+.Lendif841:
+    ldr x16, [x18, #120]
     ldr x9, [x16, x20, lsl #3]
     movn x10, #0x0, lsl #0
     cmp x9, x10
-    b.eq .Lendif840
+    b.eq .Lendif843
     // k = ...
     movz x9, #0x0, lsl #0
     mov x21, x9
@@ -14012,36 +14127,36 @@ rx_drain:
     movz x9, #0x0, lsl #0
     str x9, [sp, #0]
     // acquire lock s, a stripe
-    ldr x16, [x18, #152]
+    ldr x16, [x18, #160]
     ldr x10, [x16, x20, lsl #3]
     movz x11, #0x7, lsl #0
     and x10, x10, x11
-    adrp x16, #0x23000
+    adrp x16, #0x25000
     add x16, x16, #192
     add x16, x16, x10, lsl #6
     movz x17, #0x1, lsl #0
-.Lspin841:
+.Lspin844:
     ldaxr x9, [x16]
-    cbnz x9, .Lspin841
+    cbnz x9, .Lspin844
     stxr w9, x17, [x16]
-    cbnz x9, .Lspin841
+    cbnz x9, .Lspin844
     add x11, x10, #1
-    ldr x16, [x18, #328]
+    ldr x16, [x18, #336]
     strb w11, [x16]
-    ldr x16, [x18, #112]
+    ldr x16, [x18, #120]
     ldr x9, [x16, x20, lsl #3]
     movz x10, #0x0, lsl #0
-    ldr x16, [x18, #328]
+    ldr x16, [x18, #336]
     ldrb w10, [x16, x10]
     sub x10, x10, #1
     movz x11, #0xad23, lsl #0
     mul x10, x10, x11
     cmp x9, x10
-    b.lt .Lendif843
-    ldr x16, [x18, #112]
+    b.lt .Lendif846
+    ldr x16, [x18, #120]
     ldr x9, [x16, x20, lsl #3]
     movz x10, #0x0, lsl #0
-    ldr x16, [x18, #328]
+    ldr x16, [x18, #336]
     ldrb w10, [x16, x10]
     sub x10, x10, #1
     movz x11, #0xad23, lsl #0
@@ -14049,18 +14164,18 @@ rx_drain:
     movz x11, #0xad23, lsl #0
     add x10, x10, x11
     cmp x9, x10
-    b.ge .Lendif843
+    b.ge .Lendif846
     // x = ...
-    ldr x16, [x18, #112]
+    ldr x16, [x18, #120]
     ldr x9, [x16, x20, lsl #3]
     mov x19, x9
     // got = ...
-    ldr x16, [x18, #104]
+    ldr x16, [x18, #112]
     ldr w9, [x16, x20, lsl #2]
     mov x26, x9
     // tot = ...
-    adrp x16, #0x352000
-    add x16, x16, #1408
+    adrp x16, #0x377000
+    add x16, x16, #1472
     ldr x16, [x16, #0]
     movz x17, #0x30, lsl #0
     mul x17, x19, x17
@@ -14068,18 +14183,18 @@ rx_drain:
     ldr w9, [x16, #28]
     add x9, x9, #2
     str x9, [sp, #56]
-    adrp x16, #0x352000
-    add x16, x16, #1408
+    adrp x16, #0x377000
+    add x16, x16, #1472
     ldr x16, [x16, #0]
     movz x17, #0x30, lsl #0
     mul x17, x19, x17
     add x16, x16, x17
     ldrb w9, [x16, #44]
     cmp x9, #2
-    b.lt .Lendif845
+    b.lt .Lendif848
     // tot = ...
-    adrp x16, #0x352000
-    add x16, x16, #1408
+    adrp x16, #0x377000
+    add x16, x16, #1472
     ldr x16, [x16, #0]
     movz x17, #0x30, lsl #0
     mul x17, x19, x17
@@ -14087,33 +14202,33 @@ rx_drain:
     ldr w9, [x16, #28]
     str x9, [sp, #56]
     // need = ...
-.Lendif845:
+.Lendif848:
     ldr x9, [sp, #56]
     sub x9, x9, x26
     mov x22, x9
     cmp x22, #0
-    b.ge .Lendif847
+    b.ge .Lendif850
     // need = ...
     movz x9, #0x0, lsl #0
     mov x22, x9
     // k = ...
-.Lendif847:
+.Lendif850:
     mov x21, x24
     cmp x21, x22
-    b.le .Lendif849
+    b.le .Lendif852
     // k = ...
     mov x21, x22
     // dst = ...
-.Lendif849:
-    adrp x16, #0x352000
-    add x16, x16, #1408
+.Lendif852:
+    adrp x16, #0x377000
+    add x16, x16, #1472
     ldr x16, [x16, #0]
     movz x17, #0x30, lsl #0
     mul x17, x19, x17
     add x16, x16, x17
     ldr x9, [x16, #8]
-    adrp x16, #0x352000
-    add x16, x16, #1408
+    adrp x16, #0x377000
+    add x16, x16, #1472
     ldr x16, [x16, #0]
     movz x17, #0x30, lsl #0
     mul x17, x19, x17
@@ -14123,15 +14238,15 @@ rx_drain:
     add x9, x9, x26
     str x9, [sp, #32]
     // lim = ...
-    adrp x16, #0x352000
-    add x16, x16, #1408
+    adrp x16, #0x377000
+    add x16, x16, #1472
     ldr x16, [x16, #0]
     movz x17, #0x30, lsl #0
     mul x17, x19, x17
     add x16, x16, x17
     ldr x9, [x16, #8]
-    adrp x16, #0x352000
-    add x16, x16, #1408
+    adrp x16, #0x377000
+    add x16, x16, #1472
     ldr x16, [x16, #0]
     movz x17, #0x30, lsl #0
     mul x17, x19, x17
@@ -14141,7 +14256,7 @@ rx_drain:
     str x9, [sp, #40]
     // dlo = ...
     movz x9, #0x0, lsl #0
-    ldr x16, [x18, #328]
+    ldr x16, [x18, #336]
     ldrb w9, [x16, x9]
     sub x9, x9, #1
     movz x10, #0x83e8, lsl #0
@@ -14160,27 +14275,27 @@ rx_drain:
     movz x10, #0x83e8, lsl #0
     movk x10, #0x5f9, lsl #16
     cmp x9, x10
-    b.le .Lendif851
+    b.le .Lendif854
     // room = ...
     movz x9, #0x83e8, lsl #0
     movk x9, #0x5f9, lsl #16
     str x9, [sp, #16]
-.Lendif851:
+.Lendif854:
     cmp x25, #0
-    b.lt .Ls854
+    b.lt .Ls857
     add x9, x25, x21
     ldr x10, [sp, #16]
     cmp x9, x10
-    b.le .Lendif853
+    b.le .Lendif856
     // k = ...
-.Ls854:
+.Ls857:
     movz x9, #0x0, lsl #0
     mov x21, x9
     // doff = ...
     movz x9, #0x0, lsl #0
     mov x25, x9
     // inlined data_from_rxl  meaning 87c6c61fb5f7
-.Lendif853:
+.Lendif856:
     mov x2, x25
     ldr x9, [sp, #48]
     ldr x10, [sp, #8]
@@ -14188,46 +14303,46 @@ rx_drain:
     mov x3, x9
     mov x1, x21
     cmp x2, #0
-    b.lt .Ls858
+    b.lt .Ls861
     cmp x1, #0
-    b.lt .Ls858
+    b.lt .Ls861
     movz x10, #0x8000, lsl #0
     cmp x1, x10
-    b.gt .Ls858
+    b.gt .Ls861
     movz x10, #0x83e8, lsl #0
     movk x10, #0x5f9, lsl #16
     cmp x2, x10
-    b.gt .Ls858
+    b.gt .Ls861
     movz x10, #0x83e8, lsl #0
     movk x10, #0x5f9, lsl #16
     sub x10, x10, x2
     cmp x1, x10
-    b.gt .Ls858
+    b.gt .Ls861
     cmp x3, #0
-    b.lt .Ls858
+    b.lt .Ls861
     movz x10, #0x40, lsl #16
     cmp x3, x10
-    b.gt .Ls858
+    b.gt .Ls861
     movz x10, #0x40, lsl #16
     sub x10, x10, x3
     cmp x1, x10
-    b.le .Lendif857
-.Ls858:
-    b .Linl855
+    b.le .Lendif860
+.Ls861:
+    b .Linl858
     // j@data_from_rxl93 = ...
-.Lendif857:
+.Lendif860:
     movz x9, #0x0, lsl #0
     mov x0, x9
     // loop (bound 4096, proved)
-.Lloop859:
+.Lloop862:
     add x9, x0, #8
     cmp x9, x1
-    b.gt .Ldone860
+    b.gt .Ldone863
     add x9, x3, x0
-    ldr x16, [x18, #576]
+    ldr x16, [x18, #592]
     ldr x9, [x16, x9]
     movz x10, #0x0, lsl #0
-    ldr x16, [x18, #328]
+    ldr x16, [x18, #336]
     ldrb w10, [x16, x10]
     sub x10, x10, #1
     movz x11, #0x83e8, lsl #0
@@ -14235,24 +14350,24 @@ rx_drain:
     mul x10, x10, x11
     add x10, x10, x2
     add x10, x10, x0
-    adrp x16, #0x352000
-    add x16, x16, #1432
+    adrp x16, #0x376000
+    add x16, x16, #1496
     ldr x16, [x16, #0]
     str x9, [x16, x10]
     // j@data_from_rxl93 = ...
     add x9, x0, #8
     mov x0, x9
-    b .Lloop859
+    b .Lloop862
     // loop (bound 7, proved)
-.Ldone860:
-.Lloop861:
+.Ldone863:
+.Lloop864:
     cmp x0, x1
-    b.ge .Ldone862
+    b.ge .Ldone865
     add x9, x3, x0
-    ldr x16, [x18, #576]
+    ldr x16, [x18, #592]
     ldrb w9, [x16, x9]
     movz x10, #0x0, lsl #0
-    ldr x16, [x18, #328]
+    ldr x16, [x18, #336]
     ldrb w10, [x16, x10]
     sub x10, x10, #1
     movz x11, #0x83e8, lsl #0
@@ -14260,21 +14375,21 @@ rx_drain:
     mul x10, x10, x11
     add x10, x10, x2
     add x10, x10, x0
-    adrp x16, #0x352000
-    add x16, x16, #1432
+    adrp x16, #0x376000
+    add x16, x16, #1496
     ldr x16, [x16, #0]
     strb w9, [x16, x10]
     // j@data_from_rxl93 = ...
     add x9, x0, #1
     mov x0, x9
-    b .Lloop861
-.Ldone862:
-.Linl855:
+    b .Lloop864
+.Ldone865:
+.Linl858:
     add x9, x26, x21
-    ldr x16, [x18, #104]
+    ldr x16, [x18, #112]
     str w9, [x16, x20, lsl #2]
     sub x9, x22, x21
-    ldr x16, [x18, #120]
+    ldr x16, [x18, #128]
     str w9, [x16, x20, lsl #2]
     // done = ...
     cmp x21, x22
@@ -14282,17 +14397,17 @@ rx_drain:
     str x9, [sp, #0]
     ldr x9, [sp, #0]
     cmp x9, #1
-    b.ne .Lendif864
+    b.ne .Lendif867
     // call mc_commit
     mov x0, x20
     bl mc_commit
     // release lock s, the stripe held
-.Lendif864:
-.Lendif843:
-    ldr x16, [x18, #328]
+.Lendif867:
+.Lendif846:
+    ldr x16, [x18, #336]
     ldrb w9, [x16]
     sub x9, x9, #1
-    adrp x17, #0x23000
+    adrp x17, #0x24000
     add x17, x17, #192
     add x17, x17, x9, lsl #6
     stlr xzr, [x17]
@@ -14303,54 +14418,54 @@ rx_drain:
     bl shift_rx
     ldr x9, [sp, #0]
     cmp x9, #1
-    b.ne .Lendif866
+    b.ne .Lendif869
     // call flush_inline
     mov x0, x20
     bl flush_inline
-.Lendif866:
+.Lendif869:
     movz x9, #0x1, lsl #0
     mov x0, x9
     b .Lepi_rx_drain
-.Lendif840:
-    ldr x16, [x18, #552]
+.Lendif843:
+    ldr x16, [x18, #568]
     ldrb w9, [x16, x20]
     cmp x9, #2
-    b.ne .Lendif868
+    b.ne .Lendif871
     // sk = ...
-    ldr x16, [x18, #592]
+    ldr x16, [x18, #608]
     ldr x9, [x16, x20, lsl #3]
     mov x23, x9
     cmp x23, #0
-    b.ge .Lendif870
+    b.ge .Lendif873
     // sk = ...
     movz x9, #0x0, lsl #0
     mov x23, x9
     // k = ...
-.Lendif870:
+.Lendif873:
     mov x21, x24
     cmp x21, x23
-    b.le .Lendif872
+    b.le .Lendif875
     // k = ...
     mov x21, x23
     // call shift_rx
-.Lendif872:
+.Lendif875:
     mov x0, x20
     mov x1, x21
     bl shift_rx
     sub x9, x23, x21
-    ldr x16, [x18, #592]
+    ldr x16, [x18, #608]
     str x9, [x16, x20, lsl #3]
     sub x9, x23, x21
     cmp x9, #0
-    b.ne .Lendif874
+    b.ne .Lendif877
     movz x9, #0x0, lsl #0
-    ldr x16, [x18, #552]
+    ldr x16, [x18, #568]
     strb w9, [x16, x20]
-.Lendif874:
+.Lendif877:
     movz x9, #0x1, lsl #0
     mov x0, x9
     b .Lepi_rx_drain
-.Lendif868:
+.Lendif871:
     movz x9, #0x0, lsl #0
     mov x0, x9
     b .Lepi_rx_drain
@@ -14384,15 +14499,15 @@ deliver:
     // acc = ...
     movz x9, #0x0, lsl #0
     str x9, [sp, #24]
-    ldr x16, [x18, #504]
+    ldr x16, [x18, #520]
     ldr w9, [x16, x22, lsl #2]
     cmp x9, #0
-    b.ne .Lendif876
-    ldr x16, [x18, #112]
+    b.ne .Lendif879
+    ldr x16, [x18, #120]
     ldr x9, [x16, x22, lsl #3]
     movn x10, #0x0, lsl #0
     cmp x9, x10
-    b.eq .Lelse877
+    b.eq .Lelse880
     // k = ...
     movz x9, #0x0, lsl #0
     mov x21, x9
@@ -14400,36 +14515,36 @@ deliver:
     movz x9, #0x0, lsl #0
     str x9, [sp, #64]
     // acquire lock s, a stripe
-    ldr x16, [x18, #152]
+    ldr x16, [x18, #160]
     ldr x10, [x16, x22, lsl #3]
     movz x11, #0x7, lsl #0
     and x10, x10, x11
-    adrp x16, #0x22000
+    adrp x16, #0x24000
     add x16, x16, #192
     add x16, x16, x10, lsl #6
     movz x17, #0x1, lsl #0
-.Lspin879:
+.Lspin882:
     ldaxr x9, [x16]
-    cbnz x9, .Lspin879
+    cbnz x9, .Lspin882
     stxr w9, x17, [x16]
-    cbnz x9, .Lspin879
+    cbnz x9, .Lspin882
     add x11, x10, #1
-    ldr x16, [x18, #328]
+    ldr x16, [x18, #336]
     strb w11, [x16]
-    ldr x16, [x18, #112]
+    ldr x16, [x18, #120]
     ldr x9, [x16, x22, lsl #3]
     movz x10, #0x0, lsl #0
-    ldr x16, [x18, #328]
+    ldr x16, [x18, #336]
     ldrb w10, [x16, x10]
     sub x10, x10, #1
     movz x11, #0xad23, lsl #0
     mul x10, x10, x11
     cmp x9, x10
-    b.lt .Lendif881
-    ldr x16, [x18, #112]
+    b.lt .Lendif884
+    ldr x16, [x18, #120]
     ldr x9, [x16, x22, lsl #3]
     movz x10, #0x0, lsl #0
-    ldr x16, [x18, #328]
+    ldr x16, [x18, #336]
     ldrb w10, [x16, x10]
     sub x10, x10, #1
     movz x11, #0xad23, lsl #0
@@ -14437,18 +14552,18 @@ deliver:
     movz x11, #0xad23, lsl #0
     add x10, x10, x11
     cmp x9, x10
-    b.ge .Lendif881
+    b.ge .Lendif884
     // x = ...
-    ldr x16, [x18, #112]
+    ldr x16, [x18, #120]
     ldr x9, [x16, x22, lsl #3]
     mov x19, x9
     // got = ...
-    ldr x16, [x18, #104]
+    ldr x16, [x18, #112]
     ldr w9, [x16, x22, lsl #2]
     str x9, [sp, #40]
     // tot = ...
-    adrp x16, #0x351000
-    add x16, x16, #1408
+    adrp x16, #0x376000
+    add x16, x16, #1472
     ldr x16, [x16, #0]
     movz x17, #0x30, lsl #0
     mul x17, x19, x17
@@ -14456,18 +14571,18 @@ deliver:
     ldr w9, [x16, #28]
     add x9, x9, #2
     str x9, [sp, #112]
-    adrp x16, #0x351000
-    add x16, x16, #1408
+    adrp x16, #0x376000
+    add x16, x16, #1472
     ldr x16, [x16, #0]
     movz x17, #0x30, lsl #0
     mul x17, x19, x17
     add x16, x16, x17
     ldrb w9, [x16, #44]
     cmp x9, #2
-    b.lt .Lendif883
+    b.lt .Lendif886
     // tot = ...
-    adrp x16, #0x351000
-    add x16, x16, #1408
+    adrp x16, #0x376000
+    add x16, x16, #1472
     ldr x16, [x16, #0]
     movz x17, #0x30, lsl #0
     mul x17, x19, x17
@@ -14475,35 +14590,35 @@ deliver:
     ldr w9, [x16, #28]
     str x9, [sp, #112]
     // need = ...
-.Lendif883:
+.Lendif886:
     ldr x9, [sp, #112]
     ldr x10, [sp, #40]
     sub x9, x9, x10
     mov x27, x9
     cmp x27, #0
-    b.ge .Lendif885
+    b.ge .Lendif888
     // need = ...
     movz x9, #0x0, lsl #0
     mov x27, x9
     // k = ...
-.Lendif885:
+.Lendif888:
     ldr x9, [sp, #16]
     mov x21, x9
     cmp x21, x27
-    b.le .Lendif887
+    b.le .Lendif890
     // k = ...
     mov x21, x27
     // dst = ...
-.Lendif887:
-    adrp x16, #0x351000
-    add x16, x16, #1408
+.Lendif890:
+    adrp x16, #0x376000
+    add x16, x16, #1472
     ldr x16, [x16, #0]
     movz x17, #0x30, lsl #0
     mul x17, x19, x17
     add x16, x16, x17
     ldr x9, [x16, #8]
-    adrp x16, #0x351000
-    add x16, x16, #1408
+    adrp x16, #0x376000
+    add x16, x16, #1472
     ldr x16, [x16, #0]
     movz x17, #0x30, lsl #0
     mul x17, x19, x17
@@ -14514,15 +14629,15 @@ deliver:
     add x9, x9, x10
     str x9, [sp, #88]
     // lim = ...
-    adrp x16, #0x351000
-    add x16, x16, #1408
+    adrp x16, #0x376000
+    add x16, x16, #1472
     ldr x16, [x16, #0]
     movz x17, #0x30, lsl #0
     mul x17, x19, x17
     add x16, x16, x17
     ldr x9, [x16, #8]
-    adrp x16, #0x351000
-    add x16, x16, #1408
+    adrp x16, #0x376000
+    add x16, x16, #1472
     ldr x16, [x16, #0]
     movz x17, #0x30, lsl #0
     mul x17, x19, x17
@@ -14532,7 +14647,7 @@ deliver:
     str x9, [sp, #96]
     // dlo = ...
     movz x9, #0x0, lsl #0
-    ldr x16, [x18, #328]
+    ldr x16, [x18, #336]
     ldrb w9, [x16, x9]
     sub x9, x9, #1
     movz x10, #0x83e8, lsl #0
@@ -14553,29 +14668,29 @@ deliver:
     movz x10, #0x83e8, lsl #0
     movk x10, #0x5f9, lsl #16
     cmp x9, x10
-    b.le .Lendif889
+    b.le .Lendif892
     // room = ...
     movz x9, #0x83e8, lsl #0
     movk x9, #0x5f9, lsl #16
     str x9, [sp, #80]
-.Lendif889:
+.Lendif892:
     ldr x9, [sp, #32]
     cmp x9, #0
-    b.lt .Ls892
+    b.lt .Ls895
     ldr x9, [sp, #32]
     add x9, x9, x21
     ldr x10, [sp, #80]
     cmp x9, x10
-    b.le .Lendif891
+    b.le .Lendif894
     // k = ...
-.Ls892:
+.Ls895:
     movz x9, #0x0, lsl #0
     mov x21, x9
     // doff = ...
     movz x9, #0x0, lsl #0
     str x9, [sp, #32]
     // inlined data_from_rxbuf  meaning b989ba50a3b7
-.Lendif891:
+.Lendif894:
     ldr x9, [sp, #32]
     mov x2, x9
     ldr x10, [sp, #48]
@@ -14583,45 +14698,45 @@ deliver:
     mov x3, x9
     mov x1, x21
     cmp x2, #0
-    b.lt .Ls896
+    b.lt .Ls899
     cmp x1, #0
-    b.lt .Ls896
+    b.lt .Ls899
     cmp x1, #2036
-    b.gt .Ls896
+    b.gt .Ls899
     movz x10, #0x83e8, lsl #0
     movk x10, #0x5f9, lsl #16
     cmp x2, x10
-    b.gt .Ls896
+    b.gt .Ls899
     movz x10, #0x83e8, lsl #0
     movk x10, #0x5f9, lsl #16
     sub x10, x10, x2
     cmp x1, x10
-    b.gt .Ls896
+    b.gt .Ls899
     cmp x3, #0
-    b.lt .Ls896
+    b.lt .Ls899
     movz x10, #0x8, lsl #16
     cmp x3, x10
-    b.gt .Ls896
+    b.gt .Ls899
     movz x10, #0x8, lsl #16
     sub x10, x10, x3
     cmp x1, x10
-    b.le .Lendif895
-.Ls896:
-    b .Linl893
+    b.le .Lendif898
+.Ls899:
+    b .Linl896
     // j@data_from_rxbuf94 = ...
-.Lendif895:
+.Lendif898:
     movz x9, #0x0, lsl #0
     mov x0, x9
     // loop (bound 254, proved)
-.Lloop897:
+.Lloop900:
     add x9, x0, #8
     cmp x9, x1
-    b.gt .Ldone898
+    b.gt .Ldone901
     add x9, x3, x0
-    ldr x16, [x18, #560]
+    ldr x16, [x18, #576]
     ldr x9, [x16, x9]
     movz x10, #0x0, lsl #0
-    ldr x16, [x18, #328]
+    ldr x16, [x18, #336]
     ldrb w10, [x16, x10]
     sub x10, x10, #1
     movz x11, #0x83e8, lsl #0
@@ -14629,24 +14744,24 @@ deliver:
     mul x10, x10, x11
     add x10, x10, x2
     add x10, x10, x0
-    adrp x16, #0x351000
-    add x16, x16, #1432
+    adrp x16, #0x376000
+    add x16, x16, #1496
     ldr x16, [x16, #0]
     str x9, [x16, x10]
     // j@data_from_rxbuf94 = ...
     add x9, x0, #8
     mov x0, x9
-    b .Lloop897
+    b .Lloop900
     // loop (bound 7, proved)
-.Ldone898:
-.Lloop899:
+.Ldone901:
+.Lloop902:
     cmp x0, x1
-    b.ge .Ldone900
+    b.ge .Ldone903
     add x9, x3, x0
-    ldr x16, [x18, #560]
+    ldr x16, [x18, #576]
     ldrb w9, [x16, x9]
     movz x10, #0x0, lsl #0
-    ldr x16, [x18, #328]
+    ldr x16, [x18, #336]
     ldrb w10, [x16, x10]
     sub x10, x10, #1
     movz x11, #0x83e8, lsl #0
@@ -14654,22 +14769,22 @@ deliver:
     mul x10, x10, x11
     add x10, x10, x2
     add x10, x10, x0
-    adrp x16, #0x351000
-    add x16, x16, #1432
+    adrp x16, #0x376000
+    add x16, x16, #1496
     ldr x16, [x16, #0]
     strb w9, [x16, x10]
     // j@data_from_rxbuf94 = ...
     add x9, x0, #1
     mov x0, x9
-    b .Lloop899
-.Ldone900:
-.Linl893:
+    b .Lloop902
+.Ldone903:
+.Linl896:
     ldr x9, [sp, #40]
     add x9, x9, x21
-    ldr x16, [x18, #104]
+    ldr x16, [x18, #112]
     str w9, [x16, x22, lsl #2]
     sub x9, x27, x21
-    ldr x16, [x18, #120]
+    ldr x16, [x18, #128]
     str w9, [x16, x22, lsl #2]
     // done = ...
     cmp x21, x27
@@ -14677,87 +14792,87 @@ deliver:
     str x9, [sp, #64]
     ldr x9, [sp, #64]
     cmp x9, #1
-    b.ne .Lendif902
+    b.ne .Lendif905
     // call mc_commit
     mov x0, x22
     bl mc_commit
     // acc = ...
-.Lendif902:
-.Lendif881:
+.Lendif905:
+.Lendif884:
     str x21, [sp, #24]
     // release lock s, the stripe held
-    ldr x16, [x18, #328]
+    ldr x16, [x18, #336]
     ldrb w9, [x16]
     sub x9, x9, #1
-    adrp x17, #0x22000
+    adrp x17, #0x24000
     add x17, x17, #192
     add x17, x17, x9, lsl #6
     stlr xzr, [x17]
     strb wzr, [x16]
     ldr x9, [sp, #64]
     cmp x9, #1
-    b.ne .Lendif904
+    b.ne .Lendif907
     // call flush_inline
     mov x0, x22
     bl flush_inline
-.Lendif904:
-    b .Lendif878
-.Lelse877:
-    ldr x16, [x18, #552]
+.Lendif907:
+    b .Lendif881
+.Lelse880:
+    ldr x16, [x18, #568]
     ldrb w9, [x16, x22]
     cmp x9, #2
-    b.ne .Lendif906
+    b.ne .Lendif909
     // sk = ...
-    ldr x16, [x18, #592]
+    ldr x16, [x18, #608]
     ldr x9, [x16, x22, lsl #3]
     mov x28, x9
     cmp x28, #0
-    b.ge .Lendif908
+    b.ge .Lendif911
     // sk = ...
     movz x9, #0x0, lsl #0
     mov x28, x9
     // k = ...
-.Lendif908:
+.Lendif911:
     ldr x9, [sp, #16]
     mov x21, x9
     cmp x21, x28
-    b.le .Lendif910
+    b.le .Lendif913
     // k = ...
     mov x21, x28
-.Lendif910:
+.Lendif913:
     sub x9, x28, x21
-    ldr x16, [x18, #592]
+    ldr x16, [x18, #608]
     str x9, [x16, x22, lsl #3]
     // acc = ...
     str x21, [sp, #24]
     sub x9, x28, x21
     cmp x9, #0
-    b.ne .Lendif912
+    b.ne .Lendif915
     movz x9, #0x0, lsl #0
-    ldr x16, [x18, #552]
+    ldr x16, [x18, #568]
     strb w9, [x16, x22]
     // ro = ...
-.Lendif912:
-.Lendif906:
-.Lendif878:
-.Lendif876:
-    ldr x16, [x18, #512]
+.Lendif915:
+.Lendif909:
+.Lendif881:
+.Lendif879:
+    ldr x16, [x18, #528]
     ldr w9, [x16, x22, lsl #2]
     movz x10, #0x7fff, lsl #0
     and x9, x9, x10
     str x9, [sp, #72]
     // rl = ...
-    ldr x16, [x18, #504]
+    ldr x16, [x18, #520]
     ldr w9, [x16, x22, lsl #2]
     mov x25, x9
     movz x10, #0x8000, lsl #0
     cmp x25, x10
-    b.le .Lendif914
+    b.le .Lendif917
     // rl = ...
     movz x9, #0x8000, lsl #0
     mov x25, x9
     // rb = ...
-.Lendif914:
+.Lendif917:
     movz x10, #0x8000, lsl #0
     mul x9, x22, x10
     str x9, [sp, #0]
@@ -14768,11 +14883,11 @@ deliver:
     str x9, [sp, #104]
     ldr x9, [sp, #104]
     cmp x9, x25
-    b.le .Lendif916
+    b.le .Lendif919
     // run = ...
     str x25, [sp, #104]
     // k = ...
-.Lendif916:
+.Lendif919:
     ldr x9, [sp, #16]
     ldr x10, [sp, #24]
     sub x9, x9, x10
@@ -14780,13 +14895,13 @@ deliver:
     movz x10, #0x8000, lsl #0
     sub x10, x10, x25
     cmp x21, x10
-    b.le .Lendif918
+    b.le .Lendif921
     // k = ...
     movz x9, #0x8000, lsl #0
     sub x9, x9, x25
     mov x21, x9
     // t = ...
-.Lendif918:
+.Lendif921:
     ldr x9, [sp, #72]
     add x9, x9, x25
     movz x10, #0x7fff, lsl #0
@@ -14797,11 +14912,11 @@ deliver:
     sub x9, x9, x24
     mov x23, x9
     cmp x23, x21
-    b.le .Lendif920
+    b.le .Lendif923
     // k1 = ...
     mov x23, x21
     // s0 = ...
-.Lendif920:
+.Lendif923:
     ldr x9, [sp, #48]
     ldr x10, [sp, #24]
     add x9, x9, x10
@@ -14810,90 +14925,90 @@ deliver:
     movz x9, #0x0, lsl #0
     mov x20, x9
     // loop (bound 254, proved)
-.Lloop921:
+.Lloop924:
     add x9, x20, #8
     cmp x9, x23
-    b.gt .Ldone922
+    b.gt .Ldone925
     ldr x10, [sp, #8]
     add x9, x26, x10
     add x9, x9, x20
-    ldr x16, [x18, #560]
+    ldr x16, [x18, #576]
     ldr x9, [x16, x9]
     ldr x10, [sp, #0]
     add x10, x10, x24
     add x10, x10, x20
-    ldr x16, [x18, #576]
+    ldr x16, [x18, #592]
     str x9, [x16, x10]
     // u = ...
     add x9, x20, #8
     mov x20, x9
-    b .Lloop921
+    b .Lloop924
     // loop (bound 7, proved)
-.Ldone922:
-.Lloop923:
+.Ldone925:
+.Lloop926:
     cmp x20, x23
-    b.ge .Ldone924
+    b.ge .Ldone927
     ldr x10, [sp, #8]
     add x9, x26, x10
     add x9, x9, x20
-    ldr x16, [x18, #560]
+    ldr x16, [x18, #576]
     ldrb w9, [x16, x9]
     ldr x10, [sp, #0]
     add x10, x10, x24
     add x10, x10, x20
-    ldr x16, [x18, #576]
+    ldr x16, [x18, #592]
     strb w9, [x16, x10]
     // u = ...
     add x9, x20, #1
     mov x20, x9
-    b .Lloop923
+    b .Lloop926
     // u = ...
-.Ldone924:
+.Ldone927:
     movz x9, #0x0, lsl #0
     mov x20, x9
     // loop (bound 254, proved)
-.Lloop925:
+.Lloop928:
     add x9, x20, #8
     sub x10, x21, x23
     cmp x9, x10
-    b.gt .Ldone926
+    b.gt .Ldone929
     ldr x10, [sp, #8]
     add x9, x26, x10
     add x9, x9, x23
     add x9, x9, x20
-    ldr x16, [x18, #560]
+    ldr x16, [x18, #576]
     ldr x9, [x16, x9]
     ldr x10, [sp, #0]
     add x10, x10, x20
-    ldr x16, [x18, #576]
+    ldr x16, [x18, #592]
     str x9, [x16, x10]
     // u = ...
     add x9, x20, #8
     mov x20, x9
-    b .Lloop925
+    b .Lloop928
     // loop (bound 7, proved)
-.Ldone926:
-.Lloop927:
+.Ldone929:
+.Lloop930:
     sub x10, x21, x23
     cmp x20, x10
-    b.ge .Ldone928
+    b.ge .Ldone931
     ldr x10, [sp, #8]
     add x9, x26, x10
     add x9, x9, x23
     add x9, x9, x20
-    ldr x16, [x18, #560]
+    ldr x16, [x18, #576]
     ldrb w9, [x16, x9]
     ldr x10, [sp, #0]
     add x10, x10, x20
-    ldr x16, [x18, #576]
+    ldr x16, [x18, #592]
     strb w9, [x16, x10]
     // u = ...
     add x9, x20, #1
     mov x20, x9
-    b .Lloop927
-.Ldone928:
+    b .Lloop930
+.Ldone931:
     add x9, x25, x21
-    ldr x16, [x18, #504]
+    ldr x16, [x18, #520]
     str w9, [x16, x22, lsl #2]
     ldr x9, [sp, #24]
     add x9, x9, x21
@@ -14922,17 +15037,17 @@ tcp_line:
     movz x10, #0x0, lsl #0
     ldr x16, [x18, #72]
     str x21, [x16, x10, lsl #3]
-    ldr x16, [x18, #112]
+    ldr x16, [x18, #120]
     ldr x9, [x16, x21, lsl #3]
     movn x10, #0x0, lsl #0
     cmp x9, x10
-    b.ne .Ls931
-    ldr x16, [x18, #552]
+    b.ne .Ls934
+    ldr x16, [x18, #568]
     ldrb w9, [x16, x21]
     cmp x9, #2
-    b.ne .Lendif930
+    b.ne .Lendif933
     // call rx_drain
-.Ls931:
+.Ls934:
     mov x0, x21
     bl rx_drain
     str x0, [sp, #88]
@@ -14942,25 +15057,25 @@ tcp_line:
     mov x1, x10
     b .Lepi_tcp_line
     // ro = ...
-.Lendif930:
-    ldr x16, [x18, #512]
+.Lendif933:
+    ldr x16, [x18, #528]
     ldr w9, [x16, x21, lsl #2]
     movz x10, #0x7fff, lsl #0
     and x9, x9, x10
     str x9, [sp, #64]
     // rl = ...
-    ldr x16, [x18, #504]
+    ldr x16, [x18, #520]
     ldr w9, [x16, x21, lsl #2]
     str x9, [sp, #48]
     ldr x9, [sp, #48]
     movz x10, #0x8000, lsl #0
     cmp x9, x10
-    b.le .Lendif933
+    b.le .Lendif936
     // rl = ...
     movz x9, #0x8000, lsl #0
     str x9, [sp, #48]
     // rb = ...
-.Lendif933:
+.Lendif936:
     movz x10, #0x8000, lsl #0
     mul x9, x21, x10
     str x9, [sp, #8]
@@ -14972,12 +15087,12 @@ tcp_line:
     ldr x9, [sp, #72]
     ldr x10, [sp, #48]
     cmp x9, x10
-    b.le .Lendif935
+    b.le .Lendif938
     // run = ...
     ldr x9, [sp, #48]
     str x9, [sp, #72]
     // base = ...
-.Lendif935:
+.Lendif938:
     ldr x9, [sp, #8]
     ldr x10, [sp, #64]
     add x9, x9, x10
@@ -14987,36 +15102,36 @@ tcp_line:
     str x9, [sp, #0]
     ldr x9, [sp, #0]
     cmp x9, #2048
-    b.le .Lendif937
+    b.le .Lendif940
     // lim = ...
     movz x9, #0x800, lsl #0
     str x9, [sp, #0]
     // r1 = ...
-.Lendif937:
+.Lendif940:
     ldr x9, [sp, #72]
     mov x25, x9
     ldr x10, [sp, #0]
     cmp x25, x10
-    b.le .Lendif939
+    b.le .Lendif942
     // r1 = ...
     ldr x9, [sp, #0]
     mov x25, x9
     // nl = ...
-.Lendif939:
+.Lendif942:
     movn x9, #0x0, lsl #0
     mov x27, x9
     // i = ...
     movz x9, #0x0, lsl #0
     mov x19, x9
     // loop (bound 256, proved)
-.Lloop940:
+.Lloop943:
     add x9, x19, #8
     cmp x9, x25
-    b.gt .Ldone941
+    b.gt .Ldone944
     // t = ...
     ldr x9, [sp, #24]
     add x9, x9, x19
-    ldr x16, [x18, #576]
+    ldr x16, [x18, #592]
     ldr x9, [x16, x9]
     movz x10, #0xa0a, lsl #0
     movk x10, #0xa0a, lsl #16
@@ -15059,47 +15174,47 @@ tcp_line:
     and x10, x10, x11
     orr x9, x9, x10
     cmp x9, #0
-    b.eq .Lendif943
-    b .Ldone941
+    b.eq .Lendif946
+    b .Ldone944
     // i = ...
-.Lendif943:
+.Lendif946:
     add x9, x19, #8
     mov x19, x9
-    b .Lloop940
+    b .Lloop943
     // e = ...
-.Ldone941:
+.Ldone944:
     add x9, x19, #8
     mov x26, x9
     cmp x26, x25
-    b.le .Lendif945
+    b.le .Lendif948
     // e = ...
     mov x26, x25
     // loop (bound 8, proved)
-.Lendif945:
-.Lloop946:
+.Lendif948:
+.Lloop949:
     cmp x19, x26
-    b.ge .Ldone947
+    b.ge .Ldone950
     ldr x9, [sp, #24]
     add x9, x9, x19
-    ldr x16, [x18, #576]
+    ldr x16, [x18, #592]
     ldrb w9, [x16, x9]
     cmp x9, #10
-    b.ne .Lendif949
+    b.ne .Lendif952
     // nl = ...
     mov x27, x19
-    b .Ldone947
+    b .Ldone950
     // i = ...
-.Lendif949:
+.Lendif952:
     add x9, x19, #1
     mov x19, x9
-    b .Lloop946
-.Ldone947:
+    b .Lloop949
+.Ldone950:
     movn x10, #0x0, lsl #0
     cmp x27, x10
-    b.ne .Lendif951
+    b.ne .Lendif954
     ldr x9, [sp, #0]
     cmp x9, x25
-    b.le .Lendif951
+    b.le .Lendif954
     // r2 = ...
     ldr x9, [sp, #0]
     sub x9, x9, x25
@@ -15111,14 +15226,14 @@ tcp_line:
     movz x9, #0x0, lsl #0
     mov x19, x9
     // loop (bound 256, proved)
-.Lloop952:
+.Lloop955:
     add x9, x19, #8
     cmp x9, x28
-    b.gt .Ldone953
+    b.gt .Ldone956
     // t = ...
     ldr x9, [sp, #8]
     add x9, x9, x19
-    ldr x16, [x18, #576]
+    ldr x16, [x18, #592]
     ldr x9, [x16, x9]
     movz x10, #0xa0a, lsl #0
     movk x10, #0xa0a, lsl #16
@@ -15161,67 +15276,67 @@ tcp_line:
     and x10, x10, x11
     orr x9, x9, x10
     cmp x9, #0
-    b.eq .Lendif955
-    b .Ldone953
+    b.eq .Lendif958
+    b .Ldone956
     // i = ...
-.Lendif955:
+.Lendif958:
     add x9, x19, #8
     mov x19, x9
-    b .Lloop952
+    b .Lloop955
     // e = ...
-.Ldone953:
+.Ldone956:
     add x9, x19, #8
     mov x26, x9
     cmp x26, x28
-    b.le .Lendif957
+    b.le .Lendif960
     // e = ...
     mov x26, x28
     // loop (bound 8, proved)
-.Lendif957:
-.Lloop958:
+.Lendif960:
+.Lloop961:
     cmp x19, x26
-    b.ge .Ldone959
+    b.ge .Ldone962
     ldr x9, [sp, #8]
     add x9, x9, x19
-    ldr x16, [x18, #576]
+    ldr x16, [x18, #592]
     ldrb w9, [x16, x9]
     cmp x9, #10
-    b.ne .Lendif961
+    b.ne .Lendif964
     // nl2 = ...
     str x19, [sp, #16]
-    b .Ldone959
+    b .Ldone962
     // i = ...
-.Lendif961:
+.Lendif964:
     add x9, x19, #1
     mov x19, x9
-    b .Lloop958
-.Ldone959:
+    b .Lloop961
+.Ldone962:
     ldr x9, [sp, #16]
     movn x10, #0x0, lsl #0
     cmp x9, x10
-    b.eq .Lendif963
+    b.eq .Lendif966
     // nl = ...
     ldr x10, [sp, #16]
     add x9, x25, x10
     mov x27, x9
-.Lendif963:
-.Lendif951:
+.Lendif966:
+.Lendif954:
     movn x10, #0x0, lsl #0
     cmp x27, x10
-    b.ne .Lendif965
+    b.ne .Lendif968
     ldr x9, [sp, #0]
     cmp x9, #2048
-    b.ge .Lendif967
+    b.ge .Lendif970
     movz x9, #0x0, lsl #0
     movz x10, #0x0, lsl #0
     mov x0, x9
     mov x1, x10
     b .Lepi_tcp_line
-.Lendif967:
+.Lendif970:
     ldr x16, [x18, #64]
     ldrb w9, [x16, x21]
     cmp x9, #2
-    b.ne .Lendif969
+    b.ne .Lendif972
     // call mc_say
     movz x9, #0x2e9, lsl #0
     movz x10, #0x1a, lsl #0
@@ -15248,11 +15363,11 @@ tcp_line:
     mov x0, x9
     mov x1, x10
     b .Lepi_tcp_line
-.Lendif969:
-    ldr x16, [x18, #384]
+.Lendif972:
+    ldr x16, [x18, #400]
     ldrb w9, [x16, x21]
     cmp x9, #0
-    b.ne .Lendif971
+    b.ne .Lendif974
     // call mc_say
     movz x9, #0x11a, lsl #0
     movz x10, #0x1c, lsl #0
@@ -15260,13 +15375,13 @@ tcp_line:
     mov x1, x10
     bl mc_say
     movz x9, #0x1, lsl #0
-    ldr x16, [x18, #384]
+    ldr x16, [x18, #400]
     strb w9, [x16, x21]
     // call flush_inline
     mov x0, x21
     bl flush_inline
     // call shift_rx
-.Lendif971:
+.Lendif974:
     movz x10, #0x800, lsl #0
     mov x0, x21
     mov x1, x10
@@ -15276,13 +15391,13 @@ tcp_line:
     mov x0, x9
     mov x1, x10
     b .Lepi_tcp_line
-.Lendif965:
-    ldr x16, [x18, #384]
+.Lendif968:
+    ldr x16, [x18, #400]
     ldrb w9, [x16, x21]
     cmp x9, #1
-    b.ne .Lendif973
+    b.ne .Lendif976
     movz x9, #0x0, lsl #0
-    ldr x16, [x18, #384]
+    ldr x16, [x18, #400]
     strb w9, [x16, x21]
     // call shift_rx
     add x10, x27, #1
@@ -15295,10 +15410,10 @@ tcp_line:
     mov x1, x10
     b .Lepi_tcp_line
     // len = ...
-.Lendif973:
+.Lendif976:
     mov x24, x27
     cmp x24, #0
-    b.le .Lendif975
+    b.le .Lendif978
     ldr x9, [sp, #8]
     ldr x10, [sp, #64]
     sub x11, x24, #1
@@ -15306,33 +15421,33 @@ tcp_line:
     movz x11, #0x7fff, lsl #0
     and x10, x10, x11
     add x9, x9, x10
-    ldr x16, [x18, #576]
+    ldr x16, [x18, #592]
     ldrb w9, [x16, x9]
     cmp x9, #13
-    b.ne .Lendif975
+    b.ne .Lendif978
     // len = ...
     sub x9, x24, #1
     mov x24, x9
     // l1 = ...
-.Lendif975:
+.Lendif978:
     ldr x9, [sp, #72]
     mov x23, x9
     cmp x23, x24
-    b.le .Lendif977
+    b.le .Lendif980
     // l1 = ...
     mov x23, x24
     // u = ...
-.Lendif977:
+.Lendif980:
     movz x9, #0x0, lsl #0
     mov x20, x9
     // loop (bound 256, proved)
-.Lloop978:
+.Lloop981:
     add x9, x20, #8
     cmp x9, x23
-    b.gt .Ldone979
+    b.gt .Ldone982
     ldr x9, [sp, #24]
     add x9, x9, x20
-    ldr x16, [x18, #576]
+    ldr x16, [x18, #592]
     ldr x9, [x16, x9]
     movz x10, #0x0, lsl #0
     add x10, x10, x20
@@ -15341,15 +15456,15 @@ tcp_line:
     // u = ...
     add x9, x20, #8
     mov x20, x9
-    b .Lloop978
+    b .Lloop981
     // loop (bound 7, proved)
-.Ldone979:
-.Lloop980:
+.Ldone982:
+.Lloop983:
     cmp x20, x23
-    b.ge .Ldone981
+    b.ge .Ldone984
     ldr x9, [sp, #24]
     add x9, x9, x20
-    ldr x16, [x18, #576]
+    ldr x16, [x18, #592]
     ldrb w9, [x16, x9]
     movz x10, #0x0, lsl #0
     add x10, x10, x20
@@ -15358,20 +15473,20 @@ tcp_line:
     // u = ...
     add x9, x20, #1
     mov x20, x9
-    b .Lloop980
+    b .Lloop983
     // u = ...
-.Ldone981:
+.Ldone984:
     movz x9, #0x0, lsl #0
     mov x20, x9
     // loop (bound 256, proved)
-.Lloop982:
+.Lloop985:
     add x9, x20, #8
     sub x10, x24, x23
     cmp x9, x10
-    b.gt .Ldone983
+    b.gt .Ldone986
     ldr x9, [sp, #8]
     add x9, x9, x20
-    ldr x16, [x18, #576]
+    ldr x16, [x18, #592]
     ldr x9, [x16, x9]
     add x10, x23, x20
     ldr x16, [x18, #24]
@@ -15379,16 +15494,16 @@ tcp_line:
     // u = ...
     add x9, x20, #8
     mov x20, x9
-    b .Lloop982
+    b .Lloop985
     // loop (bound 7, proved)
-.Ldone983:
-.Lloop984:
+.Ldone986:
+.Lloop987:
     sub x10, x24, x23
     cmp x20, x10
-    b.ge .Ldone985
+    b.ge .Ldone988
     ldr x9, [sp, #8]
     add x9, x9, x20
-    ldr x16, [x18, #576]
+    ldr x16, [x18, #592]
     ldrb w9, [x16, x9]
     add x10, x23, x20
     ldr x16, [x18, #24]
@@ -15396,25 +15511,25 @@ tcp_line:
     // u = ...
     add x9, x20, #1
     mov x20, x9
-    b .Lloop984
-.Ldone985:
+    b .Lloop987
+.Ldone988:
     ldr x16, [x18, #64]
     ldrb w9, [x16, x21]
     cmp x9, #1
-    b.ne .Lelse986
+    b.ne .Lelse989
     // acquire lock s, a stripe
     movz x10, #0x0, lsl #0
-    adrp x16, #0x22000
+    adrp x16, #0x24000
     add x16, x16, #192
     add x16, x16, x10, lsl #6
     movz x17, #0x1, lsl #0
-.Lspin988:
+.Lspin991:
     ldaxr x9, [x16]
-    cbnz x9, .Lspin988
+    cbnz x9, .Lspin991
     stxr w9, x17, [x16]
-    cbnz x9, .Lspin988
+    cbnz x9, .Lspin991
     add x11, x10, #1
-    ldr x16, [x18, #328]
+    ldr x16, [x18, #336]
     strb w11, [x16]
     // call ctl_execute
     mov x0, x21
@@ -15423,48 +15538,48 @@ tcp_line:
     str x0, [sp, #56]
     str x1, [sp, #80]
     // release lock s, the stripe held
-    ldr x16, [x18, #328]
+    ldr x16, [x18, #336]
     ldrb w9, [x16]
     sub x9, x9, #1
-    adrp x17, #0x22000
+    adrp x17, #0x24000
     add x17, x17, #192
     add x17, x17, x9, lsl #6
     stlr xzr, [x17]
     strb wzr, [x16]
-    b .Lendif987
-.Lelse986:
+    b .Lendif990
+.Lelse989:
     ldr x16, [x18, #64]
     ldrb w9, [x16, x21]
     cmp x9, #2
-    b.ne .Lelse989
+    b.ne .Lelse992
     // call http_line
     mov x0, x21
     mov x1, x24
     bl http_line
     str x0, [sp, #56]
     str x1, [sp, #80]
-    b .Lendif990
+    b .Lendif993
     // call mc_execute
-.Lelse989:
+.Lelse992:
     mov x0, x21
     mov x1, x24
     bl mc_execute
     str x0, [sp, #56]
     str x1, [sp, #80]
+.Lendif993:
 .Lendif990:
-.Lendif987:
     ldr x9, [sp, #56]
     cmp x9, #2
-    b.ne .Lendif992
+    b.ne .Lendif995
     movz x9, #0x0, lsl #0
     movz x10, #0x0, lsl #0
     mov x0, x9
     mov x1, x10
     b .Lepi_tcp_line
-.Lendif992:
+.Lendif995:
     ldr x9, [sp, #56]
     cmp x9, #3
-    b.ne .Lendif994
+    b.ne .Lendif997
     // call flush_inline
     mov x0, x21
     bl flush_inline
@@ -15474,22 +15589,22 @@ tcp_line:
     mov x1, x10
     b .Lepi_tcp_line
     // call shift_rx
-.Lendif994:
+.Lendif997:
     add x10, x27, #1
     mov x0, x21
     mov x1, x10
     bl shift_rx
     ldr x9, [sp, #80]
     cmp x9, #0
-    b.le .Lendif996
+    b.le .Lendif999
     movz x9, #0x2, lsl #0
-    ldr x16, [x18, #552]
+    ldr x16, [x18, #568]
     strb w9, [x16, x21]
     ldr x9, [sp, #80]
-    ldr x16, [x18, #592]
+    ldr x16, [x18, #608]
     str x9, [x16, x21, lsl #3]
     // call flush_inline
-.Lendif996:
+.Lendif999:
     mov x0, x21
     bl flush_inline
     movz x9, #0x1, lsl #0
@@ -15519,28 +15634,28 @@ tcp_qget:
     stp x25, x26, [sp, #176]
     stp x27, x28, [sp, #192]
     mov x24, x0
-    ldr x16, [x18, #112]
+    ldr x16, [x18, #120]
     ldr x9, [x16, x24, lsl #3]
     movn x10, #0x0, lsl #0
     cmp x9, x10
-    b.ne .Ls999
-    ldr x16, [x18, #552]
+    b.ne .Ls1002
+    ldr x16, [x18, #568]
     ldrb w9, [x16, x24]
     cmp x9, #0
-    b.ne .Ls999
-    ldr x16, [x18, #384]
+    b.ne .Ls1002
+    ldr x16, [x18, #400]
     ldrb w9, [x16, x24]
     cmp x9, #0
-    b.eq .Lendif998
-.Ls999:
+    b.eq .Lendif1001
+.Ls1002:
     movz x9, #0x0, lsl #0
     mov x0, x9
     b .Lepi_tcp_qget
-.Lendif998:
+.Lendif1001:
     movz x9, #0x8000, lsl #0
-    ldr x16, [x18, #696]
+    ldr x16, [x18, #736]
     ldr w10, [x16, x24, lsl #2]
-    ldr x16, [x18, #680]
+    ldr x16, [x18, #720]
     ldr w11, [x16, x24, lsl #2]
     sub x10, x10, x11
     movz x11, #0xffff, lsl #0
@@ -15548,39 +15663,39 @@ tcp_qget:
     and x10, x10, x11
     sub x9, x9, x10
     cmp x9, #1320
-    b.lt .Ls1002
-    ldr x16, [x18, #432]
+    b.lt .Ls1005
+    ldr x16, [x18, #448]
     ldr w9, [x16, x24, lsl #2]
     add x9, x9, #3
     cmp x9, #32
-    b.le .Lendif1001
-.Ls1002:
+    b.le .Lendif1004
+.Ls1005:
     movz x9, #0x0, lsl #0
     mov x0, x9
     b .Lepi_tcp_qget
-.Lendif1001:
+.Lendif1004:
     movz x10, #0x0, lsl #0
     ldr x16, [x18, #72]
     str x24, [x16, x10, lsl #3]
     // ro = ...
-    ldr x16, [x18, #512]
+    ldr x16, [x18, #528]
     ldr w9, [x16, x24, lsl #2]
     movz x10, #0x7fff, lsl #0
     and x9, x9, x10
     str x9, [sp, #56]
     // rl = ...
-    ldr x16, [x18, #504]
+    ldr x16, [x18, #520]
     ldr w9, [x16, x24, lsl #2]
     str x9, [sp, #16]
     ldr x9, [sp, #16]
     movz x10, #0x8000, lsl #0
     cmp x9, x10
-    b.le .Lendif1004
+    b.le .Lendif1007
     // rl = ...
     movz x9, #0x8000, lsl #0
     str x9, [sp, #16]
     // rb = ...
-.Lendif1004:
+.Lendif1007:
     movz x10, #0x8000, lsl #0
     mul x9, x24, x10
     str x9, [sp, #72]
@@ -15592,12 +15707,12 @@ tcp_qget:
     ldr x9, [sp, #64]
     ldr x10, [sp, #16]
     cmp x9, x10
-    b.le .Lendif1006
+    b.le .Lendif1009
     // run = ...
     ldr x9, [sp, #16]
     str x9, [sp, #64]
     // base = ...
-.Lendif1006:
+.Lendif1009:
     ldr x9, [sp, #72]
     ldr x10, [sp, #56]
     add x9, x9, x10
@@ -15606,32 +15721,32 @@ tcp_qget:
     ldr x9, [sp, #16]
     mov x26, x9
     cmp x26, #256
-    b.le .Lendif1008
+    b.le .Lendif1011
     // lim = ...
     movz x9, #0x100, lsl #0
     mov x26, x9
-.Lendif1008:
+.Lendif1011:
     ldr x10, [sp, #64]
     cmp x26, x10
-    b.le .Lendif1010
+    b.le .Lendif1013
     movz x9, #0x0, lsl #0
     mov x0, x9
     b .Lepi_tcp_qget
     // nl = ...
-.Lendif1010:
+.Lendif1013:
     movn x9, #0x0, lsl #0
     mov x27, x9
     // i = ...
     movz x9, #0x0, lsl #0
     mov x23, x9
     // loop (bound 32, proved)
-.Lloop1011:
+.Lloop1014:
     add x9, x23, #8
     cmp x9, x26
-    b.gt .Ldone1012
+    b.gt .Ldone1015
     // t = ...
     add x9, x25, x23
-    ldr x16, [x18, #576]
+    ldr x16, [x18, #592]
     ldr x9, [x16, x9]
     movz x10, #0xa0a, lsl #0
     movk x10, #0xa0a, lsl #16
@@ -15674,163 +15789,163 @@ tcp_qget:
     and x10, x10, x11
     orr x9, x9, x10
     cmp x9, #0
-    b.eq .Lendif1014
-    b .Ldone1012
+    b.eq .Lendif1017
+    b .Ldone1015
     // i = ...
-.Lendif1014:
+.Lendif1017:
     add x9, x23, #8
     mov x23, x9
-    b .Lloop1011
+    b .Lloop1014
     // e = ...
-.Ldone1012:
+.Ldone1015:
     add x9, x23, #8
     mov x28, x9
     cmp x28, x26
-    b.le .Lendif1016
+    b.le .Lendif1019
     // e = ...
     mov x28, x26
     // loop (bound 8, proved)
-.Lendif1016:
-.Lloop1017:
+.Lendif1019:
+.Lloop1020:
     cmp x23, x28
-    b.ge .Ldone1018
+    b.ge .Ldone1021
     add x9, x25, x23
-    ldr x16, [x18, #576]
+    ldr x16, [x18, #592]
     ldrb w9, [x16, x9]
     cmp x9, #10
-    b.ne .Lendif1020
+    b.ne .Lendif1023
     // nl = ...
     mov x27, x23
-    b .Ldone1018
+    b .Ldone1021
     // i = ...
-.Lendif1020:
+.Lendif1023:
     add x9, x23, #1
     mov x23, x9
-    b .Lloop1017
-.Ldone1018:
+    b .Lloop1020
+.Ldone1021:
     movn x10, #0x0, lsl #0
     cmp x27, x10
-    b.ne .Lendif1022
+    b.ne .Lendif1025
     movz x9, #0x0, lsl #0
     mov x0, x9
     b .Lepi_tcp_qget
     // len = ...
-.Lendif1022:
+.Lendif1025:
     str x27, [sp, #8]
     ldr x9, [sp, #8]
     cmp x9, #0
-    b.le .Lendif1024
+    b.le .Lendif1027
     ldr x10, [sp, #8]
     sub x10, x10, #1
     add x9, x25, x10
-    ldr x16, [x18, #576]
+    ldr x16, [x18, #592]
     ldrb w9, [x16, x9]
     cmp x9, #13
-    b.ne .Lendif1024
+    b.ne .Lendif1027
     // len = ...
     ldr x9, [sp, #8]
     sub x9, x9, #1
     str x9, [sp, #8]
     // kl = ...
-.Lendif1024:
+.Lendif1027:
     ldr x9, [sp, #8]
     sub x9, x9, #4
     mov x22, x9
     cmp x22, #1
-    b.lt .Ls1027
+    b.lt .Ls1030
     cmp x22, #250
-    b.le .Lendif1026
-.Ls1027:
-    movz x9, #0x0, lsl #0
-    mov x0, x9
-    b .Lepi_tcp_qget
-.Lendif1026:
-    ldr x16, [x18, #576]
-    ldrb w9, [x16, x25]
-    cmp x9, #103
-    b.ne .Ls1030
-    add x9, x25, #1
-    ldr x16, [x18, #576]
-    ldrb w9, [x16, x9]
-    cmp x9, #101
-    b.ne .Ls1030
-    add x9, x25, #2
-    ldr x16, [x18, #576]
-    ldrb w9, [x16, x9]
-    cmp x9, #116
-    b.ne .Ls1031
-    add x9, x25, #3
-    ldr x16, [x18, #576]
-    ldrb w9, [x16, x9]
-    cmp x9, #32
-    b.eq .Lendif1029
-.Ls1031:
+    b.le .Lendif1029
 .Ls1030:
     movz x9, #0x0, lsl #0
     mov x0, x9
     b .Lepi_tcp_qget
-    // j = ...
 .Lendif1029:
-    movz x9, #0x0, lsl #0
-    mov x20, x9
-    // loop (bound 250, proved)
-.Lloop1032:
-    cmp x20, x22
-    b.ge .Ldone1033
-    add x9, x25, #4
-    add x9, x9, x20
-    ldr x16, [x18, #576]
+    ldr x16, [x18, #592]
+    ldrb w9, [x16, x25]
+    cmp x9, #103
+    b.ne .Ls1033
+    add x9, x25, #1
+    ldr x16, [x18, #592]
+    ldrb w9, [x16, x9]
+    cmp x9, #101
+    b.ne .Ls1033
+    add x9, x25, #2
+    ldr x16, [x18, #592]
+    ldrb w9, [x16, x9]
+    cmp x9, #116
+    b.ne .Ls1034
+    add x9, x25, #3
+    ldr x16, [x18, #592]
     ldrb w9, [x16, x9]
     cmp x9, #32
-    b.ne .Lendif1035
+    b.eq .Lendif1032
+.Ls1034:
+.Ls1033:
     movz x9, #0x0, lsl #0
     mov x0, x9
     b .Lepi_tcp_qget
     // j = ...
-.Lendif1035:
+.Lendif1032:
+    movz x9, #0x0, lsl #0
+    mov x20, x9
+    // loop (bound 250, proved)
+.Lloop1035:
+    cmp x20, x22
+    b.ge .Ldone1036
+    add x9, x25, #4
+    add x9, x9, x20
+    ldr x16, [x18, #592]
+    ldrb w9, [x16, x9]
+    cmp x9, #32
+    b.ne .Lendif1038
+    movz x9, #0x0, lsl #0
+    mov x0, x9
+    b .Lepi_tcp_qget
+    // j = ...
+.Lendif1038:
     add x9, x20, #1
     mov x20, x9
-    b .Lloop1032
+    b .Lloop1035
     // j = ...
-.Ldone1033:
+.Ldone1036:
     movz x9, #0x0, lsl #0
     mov x20, x9
     // loop (bound 31, proved)
-.Lloop1036:
+.Lloop1039:
     add x9, x20, #8
     cmp x9, x22
-    b.gt .Ldone1037
+    b.gt .Ldone1040
     add x9, x25, #4
     add x9, x9, x20
-    ldr x16, [x18, #576]
+    ldr x16, [x18, #592]
     ldr x9, [x16, x9]
     movz x10, #0x0, lsl #0
     add x10, x10, x20
-    ldr x16, [x18, #344]
+    ldr x16, [x18, #360]
     str x9, [x16, x10]
     // j = ...
     add x9, x20, #8
     mov x20, x9
-    b .Lloop1036
+    b .Lloop1039
     // loop (bound 7, proved)
-.Ldone1037:
-.Lloop1038:
+.Ldone1040:
+.Lloop1041:
     cmp x20, x22
-    b.ge .Ldone1039
+    b.ge .Ldone1042
     add x9, x25, #4
     add x9, x9, x20
-    ldr x16, [x18, #576]
+    ldr x16, [x18, #592]
     ldrb w9, [x16, x9]
     movz x10, #0x0, lsl #0
     add x10, x10, x20
-    ldr x16, [x18, #344]
+    ldr x16, [x18, #360]
     strb w9, [x16, x10]
     // j = ...
     add x9, x20, #1
     mov x20, x9
-    b .Lloop1038
+    b .Lloop1041
     // call key_hash
-.Ldone1039:
+.Ldone1042:
     mov x0, x22
     bl key_hash
     str x0, [sp, #0]
@@ -15841,17 +15956,17 @@ tcp_qget:
     and x10, x10, x11
     movz x11, #0xe, lsl #0
     lsr x10, x10, x11
-    adrp x16, #0x21000
+    adrp x16, #0x23000
     add x16, x16, #192
     add x16, x16, x10, lsl #6
     movz x17, #0x1, lsl #0
-.Lspin1040:
+.Lspin1043:
     ldaxr x9, [x16]
-    cbnz x9, .Lspin1040
+    cbnz x9, .Lspin1043
     stxr w9, x17, [x16]
-    cbnz x9, .Lspin1040
+    cbnz x9, .Lspin1043
     add x11, x10, #1
-    ldr x16, [x18, #328]
+    ldr x16, [x18, #336]
     strb w11, [x16]
     // call mc_find
     ldr x10, [sp, #0]
@@ -15865,16 +15980,16 @@ tcp_qget:
     ldr x9, [sp, #32]
     movn x10, #0x0, lsl #0
     cmp x9, x10
-    b.eq .Lelse1041
+    b.eq .Lelse1044
     // x = ...
     ldr x9, [sp, #32]
-    adrp x16, #0x350000
-    add x16, x16, #1440
+    adrp x16, #0x375000
+    add x16, x16, #1504
     ldr x16, [x16, #0]
     ldr x9, [x16, x9, lsl #3]
     mov x19, x9
     movz x10, #0x0, lsl #0
-    ldr x16, [x18, #328]
+    ldr x16, [x18, #336]
     ldrb w10, [x16, x10]
     sub x10, x10, #1
     movz x11, #0xad23, lsl #0
@@ -15882,12 +15997,12 @@ tcp_qget:
     movz x11, #0x9d90, lsl #0
     add x10, x10, x11
     cmp x19, x10
-    b.lt .Lendif1044
+    b.lt .Lendif1047
     // release lock s, the stripe held
-    ldr x16, [x18, #328]
+    ldr x16, [x18, #336]
     ldrb w9, [x16]
     sub x9, x9, #1
-    adrp x17, #0x21000
+    adrp x17, #0x23000
     add x17, x17, #192
     add x17, x17, x9, lsl #6
     stlr xzr, [x17]
@@ -15895,19 +16010,19 @@ tcp_qget:
     movz x9, #0x0, lsl #0
     mov x0, x9
     b .Lepi_tcp_qget
-    // boundary counters: off (on: b .Lhookb1046)
-.Lendif1044:
-.Lhook1045:
+    // boundary counters: off (on: b .Lhookb1049)
+.Lendif1047:
+.Lhook1048:
     nop
-.Lhookr1047:
+.Lhookr1050:
     movz x9, #0x1, lsl #0
-    adrp x16, #0x350000
-    add x16, x16, #1424
+    adrp x16, #0x375000
+    add x16, x16, #1488
     ldr x16, [x16, #0]
     strb w9, [x16, x19]
     // vn = ...
-    adrp x16, #0x350000
-    add x16, x16, #1408
+    adrp x16, #0x375000
+    add x16, x16, #1472
     ldr x16, [x16, #0]
     movz x17, #0x30, lsl #0
     mul x17, x19, x17
@@ -15915,8 +16030,8 @@ tcp_qget:
     ldr w9, [x16, #28]
     str x9, [sp, #24]
     // xb = ...
-    adrp x16, #0x350000
-    add x16, x16, #1408
+    adrp x16, #0x375000
+    add x16, x16, #1472
     ldr x16, [x16, #0]
     movz x17, #0x30, lsl #0
     mul x17, x19, x17
@@ -15924,19 +16039,19 @@ tcp_qget:
     ldr x9, [x16, #8]
     str x9, [sp, #80]
     // xk = ...
-    adrp x16, #0x350000
-    add x16, x16, #1408
+    adrp x16, #0x375000
+    add x16, x16, #1472
     ldr x16, [x16, #0]
     movz x17, #0x30, lsl #0
     mul x17, x19, x17
     add x16, x16, x17
     ldrb w9, [x16, #42]
     str x9, [sp, #88]
-    // boundary log: off (on: b .Lhookb1049)
-.Lhook1048:
+    // boundary log: off (on: b .Lhookb1052)
+.Lhook1051:
     nop
     // call mc_say
-.Lhookr1050:
+.Lhookr1053:
     movz x9, #0x34, lsl #0
     movz x10, #0x6, lsl #0
     mov x0, x9
@@ -15952,8 +16067,8 @@ tcp_qget:
     mov x1, x10
     bl mc_say
     // call put_dec
-    adrp x16, #0x350000
-    add x16, x16, #1408
+    adrp x16, #0x375000
+    add x16, x16, #1472
     ldr x16, [x16, #0]
     movz x17, #0x30, lsl #0
     mul x17, x19, x17
@@ -15986,22 +16101,22 @@ tcp_qget:
     mov x0, x9
     mov x1, x10
     bl out_data
-    b .Lendif1042
-    // boundary counters: off (on: b .Lhookb1052)
-.Lelse1041:
-.Lhook1051:
-    nop
-    // boundary log: off (on: b .Lhookb1055)
-.Lhookr1053:
+    b .Lendif1045
+    // boundary counters: off (on: b .Lhookb1055)
+.Lelse1044:
 .Lhook1054:
     nop
-    // release lock s, the stripe held
+    // boundary log: off (on: b .Lhookb1058)
 .Lhookr1056:
-.Lendif1042:
-    ldr x16, [x18, #328]
+.Lhook1057:
+    nop
+    // release lock s, the stripe held
+.Lhookr1059:
+.Lendif1045:
+    ldr x16, [x18, #336]
     ldrb w9, [x16]
     sub x9, x9, #1
-    adrp x17, #0x21000
+    adrp x17, #0x23000
     add x17, x17, #192
     add x17, x17, x9, lsl #6
     stlr xzr, [x17]
@@ -16033,34 +16148,34 @@ tcp_qget:
     add sp, sp, #224
     ret
     // boundary counters: body
-.Lhookb1046:
+.Lhookb1049:
     movz x9, #0x0, lsl #0
-    ldr x16, [x18, #328]
+    ldr x16, [x18, #336]
     ldrb w9, [x16, x9]
     sub x9, x9, #1
     movz x10, #0x18, lsl #0
     mul x9, x9, x10
     add x9, x9, #0
-    adrp x16, #0x22000
+    adrp x16, #0x24000
     add x16, x16, #2456
     ldr x9, [x16, x9, lsl #3]
     movn x10, #0xffff, lsl #48
     and x9, x9, x10
     add x9, x9, #1
     movz x10, #0x0, lsl #0
-    ldr x16, [x18, #328]
+    ldr x16, [x18, #336]
     ldrb w10, [x16, x10]
     sub x10, x10, #1
     movz x11, #0x18, lsl #0
     mul x10, x10, x11
     add x10, x10, #0
-    adrp x16, #0x22000
+    adrp x16, #0x24000
     add x16, x16, #2456
     str x9, [x16, x10, lsl #3]
-    b .Lhookr1047
+    b .Lhookr1050
     // boundary log: body
     // call log_rec
-.Lhookb1049:
+.Lhookb1052:
     movz x9, #0x101, lsl #0
     movz x11, #0xffff, lsl #0
     and x10, x22, x11
@@ -16077,36 +16192,36 @@ tcp_qget:
     mov x2, x11
     mov x3, x12
     bl log_rec
-    b .Lhookr1050
+    b .Lhookr1053
     // boundary counters: body
-.Lhookb1052:
+.Lhookb1055:
     movz x9, #0x0, lsl #0
-    ldr x16, [x18, #328]
+    ldr x16, [x18, #336]
     ldrb w9, [x16, x9]
     sub x9, x9, #1
     movz x10, #0x18, lsl #0
     mul x9, x9, x10
     add x9, x9, #1
-    adrp x16, #0x22000
+    adrp x16, #0x24000
     add x16, x16, #2456
     ldr x9, [x16, x9, lsl #3]
     movn x10, #0xffff, lsl #48
     and x9, x9, x10
     add x9, x9, #1
     movz x10, #0x0, lsl #0
-    ldr x16, [x18, #328]
+    ldr x16, [x18, #336]
     ldrb w10, [x16, x10]
     sub x10, x10, #1
     movz x11, #0x18, lsl #0
     mul x10, x10, x11
     add x10, x10, #1
-    adrp x16, #0x22000
+    adrp x16, #0x24000
     add x16, x16, #2456
     str x9, [x16, x10, lsl #3]
-    b .Lhookr1053
+    b .Lhookr1056
     // boundary log: body
     // call log_rec
-.Lhookb1055:
+.Lhookb1058:
     movz x9, #0x1, lsl #0
     movz x11, #0xffff, lsl #0
     and x10, x22, x11
@@ -16120,7 +16235,7 @@ tcp_qget:
     mov x2, x11
     mov x3, x12
     bl log_rec
-    b .Lhookr1056
+    b .Lhookr1059
     // fn tcp_send  meaning 99cf23cdbf48  intents T-1, C-6, N-4
 tcp_send:
     sub sp, sp, #208
@@ -16152,33 +16267,33 @@ tcp_send:
     str x1, [sp, #40]
     movn x10, #0x0, lsl #0
     cmp x19, x10
-    b.ne .Lendif1058
-    // boundary profile: off (on: b .Lhookb1060)
-.Lhook1059:
+    b.ne .Lendif1061
+    // boundary profile: off (on: b .Lhookb1063)
+.Lhook1062:
     nop
-.Lhookr1061:
+.Lhookr1064:
     movz x9, #0x0, lsl #0
     movz x10, #0x0, lsl #0
     mov x0, x9
     mov x1, x10
     b .Lepi_tcp_send
     // hl = ...
-.Lendif1058:
+.Lendif1061:
     movz x9, #0x14, lsl #0
     mov x22, x9
     cmp x24, #1
-    b.ne .Lendif1063
+    b.ne .Lendif1066
     // hl = ...
     movz x9, #0x18, lsl #0
     mov x22, x9
-.Lendif1063:
+.Lendif1066:
     cmp x24, #2
-    b.ne .Lendif1065
+    b.ne .Lendif1068
     // hl = ...
     movz x9, #0x1c, lsl #0
     mov x22, x9
     // d0 = ...
-.Lendif1065:
+.Lendif1068:
     movz x9, #0x22, lsl #0
     add x9, x9, x22
     str x9, [sp, #24]
@@ -16186,51 +16301,51 @@ tcp_send:
     movz x9, #0x0, lsl #0
     mov x21, x9
     // loop (bound 4, proved)
-.Lloop1066:
+.Lloop1069:
     add x9, x21, #8
     cmp x9, #38
-    b.gt .Ldone1067
+    b.gt .Ldone1070
     movz x10, #0x40, lsl #0
     mul x9, x20, x10
     add x9, x9, x21
-    ldr x16, [x18, #208]
+    ldr x16, [x18, #216]
     ldr x9, [x16, x9]
     add x10, x19, x21
-    ldr x16, [x18, #704]
+    ldr x16, [x18, #744]
     str x9, [x16, x10]
     // j = ...
     add x9, x21, #8
     mov x21, x9
-    b .Lloop1066
+    b .Lloop1069
     // loop (bound 7, proved)
-.Ldone1067:
-.Lloop1068:
+.Ldone1070:
+.Lloop1071:
     cmp x21, #38
-    b.ge .Ldone1069
+    b.ge .Ldone1072
     movz x10, #0x40, lsl #0
     mul x9, x20, x10
     add x9, x9, x21
-    ldr x16, [x18, #208]
+    ldr x16, [x18, #216]
     ldrb w9, [x16, x9]
     add x10, x19, x21
-    ldr x16, [x18, #704]
+    ldr x16, [x18, #744]
     strb w9, [x16, x10]
     // j = ...
     add x9, x21, #1
     mov x21, x9
-    b .Lloop1068
+    b .Lloop1071
     // m = ...
-.Ldone1069:
+.Ldone1072:
     movz x9, #0x0, lsl #0
     mov x25, x9
     ldr x9, [sp, #16]
     cmp x9, #0
-    b.le .Lendif1071
-    // boundary profile: off (on: b .Lhookb1073)
-.Lhook1072:
+    b.le .Lendif1074
+    // boundary profile: off (on: b .Lhookb1076)
+.Lhook1075:
     nop
     // call stream_gather
-.Lhookr1074:
+.Lhookr1077:
     ldr x10, [sp, #64]
     ldr x11, [sp, #16]
     ldr x13, [sp, #24]
@@ -16245,12 +16360,12 @@ tcp_send:
     mov x25, x0
     str x1, [sp, #72]
     str x2, [sp, #80]
-    // boundary profile: off (on: b .Lhookb1076)
-.Lhook1075:
+    // boundary profile: off (on: b .Lhookb1079)
+.Lhook1078:
     nop
     // tl = ...
-.Lhookr1077:
-.Lendif1071:
+.Lhookr1080:
+.Lendif1074:
     movz x9, #0x14, lsl #0
     add x9, x9, x22
     add x9, x9, x25
@@ -16258,7 +16373,7 @@ tcp_send:
     // Ip4.tlen in TXBUF = ...
     ldr x9, [sp, #48]
     add x10, x19, #14
-    ldr x16, [x18, #704]
+    ldr x16, [x18, #744]
     add x16, x16, x10
     lsr x11, x9, #8
     strb w11, [x16, #2]
@@ -16277,14 +16392,14 @@ tcp_send:
     and x11, x11, x12
     add x10, x10, x11
     add x9, x9, x10
-    ldr x16, [x18, #640]
+    ldr x16, [x18, #664]
     movz x17, #0x38, lsl #0
     mul x17, x20, x17
     add x16, x16, x17
     ldr w10, [x16]
     movz x11, #0x10, lsl #0
     lsr x10, x10, x11
-    ldr x16, [x18, #640]
+    ldr x16, [x18, #664]
     movz x17, #0x38, lsl #0
     mul x17, x20, x17
     add x16, x16, x17
@@ -16312,7 +16427,7 @@ tcp_send:
     movz x9, #0xffff, lsl #0
     sub x9, x9, x23
     add x10, x19, #14
-    ldr x16, [x18, #704]
+    ldr x16, [x18, #744]
     add x16, x16, x10
     lsr x11, x9, #8
     strb w11, [x16, #10]
@@ -16320,7 +16435,7 @@ tcp_send:
     // Tcp.seq in TXBUF = ...
     ldr x9, [sp, #56]
     add x10, x19, #34
-    ldr x16, [x18, #704]
+    ldr x16, [x18, #744]
     add x16, x16, x10
     lsr x11, x9, #24
     strb w11, [x16, #4]
@@ -16332,15 +16447,15 @@ tcp_send:
     movz x10, #0x10, lsl #0
     and x9, x27, x10
     cmp x9, #0
-    b.eq .Lelse1078
+    b.eq .Lelse1081
     // Tcp.ack in TXBUF = ...
-    ldr x16, [x18, #640]
+    ldr x16, [x18, #664]
     movz x17, #0x38, lsl #0
     mul x17, x20, x17
     add x16, x16, x17
     ldr w9, [x16, #16]
     add x10, x19, #34
-    ldr x16, [x18, #704]
+    ldr x16, [x18, #744]
     add x16, x16, x10
     lsr x11, x9, #24
     strb w11, [x16, #8]
@@ -16349,12 +16464,12 @@ tcp_send:
     lsr x11, x9, #8
     strb w11, [x16, #10]
     strb w9, [x16, #11]
-    b .Lendif1079
+    b .Lendif1082
     // Tcp.ack in TXBUF = ...
-.Lelse1078:
+.Lelse1081:
     movz x9, #0x0, lsl #0
     add x10, x19, #34
-    ldr x16, [x18, #704]
+    ldr x16, [x18, #744]
     add x16, x16, x10
     lsr x11, x9, #24
     strb w11, [x16, #8]
@@ -16364,89 +16479,89 @@ tcp_send:
     strb w11, [x16, #10]
     strb w9, [x16, #11]
     // Tcp.offx in TXBUF = ...
-.Lendif1079:
+.Lendif1082:
     movz x10, #0x4, lsl #0
     sdiv x9, x22, x10
     movz x10, #0x4, lsl #0
     lsl x9, x9, x10
     add x10, x19, #34
-    ldr x16, [x18, #704]
+    ldr x16, [x18, #744]
     add x16, x16, x10
     strb w9, [x16, #12]
     // Tcp.flags in TXBUF = ...
     add x10, x19, #34
-    ldr x16, [x18, #704]
+    ldr x16, [x18, #744]
     add x16, x16, x10
     strb w27, [x16, #13]
     // rl = ...
-    ldr x16, [x18, #504]
+    ldr x16, [x18, #520]
     ldr w9, [x16, x20, lsl #2]
     mov x28, x9
     movz x10, #0x8000, lsl #0
     cmp x28, x10
-    b.le .Lendif1081
+    b.le .Lendif1084
     // rl = ...
     movz x9, #0x8000, lsl #0
     mov x28, x9
     // wn = ...
-.Lendif1081:
+.Lendif1084:
     movz x9, #0x8000, lsl #0
     sub x9, x9, x28
     mov x26, x9
     cmp x28, #0
-    b.ne .Lendif1083
-    ldr x16, [x18, #112]
+    b.ne .Lendif1086
+    ldr x16, [x18, #120]
     ldr x9, [x16, x20, lsl #3]
     movn x10, #0x0, lsl #0
     cmp x9, x10
-    b.eq .Lelse1084
+    b.eq .Lelse1087
     // wn = ...
-    ldr x16, [x18, #120]
+    ldr x16, [x18, #128]
     ldr w10, [x16, x20, lsl #2]
     add x9, x26, x10
     mov x26, x9
-    b .Lendif1085
-.Lelse1084:
-    ldr x16, [x18, #552]
+    b .Lendif1088
+.Lelse1087:
+    ldr x16, [x18, #568]
     ldrb w9, [x16, x20]
     cmp x9, #2
-    b.ne .Lendif1087
+    b.ne .Lendif1090
     // sk = ...
-    ldr x16, [x18, #592]
+    ldr x16, [x18, #608]
     ldr x9, [x16, x20, lsl #3]
     str x9, [sp, #0]
     ldr x9, [sp, #0]
     cmp x9, #0
-    b.ge .Lendif1089
+    b.ge .Lendif1092
     // sk = ...
     movz x9, #0x0, lsl #0
     str x9, [sp, #0]
-.Lendif1089:
+.Lendif1092:
     ldr x9, [sp, #0]
     movz x10, #0xffff, lsl #0
     cmp x9, x10
-    b.le .Lendif1091
+    b.le .Lendif1094
     // sk = ...
     movz x9, #0xffff, lsl #0
     str x9, [sp, #0]
     // wn = ...
-.Lendif1091:
+.Lendif1094:
     ldr x10, [sp, #0]
     add x9, x26, x10
     mov x26, x9
-.Lendif1087:
-.Lendif1085:
-.Lendif1083:
+.Lendif1090:
+.Lendif1088:
+.Lendif1086:
     movz x10, #0xffff, lsl #0
     cmp x26, x10
-    b.le .Lendif1093
+    b.le .Lendif1096
     // wn = ...
     movz x9, #0xffff, lsl #0
     mov x26, x9
     // Tcp.win in TXBUF = ...
-.Lendif1093:
+.Lendif1096:
     add x10, x19, #34
-    ldr x16, [x18, #704]
+    ldr x16, [x18, #744]
     add x16, x16, x10
     lsr x11, x26, #8
     strb w11, [x16, #14]
@@ -16454,7 +16569,7 @@ tcp_send:
     // Tcp.csum in TXBUF = ...
     movz x9, #0x0, lsl #0
     add x10, x19, #34
-    ldr x16, [x18, #704]
+    ldr x16, [x18, #744]
     add x16, x16, x10
     lsr x11, x9, #8
     strb w11, [x16, #16]
@@ -16462,50 +16577,50 @@ tcp_send:
     // Tcp.urg in TXBUF = ...
     movz x9, #0x0, lsl #0
     add x10, x19, #34
-    ldr x16, [x18, #704]
+    ldr x16, [x18, #744]
     add x16, x16, x10
     lsr x11, x9, #8
     strb w11, [x16, #18]
     strb w9, [x16, #19]
     cmp x24, #1
-    b.lt .Lendif1095
+    b.lt .Lendif1098
     movz x9, #0x2, lsl #0
     add x10, x19, #54
-    ldr x16, [x18, #704]
+    ldr x16, [x18, #744]
     strb w9, [x16, x10]
     movz x9, #0x4, lsl #0
     add x10, x19, #55
-    ldr x16, [x18, #704]
+    ldr x16, [x18, #744]
     strb w9, [x16, x10]
     movz x9, #0x5, lsl #0
     add x10, x19, #56
-    ldr x16, [x18, #704]
+    ldr x16, [x18, #744]
     strb w9, [x16, x10]
     movz x9, #0xb4, lsl #0
     add x10, x19, #57
-    ldr x16, [x18, #704]
+    ldr x16, [x18, #744]
     strb w9, [x16, x10]
-.Lendif1095:
+.Lendif1098:
     cmp x24, #2
-    b.ne .Lendif1097
+    b.ne .Lendif1100
     movz x9, #0x1, lsl #0
     add x10, x19, #58
-    ldr x16, [x18, #704]
+    ldr x16, [x18, #744]
     strb w9, [x16, x10]
     movz x9, #0x3, lsl #0
     add x10, x19, #59
-    ldr x16, [x18, #704]
+    ldr x16, [x18, #744]
     strb w9, [x16, x10]
     movz x9, #0x3, lsl #0
     add x10, x19, #60
-    ldr x16, [x18, #704]
+    ldr x16, [x18, #744]
     strb w9, [x16, x10]
     movz x9, #0x0, lsl #0
     add x10, x19, #61
-    ldr x16, [x18, #704]
+    ldr x16, [x18, #744]
     strb w9, [x16, x10]
     // inlined tcsum_tx  meaning d9fb93e0fa09
-.Lendif1097:
+.Lendif1100:
     add x9, x19, #34
     mov x3, x9
     add x9, x22, x25
@@ -16519,14 +16634,14 @@ tcp_send:
     movz x11, #0xffff, lsl #0
     and x10, x10, x11
     add x9, x9, x10
-    ldr x16, [x18, #640]
+    ldr x16, [x18, #664]
     movz x17, #0x38, lsl #0
     mul x17, x20, x17
     add x16, x16, x17
     ldr w10, [x16]
     movz x11, #0x10, lsl #0
     lsr x10, x10, x11
-    ldr x16, [x18, #640]
+    ldr x16, [x18, #664]
     movz x17, #0x38, lsl #0
     mul x17, x20, x17
     add x16, x16, x17
@@ -16557,14 +16672,14 @@ tcp_send:
     movz x9, #0xffff, lsl #0
     sub x9, x9, x0
     str x9, [sp, #88]
-    b .Linl1098
+    b .Linl1101
     // Tcp.csum in TXBUF = ...
-.Linl1098:
+.Linl1101:
     movz x9, #0xffff, lsl #0
     ldr x10, [sp, #88]
     sub x9, x9, x10
     add x10, x19, #34
-    ldr x16, [x18, #704]
+    ldr x16, [x18, #744]
     add x16, x16, x10
     lsr x11, x9, #8
     strb w11, [x16, #16]
@@ -16583,10 +16698,10 @@ tcp_send:
     movz x10, #0x10, lsl #0
     and x9, x27, x10
     cmp x9, #0
-    b.eq .Lendif1100
+    b.eq .Lendif1103
     ldr x9, [sp, #32]
     cmp x9, #1
-    b.ne .Lendif1100
+    b.ne .Lendif1103
     movz x9, #0x0, lsl #0
     ldr x16, [x18, #16]
     strb w9, [x16, x20]
@@ -16596,7 +16711,7 @@ tcp_send:
     movz x9, #0x0, lsl #0
     ldr x16, [x18, #8]
     str x9, [x16, x20, lsl #3]
-.Lendif1100:
+.Lendif1103:
     ldr x9, [sp, #32]
     mov x0, x9
     mov x1, x25
@@ -16611,29 +16726,17 @@ tcp_send:
     add sp, sp, #208
     ret
     // boundary profile: body
-.Lhookb1060:
+.Lhookb1063:
     movz x9, #0x9, lsl #0
-    ldr x16, [x18, #648]
+    ldr x16, [x18, #688]
     ldr x9, [x16, x9, lsl #3]
     movn x10, #0xffff, lsl #48
     and x9, x9, x10
     add x9, x9, #1
     movz x10, #0x9, lsl #0
-    ldr x16, [x18, #648]
+    ldr x16, [x18, #688]
     str x9, [x16, x10, lsl #3]
-    b .Lhookr1061
-    // boundary profile: body
-    // inlined clock_now  meaning b6b274efcf14
-    // primitive mrs
-.Lhookb1073:
-    mrs x9, cntvct_el0
-    mov x0, x9
-    movn x10, #0xff00, lsl #48
-    and x9, x0, x10
-    str x9, [sp, #96]
-    b .Linl1101
-.Linl1101:
-    b .Lhookr1074
+    b .Lhookr1064
     // boundary profile: body
     // inlined clock_now  meaning b6b274efcf14
     // primitive mrs
@@ -16642,10 +16745,22 @@ tcp_send:
     mov x0, x9
     movn x10, #0xff00, lsl #48
     and x9, x0, x10
+    str x9, [sp, #96]
+    b .Linl1104
+.Linl1104:
+    b .Lhookr1077
+    // boundary profile: body
+    // inlined clock_now  meaning b6b274efcf14
+    // primitive mrs
+.Lhookb1079:
+    mrs x9, cntvct_el0
+    mov x0, x9
+    movn x10, #0xff00, lsl #48
+    and x9, x0, x10
     str x9, [sp, #104]
-    b .Linl1102
+    b .Linl1105
     // td = ...
-.Linl1102:
+.Linl1105:
     ldr x9, [sp, #104]
     ldr x10, [sp, #96]
     movn x11, #0xff00, lsl #48
@@ -16654,33 +16769,33 @@ tcp_send:
     str x9, [sp, #8]
     ldr x9, [sp, #8]
     cmp x9, #0
-    b.lt .Ls1105
+    b.lt .Ls1108
     ldr x9, [sp, #8]
     movz x10, #0x2, lsl #0
-    adrp x16, #0x10000
+    adrp x16, #0x12000
     add x16, x16, #888
     ldr x10, [x16, x10, lsl #3]
     movz x11, #0xffff, lsl #0
     movk x11, #0xffff, lsl #16
     and x10, x10, x11
     cmp x9, x10
-    b.le .Lendif1104
+    b.le .Lendif1107
     // td = ...
-.Ls1105:
+.Ls1108:
     movz x9, #0x0, lsl #0
     str x9, [sp, #8]
-.Lendif1104:
+.Lendif1107:
     movz x9, #0x4, lsl #0
-    ldr x16, [x18, #648]
+    ldr x16, [x18, #688]
     ldr x9, [x16, x9, lsl #3]
     movn x10, #0xffff, lsl #48
     and x9, x9, x10
     ldr x10, [sp, #8]
     add x9, x9, x10
     movz x10, #0x4, lsl #0
-    ldr x16, [x18, #648]
+    ldr x16, [x18, #688]
     str x9, [x16, x10, lsl #3]
-    b .Lhookr1077
+    b .Lhookr1080
     // fn tcp_close  meaning 5f4fe218275c  intents T-4, C-5
 tcp_close:
     sub sp, sp, #48
@@ -16690,43 +16805,43 @@ tcp_close:
     stp x21, x22, [sp, #16]
     mov x20, x0
     // x = ...
-    ldr x16, [x18, #112]
+    ldr x16, [x18, #120]
     ldr x9, [x16, x20, lsl #3]
     mov x19, x9
     movn x10, #0x0, lsl #0
     cmp x19, x10
-    b.eq .Lendif1107
+    b.eq .Lendif1110
     // acquire lock s, a stripe
-    ldr x16, [x18, #152]
+    ldr x16, [x18, #160]
     ldr x10, [x16, x20, lsl #3]
     movz x11, #0x7, lsl #0
     and x10, x10, x11
-    adrp x16, #0x21000
+    adrp x16, #0x22000
     add x16, x16, #192
     add x16, x16, x10, lsl #6
     movz x17, #0x1, lsl #0
-.Lspin1108:
+.Lspin1111:
     ldaxr x9, [x16]
-    cbnz x9, .Lspin1108
+    cbnz x9, .Lspin1111
     stxr w9, x17, [x16]
-    cbnz x9, .Lspin1108
+    cbnz x9, .Lspin1111
     add x11, x10, #1
-    ldr x16, [x18, #328]
+    ldr x16, [x18, #336]
     strb w11, [x16]
-    ldr x16, [x18, #112]
+    ldr x16, [x18, #120]
     ldr x9, [x16, x20, lsl #3]
     movz x10, #0x0, lsl #0
-    ldr x16, [x18, #328]
+    ldr x16, [x18, #336]
     ldrb w10, [x16, x10]
     sub x10, x10, #1
     movz x11, #0xad23, lsl #0
     mul x10, x10, x11
     cmp x9, x10
-    b.lt .Lendif1110
-    ldr x16, [x18, #112]
+    b.lt .Lendif1113
+    ldr x16, [x18, #120]
     ldr x9, [x16, x20, lsl #3]
     movz x10, #0x0, lsl #0
-    ldr x16, [x18, #328]
+    ldr x16, [x18, #336]
     ldrb w10, [x16, x10]
     sub x10, x10, #1
     movz x11, #0xad23, lsl #0
@@ -16734,83 +16849,83 @@ tcp_close:
     movz x11, #0xad23, lsl #0
     add x10, x10, x11
     cmp x9, x10
-    b.ge .Lendif1110
+    b.ge .Lendif1113
     // call drop_fill
     mov x0, x20
     bl drop_fill
     // release lock s, the stripe held
-.Lendif1110:
-    ldr x16, [x18, #328]
+.Lendif1113:
+    ldr x16, [x18, #336]
     ldrb w9, [x16]
     sub x9, x9, #1
-    adrp x17, #0x21000
+    adrp x17, #0x22000
     add x17, x17, #192
     add x17, x17, x9, lsl #6
     stlr xzr, [x17]
     strb wzr, [x16]
     // q = ...
-.Lendif1107:
+.Lendif1110:
     movz x9, #0x0, lsl #0
     mov x21, x9
     // loop (bound 32, proved)
-.Lloop1111:
+.Lloop1114:
     cmp x21, #32
-    b.ge .Ldone1112
+    b.ge .Ldone1115
     movn x9, #0x0, lsl #0
     movz x11, #0x20, lsl #0
     mul x10, x20, x11
     add x10, x10, x21
-    ldr x16, [x18, #464]
+    ldr x16, [x18, #480]
     str x9, [x16, x10, lsl #3]
     // q = ...
     add x9, x21, #1
     mov x21, x9
-    b .Lloop1111
-.Ldone1112:
+    b .Lloop1114
+.Ldone1115:
     movz x9, #0x0, lsl #0
-    ldr x16, [x18, #432]
+    ldr x16, [x18, #448]
     str w9, [x16, x20, lsl #2]
     movz x9, #0x0, lsl #0
-    ldr x16, [x18, #440]
+    ldr x16, [x18, #456]
     str w9, [x16, x20, lsl #2]
     movz x9, #0x0, lsl #0
-    ldr x16, [x18, #600]
+    ldr x16, [x18, #616]
     str w9, [x16, x20, lsl #2]
     movz x9, #0x0, lsl #0
-    ldr x16, [x18, #680]
+    ldr x16, [x18, #720]
     str w9, [x16, x20, lsl #2]
     movz x9, #0x0, lsl #0
-    ldr x16, [x18, #696]
-    str w9, [x16, x20, lsl #2]
-    movz x9, #0x0, lsl #0
-    ldr x16, [x18, #688]
-    str w9, [x16, x20, lsl #2]
-    movz x9, #0x0, lsl #0
-    ldr x16, [x18, #504]
-    str w9, [x16, x20, lsl #2]
-    movz x9, #0x0, lsl #0
-    ldr x16, [x18, #512]
+    ldr x16, [x18, #736]
     str w9, [x16, x20, lsl #2]
     movz x9, #0x0, lsl #0
     ldr x16, [x18, #728]
+    str w9, [x16, x20, lsl #2]
+    movz x9, #0x0, lsl #0
+    ldr x16, [x18, #520]
+    str w9, [x16, x20, lsl #2]
+    movz x9, #0x0, lsl #0
+    ldr x16, [x18, #528]
+    str w9, [x16, x20, lsl #2]
+    movz x9, #0x0, lsl #0
+    ldr x16, [x18, #768]
     strb w9, [x16, x20]
     movz x9, #0x0, lsl #0
-    ldr x16, [x18, #552]
+    ldr x16, [x18, #568]
     strb w9, [x16, x20]
     movz x9, #0x0, lsl #0
-    ldr x16, [x18, #592]
+    ldr x16, [x18, #608]
     str x9, [x16, x20, lsl #3]
     movz x9, #0x0, lsl #0
-    ldr x16, [x18, #384]
+    ldr x16, [x18, #400]
     strb w9, [x16, x20]
     movz x9, #0x0, lsl #0
-    ldr x16, [x18, #104]
+    ldr x16, [x18, #112]
     str w9, [x16, x20, lsl #2]
     movz x9, #0x0, lsl #0
-    ldr x16, [x18, #120]
+    ldr x16, [x18, #128]
     str w9, [x16, x20, lsl #2]
     movz x9, #0x0, lsl #0
-    ldr x16, [x18, #176]
+    ldr x16, [x18, #184]
     strb w9, [x16, x20]
     movz x9, #0x0, lsl #0
     ldr x16, [x18, #16]
@@ -16825,9 +16940,9 @@ tcp_close:
     ldr x16, [x18, #40]
     strb w9, [x16, x20]
     // free TCB
-    ldr x16, [x18, #744]
+    ldr x16, [x18, #784]
     ldr x10, [x16, #0]
-    ldr x17, [x18, #736]
+    ldr x17, [x18, #776]
     str x20, [x17, x10, lsl #3]
     add x10, x10, #1
     str x10, [x16, #0]
@@ -16850,19 +16965,19 @@ tcp_output:
     mov x19, x0
     mov x23, x1
     // st = ...
-    ldr x16, [x18, #640]
+    ldr x16, [x18, #664]
     movz x17, #0x38, lsl #0
     mul x17, x19, x17
     add x16, x16, x17
     ldrb w9, [x16, #6]
     mov x27, x9
     cmp x27, #1
-    b.ne .Lendif1114
+    b.ne .Lendif1117
     cmp x23, #1
-    b.ne .Lendif1116
+    b.ne .Lendif1119
     // so = ...
     movz x9, #0x1, lsl #0
-    ldr x16, [x18, #640]
+    ldr x16, [x18, #664]
     movz x17, #0x38, lsl #0
     mul x17, x19, x17
     add x16, x16, x17
@@ -16873,7 +16988,7 @@ tcp_output:
     str x9, [sp, #72]
     // call tcp_send
     movz x10, #0x12, lsl #0
-    ldr x16, [x18, #640]
+    ldr x16, [x18, #664]
     movz x17, #0x38, lsl #0
     mul x17, x19, x17
     add x16, x16, x17
@@ -16893,21 +17008,21 @@ tcp_output:
     ldr x9, [sp, #0]
     mov x0, x9
     b .Lepi_tcp_output
-.Lendif1116:
+.Lendif1119:
     movz x9, #0x0, lsl #0
     mov x0, x9
     b .Lepi_tcp_output
-.Lendif1114:
+.Lendif1117:
     cmp x27, #3
-    b.eq .Ls1119
+    b.eq .Ls1122
     cmp x27, #4
-    b.ne .Lendif1118
-.Ls1119:
-    cmp x23, #1
     b.ne .Lendif1121
+.Ls1122:
+    cmp x23, #1
+    b.ne .Lendif1124
     // call tcp_send
     movz x10, #0x11, lsl #0
-    ldr x16, [x18, #640]
+    ldr x16, [x18, #664]
     movz x17, #0x38, lsl #0
     mul x17, x19, x17
     add x16, x16, x17
@@ -16927,47 +17042,47 @@ tcp_output:
     ldr x9, [sp, #0]
     mov x0, x9
     b .Lepi_tcp_output
-.Lendif1121:
+.Lendif1124:
     movz x9, #0x0, lsl #0
     mov x0, x9
     b .Lepi_tcp_output
     // did = ...
-.Lendif1118:
+.Lendif1121:
     movz x9, #0x0, lsl #0
     mov x28, x9
     // g = ...
     movz x9, #0x0, lsl #0
     mov x24, x9
     // loop (bound 4, proved)
-.Lloop1122:
+.Lloop1125:
     cmp x24, #4
-    b.ge .Ldone1123
+    b.ge .Ldone1126
     // una = ...
-    ldr x16, [x18, #640]
+    ldr x16, [x18, #664]
     movz x17, #0x38, lsl #0
     mul x17, x19, x17
     add x16, x16, x17
     ldr w9, [x16, #20]
     mov x22, x9
     // nxt = ...
-    ldr x16, [x18, #640]
+    ldr x16, [x18, #664]
     movz x17, #0x38, lsl #0
     mul x17, x19, x17
     add x16, x16, x17
     ldr w9, [x16, #24]
     mov x25, x9
     // slen = ...
-    ldr x16, [x18, #600]
+    ldr x16, [x18, #616]
     ldr w9, [x16, x19, lsl #2]
     str x9, [sp, #8]
     // start = ...
     str x25, [sp, #80]
     cmp x23, #1
-    b.ne .Lendif1125
+    b.ne .Lendif1128
     // start = ...
     str x22, [sp, #80]
     // sent = ...
-.Lendif1125:
+.Lendif1128:
     ldr x9, [sp, #80]
     sub x9, x9, x22
     movz x10, #0xffff, lsl #0
@@ -16976,19 +17091,19 @@ tcp_output:
     mov x21, x9
     ldr x10, [sp, #8]
     cmp x21, x10
-    b.le .Lendif1127
+    b.le .Lendif1130
     // sent = ...
     ldr x9, [sp, #8]
     mov x21, x9
     // n = ...
-.Lendif1127:
+.Lendif1130:
     ldr x9, [sp, #8]
     sub x9, x9, x21
     mov x20, x9
     // want = ...
     str x20, [sp, #56]
     // room = ...
-    ldr x16, [x18, #640]
+    ldr x16, [x18, #664]
     movz x17, #0x38, lsl #0
     mul x17, x19, x17
     add x16, x16, x17
@@ -16997,24 +17112,24 @@ tcp_output:
     str x9, [sp, #48]
     ldr x10, [sp, #48]
     cmp x20, x10
-    b.le .Lendif1129
+    b.le .Lendif1132
     // n = ...
     ldr x9, [sp, #48]
     mov x20, x9
-.Lendif1129:
+.Lendif1132:
     cmp x23, #1
-    b.ne .Lendif1131
+    b.ne .Lendif1134
     cmp x20, #0
-    b.gt .Lendif1131
+    b.gt .Lendif1134
     ldr x9, [sp, #56]
     cmp x9, #0
-    b.le .Lendif1131
+    b.le .Lendif1134
     // n = ...
     movz x9, #0x1, lsl #0
     mov x20, x9
     // sm = ...
-.Lendif1131:
-    ldr x16, [x18, #640]
+.Lendif1134:
+    ldr x16, [x18, #664]
     movz x17, #0x38, lsl #0
     mul x17, x19, x17
     add x16, x16, x17
@@ -17022,41 +17137,41 @@ tcp_output:
     mov x26, x9
     movz x10, #0x2300, lsl #0
     cmp x26, x10
-    b.le .Lendif1133
+    b.le .Lendif1136
     // sm = ...
     movz x9, #0x2300, lsl #0
     mov x26, x9
-.Lendif1133:
+.Lendif1136:
     cmp x26, #536
-    b.ge .Lendif1135
+    b.ge .Lendif1138
     // sm = ...
     movz x9, #0x218, lsl #0
     mov x26, x9
-.Lendif1135:
+.Lendif1138:
     cmp x20, x26
-    b.le .Lendif1137
+    b.le .Lendif1140
     // n = ...
     mov x20, x26
-.Lendif1137:
+.Lendif1140:
     cmp x20, #0
-    b.gt .Lendif1139
-    b .Ldone1123
+    b.gt .Lendif1142
+    b .Ldone1126
     // fl = ...
-.Lendif1139:
+.Lendif1142:
     movz x9, #0x10, lsl #0
     str x9, [sp, #64]
     ldr x10, [sp, #56]
     cmp x20, x10
-    b.lt .Lendif1141
+    b.lt .Lendif1144
     // fl = ...
     movz x9, #0x18, lsl #0
     str x9, [sp, #64]
-    // boundary profile: off (on: b .Lhookb1143)
-.Lendif1141:
-.Lhook1142:
+    // boundary profile: off (on: b .Lhookb1146)
+.Lendif1144:
+.Lhook1145:
     nop
     // call tcp_send
-.Lhookr1144:
+.Lhookr1147:
     ldr x10, [sp, #64]
     add x11, x22, x21
     movz x12, #0xffff, lsl #0
@@ -17072,20 +17187,20 @@ tcp_output:
     bl tcp_send
     str x0, [sp, #0]
     str x1, [sp, #32]
-    // boundary profile: off (on: b .Lhookb1146)
-.Lhook1145:
+    // boundary profile: off (on: b .Lhookb1149)
+.Lhook1148:
     nop
-.Lhookr1147:
+.Lhookr1150:
     ldr x9, [sp, #0]
     cmp x9, #0
-    b.eq .Ls1150
+    b.eq .Ls1153
     ldr x9, [sp, #32]
     cmp x9, #0
-    b.ne .Lendif1149
-.Ls1150:
-    b .Ldone1123
+    b.ne .Lendif1152
+.Ls1153:
+    b .Ldone1126
     // end = ...
-.Lendif1149:
+.Lendif1152:
     add x9, x22, x21
     ldr x10, [sp, #32]
     add x9, x9, x10
@@ -17103,22 +17218,22 @@ tcp_output:
     movk x11, #0xffff, lsl #16
     and x10, x10, x11
     cmp x9, x10
-    b.ge .Lendif1152
+    b.ge .Lendif1155
     // TCB[...].snd_nxt = ...
     ldr x9, [sp, #24]
-    ldr x16, [x18, #640]
+    ldr x16, [x18, #664]
     movz x17, #0x38, lsl #0
     mul x17, x19, x17
     add x16, x16, x17
     str w9, [x16, #24]
-.Lendif1152:
-    ldr x16, [x18, #640]
+.Lendif1155:
+    ldr x16, [x18, #664]
     movz x17, #0x38, lsl #0
     mul x17, x19, x17
     add x16, x16, x17
     ldr x9, [x16, #40]
     cmp x9, #0
-    b.ne .Lendif1154
+    b.ne .Lendif1157
     // inlined clock_now  meaning b6b274efcf14
     // primitive mrs
     mrs x9, cntvct_el0
@@ -17126,11 +17241,11 @@ tcp_output:
     movn x10, #0xff00, lsl #48
     and x9, x0, x10
     str x9, [sp, #40]
-    b .Linl1155
+    b .Linl1158
     // TCB[...].deadline = ...
-.Linl1155:
+.Linl1158:
     ldr x9, [sp, #40]
-    ldr x16, [x18, #640]
+    ldr x16, [x18, #664]
     movz x17, #0x38, lsl #0
     mul x17, x19, x17
     add x16, x16, x17
@@ -17139,45 +17254,45 @@ tcp_output:
     movk x11, #0xffff, lsl #16
     and x10, x10, x11
     add x9, x9, x10
-    ldr x16, [x18, #640]
+    ldr x16, [x18, #664]
     movz x17, #0x38, lsl #0
     mul x17, x19, x17
     add x16, x16, x17
     str x9, [x16, #40]
     // did = ...
-.Lendif1154:
+.Lendif1157:
     movz x9, #0x1, lsl #0
     mov x28, x9
     cmp x23, #1
-    b.ne .Lendif1157
-    b .Ldone1123
+    b.ne .Lendif1160
+    b .Ldone1126
     // g = ...
-.Lendif1157:
+.Lendif1160:
     add x9, x24, #1
     mov x24, x9
-    b .Lloop1122
-.Ldone1123:
+    b .Lloop1125
+.Ldone1126:
     cmp x28, #1
-    b.ne .Lendif1159
+    b.ne .Lendif1162
     movz x9, #0x1, lsl #0
     mov x0, x9
     b .Lepi_tcp_output
-.Lendif1159:
-    ldr x16, [x18, #600]
+.Lendif1162:
+    ldr x16, [x18, #616]
     ldr w9, [x16, x19, lsl #2]
     cmp x9, #0
-    b.ne .Lendif1161
-    ldr x16, [x18, #640]
+    b.ne .Lendif1164
+    ldr x16, [x18, #664]
     movz x17, #0x38, lsl #0
     mul x17, x19, x17
     add x16, x16, x17
     ldrb w9, [x16, #36]
     cmp x9, #1
-    b.ne .Lendif1161
+    b.ne .Lendif1164
     cmp x27, #2
-    b.ne .Lendif1161
+    b.ne .Lendif1164
     // nxt = ...
-    ldr x16, [x18, #640]
+    ldr x16, [x18, #664]
     movz x17, #0x38, lsl #0
     mul x17, x19, x17
     add x16, x16, x17
@@ -17202,54 +17317,54 @@ tcp_output:
     movz x10, #0xffff, lsl #0
     movk x10, #0xffff, lsl #16
     and x9, x9, x10
-    ldr x16, [x18, #640]
+    ldr x16, [x18, #664]
     movz x17, #0x38, lsl #0
     mul x17, x19, x17
     add x16, x16, x17
     str w9, [x16, #24]
     // TCB[...].finpend = ...
     movz x9, #0x0, lsl #0
-    ldr x16, [x18, #640]
+    ldr x16, [x18, #664]
     movz x17, #0x38, lsl #0
     mul x17, x19, x17
     add x16, x16, x17
     strb w9, [x16, #36]
-    ldr x16, [x18, #640]
+    ldr x16, [x18, #664]
     movz x17, #0x38, lsl #0
     mul x17, x19, x17
     add x16, x16, x17
     ldrb w9, [x16, #37]
     cmp x9, #1
-    b.ne .Lelse1162
+    b.ne .Lelse1165
     // TCB[...].state = ...
     movz x9, #0x3, lsl #0
-    ldr x16, [x18, #640]
+    ldr x16, [x18, #664]
     movz x17, #0x38, lsl #0
     mul x17, x19, x17
     add x16, x16, x17
     strb w9, [x16, #6]
-    b .Lendif1163
+    b .Lendif1166
     // TCB[...].state = ...
-.Lelse1162:
+.Lelse1165:
     movz x9, #0x4, lsl #0
-    ldr x16, [x18, #640]
+    ldr x16, [x18, #664]
     movz x17, #0x38, lsl #0
     mul x17, x19, x17
     add x16, x16, x17
     strb w9, [x16, #6]
     // inlined clock_now  meaning b6b274efcf14
     // primitive mrs
-.Lendif1163:
+.Lendif1166:
     mrs x9, cntvct_el0
     mov x0, x9
     movn x10, #0xff00, lsl #48
     and x9, x0, x10
     str x9, [sp, #40]
-    b .Linl1164
+    b .Linl1167
     // TCB[...].deadline = ...
-.Linl1164:
+.Linl1167:
     ldr x9, [sp, #40]
-    ldr x16, [x18, #640]
+    ldr x16, [x18, #664]
     movz x17, #0x38, lsl #0
     mul x17, x19, x17
     add x16, x16, x17
@@ -17258,7 +17373,7 @@ tcp_output:
     movk x11, #0xffff, lsl #16
     and x10, x10, x11
     add x9, x9, x10
-    ldr x16, [x18, #640]
+    ldr x16, [x18, #664]
     movz x17, #0x38, lsl #0
     mul x17, x19, x17
     add x16, x16, x17
@@ -17266,7 +17381,7 @@ tcp_output:
     movz x9, #0x1, lsl #0
     mov x0, x9
     b .Lepi_tcp_output
-.Lendif1161:
+.Lendif1164:
     movz x9, #0x0, lsl #0
     mov x0, x9
     b .Lepi_tcp_output
@@ -17282,27 +17397,27 @@ tcp_output:
     // boundary profile: body
     // inlined clock_now  meaning b6b274efcf14
     // primitive mrs
-.Lhookb1143:
-    mrs x9, cntvct_el0
-    mov x0, x9
-    movn x10, #0xff00, lsl #48
-    and x9, x0, x10
-    str x9, [sp, #88]
-    b .Linl1165
-.Linl1165:
-    b .Lhookr1144
-    // boundary profile: body
-    // inlined clock_now  meaning b6b274efcf14
-    // primitive mrs
 .Lhookb1146:
     mrs x9, cntvct_el0
     mov x0, x9
     movn x10, #0xff00, lsl #48
     and x9, x0, x10
+    str x9, [sp, #88]
+    b .Linl1168
+.Linl1168:
+    b .Lhookr1147
+    // boundary profile: body
+    // inlined clock_now  meaning b6b274efcf14
+    // primitive mrs
+.Lhookb1149:
+    mrs x9, cntvct_el0
+    mov x0, x9
+    movn x10, #0xff00, lsl #48
+    and x9, x0, x10
     str x9, [sp, #96]
-    b .Linl1166
+    b .Linl1169
     // td = ...
-.Linl1166:
+.Linl1169:
     ldr x9, [sp, #96]
     ldr x10, [sp, #88]
     movn x11, #0xff00, lsl #48
@@ -17311,33 +17426,33 @@ tcp_output:
     str x9, [sp, #16]
     ldr x9, [sp, #16]
     cmp x9, #0
-    b.lt .Ls1169
+    b.lt .Ls1172
     ldr x9, [sp, #16]
     movz x10, #0x2, lsl #0
-    adrp x16, #0xf000
+    adrp x16, #0x11000
     add x16, x16, #888
     ldr x10, [x16, x10, lsl #3]
     movz x11, #0xffff, lsl #0
     movk x11, #0xffff, lsl #16
     and x10, x10, x11
     cmp x9, x10
-    b.le .Lendif1168
+    b.le .Lendif1171
     // td = ...
-.Ls1169:
+.Ls1172:
     movz x9, #0x0, lsl #0
     str x9, [sp, #16]
-.Lendif1168:
+.Lendif1171:
     movz x9, #0x3, lsl #0
-    ldr x16, [x18, #648]
+    ldr x16, [x18, #688]
     ldr x9, [x16, x9, lsl #3]
     movn x10, #0xffff, lsl #48
     and x9, x9, x10
     ldr x10, [sp, #16]
     add x9, x9, x10
     movz x10, #0x3, lsl #0
-    ldr x16, [x18, #648]
+    ldr x16, [x18, #688]
     str x9, [x16, x10, lsl #3]
-    b .Lhookr1147
+    b .Lhookr1150
     // fn tcp_in  meaning 7e2f28cf3dc1  intents T-1, C-3, C-6, N-4
 tcp_in:
     sub sp, sp, #256
@@ -17352,12 +17467,12 @@ tcp_in:
     str x1, [sp, #96]
     str x2, [sp, #56]
     cmp x23, #40
-    b.ge .Lendif1171
+    b.ge .Lendif1174
     b .Lepi_tcp_in
     // doff = ...
-.Lendif1171:
+.Lendif1174:
     movz x9, #0x22, lsl #0
-    ldr x16, [x18, #568]
+    ldr x16, [x18, #584]
     add x16, x16, x9
     ldrb w9, [x16, #12]
     movz x10, #0x4, lsl #0
@@ -17366,16 +17481,16 @@ tcp_in:
     mul x9, x9, x10
     mov x22, x9
     cmp x22, #20
-    b.lt .Ls1174
+    b.lt .Ls1177
     sub x10, x23, #20
     cmp x22, x10
-    b.le .Lendif1173
-.Ls1174:
+    b.le .Lendif1176
+.Ls1177:
     b .Lepi_tcp_in
     // src = ...
-.Lendif1173:
+.Lendif1176:
     movz x9, #0xe, lsl #0
-    ldr x16, [x18, #568]
+    ldr x16, [x18, #584]
     add x16, x16, x9
     ldrb w9, [x16, #12]
     ldrb w10, [x16, #13]
@@ -17444,14 +17559,14 @@ tcp_in:
     movz x9, #0x0, lsl #0
     mov x2, x9
     // loop (bound 254, proved)
-.Lloop1176:
+.Lloop1179:
     cmp x2, x5
-    b.ge .Ldone1177
+    b.ge .Ldone1180
     // w@tcsum_rxb102 = ...
     movz x11, #0x8, lsl #0
     mul x10, x2, x11
     add x9, x4, x10
-    ldr x16, [x18, #560]
+    ldr x16, [x18, #576]
     ldr x9, [x16, x9]
     mov x7, x9
     // s@tcsum_rxb102 = ...
@@ -17466,24 +17581,24 @@ tcp_in:
     // k@tcsum_rxb102 = ...
     add x9, x2, #1
     mov x2, x9
-    b .Lloop1176
+    b .Lloop1179
     // j@tcsum_rxb102 = ...
-.Ldone1177:
+.Ldone1180:
     movz x10, #0x8, lsl #0
     mul x9, x5, x10
     mov x1, x9
     // loop (bound 8, proved)
-.Lloop1178:
+.Lloop1181:
     add x9, x1, #1
     cmp x9, x3
-    b.ge .Ldone1179
+    b.ge .Ldone1182
     // s@tcsum_rxb102 = ...
     add x10, x4, x1
-    ldr x16, [x18, #560]
+    ldr x16, [x18, #576]
     ldrb w10, [x16, x10]
     add x11, x4, x1
     add x11, x11, #1
-    ldr x16, [x18, #560]
+    ldr x16, [x18, #576]
     ldrb w11, [x16, x11]
     movz x12, #0x8, lsl #0
     lsl x11, x11, x12
@@ -17493,18 +17608,18 @@ tcp_in:
     // j@tcsum_rxb102 = ...
     add x9, x1, #2
     mov x1, x9
-    b .Lloop1178
-.Ldone1179:
+    b .Lloop1181
+.Ldone1182:
     cmp x1, x3
-    b.ge .Lendif1181
+    b.ge .Lendif1184
     // s@tcsum_rxb102 = ...
     add x10, x4, x1
-    ldr x16, [x18, #560]
+    ldr x16, [x18, #576]
     ldrb w10, [x16, x10]
     add x9, x0, x10
     mov x0, x9
     // s@tcsum_rxb102 = ...
-.Lendif1181:
+.Lendif1184:
     movz x10, #0xffff, lsl #0
     and x9, x0, x10
     movz x11, #0x10, lsl #0
@@ -17545,17 +17660,17 @@ tcp_in:
     mov x0, x9
     mov x9, x0
     str x9, [sp, #120]
-    b .Linl1175
-.Linl1175:
+    b .Linl1178
+.Linl1178:
     ldr x9, [sp, #120]
     movz x10, #0xffff, lsl #0
     cmp x9, x10
-    b.eq .Lendif1183
+    b.eq .Lendif1186
     b .Lepi_tcp_in
     // sport = ...
-.Lendif1183:
+.Lendif1186:
     movz x9, #0x22, lsl #0
-    ldr x16, [x18, #568]
+    ldr x16, [x18, #584]
     add x16, x16, x9
     ldrb w9, [x16]
     ldrb w10, [x16, #1]
@@ -17563,13 +17678,13 @@ tcp_in:
     str x9, [sp, #8]
     // fl = ...
     movz x9, #0x22, lsl #0
-    ldr x16, [x18, #568]
+    ldr x16, [x18, #584]
     add x16, x16, x9
     ldrb w9, [x16, #13]
     mov x26, x9
     // seq = ...
     movz x9, #0x22, lsl #0
-    ldr x16, [x18, #568]
+    ldr x16, [x18, #584]
     add x16, x16, x9
     ldrb w9, [x16, #4]
     ldrb w10, [x16, #5]
@@ -17581,7 +17696,7 @@ tcp_in:
     str x9, [sp, #24]
     // ack = ...
     movz x9, #0x22, lsl #0
-    ldr x16, [x18, #568]
+    ldr x16, [x18, #584]
     add x16, x16, x9
     ldrb w9, [x16, #8]
     ldrb w10, [x16, #9]
@@ -17597,7 +17712,7 @@ tcp_in:
     str x9, [sp, #136]
     // dp = ...
     movz x9, #0x22, lsl #0
-    ldr x16, [x18, #568]
+    ldr x16, [x18, #584]
     add x16, x16, x9
     ldrb w9, [x16, #2]
     ldrb w10, [x16, #3]
@@ -17608,7 +17723,7 @@ tcp_in:
     str x9, [sp, #112]
     movz x10, #0x2bcc, lsl #0
     cmp x27, x10
-    b.ne .Lendif1185
+    b.ne .Lendif1188
     // inlined ctl_allowed  meaning 6892e1d89ec3
     mov x0, x25
     movz x10, #0xffff, lsl #0
@@ -17617,44 +17732,44 @@ tcp_in:
     movz x10, #0x790, lsl #0
     movk x10, #0xac1f, lsl #16
     cmp x9, x10
-    b.eq .Ls1189
+    b.eq .Ls1192
     movz x10, #0xffff, lsl #0
     movk x10, #0xffff, lsl #16
     and x9, x0, x10
     movz x10, #0x202, lsl #0
     movk x10, #0xa00, lsl #16
     cmp x9, x10
-    b.ne .Lendif1188
-.Ls1189:
+    b.ne .Lendif1191
+.Ls1192:
     movz x9, #0x1, lsl #0
     str x9, [sp, #112]
-    b .Linl1186
-.Lendif1188:
+    b .Linl1189
+.Lendif1191:
     movz x9, #0x0, lsl #0
     str x9, [sp, #112]
-    b .Linl1186
-.Linl1186:
-.Lendif1185:
+    b .Linl1189
+.Linl1189:
+.Lendif1188:
     movz x10, #0x1f90, lsl #0
     cmp x27, x10
-    b.ne .Lendif1191
+    b.ne .Lendif1194
     // al = ...
     movz x9, #0x1, lsl #0
     str x9, [sp, #112]
-.Lendif1191:
+.Lendif1194:
     movz x10, #0x2bcb, lsl #0
     cmp x27, x10
-    b.eq .Lendif1193
+    b.eq .Lendif1196
     ldr x9, [sp, #112]
     cmp x9, #0
-    b.ne .Lendif1193
+    b.ne .Lendif1196
     // call tcp_rst
     mov x0, x23
     mov x1, x22
     bl tcp_rst
     b .Lepi_tcp_in
     // hk = ...
-.Lendif1193:
+.Lendif1196:
     ldr x9, [sp, #8]
     ldr x10, [sp, #8]
     movz x11, #0xc, lsl #0
@@ -17680,84 +17795,84 @@ tcp_in:
     sub x9, x9, #1
     mov x28, x9
     cmp x28, #0
-    b.lt .Lendif1195
+    b.lt .Lendif1198
     cmp x28, #128
-    b.ge .Lendif1195
+    b.ge .Lendif1198
     ldr x16, [x18, #40]
     ldrb w9, [x16, x28]
     cmp x9, #1
-    b.ne .Lendif1197
-    ldr x16, [x18, #640]
+    b.ne .Lendif1200
+    ldr x16, [x18, #664]
     movz x17, #0x38, lsl #0
     mul x17, x28, x17
     add x16, x16, x17
     ldr w9, [x16]
     cmp x9, x25
-    b.ne .Lendif1199
-    ldr x16, [x18, #640]
+    b.ne .Lendif1202
+    ldr x16, [x18, #664]
     movz x17, #0x38, lsl #0
     mul x17, x28, x17
     add x16, x16, x17
     ldrh w9, [x16, #4]
     ldr x10, [sp, #8]
     cmp x9, x10
-    b.ne .Lendif1199
+    b.ne .Lendif1202
     // c = ...
     mov x20, x28
-.Lendif1199:
-.Lendif1197:
-.Lendif1195:
+.Lendif1202:
+.Lendif1200:
+.Lendif1198:
     movn x10, #0x0, lsl #0
     cmp x20, x10
-    b.ne .Lendif1201
+    b.ne .Lendif1204
     // s = ...
     movz x9, #0x0, lsl #0
     mov x24, x9
     // loop (bound 128, proved)
-.Lloop1202:
+.Lloop1205:
     cmp x24, #128
-    b.ge .Ldone1203
+    b.ge .Ldone1206
     ldr x16, [x18, #40]
     ldrb w9, [x16, x24]
     cmp x9, #1
-    b.ne .Lendif1205
-    ldr x16, [x18, #640]
+    b.ne .Lendif1208
+    ldr x16, [x18, #664]
     movz x17, #0x38, lsl #0
     mul x17, x24, x17
     add x16, x16, x17
     ldr w9, [x16]
     cmp x9, x25
-    b.ne .Lendif1207
-    ldr x16, [x18, #640]
+    b.ne .Lendif1210
+    ldr x16, [x18, #664]
     movz x17, #0x38, lsl #0
     mul x17, x24, x17
     add x16, x16, x17
     ldrh w9, [x16, #4]
     ldr x10, [sp, #8]
     cmp x9, x10
-    b.ne .Lendif1207
+    b.ne .Lendif1210
     // c = ...
     mov x20, x24
-    b .Ldone1203
+    b .Ldone1206
     // s = ...
-.Lendif1207:
-.Lendif1205:
+.Lendif1210:
+.Lendif1208:
     add x9, x24, #1
     mov x24, x9
-    b .Lloop1202
-.Ldone1203:
+    b .Lloop1205
+.Ldone1206:
     movn x10, #0x0, lsl #0
     cmp x20, x10
-    b.eq .Lendif1209
+    b.eq .Lendif1212
     add x9, x20, #1
     ldr x10, [sp, #32]
     ldr x16, [x18, #32]
     strh w9, [x16, x10, lsl #1]
-.Lendif1209:
-.Lendif1201:
+.Lendif1212:
+.Lendif1204:
     movn x10, #0x0, lsl #0
     cmp x20, x10
-    b.eq .Lendif1211
+    b.eq .Lendif1214
     movz x10, #0x2bcb, lsl #0
     ldr x16, [x18, #64]
     ldrb w11, [x16, x20]
@@ -17772,116 +17887,116 @@ tcp_in:
     mul x11, x11, x12
     add x10, x10, x11
     cmp x27, x10
-    b.eq .Lendif1211
+    b.eq .Lendif1214
     // call tcp_rst
     mov x0, x23
     mov x1, x22
     bl tcp_rst
     b .Lepi_tcp_in
-.Lendif1211:
+.Lendif1214:
     movn x10, #0x0, lsl #0
     cmp x20, x10
-    b.ne .Lendif1213
+    b.ne .Lendif1216
     movz x10, #0x4, lsl #0
     and x9, x26, x10
     cmp x9, #0
-    b.eq .Lendif1215
+    b.eq .Lendif1218
     b .Lepi_tcp_in
-.Lendif1215:
+.Lendif1218:
     movz x10, #0x2, lsl #0
     and x9, x26, x10
     cmp x9, #0
-    b.eq .Lendif1217
+    b.eq .Lendif1220
     movz x10, #0x10, lsl #0
     and x9, x26, x10
     cmp x9, #0
-    b.ne .Lendif1217
+    b.ne .Lendif1220
     // x = alloc TCB
-    ldr x16, [x18, #744]
+    ldr x16, [x18, #784]
     ldr x9, [x16, #0]
-    cbz x9, .Lempty1218
+    cbz x9, .Lempty1221
     sub x9, x9, #1
     str x9, [x16, #0]
-    ldr x17, [x18, #736]
+    ldr x17, [x18, #776]
     ldr x9, [x17, x9, lsl #3]
-    b .Lalloc1219
-.Lempty1218:
+    b .Lalloc1222
+.Lempty1221:
     movn x9, #0x0, lsl #0
-.Lalloc1219:
+.Lalloc1222:
     mov x19, x9
     movn x10, #0x0, lsl #0
     cmp x19, x10
-    b.eq .Lendif1221
+    b.eq .Lendif1224
     movz x10, #0x1f90, lsl #0
     cmp x27, x10
-    b.ne .Lelse1222
+    b.ne .Lelse1225
     movz x9, #0x2, lsl #0
     ldr x16, [x18, #64]
     strb w9, [x16, x19]
-    b .Lendif1223
-.Lelse1222:
+    b .Lendif1226
+.Lelse1225:
     movz x10, #0x2bcb, lsl #0
     sub x9, x27, x10
     ldr x16, [x18, #64]
     strb w9, [x16, x19]
-.Lendif1223:
+.Lendif1226:
+    movz x9, #0x0, lsl #0
+    ldr x16, [x18, #304]
+    strb w9, [x16, x19]
     movz x9, #0x0, lsl #0
     ldr x16, [x18, #296]
     strb w9, [x16, x19]
-    movz x9, #0x0, lsl #0
-    ldr x16, [x18, #288]
-    strb w9, [x16, x19]
-.Lendif1221:
+.Lendif1224:
     movn x10, #0x0, lsl #0
     cmp x19, x10
-    b.ne .Lendif1225
+    b.ne .Lendif1228
     b .Lepi_tcp_in
     // inlined clock_now  meaning b6b274efcf14
     // primitive mrs
-.Lendif1225:
+.Lendif1228:
     mrs x9, cntvct_el0
     mov x0, x9
     movn x10, #0xff00, lsl #48
     and x9, x0, x10
     str x9, [sp, #64]
-    b .Linl1226
+    b .Linl1229
     // iss = ...
-.Linl1226:
+.Linl1229:
     ldr x9, [sp, #64]
     movz x10, #0xffff, lsl #0
     movk x10, #0xffff, lsl #16
     and x9, x9, x10
     str x9, [sp, #40]
     // TCB[...].rip = ...
-    ldr x16, [x18, #640]
+    ldr x16, [x18, #664]
     movz x17, #0x38, lsl #0
     mul x17, x19, x17
     add x16, x16, x17
     str w25, [x16]
     // TCB[...].rport = ...
     ldr x9, [sp, #8]
-    ldr x16, [x18, #640]
+    ldr x16, [x18, #664]
     movz x17, #0x38, lsl #0
     mul x17, x19, x17
     add x16, x16, x17
     strh w9, [x16, #4]
     // TCB[...].state = ...
     movz x9, #0x1, lsl #0
-    ldr x16, [x18, #640]
+    ldr x16, [x18, #664]
     movz x17, #0x38, lsl #0
     mul x17, x19, x17
     add x16, x16, x17
     strb w9, [x16, #6]
     // TCB[...].retries = ...
     movz x9, #0x0, lsl #0
-    ldr x16, [x18, #640]
+    ldr x16, [x18, #664]
     movz x17, #0x38, lsl #0
     mul x17, x19, x17
     add x16, x16, x17
     strb w9, [x16, #7]
     // TCB[...].mhi = ...
     movz x9, #0x0, lsl #0
-    ldr x16, [x18, #568]
+    ldr x16, [x18, #584]
     add x16, x16, x9
     ldrb w9, [x16, #6]
     ldrb w10, [x16, #7]
@@ -17890,19 +18005,19 @@ tcp_in:
     orr x9, x10, x9, lsl #8
     ldrb w10, [x16, #9]
     orr x9, x10, x9, lsl #8
-    ldr x16, [x18, #640]
+    ldr x16, [x18, #664]
     movz x17, #0x38, lsl #0
     mul x17, x19, x17
     add x16, x16, x17
     str w9, [x16, #8]
     // TCB[...].mlo = ...
     movz x9, #0x0, lsl #0
-    ldr x16, [x18, #568]
+    ldr x16, [x18, #584]
     add x16, x16, x9
     ldrb w9, [x16, #10]
     ldrb w10, [x16, #11]
     orr x9, x10, x9, lsl #8
-    ldr x16, [x18, #640]
+    ldr x16, [x18, #664]
     movz x17, #0x38, lsl #0
     mul x17, x19, x17
     add x16, x16, x17
@@ -17913,14 +18028,14 @@ tcp_in:
     movz x10, #0xffff, lsl #0
     movk x10, #0xffff, lsl #16
     and x9, x9, x10
-    ldr x16, [x18, #640]
+    ldr x16, [x18, #664]
     movz x17, #0x38, lsl #0
     mul x17, x19, x17
     add x16, x16, x17
     str w9, [x16, #16]
     // TCB[...].snd_una = ...
     ldr x9, [sp, #40]
-    ldr x16, [x18, #640]
+    ldr x16, [x18, #664]
     movz x17, #0x38, lsl #0
     mul x17, x19, x17
     add x16, x16, x17
@@ -17931,46 +18046,46 @@ tcp_in:
     movz x10, #0xffff, lsl #0
     movk x10, #0xffff, lsl #16
     and x9, x9, x10
-    ldr x16, [x18, #640]
+    ldr x16, [x18, #664]
     movz x17, #0x38, lsl #0
     mul x17, x19, x17
     add x16, x16, x17
     str w9, [x16, #24]
     // TCB[...].swnd = ...
     movz x9, #0x22, lsl #0
-    ldr x16, [x18, #568]
+    ldr x16, [x18, #584]
     add x16, x16, x9
     ldrb w9, [x16, #14]
     ldrb w10, [x16, #15]
     orr x9, x10, x9, lsl #8
-    ldr x16, [x18, #640]
+    ldr x16, [x18, #664]
     movz x17, #0x38, lsl #0
     mul x17, x19, x17
     add x16, x16, x17
     str w9, [x16, #28]
     // TCB[...].finpend = ...
     movz x9, #0x0, lsl #0
-    ldr x16, [x18, #640]
+    ldr x16, [x18, #664]
     movz x17, #0x38, lsl #0
     mul x17, x19, x17
     add x16, x16, x17
     strb w9, [x16, #36]
     // TCB[...].rto = ...
     movz x9, #0x0, lsl #0
-    adrp x16, #0xf000
+    adrp x16, #0x10000
     add x16, x16, #888
     ldr x9, [x16, x9, lsl #3]
     movz x10, #0xffff, lsl #0
     movk x10, #0xffff, lsl #16
     and x9, x9, x10
-    ldr x16, [x18, #640]
+    ldr x16, [x18, #664]
     movz x17, #0x38, lsl #0
     mul x17, x19, x17
     add x16, x16, x17
     str x9, [x16, #48]
     // TCB[...].peerfin = ...
     movz x9, #0x0, lsl #0
-    ldr x16, [x18, #640]
+    ldr x16, [x18, #664]
     movz x17, #0x38, lsl #0
     mul x17, x19, x17
     add x16, x16, x17
@@ -17978,35 +18093,35 @@ tcp_in:
     // TCB[...].deadline = ...
     ldr x9, [sp, #64]
     movz x10, #0x0, lsl #0
-    adrp x16, #0xf000
+    adrp x16, #0x10000
     add x16, x16, #888
     ldr x10, [x16, x10, lsl #3]
     movz x11, #0xffff, lsl #0
     movk x11, #0xffff, lsl #16
     and x10, x10, x11
     add x9, x9, x10
-    ldr x16, [x18, #640]
+    ldr x16, [x18, #664]
     movz x17, #0x38, lsl #0
     mul x17, x19, x17
     add x16, x16, x17
     str x9, [x16, #40]
     // TCB[...].smss = ...
     movz x9, #0x5b4, lsl #0
-    ldr x16, [x18, #640]
+    ldr x16, [x18, #664]
     movz x17, #0x38, lsl #0
     mul x17, x19, x17
     add x16, x16, x17
     strh w9, [x16, #32]
     // TCB[...].sws = ...
     movz x9, #0x0, lsl #0
-    ldr x16, [x18, #640]
+    ldr x16, [x18, #664]
     movz x17, #0x38, lsl #0
     mul x17, x19, x17
     add x16, x16, x17
     strb w9, [x16, #34]
     // TCB[...].wsok = ...
     movz x9, #0x0, lsl #0
-    ldr x16, [x18, #640]
+    ldr x16, [x18, #664]
     movz x17, #0x38, lsl #0
     mul x17, x19, x17
     add x16, x16, x17
@@ -18015,148 +18130,148 @@ tcp_in:
     movz x9, #0x14, lsl #0
     mov x21, x9
     // loop (bound 41, proved)
-.Lloop1227:
+.Lloop1230:
     cmp x21, x22
-    b.ge .Ldone1228
+    b.ge .Ldone1231
     // kd = ...
     movz x9, #0x22, lsl #0
     add x9, x9, x21
-    ldr x16, [x18, #568]
+    ldr x16, [x18, #584]
     ldrb w9, [x16, x9]
     str x9, [sp, #16]
     ldr x9, [sp, #16]
     cmp x9, #0
-    b.ne .Lendif1230
-    b .Ldone1228
-.Lendif1230:
+    b.ne .Lendif1233
+    b .Ldone1231
+.Lendif1233:
     ldr x9, [sp, #16]
     cmp x9, #1
-    b.ne .Lelse1231
+    b.ne .Lelse1234
     // o = ...
     add x9, x21, #1
     mov x21, x9
-    b .Lendif1232
-.Lelse1231:
+    b .Lendif1235
+.Lelse1234:
     add x9, x21, #1
     cmp x9, x22
-    b.lt .Lendif1234
-    b .Ldone1228
+    b.lt .Lendif1237
+    b .Ldone1231
     // ln = ...
-.Lendif1234:
+.Lendif1237:
     movz x9, #0x22, lsl #0
     add x9, x9, x21
     add x9, x9, #1
-    ldr x16, [x18, #568]
+    ldr x16, [x18, #584]
     ldrb w9, [x16, x9]
     str x9, [sp, #0]
     ldr x9, [sp, #0]
     cmp x9, #2
-    b.lt .Ls1237
+    b.lt .Ls1240
     ldr x10, [sp, #0]
     add x9, x21, x10
     cmp x9, x22
-    b.le .Lendif1236
-.Ls1237:
-    b .Ldone1228
-.Lendif1236:
+    b.le .Lendif1239
+.Ls1240:
+    b .Ldone1231
+.Lendif1239:
     ldr x9, [sp, #16]
     cmp x9, #2
-    b.ne .Lendif1239
+    b.ne .Lendif1242
     ldr x9, [sp, #0]
     cmp x9, #4
-    b.ne .Lendif1239
+    b.ne .Lendif1242
     // pm = ...
     movz x9, #0x22, lsl #0
     add x9, x9, x21
     add x9, x9, #2
-    ldr x16, [x18, #568]
+    ldr x16, [x18, #584]
     ldrb w9, [x16, x9]
     movz x10, #0x8, lsl #0
     lsl x9, x9, x10
     movz x10, #0x22, lsl #0
     add x10, x10, x21
     add x10, x10, #3
-    ldr x16, [x18, #568]
+    ldr x16, [x18, #584]
     ldrb w10, [x16, x10]
     orr x9, x9, x10
     str x9, [sp, #48]
     ldr x9, [sp, #48]
     movz x10, #0x2300, lsl #0
     cmp x9, x10
-    b.le .Lendif1241
+    b.le .Lendif1244
     // pm = ...
     movz x9, #0x2300, lsl #0
     str x9, [sp, #48]
-.Lendif1241:
+.Lendif1244:
     ldr x9, [sp, #48]
     cmp x9, #536
-    b.ge .Lendif1243
+    b.ge .Lendif1246
     // pm = ...
     movz x9, #0x218, lsl #0
     str x9, [sp, #48]
     // TCB[...].smss = ...
-.Lendif1243:
+.Lendif1246:
     ldr x9, [sp, #48]
-    ldr x16, [x18, #640]
+    ldr x16, [x18, #664]
     movz x17, #0x38, lsl #0
     mul x17, x19, x17
     add x16, x16, x17
     strh w9, [x16, #32]
-.Lendif1239:
+.Lendif1242:
     ldr x9, [sp, #16]
     cmp x9, #3
-    b.ne .Lendif1245
+    b.ne .Lendif1248
     ldr x9, [sp, #0]
     cmp x9, #3
-    b.ne .Lendif1245
+    b.ne .Lendif1248
     // sh = ...
     movz x9, #0x22, lsl #0
     add x9, x9, x21
     add x9, x9, #2
-    ldr x16, [x18, #568]
+    ldr x16, [x18, #584]
     ldrb w9, [x16, x9]
     str x9, [sp, #80]
     ldr x9, [sp, #80]
     cmp x9, #14
-    b.le .Lendif1247
+    b.le .Lendif1250
     // sh = ...
     movz x9, #0xe, lsl #0
     str x9, [sp, #80]
     // TCB[...].sws = ...
-.Lendif1247:
+.Lendif1250:
     ldr x9, [sp, #80]
-    ldr x16, [x18, #640]
+    ldr x16, [x18, #664]
     movz x17, #0x38, lsl #0
     mul x17, x19, x17
     add x16, x16, x17
     strb w9, [x16, #34]
     // TCB[...].wsok = ...
     movz x9, #0x1, lsl #0
-    ldr x16, [x18, #640]
+    ldr x16, [x18, #664]
     movz x17, #0x38, lsl #0
     mul x17, x19, x17
     add x16, x16, x17
     strb w9, [x16, #35]
     // o = ...
-.Lendif1245:
+.Lendif1248:
     ldr x10, [sp, #0]
     add x9, x21, x10
     mov x21, x9
-.Lendif1232:
-    b .Lloop1227
-.Ldone1228:
+.Lendif1235:
+    b .Lloop1230
+.Ldone1231:
     movz x9, #0x1, lsl #0
     ldr x16, [x18, #40]
     strb w9, [x16, x19]
     movz x9, #0x0, lsl #0
-    ldr x16, [x18, #728]
+    ldr x16, [x18, #768]
     strb w9, [x16, x19]
     add x9, x19, #1
     ldr x10, [sp, #32]
     ldr x16, [x18, #32]
     strh w9, [x16, x10, lsl #1]
     // Eth.dst_hi in HDR = ...
-    ldr x16, [x18, #640]
+    ldr x16, [x18, #664]
     movz x17, #0x38, lsl #0
     mul x17, x19, x17
     add x16, x16, x17
@@ -18164,7 +18279,7 @@ tcp_in:
     movz x11, #0x40, lsl #0
     mul x10, x19, x11
     add x10, x10, #0
-    ldr x16, [x18, #208]
+    ldr x16, [x18, #216]
     add x16, x16, x10
     lsr x11, x9, #24
     strb w11, [x16]
@@ -18174,7 +18289,7 @@ tcp_in:
     strb w11, [x16, #2]
     strb w9, [x16, #3]
     // Eth.dst_lo in HDR = ...
-    ldr x16, [x18, #640]
+    ldr x16, [x18, #664]
     movz x17, #0x38, lsl #0
     mul x17, x19, x17
     add x16, x16, x17
@@ -18182,14 +18297,14 @@ tcp_in:
     movz x11, #0x40, lsl #0
     mul x10, x19, x11
     add x10, x10, #0
-    ldr x16, [x18, #208]
+    ldr x16, [x18, #216]
     add x16, x16, x10
     lsr x11, x9, #8
     strb w11, [x16, #4]
     strb w9, [x16, #5]
     // Eth.src_hi in HDR = ...
     movz x9, #0x1, lsl #0
-    ldr x16, [x18, #416]
+    ldr x16, [x18, #432]
     ldr x9, [x16, x9, lsl #3]
     movz x10, #0xffff, lsl #0
     movk x10, #0xffff, lsl #16
@@ -18197,7 +18312,7 @@ tcp_in:
     movz x11, #0x40, lsl #0
     mul x10, x19, x11
     add x10, x10, #0
-    ldr x16, [x18, #208]
+    ldr x16, [x18, #216]
     add x16, x16, x10
     lsr x11, x9, #24
     strb w11, [x16, #6]
@@ -18208,14 +18323,14 @@ tcp_in:
     strb w9, [x16, #9]
     // Eth.src_lo in HDR = ...
     movz x9, #0x2, lsl #0
-    ldr x16, [x18, #416]
+    ldr x16, [x18, #432]
     ldr x9, [x16, x9, lsl #3]
     movz x10, #0xffff, lsl #0
     and x9, x9, x10
     movz x11, #0x40, lsl #0
     mul x10, x19, x11
     add x10, x10, #0
-    ldr x16, [x18, #208]
+    ldr x16, [x18, #216]
     add x16, x16, x10
     lsr x11, x9, #8
     strb w11, [x16, #10]
@@ -18225,7 +18340,7 @@ tcp_in:
     movz x11, #0x40, lsl #0
     mul x10, x19, x11
     add x10, x10, #0
-    ldr x16, [x18, #208]
+    ldr x16, [x18, #216]
     add x16, x16, x10
     lsr x11, x9, #8
     strb w11, [x16, #12]
@@ -18235,7 +18350,7 @@ tcp_in:
     movz x11, #0x40, lsl #0
     mul x10, x19, x11
     add x10, x10, #14
-    ldr x16, [x18, #208]
+    ldr x16, [x18, #216]
     add x16, x16, x10
     strb w9, [x16]
     // Ip4.tos in HDR = ...
@@ -18243,7 +18358,7 @@ tcp_in:
     movz x11, #0x40, lsl #0
     mul x10, x19, x11
     add x10, x10, #14
-    ldr x16, [x18, #208]
+    ldr x16, [x18, #216]
     add x16, x16, x10
     strb w9, [x16, #1]
     // Ip4.tlen in HDR = ...
@@ -18251,7 +18366,7 @@ tcp_in:
     movz x11, #0x40, lsl #0
     mul x10, x19, x11
     add x10, x10, #14
-    ldr x16, [x18, #208]
+    ldr x16, [x18, #216]
     add x16, x16, x10
     lsr x11, x9, #8
     strb w11, [x16, #2]
@@ -18261,7 +18376,7 @@ tcp_in:
     movz x11, #0x40, lsl #0
     mul x10, x19, x11
     add x10, x10, #14
-    ldr x16, [x18, #208]
+    ldr x16, [x18, #216]
     add x16, x16, x10
     lsr x11, x9, #8
     strb w11, [x16, #4]
@@ -18271,7 +18386,7 @@ tcp_in:
     movz x11, #0x40, lsl #0
     mul x10, x19, x11
     add x10, x10, #14
-    ldr x16, [x18, #208]
+    ldr x16, [x18, #216]
     add x16, x16, x10
     lsr x11, x9, #8
     strb w11, [x16, #6]
@@ -18281,7 +18396,7 @@ tcp_in:
     movz x11, #0x40, lsl #0
     mul x10, x19, x11
     add x10, x10, #14
-    ldr x16, [x18, #208]
+    ldr x16, [x18, #216]
     add x16, x16, x10
     strb w9, [x16, #8]
     // Ip4.proto in HDR = ...
@@ -18289,7 +18404,7 @@ tcp_in:
     movz x11, #0x40, lsl #0
     mul x10, x19, x11
     add x10, x10, #14
-    ldr x16, [x18, #208]
+    ldr x16, [x18, #216]
     add x16, x16, x10
     strb w9, [x16, #9]
     // Ip4.csum in HDR = ...
@@ -18297,7 +18412,7 @@ tcp_in:
     movz x11, #0x40, lsl #0
     mul x10, x19, x11
     add x10, x10, #14
-    ldr x16, [x18, #208]
+    ldr x16, [x18, #216]
     add x16, x16, x10
     lsr x11, x9, #8
     strb w11, [x16, #10]
@@ -18308,7 +18423,7 @@ tcp_in:
     movz x11, #0x40, lsl #0
     mul x10, x19, x11
     add x10, x10, #14
-    ldr x16, [x18, #208]
+    ldr x16, [x18, #216]
     add x16, x16, x10
     lsr x11, x9, #24
     strb w11, [x16, #12]
@@ -18318,7 +18433,7 @@ tcp_in:
     strb w11, [x16, #14]
     strb w9, [x16, #15]
     // Ip4.dst in HDR = ...
-    ldr x16, [x18, #640]
+    ldr x16, [x18, #664]
     movz x17, #0x38, lsl #0
     mul x17, x19, x17
     add x16, x16, x17
@@ -18326,7 +18441,7 @@ tcp_in:
     movz x11, #0x40, lsl #0
     mul x10, x19, x11
     add x10, x10, #14
-    ldr x16, [x18, #208]
+    ldr x16, [x18, #216]
     add x16, x16, x10
     lsr x11, x9, #24
     strb w11, [x16, #16]
@@ -18352,13 +18467,13 @@ tcp_in:
     movz x11, #0x40, lsl #0
     mul x10, x19, x11
     add x10, x10, #34
-    ldr x16, [x18, #208]
+    ldr x16, [x18, #216]
     add x16, x16, x10
     lsr x11, x9, #8
     strb w11, [x16]
     strb w9, [x16, #1]
     // Tcp.dport in HDR = ...
-    ldr x16, [x18, #640]
+    ldr x16, [x18, #664]
     movz x17, #0x38, lsl #0
     mul x17, x19, x17
     add x16, x16, x17
@@ -18366,14 +18481,14 @@ tcp_in:
     movz x11, #0x40, lsl #0
     mul x10, x19, x11
     add x10, x10, #34
-    ldr x16, [x18, #208]
+    ldr x16, [x18, #216]
     add x16, x16, x10
     lsr x11, x9, #8
     strb w11, [x16, #2]
     strb w9, [x16, #3]
     // so = ...
     movz x9, #0x1, lsl #0
-    ldr x16, [x18, #640]
+    ldr x16, [x18, #664]
     movz x17, #0x38, lsl #0
     mul x17, x19, x17
     add x16, x16, x17
@@ -18399,18 +18514,18 @@ tcp_in:
     str x1, [sp, #144]
     b .Lepi_tcp_in
     // call tcp_rst
-.Lendif1217:
+.Lendif1220:
     mov x0, x23
     mov x1, x22
     bl tcp_rst
     b .Lepi_tcp_in
-.Lendif1213:
+.Lendif1216:
     movz x10, #0x4, lsl #0
     and x9, x26, x10
     cmp x9, #0
-    b.eq .Lendif1249
+    b.eq .Lendif1252
     ldr x9, [sp, #24]
-    ldr x16, [x18, #640]
+    ldr x16, [x18, #664]
     movz x17, #0x38, lsl #0
     mul x17, x20, x17
     add x16, x16, x17
@@ -18421,26 +18536,26 @@ tcp_in:
     and x9, x9, x10
     movz x10, #0x1, lsl #16
     cmp x9, x10
-    b.ge .Lendif1251
+    b.ge .Lendif1254
     // call tcp_close
     mov x0, x20
     bl tcp_close
-.Lendif1251:
+.Lendif1254:
     b .Lepi_tcp_in
-.Lendif1249:
+.Lendif1252:
     movz x9, #0x1, lsl #0
-    ldr x16, [x18, #728]
+    ldr x16, [x18, #768]
     strb w9, [x16, x20]
-    ldr x16, [x18, #336]
+    ldr x16, [x18, #344]
     ldrb w9, [x16, x20]
     cmp x9, #0
-    b.ne .Lendif1253
+    b.ne .Lendif1256
     movz x9, #0x1, lsl #0
-    ldr x16, [x18, #336]
+    ldr x16, [x18, #344]
     strb w9, [x16, x20]
     // rqt = ...
     movz x9, #0x0, lsl #0
-    ldr x16, [x18, #544]
+    ldr x16, [x18, #560]
     ldr w9, [x16, x9, lsl #2]
     movz x10, #0xffff, lsl #0
     movk x10, #0xffff, lsl #16
@@ -18449,7 +18564,7 @@ tcp_in:
     ldr x10, [sp, #72]
     movz x11, #0x7f, lsl #0
     and x10, x10, x11
-    ldr x16, [x18, #528]
+    ldr x16, [x18, #544]
     strb w20, [x16, x10]
     ldr x9, [sp, #72]
     add x9, x9, #1
@@ -18457,35 +18572,35 @@ tcp_in:
     movk x10, #0xffff, lsl #16
     and x9, x9, x10
     movz x10, #0x0, lsl #0
-    ldr x16, [x18, #544]
+    ldr x16, [x18, #560]
     str w9, [x16, x10, lsl #2]
-.Lendif1253:
+.Lendif1256:
     movz x10, #0x2, lsl #0
     and x9, x26, x10
     cmp x9, #0
-    b.eq .Lendif1255
-    ldr x16, [x18, #640]
+    b.eq .Lendif1258
+    ldr x16, [x18, #664]
     movz x17, #0x38, lsl #0
     mul x17, x20, x17
     add x16, x16, x17
     ldrb w9, [x16, #6]
     cmp x9, #1
-    b.ne .Lelse1256
+    b.ne .Lelse1259
     ldr x9, [sp, #24]
     add x9, x9, #1
     movz x10, #0xffff, lsl #0
     movk x10, #0xffff, lsl #16
     and x9, x9, x10
-    ldr x16, [x18, #640]
+    ldr x16, [x18, #664]
     movz x17, #0x38, lsl #0
     mul x17, x20, x17
     add x16, x16, x17
     ldr w10, [x16, #16]
     cmp x9, x10
-    b.ne .Lelse1256
+    b.ne .Lelse1259
     // so = ...
     movz x9, #0x1, lsl #0
-    ldr x16, [x18, #640]
+    ldr x16, [x18, #664]
     movz x17, #0x38, lsl #0
     mul x17, x20, x17
     add x16, x16, x17
@@ -18496,7 +18611,7 @@ tcp_in:
     str x9, [sp, #88]
     // call tcp_send
     movz x10, #0x12, lsl #0
-    ldr x16, [x18, #640]
+    ldr x16, [x18, #664]
     movz x17, #0x38, lsl #0
     mul x17, x20, x17
     add x16, x16, x17
@@ -18513,11 +18628,11 @@ tcp_in:
     bl tcp_send
     str x0, [sp, #152]
     str x1, [sp, #144]
-    b .Lendif1257
+    b .Lendif1260
     // call tcp_send
-.Lelse1256:
+.Lelse1259:
     movz x10, #0x10, lsl #0
-    ldr x16, [x18, #640]
+    ldr x16, [x18, #664]
     movz x17, #0x38, lsl #0
     mul x17, x20, x17
     add x16, x16, x17
@@ -18534,16 +18649,16 @@ tcp_in:
     bl tcp_send
     str x0, [sp, #152]
     str x1, [sp, #144]
-.Lendif1257:
+.Lendif1260:
     b .Lepi_tcp_in
-.Lendif1255:
+.Lendif1258:
     movz x10, #0x10, lsl #0
     and x9, x26, x10
     cmp x9, #0
-    b.ne .Lendif1259
+    b.ne .Lendif1262
     b .Lepi_tcp_in
     // call tcp_ack
-.Lendif1259:
+.Lendif1262:
     ldr x10, [sp, #104]
     mov x0, x20
     mov x1, x10
@@ -18553,10 +18668,10 @@ tcp_in:
     str x0, [sp, #128]
     ldr x9, [sp, #128]
     cmp x9, #0
-    b.ne .Lendif1261
+    b.ne .Lendif1264
     b .Lepi_tcp_in
     // call tcp_rest
-.Lendif1261:
+.Lendif1264:
     ldr x10, [sp, #24]
     ldr x11, [sp, #136]
     ldr x14, [sp, #96]
@@ -18592,28 +18707,28 @@ tcp_ack:
     mov x24, x2
     mov x25, x3
     // una = ...
-    ldr x16, [x18, #640]
+    ldr x16, [x18, #664]
     movz x17, #0x38, lsl #0
     mul x17, x19, x17
     add x16, x16, x17
     ldr w9, [x16, #20]
     mov x23, x9
     // nxt = ...
-    ldr x16, [x18, #640]
+    ldr x16, [x18, #664]
     movz x17, #0x38, lsl #0
     mul x17, x19, x17
     add x16, x16, x17
     ldr w9, [x16, #24]
     mov x22, x9
-    ldr x16, [x18, #640]
+    ldr x16, [x18, #664]
     movz x17, #0x38, lsl #0
     mul x17, x19, x17
     add x16, x16, x17
     ldrb w9, [x16, #6]
     cmp x9, #1
-    b.ne .Lendif1263
+    b.ne .Lendif1266
     cmp x20, x22
-    b.eq .Lendif1265
+    b.eq .Lendif1268
     // call tcp_rst
     mov x0, x24
     mov x1, x25
@@ -18622,59 +18737,59 @@ tcp_ack:
     mov x0, x9
     b .Lepi_tcp_ack
     // TCB[...].state = ...
-.Lendif1265:
+.Lendif1268:
     movz x9, #0x2, lsl #0
-    ldr x16, [x18, #640]
+    ldr x16, [x18, #664]
     movz x17, #0x38, lsl #0
     mul x17, x19, x17
     add x16, x16, x17
     strb w9, [x16, #6]
     // TCB[...].snd_una = ...
-    ldr x16, [x18, #640]
+    ldr x16, [x18, #664]
     movz x17, #0x38, lsl #0
     mul x17, x19, x17
     add x16, x16, x17
     str w20, [x16, #20]
     // TCB[...].retries = ...
     movz x9, #0x0, lsl #0
-    ldr x16, [x18, #640]
+    ldr x16, [x18, #664]
     movz x17, #0x38, lsl #0
     mul x17, x19, x17
     add x16, x16, x17
     strb w9, [x16, #7]
     // TCB[...].deadline = ...
     movz x9, #0x0, lsl #0
-    ldr x16, [x18, #640]
+    ldr x16, [x18, #664]
     movz x17, #0x38, lsl #0
     mul x17, x19, x17
     add x16, x16, x17
     str x9, [x16, #40]
     // una = ...
     mov x23, x20
-.Lendif1263:
+.Lendif1266:
     sub x9, x20, x23
     movz x10, #0xffff, lsl #0
     movk x10, #0xffff, lsl #16
     and x9, x9, x10
     movz x10, #0x8000, lsl #16
     cmp x9, x10
-    b.ge .Lendif1267
+    b.ge .Lendif1270
     sub x9, x22, x20
     movz x10, #0xffff, lsl #0
     movk x10, #0xffff, lsl #16
     and x9, x9, x10
     movz x10, #0x8000, lsl #16
     cmp x9, x10
-    b.ge .Lendif1267
-    ldr x16, [x18, #640]
+    b.ge .Lendif1270
+    ldr x16, [x18, #664]
     movz x17, #0x38, lsl #0
     mul x17, x19, x17
     add x16, x16, x17
     ldrb w9, [x16, #6]
     cmp x9, #3
-    b.ne .Lendif1269
+    b.ne .Lendif1272
     cmp x20, x22
-    b.ne .Lendif1269
+    b.ne .Lendif1272
     // call tcp_close
     mov x0, x19
     bl tcp_close
@@ -18682,73 +18797,73 @@ tcp_ack:
     mov x0, x9
     b .Lepi_tcp_ack
     // acked = ...
-.Lendif1269:
+.Lendif1272:
     sub x9, x20, x23
     movz x10, #0xffff, lsl #0
     movk x10, #0xffff, lsl #16
     and x9, x9, x10
     mov x21, x9
-    ldr x16, [x18, #640]
+    ldr x16, [x18, #664]
     movz x17, #0x38, lsl #0
     mul x17, x19, x17
     add x16, x16, x17
     ldrb w9, [x16, #6]
     cmp x9, #4
-    b.ne .Lendif1271
+    b.ne .Lendif1274
     cmp x20, x22
-    b.ne .Lendif1271
+    b.ne .Lendif1274
     // acked = ...
     sub x9, x21, #1
     mov x21, x9
-.Lendif1271:
+.Lendif1274:
     cmp x21, #0
-    b.ge .Lendif1273
+    b.ge .Lendif1276
     // acked = ...
     movz x9, #0x0, lsl #0
     mov x21, x9
-.Lendif1273:
-    ldr x16, [x18, #600]
+.Lendif1276:
+    ldr x16, [x18, #616]
     ldr w10, [x16, x19, lsl #2]
     cmp x21, x10
-    b.le .Lendif1275
+    b.le .Lendif1278
     // acked = ...
-    ldr x16, [x18, #600]
+    ldr x16, [x18, #616]
     ldr w9, [x16, x19, lsl #2]
     mov x21, x9
-.Lendif1275:
+.Lendif1278:
     cmp x21, #0
-    b.le .Lendif1277
+    b.le .Lendif1280
     // inlined stream_ack  meaning a247103067da
     mov x0, x19
     mov x2, x21
-    ldr x16, [x18, #600]
+    ldr x16, [x18, #616]
     ldr w9, [x16, x0, lsl #2]
     sub x9, x9, x2
     movz x10, #0xffff, lsl #0
     movk x10, #0xffff, lsl #16
     and x9, x9, x10
-    ldr x16, [x18, #600]
+    ldr x16, [x18, #616]
     str w9, [x16, x0, lsl #2]
     // k@stream_ack105 = ...
     movz x9, #0x0, lsl #0
     mov x4, x9
     // loop (bound 32, proved)
-.Lloop1279:
+.Lloop1282:
     cmp x4, #32
-    b.ge .Ldone1280
+    b.ge .Ldone1283
     // cnt@stream_ack105 = ...
-    ldr x16, [x18, #432]
+    ldr x16, [x18, #448]
     ldr w9, [x16, x0, lsl #2]
     mov x5, x9
     cmp x2, #0
-    b.eq .Ls1283
+    b.eq .Ls1286
     cmp x5, #0
-    b.ne .Lendif1282
-.Ls1283:
-    b .Ldone1280
+    b.ne .Lendif1285
+.Ls1286:
+    b .Ldone1283
     // h@stream_ack105 = ...
-.Lendif1282:
-    ldr x16, [x18, #440]
+.Lendif1285:
+    ldr x16, [x18, #456]
     ldr w9, [x16, x0, lsl #2]
     mov x6, x9
     // s@stream_ack105 = ...
@@ -18759,125 +18874,125 @@ tcp_ack:
     add x9, x9, x10
     mov x1, x9
     // len@stream_ack105 = ...
-    ldr x16, [x18, #472]
+    ldr x16, [x18, #488]
     ldr w9, [x16, x1, lsl #2]
     mov x3, x9
     // inl@stream_ack105 = ...
-    ldr x16, [x18, #464]
+    ldr x16, [x18, #480]
     ldr x9, [x16, x1, lsl #3]
     movn x10, #0x0, lsl #0
     cmp x9, x10
     cset x9, eq
     mov x7, x9
     cmp x2, x3
-    b.lt .Lelse1284
+    b.lt .Lelse1287
     // a@stream_ack105 = ...
     sub x9, x2, x3
     mov x2, x9
     cmp x7, #1
-    b.ne .Lendif1287
-    ldr x16, [x18, #680]
+    b.ne .Lendif1290
+    ldr x16, [x18, #720]
     ldr w9, [x16, x0, lsl #2]
     add x9, x9, x3
     movz x10, #0xffff, lsl #0
     movk x10, #0xffff, lsl #16
     and x9, x9, x10
-    ldr x16, [x18, #680]
+    ldr x16, [x18, #720]
     str w9, [x16, x0, lsl #2]
-.Lendif1287:
+.Lendif1290:
     movn x9, #0x0, lsl #0
-    ldr x16, [x18, #464]
+    ldr x16, [x18, #480]
     str x9, [x16, x1, lsl #3]
     movz x9, #0x0, lsl #0
-    ldr x16, [x18, #472]
+    ldr x16, [x18, #488]
     str w9, [x16, x1, lsl #2]
     movz x9, #0x0, lsl #0
-    ldr x16, [x18, #480]
+    ldr x16, [x18, #496]
     str w9, [x16, x1, lsl #2]
     add x9, x6, #1
     movz x10, #0x1f, lsl #0
     and x9, x9, x10
-    ldr x16, [x18, #440]
+    ldr x16, [x18, #456]
     str w9, [x16, x0, lsl #2]
     sub x9, x5, #1
-    ldr x16, [x18, #432]
+    ldr x16, [x18, #448]
     str w9, [x16, x0, lsl #2]
-    b .Lendif1285
-.Lelse1284:
+    b .Lendif1288
+.Lelse1287:
     sub x9, x3, x2
-    ldr x16, [x18, #472]
+    ldr x16, [x18, #488]
     str w9, [x16, x1, lsl #2]
     cmp x7, #1
-    b.ne .Lelse1288
-    ldr x16, [x18, #680]
+    b.ne .Lelse1291
+    ldr x16, [x18, #720]
     ldr w9, [x16, x0, lsl #2]
     add x9, x9, x2
     movz x10, #0xffff, lsl #0
     movk x10, #0xffff, lsl #16
     and x9, x9, x10
-    ldr x16, [x18, #680]
+    ldr x16, [x18, #720]
     str w9, [x16, x0, lsl #2]
-    b .Lendif1289
-.Lelse1288:
-    ldr x16, [x18, #480]
+    b .Lendif1292
+.Lelse1291:
+    ldr x16, [x18, #496]
     ldr w9, [x16, x1, lsl #2]
     add x9, x9, x2
-    ldr x16, [x18, #480]
+    ldr x16, [x18, #496]
     str w9, [x16, x1, lsl #2]
-    ldr x16, [x18, #424]
+    ldr x16, [x18, #440]
     ldr x9, [x16, x1, lsl #3]
     movn x10, #0xff00, lsl #32
     movk x10, #0x0, lsl #48
     and x9, x9, x10
     add x9, x9, x2
-    ldr x16, [x18, #424]
+    ldr x16, [x18, #440]
     str x9, [x16, x1, lsl #3]
     // a@stream_ack105 = ...
-.Lendif1289:
+.Lendif1292:
     movz x9, #0x0, lsl #0
     mov x2, x9
     // k@stream_ack105 = ...
-.Lendif1285:
+.Lendif1288:
     add x9, x4, #1
     mov x4, x9
-    b .Lloop1279
+    b .Lloop1282
     // TCB[...].rto = ...
-.Ldone1280:
-.Linl1278:
+.Ldone1283:
+.Linl1281:
     movz x9, #0x0, lsl #0
-    adrp x16, #0xe000
+    adrp x16, #0x10000
     add x16, x16, #888
     ldr x9, [x16, x9, lsl #3]
     movz x10, #0xffff, lsl #0
     movk x10, #0xffff, lsl #16
     and x9, x9, x10
-    ldr x16, [x18, #640]
+    ldr x16, [x18, #664]
     movz x17, #0x38, lsl #0
     mul x17, x19, x17
     add x16, x16, x17
     str x9, [x16, #48]
     // TCB[...].retries = ...
-.Lendif1277:
+.Lendif1280:
     movz x9, #0x0, lsl #0
-    ldr x16, [x18, #640]
+    ldr x16, [x18, #664]
     movz x17, #0x38, lsl #0
     mul x17, x19, x17
     add x16, x16, x17
     strb w9, [x16, #7]
     // TCB[...].snd_una = ...
-    ldr x16, [x18, #640]
+    ldr x16, [x18, #664]
     movz x17, #0x38, lsl #0
     mul x17, x19, x17
     add x16, x16, x17
     str w20, [x16, #20]
     // TCB[...].swnd = ...
     movz x9, #0x22, lsl #0
-    ldr x16, [x18, #568]
+    ldr x16, [x18, #584]
     add x16, x16, x9
     ldrb w9, [x16, #14]
     ldrb w10, [x16, #15]
     orr x9, x10, x9, lsl #8
-    ldr x16, [x18, #640]
+    ldr x16, [x18, #664]
     movz x17, #0x38, lsl #0
     mul x17, x19, x17
     add x16, x16, x17
@@ -18885,42 +19000,42 @@ tcp_ack:
     movz x11, #0xf, lsl #0
     and x10, x10, x11
     lsl x9, x9, x10
-    ldr x16, [x18, #640]
+    ldr x16, [x18, #664]
     movz x17, #0x38, lsl #0
     mul x17, x19, x17
     add x16, x16, x17
     str w9, [x16, #28]
-    ldr x16, [x18, #600]
+    ldr x16, [x18, #616]
     ldr w9, [x16, x19, lsl #2]
     cmp x9, #0
-    b.ne .Lelse1290
-    ldr x16, [x18, #640]
+    b.ne .Lelse1293
+    ldr x16, [x18, #664]
     movz x17, #0x38, lsl #0
     mul x17, x19, x17
     add x16, x16, x17
     ldrb w9, [x16, #6]
     cmp x9, #4
-    b.eq .Lelse1290
+    b.eq .Lelse1293
     // TCB[...].deadline = ...
     movz x9, #0x0, lsl #0
-    ldr x16, [x18, #640]
+    ldr x16, [x18, #664]
     movz x17, #0x38, lsl #0
     mul x17, x19, x17
     add x16, x16, x17
     str x9, [x16, #40]
-    b .Lendif1291
+    b .Lendif1294
     // inlined clock_now  meaning b6b274efcf14
     // primitive mrs
-.Lelse1290:
+.Lelse1293:
     mrs x9, cntvct_el0
     mov x0, x9
     movn x10, #0xff00, lsl #48
     and x9, x0, x10
     mov x26, x9
-    b .Linl1292
+    b .Linl1295
     // TCB[...].deadline = ...
-.Linl1292:
-    ldr x16, [x18, #640]
+.Linl1295:
+    ldr x16, [x18, #664]
     movz x17, #0x38, lsl #0
     mul x17, x19, x17
     add x16, x16, x17
@@ -18929,13 +19044,13 @@ tcp_ack:
     movk x11, #0xffff, lsl #16
     and x10, x10, x11
     add x9, x26, x10
-    ldr x16, [x18, #640]
+    ldr x16, [x18, #664]
     movz x17, #0x38, lsl #0
     mul x17, x19, x17
     add x16, x16, x17
     str x9, [x16, #40]
-.Lendif1291:
-.Lendif1267:
+.Lendif1294:
+.Lendif1270:
     movz x9, #0x1, lsl #0
     mov x0, x9
     b .Lepi_tcp_ack
@@ -18964,30 +19079,30 @@ tcp_rest:
     mov x26, x4
     mov x27, x5
     mov x28, x6
-    ldr x16, [x18, #640]
+    ldr x16, [x18, #664]
     movz x17, #0x38, lsl #0
     mul x17, x19, x17
     add x16, x16, x17
     ldrb w9, [x16, #6]
     cmp x9, #4
-    b.ne .Lendif1294
+    b.ne .Lendif1297
     movz x10, #0x1, lsl #0
     and x9, x24, x10
     cmp x9, #0
-    b.eq .Lendif1296
+    b.eq .Lendif1299
     add x9, x22, x20
     movz x10, #0xffff, lsl #0
     movk x10, #0xffff, lsl #16
     and x9, x9, x10
-    ldr x16, [x18, #640]
+    ldr x16, [x18, #664]
     movz x17, #0x38, lsl #0
     mul x17, x19, x17
     add x16, x16, x17
     ldr w10, [x16, #16]
     cmp x9, x10
-    b.ne .Lendif1296
+    b.ne .Lendif1299
     // TCB[...].rcv_nxt = ...
-    ldr x16, [x18, #640]
+    ldr x16, [x18, #664]
     movz x17, #0x38, lsl #0
     mul x17, x19, x17
     add x16, x16, x17
@@ -18996,14 +19111,14 @@ tcp_rest:
     movz x10, #0xffff, lsl #0
     movk x10, #0xffff, lsl #16
     and x9, x9, x10
-    ldr x16, [x18, #640]
+    ldr x16, [x18, #664]
     movz x17, #0x38, lsl #0
     mul x17, x19, x17
     add x16, x16, x17
     str w9, [x16, #16]
     // call tcp_send
     movz x10, #0x10, lsl #0
-    ldr x16, [x18, #640]
+    ldr x16, [x18, #664]
     movz x17, #0x38, lsl #0
     mul x17, x19, x17
     add x16, x16, x17
@@ -19023,26 +19138,26 @@ tcp_rest:
     // call tcp_close
     mov x0, x19
     bl tcp_close
-.Lendif1296:
+.Lendif1299:
     b .Lepi_tcp_rest
     // needack = ...
-.Lendif1294:
+.Lendif1297:
     movz x9, #0x0, lsl #0
     str x9, [sp, #0]
     cmp x20, #0
-    b.le .Lendif1298
-    ldr x16, [x18, #640]
+    b.le .Lendif1301
+    ldr x16, [x18, #664]
     movz x17, #0x38, lsl #0
     mul x17, x19, x17
     add x16, x16, x17
     ldrb w9, [x16, #6]
     cmp x9, #2
-    b.ne .Lendif1298
+    b.ne .Lendif1301
     // needack = ...
     movz x9, #0x1, lsl #0
     str x9, [sp, #0]
     // skipb = ...
-    ldr x16, [x18, #640]
+    ldr x16, [x18, #664]
     movz x17, #0x38, lsl #0
     mul x17, x19, x17
     add x16, x16, x17
@@ -19053,7 +19168,7 @@ tcp_rest:
     and x9, x9, x10
     mov x21, x9
     cmp x21, x20
-    b.ge .Lendif1300
+    b.ge .Lendif1303
     // call deliver
     movz x10, #0x22, lsl #0
     add x10, x10, x26
@@ -19067,7 +19182,7 @@ tcp_rest:
     bl deliver
     mov x23, x0
     // TCB[...].rcv_nxt = ...
-    ldr x16, [x18, #640]
+    ldr x16, [x18, #664]
     movz x17, #0x38, lsl #0
     mul x17, x19, x17
     add x16, x16, x17
@@ -19076,31 +19191,31 @@ tcp_rest:
     movz x10, #0xffff, lsl #0
     movk x10, #0xffff, lsl #16
     and x9, x9, x10
-    ldr x16, [x18, #640]
+    ldr x16, [x18, #664]
     movz x17, #0x38, lsl #0
     mul x17, x19, x17
     add x16, x16, x17
     str w9, [x16, #16]
     sub x10, x20, x21
     cmp x23, x10
-    b.ge .Lendif1302
+    b.ge .Lendif1305
     // seglen = ...
     add x9, x21, x23
     mov x20, x9
-.Lendif1302:
-.Lendif1300:
-.Lendif1298:
+.Lendif1305:
+.Lendif1303:
+.Lendif1301:
     movz x10, #0x1, lsl #0
     and x9, x24, x10
     cmp x9, #0
-    b.eq .Lendif1304
-    ldr x16, [x18, #640]
+    b.eq .Lendif1307
+    ldr x16, [x18, #664]
     movz x17, #0x38, lsl #0
     mul x17, x19, x17
     add x16, x16, x17
     ldrb w9, [x16, #6]
     cmp x9, #2
-    b.ne .Lendif1304
+    b.ne .Lendif1307
     // needack = ...
     movz x9, #0x1, lsl #0
     str x9, [sp, #0]
@@ -19108,22 +19223,22 @@ tcp_rest:
     movz x10, #0xffff, lsl #0
     movk x10, #0xffff, lsl #16
     and x9, x9, x10
-    ldr x16, [x18, #640]
+    ldr x16, [x18, #664]
     movz x17, #0x38, lsl #0
     mul x17, x19, x17
     add x16, x16, x17
     ldr w10, [x16, #16]
     cmp x9, x10
-    b.ne .Lendif1306
-    ldr x16, [x18, #640]
+    b.ne .Lendif1309
+    ldr x16, [x18, #664]
     movz x17, #0x38, lsl #0
     mul x17, x19, x17
     add x16, x16, x17
     ldrb w9, [x16, #37]
     cmp x9, #0
-    b.ne .Lendif1306
+    b.ne .Lendif1309
     // TCB[...].rcv_nxt = ...
-    ldr x16, [x18, #640]
+    ldr x16, [x18, #664]
     movz x17, #0x38, lsl #0
     mul x17, x19, x17
     add x16, x16, x17
@@ -19132,30 +19247,30 @@ tcp_rest:
     movz x10, #0xffff, lsl #0
     movk x10, #0xffff, lsl #16
     and x9, x9, x10
-    ldr x16, [x18, #640]
+    ldr x16, [x18, #664]
     movz x17, #0x38, lsl #0
     mul x17, x19, x17
     add x16, x16, x17
     str w9, [x16, #16]
     // TCB[...].finpend = ...
     movz x9, #0x1, lsl #0
-    ldr x16, [x18, #640]
+    ldr x16, [x18, #664]
     movz x17, #0x38, lsl #0
     mul x17, x19, x17
     add x16, x16, x17
     strb w9, [x16, #36]
     // TCB[...].peerfin = ...
     movz x9, #0x1, lsl #0
-    ldr x16, [x18, #640]
+    ldr x16, [x18, #664]
     movz x17, #0x38, lsl #0
     mul x17, x19, x17
     add x16, x16, x17
     strb w9, [x16, #37]
-.Lendif1306:
-.Lendif1304:
+.Lendif1309:
+.Lendif1307:
     ldr x9, [sp, #0]
     cmp x9, #1
-    b.ne .Lendif1308
+    b.ne .Lendif1311
     movz x9, #0x1, lsl #0
     ldr x16, [x18, #16]
     strb w9, [x16, x19]
@@ -19166,17 +19281,17 @@ tcp_rest:
     mov x25, x9
     movz x10, #0xffff, lsl #0
     cmp x25, x10
-    b.le .Lendif1310
+    b.le .Lendif1313
     // ab = ...
     movz x9, #0xffff, lsl #0
     mov x25, x9
-.Lendif1310:
+.Lendif1313:
     ldr x16, [x18, #0]
     str w25, [x16, x19, lsl #2]
     ldr x16, [x18, #8]
     ldr x9, [x16, x19, lsl #3]
     cmp x9, #0
-    b.ne .Lendif1312
+    b.ne .Lendif1315
     // inlined clock_now  meaning b6b274efcf14
     // primitive mrs
     mrs x9, cntvct_el0
@@ -19184,11 +19299,11 @@ tcp_rest:
     movn x10, #0xff00, lsl #48
     and x9, x0, x10
     str x9, [sp, #8]
-    b .Linl1313
-.Linl1313:
+    b .Linl1316
+.Linl1316:
     ldr x9, [sp, #8]
     movz x10, #0x2, lsl #0
-    adrp x16, #0xe000
+    adrp x16, #0xf000
     add x16, x16, #888
     ldr x10, [x16, x10, lsl #3]
     movz x11, #0xffff, lsl #0
@@ -19199,8 +19314,8 @@ tcp_rest:
     add x9, x9, x10
     ldr x16, [x18, #8]
     str x9, [x16, x19, lsl #3]
-.Lendif1312:
-.Lendif1308:
+.Lendif1315:
+.Lendif1311:
 .Lepi_tcp_rest:
     ldp x19, x20, [sp, #32]
     ldp x21, x22, [sp, #48]
@@ -19225,102 +19340,102 @@ conn_serve:
     // did = ...
     movz x9, #0x0, lsl #0
     mov x21, x9
-    ldr x16, [x18, #288]
+    ldr x16, [x18, #296]
     ldrb w9, [x16, x19]
     cmp x9, #1
-    b.ne .Lendif1315
-    ldr x16, [x18, #112]
+    b.ne .Lendif1318
+    ldr x16, [x18, #120]
     ldr x9, [x16, x19, lsl #3]
     movn x10, #0x0, lsl #0
     cmp x9, x10
-    b.ne .Lendif1315
+    b.ne .Lendif1318
     movz x9, #0x0, lsl #0
-    ldr x16, [x18, #288]
+    ldr x16, [x18, #296]
     strb w9, [x16, x19]
     // TCB[...].finpend = ...
     movz x9, #0x1, lsl #0
-    ldr x16, [x18, #640]
+    ldr x16, [x18, #664]
     movz x17, #0x38, lsl #0
     mul x17, x19, x17
     add x16, x16, x17
     strb w9, [x16, #36]
-.Lendif1315:
-    ldr x16, [x18, #640]
+.Lendif1318:
+    ldr x16, [x18, #664]
     movz x17, #0x38, lsl #0
     mul x17, x19, x17
     add x16, x16, x17
     ldrb w9, [x16, #36]
     cmp x9, #0
-    b.ne .Lendif1317
-    ldr x16, [x18, #640]
+    b.ne .Lendif1320
+    ldr x16, [x18, #664]
     movz x17, #0x38, lsl #0
     mul x17, x19, x17
     add x16, x16, x17
     ldrb w9, [x16, #6]
     cmp x9, #2
-    b.ne .Lendif1317
+    b.ne .Lendif1320
     // q = ...
     movz x9, #0x0, lsl #0
     mov x22, x9
     ldr x16, [x18, #64]
     ldrb w9, [x16, x19]
     cmp x9, #0
-    b.eq .Lendif1319
+    b.eq .Lendif1322
     // q = ...
     movz x9, #0x10, lsl #0
     mov x22, x9
     // loop (bound 16, proved)
-.Lendif1319:
-.Lloop1320:
+.Lendif1322:
+.Lloop1323:
     cmp x22, #16
-    b.ge .Ldone1321
+    b.ge .Ldone1324
     // call tcp_qget
     mov x0, x19
     bl tcp_qget
     mov x20, x0
     cmp x20, #0
-    b.ne .Lendif1323
-    b .Ldone1321
+    b.ne .Lendif1326
+    b .Ldone1324
     // did = ...
-.Lendif1323:
+.Lendif1326:
     movz x9, #0x1, lsl #0
     mov x21, x9
     // q = ...
     add x9, x22, #1
     mov x22, x9
-    b .Lloop1320
+    b .Lloop1323
     // call tcp_line
-.Ldone1321:
+.Ldone1324:
     mov x0, x19
     bl tcp_line
     mov x26, x0
     mov x28, x1
     cmp x26, #1
-    b.ne .Lendif1325
+    b.ne .Lendif1328
     // did = ...
     movz x9, #0x1, lsl #0
     mov x21, x9
-.Lendif1325:
+.Lendif1328:
     cmp x28, #1
-    b.ne .Lendif1327
+    b.ne .Lendif1330
     // TCB[...].finpend = ...
     movz x9, #0x1, lsl #0
-    ldr x16, [x18, #640]
+    ldr x16, [x18, #664]
     movz x17, #0x38, lsl #0
     mul x17, x19, x17
     add x16, x16, x17
     strb w9, [x16, #36]
     // unsent = ...
-.Lendif1327:
-.Lendif1317:
-    ldr x16, [x18, #600]
+.Lendif1330:
+.Lendif1320:
+    ldr x16, [x18, #616]
     ldr w9, [x16, x19, lsl #2]
-    ldr x16, [x18, #640]
+    ldr x16, [x18, #664]
     movz x17, #0x38, lsl #0
     mul x17, x19, x17
     add x16, x16, x17
     ldr w10, [x16, #24]
-    ldr x16, [x18, #640]
+    ldr x16, [x18, #664]
     movz x17, #0x38, lsl #0
     mul x17, x19, x17
     add x16, x16, x17
@@ -19332,16 +19447,16 @@ conn_serve:
     sub x9, x9, x10
     mov x24, x9
     cmp x21, #1
-    b.ne .Lendif1329
-    ldr x16, [x18, #504]
+    b.ne .Lendif1332
+    ldr x16, [x18, #520]
     ldr w9, [x16, x19, lsl #2]
     cmp x9, #0
-    b.le .Lendif1329
+    b.le .Lendif1332
     cmp x24, #1460
-    b.ge .Lendif1329
+    b.ge .Lendif1332
     b .Lepi_conn_serve
     // call tcp_output
-.Lendif1329:
+.Lendif1332:
     movz x10, #0x0, lsl #0
     mov x0, x19
     mov x1, x10
@@ -19353,38 +19468,38 @@ conn_serve:
     ldr x16, [x18, #16]
     ldrb w9, [x16, x19]
     cmp x9, #1
-    b.ne .Lendif1331
+    b.ne .Lendif1334
     ldr x16, [x18, #0]
     ldr w9, [x16, x19, lsl #2]
     cmp x9, #2920
-    b.ge .Ls1334
+    b.ge .Ls1337
     ldr x16, [x18, #8]
     ldr x10, [x16, x19, lsl #3]
     cmp x25, x10
-    b.ge .Ls1334
-    ldr x16, [x18, #640]
+    b.ge .Ls1337
+    ldr x16, [x18, #664]
     movz x17, #0x38, lsl #0
     mul x17, x19, x17
     add x16, x16, x17
     ldrb w9, [x16, #36]
     cmp x9, #1
-    b.ne .Lendif1333
+    b.ne .Lendif1336
     // owed = ...
-.Ls1334:
+.Ls1337:
     movz x9, #0x1, lsl #0
     mov x27, x9
-.Lendif1333:
-.Lendif1331:
+.Lendif1336:
+.Lendif1334:
     cmp x23, #0
-    b.ne .Lendif1336
+    b.ne .Lendif1339
     cmp x27, #1
-    b.eq .Ls1337
+    b.eq .Ls1340
     cmp x21, #1
-    b.ne .Lendif1336
+    b.ne .Lendif1339
     // call tcp_send
-.Ls1337:
+.Ls1340:
     movz x10, #0x10, lsl #0
-    ldr x16, [x18, #640]
+    ldr x16, [x18, #664]
     movz x17, #0x38, lsl #0
     mul x17, x19, x17
     add x16, x16, x17
@@ -19402,15 +19517,15 @@ conn_serve:
     str x0, [sp, #8]
     str x1, [sp, #0]
     // unsent = ...
-.Lendif1336:
-    ldr x16, [x18, #600]
+.Lendif1339:
+    ldr x16, [x18, #616]
     ldr w9, [x16, x19, lsl #2]
-    ldr x16, [x18, #640]
+    ldr x16, [x18, #664]
     movz x17, #0x38, lsl #0
     mul x17, x19, x17
     add x16, x16, x17
     ldr w10, [x16, #24]
-    ldr x16, [x18, #640]
+    ldr x16, [x18, #664]
     movz x17, #0x38, lsl #0
     mul x17, x19, x17
     add x16, x16, x17
@@ -19422,26 +19537,26 @@ conn_serve:
     sub x9, x9, x10
     mov x24, x9
     cmp x21, #0
-    b.ne .Lendif1339
+    b.ne .Lendif1342
     cmp x23, #0
-    b.ne .Lendif1339
+    b.ne .Lendif1342
     ldr x16, [x18, #16]
     ldrb w9, [x16, x19]
     cmp x9, #0
-    b.ne .Lendif1339
+    b.ne .Lendif1342
     cmp x24, #0
-    b.gt .Lendif1339
-    ldr x16, [x18, #640]
+    b.gt .Lendif1342
+    ldr x16, [x18, #664]
     movz x17, #0x38, lsl #0
     mul x17, x19, x17
     add x16, x16, x17
     ldrb w9, [x16, #36]
     cmp x9, #0
-    b.ne .Lendif1339
+    b.ne .Lendif1342
     movz x9, #0x0, lsl #0
-    ldr x16, [x18, #728]
+    ldr x16, [x18, #768]
     strb w9, [x16, x19]
-.Lendif1339:
+.Lendif1342:
 .Lepi_conn_serve:
     ldp x19, x20, [sp, #16]
     ldp x21, x22, [sp, #32]
@@ -19462,62 +19577,62 @@ conn_tick:
     mov x19, x0
     mov x20, x1
     // dl = ...
-    ldr x16, [x18, #640]
+    ldr x16, [x18, #664]
     movz x17, #0x38, lsl #0
     mul x17, x19, x17
     add x16, x16, x17
     ldr x9, [x16, #40]
     mov x22, x9
     cmp x22, #0
-    b.eq .Lendif1341
+    b.eq .Lendif1344
     cmp x20, x22
-    b.lt .Lendif1341
-    ldr x16, [x18, #640]
+    b.lt .Lendif1344
+    ldr x16, [x18, #664]
     movz x17, #0x38, lsl #0
     mul x17, x19, x17
     add x16, x16, x17
     ldrb w9, [x16, #7]
     cmp x9, #6
-    b.ge .Ls1344
-    ldr x16, [x18, #640]
+    b.ge .Ls1347
+    ldr x16, [x18, #664]
     movz x17, #0x38, lsl #0
     mul x17, x19, x17
     add x16, x16, x17
     ldrb w9, [x16, #6]
     cmp x9, #4
-    b.ne .Lelse1342
-    ldr x16, [x18, #640]
+    b.ne .Lelse1345
+    ldr x16, [x18, #664]
     movz x17, #0x38, lsl #0
     mul x17, x19, x17
     add x16, x16, x17
     ldr w9, [x16, #20]
-    ldr x16, [x18, #640]
+    ldr x16, [x18, #664]
     movz x17, #0x38, lsl #0
     mul x17, x19, x17
     add x16, x16, x17
     ldr w10, [x16, #24]
     cmp x9, x10
-    b.ne .Lelse1342
+    b.ne .Lelse1345
     // call tcp_close
-.Ls1344:
+.Ls1347:
     mov x0, x19
     bl tcp_close
-    b .Lendif1343
+    b .Lendif1346
     // TCB[...].retries = ...
-.Lelse1342:
-    ldr x16, [x18, #640]
+.Lelse1345:
+    ldr x16, [x18, #664]
     movz x17, #0x38, lsl #0
     mul x17, x19, x17
     add x16, x16, x17
     ldrb w9, [x16, #7]
     add x9, x9, #1
-    ldr x16, [x18, #640]
+    ldr x16, [x18, #664]
     movz x17, #0x38, lsl #0
     mul x17, x19, x17
     add x16, x16, x17
     strb w9, [x16, #7]
     // rto = ...
-    ldr x16, [x18, #640]
+    ldr x16, [x18, #664]
     movz x17, #0x38, lsl #0
     mul x17, x19, x17
     add x16, x16, x17
@@ -19529,17 +19644,17 @@ conn_tick:
     mul x9, x9, x10
     mov x21, x9
     movz x10, #0x1, lsl #0
-    adrp x16, #0xd000
+    adrp x16, #0xf000
     add x16, x16, #888
     ldr x10, [x16, x10, lsl #3]
     movz x11, #0xffff, lsl #0
     movk x11, #0xffff, lsl #16
     and x10, x10, x11
     cmp x21, x10
-    b.le .Lendif1346
+    b.le .Lendif1349
     // rto = ...
     movz x9, #0x1, lsl #0
-    adrp x16, #0xd000
+    adrp x16, #0xf000
     add x16, x16, #888
     ldr x9, [x16, x9, lsl #3]
     movz x10, #0xffff, lsl #0
@@ -19547,15 +19662,15 @@ conn_tick:
     and x9, x9, x10
     mov x21, x9
     // TCB[...].rto = ...
-.Lendif1346:
-    ldr x16, [x18, #640]
+.Lendif1349:
+    ldr x16, [x18, #664]
     movz x17, #0x38, lsl #0
     mul x17, x19, x17
     add x16, x16, x17
     str x21, [x16, #48]
     // TCB[...].deadline = ...
     add x9, x20, x21
-    ldr x16, [x18, #640]
+    ldr x16, [x18, #664]
     movz x17, #0x38, lsl #0
     mul x17, x19, x17
     add x16, x16, x17
@@ -19567,11 +19682,11 @@ conn_tick:
     bl tcp_output
     mov x23, x0
     // call tx_kick
-.Lendif1343:
+.Lendif1346:
     bl tx_kick
     b .Lepi_conn_tick
     // call conn_serve
-.Lendif1341:
+.Lendif1344:
     mov x0, x19
     mov x1, x20
     bl conn_serve
@@ -19584,17 +19699,17 @@ conn_tick:
     ldp x29, x30, [sp, #48]
     add sp, sp, #64
     ret
-    // fn tcp_poll  meaning e7a8da674358  intents T-1
+    // fn tcp_poll  meaning 61ba4ecef604  intents T-1
 tcp_poll:
-    sub sp, sp, #128
-    stp x29, x30, [sp, #112]
-    add x29, sp, #112
-    stp x19, x20, [sp, #32]
-    stp x21, x22, [sp, #48]
-    stp x23, x24, [sp, #64]
-    stp x25, x26, [sp, #80]
-    stp x27, x28, [sp, #96]
-    mov x27, x0
+    sub sp, sp, #144
+    stp x29, x30, [sp, #128]
+    add x29, sp, #128
+    stp x19, x20, [sp, #48]
+    stp x21, x22, [sp, #64]
+    stp x23, x24, [sp, #80]
+    stp x25, x26, [sp, #96]
+    stp x27, x28, [sp, #112]
+    str x0, [sp, #0]
     // inlined clock_now  meaning b6b274efcf14
     // primitive mrs
     mrs x9, cntvct_el0
@@ -19602,191 +19717,210 @@ tcp_poll:
     movn x10, #0xff00, lsl #48
     and x9, x0, x10
     mov x20, x9
-    b .Linl1347
-.Linl1347:
-    cmp x27, #0
-    b.ne .Lendif1349
+    b .Linl1350
+.Linl1350:
+    ldr x9, [sp, #0]
+    cmp x9, #0
+    b.ne .Lendif1352
     // h = ...
     movz x9, #0x0, lsl #0
-    ldr x16, [x18, #536]
-    ldr w9, [x16, x9, lsl #2]
-    movz x10, #0xffff, lsl #0
-    movk x10, #0xffff, lsl #16
-    and x9, x9, x10
-    mov x24, x9
-    // n = ...
-    movz x9, #0x0, lsl #0
-    ldr x16, [x18, #544]
-    ldr w9, [x16, x9, lsl #2]
-    sub x9, x9, x24
-    movz x10, #0xffff, lsl #0
-    movk x10, #0xffff, lsl #16
-    and x9, x9, x10
-    mov x22, x9
-    cmp x22, #128
-    b.le .Lendif1351
-    // n = ...
-    movz x9, #0x80, lsl #0
-    mov x22, x9
-    // k = ...
-.Lendif1351:
-    movz x9, #0x0, lsl #0
-    mov x21, x9
-    // loop (bound 128, proved)
-.Lloop1352:
-    cmp x21, x22
-    b.ge .Ldone1353
-    // s = ...
-    add x9, x24, x21
-    movz x10, #0x7f, lsl #0
-    and x9, x9, x10
-    ldr x16, [x18, #528]
-    ldrb w9, [x16, x9]
-    mov x19, x9
-    cmp x19, #128
-    b.ge .Lendif1355
-    movz x9, #0x0, lsl #0
-    ldr x16, [x18, #336]
-    strb w9, [x16, x19]
-    ldr x16, [x18, #40]
-    ldrb w9, [x16, x19]
-    cmp x9, #1
-    b.ne .Lendif1357
-    ldr x16, [x18, #728]
-    ldrb w9, [x16, x19]
-    cmp x9, #1
-    b.ne .Lendif1357
-    // boundary profile: off (on: b .Lhookb1359)
-.Lhook1358:
-    nop
-    // call conn_tick
-.Lhookr1360:
-    mov x0, x19
-    mov x1, x20
-    bl conn_tick
-    // boundary profile: off (on: b .Lhookb1362)
-.Lhook1361:
-    nop
-.Lhookr1363:
-    ldr x16, [x18, #40]
-    ldrb w9, [x16, x19]
-    cmp x9, #1
-    b.ne .Lendif1365
-    ldr x16, [x18, #728]
-    ldrb w9, [x16, x19]
-    cmp x9, #1
-    b.ne .Lendif1365
-    ldr x16, [x18, #336]
-    ldrb w9, [x16, x19]
-    cmp x9, #0
-    b.ne .Lendif1367
-    movz x9, #0x1, lsl #0
-    ldr x16, [x18, #336]
-    strb w9, [x16, x19]
-    // rqt = ...
-    movz x9, #0x0, lsl #0
-    ldr x16, [x18, #544]
+    ldr x16, [x18, #552]
     ldr w9, [x16, x9, lsl #2]
     movz x10, #0xffff, lsl #0
     movk x10, #0xffff, lsl #16
     and x9, x9, x10
     mov x26, x9
-    movz x11, #0x7f, lsl #0
-    and x10, x26, x11
-    ldr x16, [x18, #528]
-    strb w19, [x16, x10]
-    add x9, x26, #1
-    movz x10, #0xffff, lsl #0
-    movk x10, #0xffff, lsl #16
-    and x9, x9, x10
-    movz x10, #0x0, lsl #0
-    ldr x16, [x18, #544]
-    str w9, [x16, x10, lsl #2]
-    // k = ...
-.Lendif1367:
-.Lendif1365:
-.Lendif1357:
-.Lendif1355:
-    add x9, x21, #1
-    mov x21, x9
-    b .Lloop1352
-.Ldone1353:
-    add x9, x24, x22
-    movz x10, #0xffff, lsl #0
-    movk x10, #0xffff, lsl #16
-    and x9, x9, x10
-    movz x10, #0x0, lsl #0
-    ldr x16, [x18, #536]
-    str w9, [x16, x10, lsl #2]
-    b .Lepi_tcp_poll
-    // s = ...
-.Lendif1349:
+    // n = ...
     movz x9, #0x0, lsl #0
-    mov x19, x9
+    ldr x16, [x18, #560]
+    ldr w9, [x16, x9, lsl #2]
+    sub x9, x9, x26
+    movz x10, #0xffff, lsl #0
+    movk x10, #0xffff, lsl #16
+    and x9, x9, x10
+    mov x22, x9
+    cmp x22, #128
+    b.le .Lendif1354
+    // n = ...
+    movz x9, #0x80, lsl #0
+    mov x22, x9
+    // k = ...
+.Lendif1354:
+    movz x9, #0x0, lsl #0
+    mov x21, x9
     // loop (bound 128, proved)
-.Lloop1368:
+.Lloop1355:
+    cmp x21, x22
+    b.ge .Ldone1356
+    // s = ...
+    add x9, x26, x21
+    movz x10, #0x7f, lsl #0
+    and x9, x9, x10
+    ldr x16, [x18, #544]
+    ldrb w9, [x16, x9]
+    mov x19, x9
     cmp x19, #128
-    b.ge .Ldone1369
+    b.ge .Lendif1358
+    movz x9, #0x0, lsl #0
+    ldr x16, [x18, #344]
+    strb w9, [x16, x19]
     ldr x16, [x18, #40]
     ldrb w9, [x16, x19]
     cmp x9, #1
-    b.ne .Lendif1371
+    b.ne .Lendif1360
+    ldr x16, [x18, #768]
+    ldrb w9, [x16, x19]
+    cmp x9, #1
+    b.ne .Lendif1360
+    // boundary profile: off (on: b .Lhookb1362)
+.Lhook1361:
+    nop
+    // call conn_tick
+.Lhookr1363:
+    mov x0, x19
+    mov x1, x20
+    bl conn_tick
+    // boundary profile: off (on: b .Lhookb1365)
+.Lhook1364:
+    nop
+.Lhookr1366:
+    ldr x16, [x18, #40]
+    ldrb w9, [x16, x19]
+    cmp x9, #1
+    b.ne .Lendif1368
+    ldr x16, [x18, #768]
+    ldrb w9, [x16, x19]
+    cmp x9, #1
+    b.ne .Lendif1368
+    ldr x16, [x18, #344]
+    ldrb w9, [x16, x19]
+    cmp x9, #0
+    b.ne .Lendif1370
+    movz x9, #0x1, lsl #0
+    ldr x16, [x18, #344]
+    strb w9, [x16, x19]
+    // rqt = ...
+    movz x9, #0x0, lsl #0
+    ldr x16, [x18, #560]
+    ldr w9, [x16, x9, lsl #2]
+    movz x10, #0xffff, lsl #0
+    movk x10, #0xffff, lsl #16
+    and x9, x9, x10
+    mov x28, x9
+    movz x11, #0x7f, lsl #0
+    and x10, x28, x11
+    ldr x16, [x18, #544]
+    strb w19, [x16, x10]
+    add x9, x28, #1
+    movz x10, #0xffff, lsl #0
+    movk x10, #0xffff, lsl #16
+    and x9, x9, x10
+    movz x10, #0x0, lsl #0
+    ldr x16, [x18, #560]
+    str w9, [x16, x10, lsl #2]
+    // k = ...
+.Lendif1370:
+.Lendif1368:
+.Lendif1360:
+.Lendif1358:
+    add x9, x21, #1
+    mov x21, x9
+    b .Lloop1355
+.Ldone1356:
+    add x9, x26, x22
+    movz x10, #0xffff, lsl #0
+    movk x10, #0xffff, lsl #16
+    and x9, x9, x10
+    movz x10, #0x0, lsl #0
+    ldr x16, [x18, #552]
+    str w9, [x16, x10, lsl #2]
+    b .Lepi_tcp_poll
+    // s = ...
+.Lendif1352:
+    movz x9, #0x0, lsl #0
+    mov x19, x9
+    // due = ...
+    movz x9, #0x0, lsl #0
+    mov x25, x9
+    // loop (bound 128, proved)
+.Lloop1371:
+    cmp x19, #128
+    b.ge .Ldone1372
+    ldr x16, [x18, #40]
+    ldrb w9, [x16, x19]
+    cmp x9, #1
+    b.ne .Lendif1374
     // dl = ...
-    ldr x16, [x18, #640]
+    ldr x16, [x18, #664]
     movz x17, #0x38, lsl #0
     mul x17, x19, x17
     add x16, x16, x17
     ldr x9, [x16, #40]
-    mov x25, x9
-    ldr x16, [x18, #728]
+    mov x27, x9
+    ldr x16, [x18, #768]
     ldrb w9, [x16, x19]
     cmp x9, #1
-    b.eq .Ls1374
-    cmp x25, #0
-    b.eq .Lendif1373
-    cmp x20, x25
-    b.lt .Lendif1373
-    // boundary profile: off (on: b .Lhookb1376)
-.Ls1374:
-.Lhook1375:
+    b.eq .Ls1377
+    cmp x27, #0
+    b.eq .Lendif1376
+    cmp x20, x27
+    b.lt .Lendif1376
+    // boundary profile: off (on: b .Lhookb1379)
+.Ls1377:
+.Lhook1378:
     nop
     // call conn_tick
-.Lhookr1377:
+.Lhookr1380:
     mov x0, x19
     mov x1, x20
     bl conn_tick
-    // boundary profile: off (on: b .Lhookb1379)
-.Lhook1378:
+    // boundary profile: off (on: b .Lhookb1382)
+.Lhook1381:
     nop
+.Lhookr1383:
+.Lendif1376:
+.Lendif1374:
+    ldr x16, [x18, #40]
+    ldrb w9, [x16, x19]
+    cmp x9, #1
+    b.ne .Lendif1385
+    // d2 = ...
+    ldr x16, [x18, #664]
+    movz x17, #0x38, lsl #0
+    mul x17, x19, x17
+    add x16, x16, x17
+    ldr x9, [x16, #40]
+    movn x10, #0xff00, lsl #48
+    and x9, x9, x10
+    mov x24, x9
+    cmp x24, #0
+    b.eq .Lendif1387
+    cmp x25, #0
+    b.eq .Ls1388
+    cmp x24, x25
+    b.ge .Lendif1387
+    // due = ...
+.Ls1388:
+    mov x25, x24
     // s = ...
-.Lhookr1380:
-.Lendif1373:
-.Lendif1371:
+.Lendif1387:
+.Lendif1385:
     add x9, x19, #1
     mov x19, x9
-    b .Lloop1368
-.Ldone1369:
+    b .Lloop1371
+.Ldone1372:
+    movz x10, #0x0, lsl #0
+    ldr x16, [x18, #96]
+    str x25, [x16, x10, lsl #3]
 .Lepi_tcp_poll:
-    ldp x19, x20, [sp, #32]
-    ldp x21, x22, [sp, #48]
-    ldp x23, x24, [sp, #64]
-    ldp x25, x26, [sp, #80]
-    ldp x27, x28, [sp, #96]
-    ldp x29, x30, [sp, #112]
-    add sp, sp, #128
+    ldp x19, x20, [sp, #48]
+    ldp x21, x22, [sp, #64]
+    ldp x23, x24, [sp, #80]
+    ldp x25, x26, [sp, #96]
+    ldp x27, x28, [sp, #112]
+    ldp x29, x30, [sp, #128]
+    add sp, sp, #144
     ret
-    // boundary profile: body
-    // inlined clock_now  meaning b6b274efcf14
-    // primitive mrs
-.Lhookb1359:
-    mrs x9, cntvct_el0
-    mov x0, x9
-    movn x10, #0xff00, lsl #48
-    and x9, x0, x10
-    mov x28, x9
-    b .Linl1381
-.Linl1381:
-    b .Lhookr1360
     // boundary profile: body
     // inlined clock_now  meaning b6b274efcf14
     // primitive mrs
@@ -19796,52 +19930,53 @@ tcp_poll:
     movn x10, #0xff00, lsl #48
     and x9, x0, x10
     str x9, [sp, #8]
-    b .Linl1382
+    b .Linl1389
+.Linl1389:
+    b .Lhookr1363
+    // boundary profile: body
+    // inlined clock_now  meaning b6b274efcf14
+    // primitive mrs
+.Lhookb1365:
+    mrs x9, cntvct_el0
+    mov x0, x9
+    movn x10, #0xff00, lsl #48
+    and x9, x0, x10
+    str x9, [sp, #24]
+    b .Linl1390
     // td = ...
-.Linl1382:
-    ldr x9, [sp, #8]
+.Linl1390:
+    ldr x9, [sp, #24]
+    ldr x10, [sp, #8]
     movn x11, #0xff00, lsl #48
-    and x10, x28, x11
+    and x10, x10, x11
     sub x9, x9, x10
     mov x23, x9
     cmp x23, #0
-    b.lt .Ls1385
+    b.lt .Ls1393
     movz x10, #0x2, lsl #0
-    adrp x16, #0xd000
+    adrp x16, #0xf000
     add x16, x16, #888
     ldr x10, [x16, x10, lsl #3]
     movz x11, #0xffff, lsl #0
     movk x11, #0xffff, lsl #16
     and x10, x10, x11
     cmp x23, x10
-    b.le .Lendif1384
+    b.le .Lendif1392
     // td = ...
-.Ls1385:
+.Ls1393:
     movz x9, #0x0, lsl #0
     mov x23, x9
-.Lendif1384:
+.Lendif1392:
     movz x9, #0x2, lsl #0
-    ldr x16, [x18, #648]
+    ldr x16, [x18, #688]
     ldr x9, [x16, x9, lsl #3]
     movn x10, #0xffff, lsl #48
     and x9, x9, x10
     add x9, x9, x23
     movz x10, #0x2, lsl #0
-    ldr x16, [x18, #648]
+    ldr x16, [x18, #688]
     str x9, [x16, x10, lsl #3]
-    b .Lhookr1363
-    // boundary profile: body
-    // inlined clock_now  meaning b6b274efcf14
-    // primitive mrs
-.Lhookb1376:
-    mrs x9, cntvct_el0
-    mov x0, x9
-    movn x10, #0xff00, lsl #48
-    and x9, x0, x10
-    str x9, [sp, #0]
-    b .Linl1386
-.Linl1386:
-    b .Lhookr1377
+    b .Lhookr1366
     // boundary profile: body
     // inlined clock_now  meaning b6b274efcf14
     // primitive mrs
@@ -19851,41 +19986,53 @@ tcp_poll:
     movn x10, #0xff00, lsl #48
     and x9, x0, x10
     str x9, [sp, #16]
-    b .Linl1387
+    b .Linl1394
+.Linl1394:
+    b .Lhookr1380
+    // boundary profile: body
+    // inlined clock_now  meaning b6b274efcf14
+    // primitive mrs
+.Lhookb1382:
+    mrs x9, cntvct_el0
+    mov x0, x9
+    movn x10, #0xff00, lsl #48
+    and x9, x0, x10
+    str x9, [sp, #32]
+    b .Linl1395
     // td = ...
-.Linl1387:
-    ldr x9, [sp, #16]
-    ldr x10, [sp, #0]
+.Linl1395:
+    ldr x9, [sp, #32]
+    ldr x10, [sp, #16]
     movn x11, #0xff00, lsl #48
     and x10, x10, x11
     sub x9, x9, x10
     mov x23, x9
     cmp x23, #0
-    b.lt .Ls1390
+    b.lt .Ls1398
     movz x10, #0x2, lsl #0
-    adrp x16, #0xd000
+    adrp x16, #0xf000
     add x16, x16, #888
     ldr x10, [x16, x10, lsl #3]
     movz x11, #0xffff, lsl #0
     movk x11, #0xffff, lsl #16
     and x10, x10, x11
     cmp x23, x10
-    b.le .Lendif1389
+    b.le .Lendif1397
     // td = ...
-.Ls1390:
+.Ls1398:
     movz x9, #0x0, lsl #0
     mov x23, x9
-.Lendif1389:
+.Lendif1397:
     movz x9, #0x2, lsl #0
-    ldr x16, [x18, #648]
+    ldr x16, [x18, #688]
     ldr x9, [x16, x9, lsl #3]
     movn x10, #0xffff, lsl #48
     and x9, x9, x10
     add x9, x9, x23
     movz x10, #0x2, lsl #0
-    ldr x16, [x18, #648]
+    ldr x16, [x18, #688]
     str x9, [x16, x10, lsl #3]
-    b .Lhookr1380
+    b .Lhookr1383
     // fn handle_frame  meaning 8c6a744f21dc  intents C-6, N-4
 handle_frame:
     sub sp, sp, #96
@@ -19900,12 +20047,12 @@ handle_frame:
     mov x25, x1
     mov x26, x2
     cmp x19, #14
-    b.ge .Lendif1392
+    b.ge .Lendif1400
     b .Lepi_handle_frame
     // dh = ...
-.Lendif1392:
+.Lendif1400:
     movz x9, #0x0, lsl #0
-    ldr x16, [x18, #568]
+    ldr x16, [x18, #584]
     add x16, x16, x9
     ldrb w9, [x16]
     ldrb w10, [x16, #1]
@@ -19917,70 +20064,70 @@ handle_frame:
     mov x21, x9
     // dl = ...
     movz x9, #0x0, lsl #0
-    ldr x16, [x18, #568]
+    ldr x16, [x18, #584]
     add x16, x16, x9
     ldrb w9, [x16, #4]
     ldrb w10, [x16, #5]
     orr x9, x10, x9, lsl #8
     mov x22, x9
     movz x10, #0x1, lsl #0
-    ldr x16, [x18, #416]
+    ldr x16, [x18, #432]
     ldr x10, [x16, x10, lsl #3]
     movz x11, #0xffff, lsl #0
     movk x11, #0xffff, lsl #16
     and x10, x10, x11
     cmp x21, x10
-    b.ne .Ls1395
+    b.ne .Ls1403
     movz x10, #0x2, lsl #0
-    ldr x16, [x18, #416]
+    ldr x16, [x18, #432]
     ldr x10, [x16, x10, lsl #3]
     movz x11, #0xffff, lsl #0
     and x10, x10, x11
     cmp x22, x10
-    b.eq .Lendif1394
-.Ls1395:
+    b.eq .Lendif1402
+.Ls1403:
     movz x10, #0xffff, lsl #0
     movk x10, #0xffff, lsl #16
     cmp x21, x10
-    b.ne .Ls1396
+    b.ne .Ls1404
     movz x10, #0xffff, lsl #0
     cmp x22, x10
-    b.eq .Lendif1394
-.Ls1396:
+    b.eq .Lendif1402
+.Ls1404:
     b .Lepi_handle_frame
     // et = ...
-.Lendif1394:
+.Lendif1402:
     movz x9, #0x0, lsl #0
-    ldr x16, [x18, #568]
+    ldr x16, [x18, #584]
     add x16, x16, x9
     ldrb w9, [x16, #12]
     ldrb w10, [x16, #13]
     orr x9, x10, x9, lsl #8
     mov x23, x9
     cmp x23, #2054
-    b.ne .Lendif1398
+    b.ne .Lendif1406
     // call arp_in
     mov x0, x19
     bl arp_in
     b .Lepi_handle_frame
-.Lendif1398:
+.Lendif1406:
     cmp x23, #2048
-    b.ne .Ls1401
+    b.ne .Ls1409
     cmp x19, #34
-    b.ge .Lendif1400
-.Ls1401:
+    b.ge .Lendif1408
+.Ls1409:
     b .Lepi_handle_frame
-.Lendif1400:
+.Lendif1408:
     movz x9, #0xe, lsl #0
-    ldr x16, [x18, #568]
+    ldr x16, [x18, #584]
     add x16, x16, x9
     ldrb w9, [x16]
     cmp x9, #69
-    b.eq .Lendif1403
+    b.eq .Lendif1411
     b .Lepi_handle_frame
     // inlined csum_rx  meaning 49fb6bad6e13
     // s@csum_rx113 = ...
-.Lendif1403:
+.Lendif1411:
     movz x9, #0x0, lsl #0
     mov x0, x9
     // k@csum_rx113 = ...
@@ -19992,14 +20139,14 @@ handle_frame:
     sdiv x9, x9, x10
     mov x2, x9
     // loop (bound 1018, proved)
-.Lloop1405:
+.Lloop1413:
     cmp x1, x2
-    b.ge .Ldone1406
+    b.ge .Ldone1414
     // s@csum_rx113 = ...
     movz x11, #0x2, lsl #0
     mul x10, x1, x11
     add x10, x10, #14
-    ldr x16, [x18, #568]
+    ldr x16, [x18, #584]
     add x16, x16, x10
     ldrb w10, [x16]
     ldrb w11, [x16, #1]
@@ -20009,25 +20156,25 @@ handle_frame:
     // k@csum_rx113 = ...
     add x9, x1, #1
     mov x1, x9
-    b .Lloop1405
-.Ldone1406:
+    b .Lloop1413
+.Ldone1414:
     movz x9, #0x14, lsl #0
     movz x10, #0x1, lsl #0
     and x9, x9, x10
     cmp x9, #0
-    b.eq .Lendif1408
+    b.eq .Lendif1416
     // s@csum_rx113 = ...
     movz x10, #0x14, lsl #0
     sub x10, x10, #1
     add x10, x10, #14
-    ldr x16, [x18, #568]
+    ldr x16, [x18, #584]
     ldrb w10, [x16, x10]
     movz x11, #0x8, lsl #0
     lsl x10, x10, x11
     add x9, x0, x10
     mov x0, x9
     // s@csum_rx113 = ...
-.Lendif1408:
+.Lendif1416:
     movz x10, #0xffff, lsl #0
     and x9, x0, x10
     movz x11, #0x10, lsl #0
@@ -20043,31 +20190,31 @@ handle_frame:
     mov x0, x9
     mov x9, x0
     mov x27, x9
-    b .Linl1404
-.Linl1404:
+    b .Linl1412
+.Linl1412:
     movz x10, #0xffff, lsl #0
     cmp x27, x10
-    b.eq .Lendif1410
+    b.eq .Lendif1418
     b .Lepi_handle_frame
     // tlen = ...
-.Lendif1410:
+.Lendif1418:
     movz x9, #0xe, lsl #0
-    ldr x16, [x18, #568]
+    ldr x16, [x18, #584]
     add x16, x16, x9
     ldrb w9, [x16, #2]
     ldrb w10, [x16, #3]
     orr x9, x10, x9, lsl #8
     mov x20, x9
     cmp x20, #20
-    b.lt .Ls1413
+    b.lt .Ls1421
     sub x10, x19, #14
     cmp x20, x10
-    b.le .Lendif1412
-.Ls1413:
+    b.le .Lendif1420
+.Ls1421:
     b .Lepi_handle_frame
-.Lendif1412:
+.Lendif1420:
     movz x9, #0xe, lsl #0
-    ldr x16, [x18, #568]
+    ldr x16, [x18, #584]
     add x16, x16, x9
     ldrb w9, [x16, #6]
     ldrb w10, [x16, #7]
@@ -20075,11 +20222,11 @@ handle_frame:
     movz x10, #0x3fff, lsl #0
     and x9, x9, x10
     cmp x9, #0
-    b.eq .Lendif1415
+    b.eq .Lendif1423
     b .Lepi_handle_frame
-.Lendif1415:
+.Lendif1423:
     movz x9, #0xe, lsl #0
-    ldr x16, [x18, #568]
+    ldr x16, [x18, #584]
     add x16, x16, x9
     ldrb w9, [x16, #16]
     ldrb w10, [x16, #17]
@@ -20091,30 +20238,30 @@ handle_frame:
     movz x10, #0x216, lsl #0
     movk x10, #0xac1f, lsl #16
     cmp x9, x10
-    b.eq .Lendif1417
+    b.eq .Lendif1425
     b .Lepi_handle_frame
     // proto = ...
-.Lendif1417:
+.Lendif1425:
     movz x9, #0xe, lsl #0
-    ldr x16, [x18, #568]
+    ldr x16, [x18, #584]
     add x16, x16, x9
     ldrb w9, [x16, #9]
     mov x24, x9
     cmp x24, #1
-    b.ne .Lendif1419
+    b.ne .Lendif1427
     // call icmp_in
     mov x0, x20
     bl icmp_in
     b .Lepi_handle_frame
-.Lendif1419:
+.Lendif1427:
     cmp x24, #6
-    b.ne .Lendif1421
+    b.ne .Lendif1429
     // call tcp_in
     mov x0, x20
     mov x1, x25
     mov x2, x26
     bl tcp_in
-.Lendif1421:
+.Lendif1429:
 .Lepi_handle_frame:
     ldp x19, x20, [sp, #0]
     ldp x21, x22, [sp, #16]
@@ -20124,7 +20271,7 @@ handle_frame:
     ldp x29, x30, [sp, #80]
     add sp, sp, #96
     ret
-    // fn put_cmsg  meaning 17103051c2d4  intents C-1
+    // fn put_cmsg  meaning 75949eabc73e  intents C-1
 put_cmsg:
     sub sp, sp, #48
     stp x29, x30, [sp, #32]
@@ -20137,12 +20284,12 @@ put_cmsg:
     movz x9, #0x0, lsl #0
     mov x19, x9
     // loop (bound 160, proved)
-.Lloop1422:
+.Lloop1430:
     cmp x19, x20
-    b.ge .Ldone1423
+    b.ge .Ldone1431
     // call uart_putc
     add x9, x21, x19
-    adrp x16, #0x4c000
+    adrp x16, #0x4e000
     add x16, x16, #0
     ldrb w9, [x16, x9]
     mov x0, x9
@@ -20150,15 +20297,15 @@ put_cmsg:
     // j = ...
     add x9, x19, #1
     mov x19, x9
-    b .Lloop1422
-.Ldone1423:
+    b .Lloop1430
+.Ldone1431:
 .Lepi_put_cmsg:
     ldp x19, x20, [sp, #0]
     ldp x21, x22, [sp, #16]
     ldp x29, x30, [sp, #32]
     add sp, sp, #48
     ret
-    // fn serve_pass  meaning 40e9aac3c368  intents C-1, T-1
+    // fn serve_pass  meaning 34ef752d5297  intents C-1, T-1
 serve_pass:
     sub sp, sp, #160
     stp x29, x30, [sp, #144]
@@ -20173,44 +20320,44 @@ serve_pass:
     movz x9, #0x0, lsl #0
     mov x20, x9
     // loop (bound 256, proved)
-.Lloop1424:
+.Lloop1432:
     cmp x20, #256
-    b.ge .Ldone1425
-    // boundary profile: off (on: b .Lhookb1427)
-.Lhook1426:
+    b.ge .Ldone1433
+    // boundary profile: off (on: b .Lhookb1435)
+.Lhook1434:
     nop
     // call rx_take
-.Lhookr1428:
+.Lhookr1436:
     bl rx_take
     mov x23, x0
     mov x24, x1
     mov x25, x2
-    // boundary profile: off (on: b .Lhookb1430)
-.Lhook1429:
+    // boundary profile: off (on: b .Lhookb1438)
+.Lhook1437:
     nop
-.Lhookr1431:
+.Lhookr1439:
     cmp x23, #0
-    b.ne .Lendif1433
-    b .Ldone1425
-    // boundary profile: off (on: b .Lhookb1435)
-.Lendif1433:
-.Lhook1434:
+    b.ne .Lendif1441
+    b .Ldone1433
+    // boundary profile: off (on: b .Lhookb1443)
+.Lendif1441:
+.Lhook1442:
     nop
     // call handle_frame
-.Lhookr1436:
+.Lhookr1444:
     mov x0, x23
     mov x1, x24
     mov x2, x25
     bl handle_frame
-    // boundary profile: off (on: b .Lhookb1438)
-.Lhook1437:
+    // boundary profile: off (on: b .Lhookb1446)
+.Lhook1445:
     nop
     // inlined rx_release  meaning dcf262657b03
-.Lhookr1439:
+.Lhookr1447:
     mov x1, x24
     // tl@rx_release118 = ...
     movz x9, #0x0, lsl #0
-    ldr x16, [x18, #96]
+    ldr x16, [x18, #104]
     ldr x9, [x16, x9, lsl #3]
     movz x10, #0xffff, lsl #0
     and x9, x9, x10
@@ -20231,18 +20378,18 @@ serve_pass:
     and x10, x0, x11
     movz x11, #0x4, lsl #0
     mul x10, x10, x11
-    ldr x16, [x18, #608]
+    ldr x16, [x18, #632]
     str w9, [x16, x10, lsl #2]
     movz x11, #0xff, lsl #0
     and x10, x0, x11
     movz x11, #0x4, lsl #0
     mul x10, x10, x11
     add x10, x10, #1
-    ldr x16, [x18, #608]
+    ldr x16, [x18, #632]
     str w1, [x16, x10, lsl #2]
     movz x10, #0x800, lsl #0
     mul x9, x1, x10
-    ldr x16, [x18, #560]
+    ldr x16, [x18, #576]
     add x16, x16, x9
     mov x9, x16
     movz x10, #0xffff, lsl #0
@@ -20253,11 +20400,11 @@ serve_pass:
     movz x11, #0x4, lsl #0
     mul x10, x10, x11
     add x10, x10, #2
-    ldr x16, [x18, #608]
+    ldr x16, [x18, #632]
     str w9, [x16, x10, lsl #2]
     movz x10, #0x800, lsl #0
     mul x9, x1, x10
-    ldr x16, [x18, #560]
+    ldr x16, [x18, #576]
     add x16, x16, x9
     mov x9, x16
     movz x10, #0x20, lsl #0
@@ -20269,172 +20416,172 @@ serve_pass:
     movz x11, #0x4, lsl #0
     mul x10, x10, x11
     add x10, x10, #3
-    ldr x16, [x18, #608]
+    ldr x16, [x18, #632]
     str w9, [x16, x10, lsl #2]
     movz x9, #0x1, lsl #0
-    ldr x16, [x18, #584]
+    ldr x16, [x18, #600]
     strb w9, [x16, x1]
     add x9, x0, #1
     movz x10, #0xffff, lsl #0
     and x9, x9, x10
     movz x10, #0x0, lsl #0
-    ldr x16, [x18, #96]
+    ldr x16, [x18, #104]
     str x9, [x16, x10, lsl #3]
-    // boundary profile: off (on: b .Lhookb1442)
-.Linl1440:
-.Lhook1441:
+    // boundary profile: off (on: b .Lhookb1450)
+.Linl1448:
+.Lhook1449:
     nop
     // call tx_kick
-.Lhookr1443:
+.Lhookr1451:
     bl tx_kick
     movz x10, #0x1f, lsl #0
     and x9, x20, x10
     cmp x9, #31
-    b.ne .Lendif1445
+    b.ne .Lendif1453
     // inlined rx_kick  meaning dc3e3d998816
     // tl@rx_kick120 = ...
     movz x9, #0x0, lsl #0
-    ldr x16, [x18, #96]
+    ldr x16, [x18, #104]
     ldr x9, [x16, x9, lsl #3]
     movz x10, #0xffff, lsl #0
     and x9, x9, x10
     mov x0, x9
     movz x10, #0x9, lsl #0
-    ldr x16, [x18, #96]
+    ldr x16, [x18, #104]
     ldr x10, [x16, x10, lsl #3]
     movz x11, #0xffff, lsl #0
     and x10, x10, x11
     cmp x0, x10
-    b.eq .Lendif1448
+    b.eq .Lendif1456
     // primitive dsb
     dsb sy
     // primitive dev_w32
     movz x10, #0x4, lsl #0
-    ldr x16, [x18, #96]
+    ldr x16, [x18, #104]
     ldr x10, [x16, x10, lsl #3]
     movz x11, #0xfffc, lsl #0
     and x10, x10, x11
-    adrp x16, #0x5e000
-    add x16, x16, #536
+    adrp x16, #0x82000
+    add x16, x16, #8
     ldr x16, [x16, #0]
     add x16, x16, x10
     str w0, [x16]
     movz x10, #0x9, lsl #0
-    ldr x16, [x18, #96]
+    ldr x16, [x18, #104]
     str x0, [x16, x10, lsl #3]
     movz x9, #0x5, lsl #0
-    ldr x16, [x18, #96]
+    ldr x16, [x18, #104]
     ldr x9, [x16, x9, lsl #3]
     cmp x9, #0
-    b.eq .Lendif1450
+    b.eq .Lendif1458
     // primitive dev_w32
     movz x9, #0x1, lsl #0
-    ldr x16, [x18, #96]
+    ldr x16, [x18, #104]
     ldr x9, [x16, x9, lsl #3]
     movz x10, #0xffff, lsl #0
     and x9, x9, x10
     movz x10, #0x5, lsl #0
-    ldr x16, [x18, #96]
+    ldr x16, [x18, #104]
     ldr x10, [x16, x10, lsl #3]
     movz x11, #0xfffc, lsl #0
     and x10, x10, x11
-    adrp x16, #0x5e000
-    add x16, x16, #536
+    adrp x16, #0x82000
+    add x16, x16, #8
     ldr x16, [x16, #0]
     add x16, x16, x10
     str w9, [x16]
-    // boundary profile: off (on: b .Lhookb1452)
-.Lendif1450:
-.Lendif1448:
-.Linl1446:
-.Lendif1445:
-.Lhook1451:
+    // boundary profile: off (on: b .Lhookb1460)
+.Lendif1458:
+.Lendif1456:
+.Linl1454:
+.Lendif1453:
+.Lhook1459:
     nop
     // k = ...
-.Lhookr1453:
+.Lhookr1461:
     add x9, x20, #1
     mov x20, x9
-    b .Lloop1424
-    // boundary profile: off (on: b .Lhookb1455)
-.Ldone1425:
-.Lhook1454:
+    b .Lloop1432
+    // boundary profile: off (on: b .Lhookb1463)
+.Ldone1433:
+.Lhook1462:
     nop
     // inlined rx_kick  meaning dc3e3d998816
     // tl@rx_kick123 = ...
-.Lhookr1456:
+.Lhookr1464:
     movz x9, #0x0, lsl #0
-    ldr x16, [x18, #96]
+    ldr x16, [x18, #104]
     ldr x9, [x16, x9, lsl #3]
     movz x10, #0xffff, lsl #0
     and x9, x9, x10
     mov x0, x9
     movz x10, #0x9, lsl #0
-    ldr x16, [x18, #96]
+    ldr x16, [x18, #104]
     ldr x10, [x16, x10, lsl #3]
     movz x11, #0xffff, lsl #0
     and x10, x10, x11
     cmp x0, x10
-    b.eq .Lendif1459
+    b.eq .Lendif1467
     // primitive dsb
     dsb sy
     // primitive dev_w32
     movz x10, #0x4, lsl #0
-    ldr x16, [x18, #96]
+    ldr x16, [x18, #104]
     ldr x10, [x16, x10, lsl #3]
     movz x11, #0xfffc, lsl #0
     and x10, x10, x11
-    adrp x16, #0x5e000
-    add x16, x16, #536
+    adrp x16, #0x82000
+    add x16, x16, #8
     ldr x16, [x16, #0]
     add x16, x16, x10
     str w0, [x16]
     movz x10, #0x9, lsl #0
-    ldr x16, [x18, #96]
+    ldr x16, [x18, #104]
     str x0, [x16, x10, lsl #3]
     movz x9, #0x5, lsl #0
-    ldr x16, [x18, #96]
+    ldr x16, [x18, #104]
     ldr x9, [x16, x9, lsl #3]
     cmp x9, #0
-    b.eq .Lendif1461
+    b.eq .Lendif1469
     // primitive dev_w32
     movz x9, #0x1, lsl #0
-    ldr x16, [x18, #96]
+    ldr x16, [x18, #104]
     ldr x9, [x16, x9, lsl #3]
     movz x10, #0xffff, lsl #0
     and x9, x9, x10
     movz x10, #0x5, lsl #0
-    ldr x16, [x18, #96]
+    ldr x16, [x18, #104]
     ldr x10, [x16, x10, lsl #3]
     movz x11, #0xfffc, lsl #0
     and x10, x10, x11
-    adrp x16, #0x5e000
-    add x16, x16, #536
+    adrp x16, #0x82000
+    add x16, x16, #8
     ldr x16, [x16, #0]
     add x16, x16, x10
     str w9, [x16]
-    // boundary profile: off (on: b .Lhookb1463)
-.Lendif1461:
-.Lendif1459:
-.Linl1457:
-.Lhook1462:
+    // boundary profile: off (on: b .Lhookb1471)
+.Lendif1469:
+.Lendif1467:
+.Linl1465:
+.Lhook1470:
     nop
-    // boundary profile: off (on: b .Lhookb1466)
-.Lhookr1464:
-.Lhook1465:
+    // boundary profile: off (on: b .Lhookb1474)
+.Lhookr1472:
+.Lhook1473:
     nop
     // call tcp_poll
-.Lhookr1467:
+.Lhookr1475:
     mov x0, x21
     bl tcp_poll
-    // boundary profile: off (on: b .Lhookb1469)
-.Lhook1468:
+    // boundary profile: off (on: b .Lhookb1477)
+.Lhook1476:
     nop
-.Lhookr1470:
+.Lhookr1478:
     cmp x21, #1
-    b.ne .Lendif1472
+    b.ne .Lendif1480
     // rc = ...
     movz x9, #0x0, lsl #0
-    ldr x16, [x18, #520]
+    ldr x16, [x18, #536]
     ldr x9, [x16, x9, lsl #3]
     movz x10, #0xf, lsl #0
     and x9, x9, x10
@@ -20443,12 +20590,12 @@ serve_pass:
     and x9, x9, x10
     mov x22, x9
     movz x10, #0x0, lsl #0
-    ldr x16, [x18, #520]
+    ldr x16, [x18, #536]
     str x22, [x16, x10, lsl #3]
     movz x10, #0x1, lsl #0
     and x9, x22, x10
     cmp x9, #0
-    b.ne .Lendif1474
+    b.ne .Lendif1482
     // rs = ...
     movz x10, #0x1, lsl #0
     lsr x9, x22, x10
@@ -20456,39 +20603,41 @@ serve_pass:
     and x9, x9, x10
     mov x26, x9
     // acquire lock s, a stripe
-    adrp x16, #0x1e000
+    adrp x16, #0x1f000
     add x16, x16, #192
     add x16, x16, x26, lsl #6
     movz x17, #0x1, lsl #0
-.Lspin1475:
+.Lspin1483:
     ldaxr x9, [x16]
-    cbnz x9, .Lspin1475
+    cbnz x9, .Lspin1483
     stxr w9, x17, [x16]
-    cbnz x9, .Lspin1475
+    cbnz x9, .Lspin1483
     add x11, x26, #1
-    ldr x16, [x18, #328]
+    ldr x16, [x18, #336]
     strb w11, [x16]
     // call repin
     bl repin
     // release lock s, the stripe held
-    ldr x16, [x18, #328]
+    ldr x16, [x18, #336]
     ldrb w9, [x16]
     sub x9, x9, #1
-    adrp x17, #0x1d000
+    adrp x17, #0x1f000
     add x17, x17, #192
     add x17, x17, x9, lsl #6
     stlr xzr, [x17]
     strb wzr, [x16]
-    // boundary log: off (on: b .Lhookb1477)
-.Lendif1474:
-.Lendif1472:
-.Lhook1476:
+    // boundary log: off (on: b .Lhookb1485)
+.Lendif1482:
+.Lendif1480:
+.Lhook1484:
     nop
-    // boundary profile: off (on: b .Lhookb1480)
-.Lhookr1478:
-.Lhook1479:
+    // boundary profile: off (on: b .Lhookb1488)
+.Lhookr1486:
+.Lhook1487:
     nop
-.Lhookr1481:
+.Lhookr1489:
+    mov x0, x20
+    b .Lepi_serve_pass
 .Lepi_serve_pass:
     ldp x19, x20, [sp, #64]
     ldp x21, x22, [sp, #80]
@@ -20501,69 +20650,14 @@ serve_pass:
     // boundary profile: body
     // inlined clock_now  meaning b6b274efcf14
     // primitive mrs
-.Lhookb1427:
-    mrs x9, cntvct_el0
-    mov x0, x9
-    movn x10, #0xff00, lsl #48
-    and x9, x0, x10
-    mov x27, x9
-    b .Linl1482
-.Linl1482:
-    b .Lhookr1428
-    // boundary profile: body
-    // inlined clock_now  meaning b6b274efcf14
-    // primitive mrs
-.Lhookb1430:
-    mrs x9, cntvct_el0
-    mov x0, x9
-    movn x10, #0xff00, lsl #48
-    and x9, x0, x10
-    str x9, [sp, #24]
-    b .Linl1483
-    // td = ...
-.Linl1483:
-    ldr x9, [sp, #24]
-    movn x11, #0xff00, lsl #48
-    and x10, x27, x11
-    sub x9, x9, x10
-    mov x19, x9
-    cmp x19, #0
-    b.lt .Ls1486
-    movz x10, #0x2, lsl #0
-    adrp x16, #0xc000
-    add x16, x16, #888
-    ldr x10, [x16, x10, lsl #3]
-    movz x11, #0xffff, lsl #0
-    movk x11, #0xffff, lsl #16
-    and x10, x10, x11
-    cmp x19, x10
-    b.le .Lendif1485
-    // td = ...
-.Ls1486:
-    movz x9, #0x0, lsl #0
-    mov x19, x9
-.Lendif1485:
-    movz x9, #0x0, lsl #0
-    ldr x16, [x18, #648]
-    ldr x9, [x16, x9, lsl #3]
-    movn x10, #0xffff, lsl #48
-    and x9, x9, x10
-    add x9, x9, x19
-    movz x10, #0x0, lsl #0
-    ldr x16, [x18, #648]
-    str x9, [x16, x10, lsl #3]
-    b .Lhookr1431
-    // boundary profile: body
-    // inlined clock_now  meaning b6b274efcf14
-    // primitive mrs
 .Lhookb1435:
     mrs x9, cntvct_el0
     mov x0, x9
     movn x10, #0xff00, lsl #48
     and x9, x0, x10
-    mov x28, x9
-    b .Linl1487
-.Linl1487:
+    mov x27, x9
+    b .Linl1490
+.Linl1490:
     b .Lhookr1436
     // boundary profile: body
     // inlined clock_now  meaning b6b274efcf14
@@ -20573,65 +20667,120 @@ serve_pass:
     mov x0, x9
     movn x10, #0xff00, lsl #48
     and x9, x0, x10
-    str x9, [sp, #32]
-    b .Linl1488
+    str x9, [sp, #24]
+    b .Linl1491
     // td = ...
-.Linl1488:
-    ldr x9, [sp, #32]
+.Linl1491:
+    ldr x9, [sp, #24]
     movn x11, #0xff00, lsl #48
-    and x10, x28, x11
+    and x10, x27, x11
     sub x9, x9, x10
     mov x19, x9
     cmp x19, #0
-    b.lt .Ls1491
+    b.lt .Ls1494
     movz x10, #0x2, lsl #0
-    adrp x16, #0xc000
+    adrp x16, #0xe000
     add x16, x16, #888
     ldr x10, [x16, x10, lsl #3]
     movz x11, #0xffff, lsl #0
     movk x11, #0xffff, lsl #16
     and x10, x10, x11
     cmp x19, x10
-    b.le .Lendif1490
+    b.le .Lendif1493
     // td = ...
-.Ls1491:
+.Ls1494:
     movz x9, #0x0, lsl #0
     mov x19, x9
-.Lendif1490:
-    movz x9, #0x1, lsl #0
-    ldr x16, [x18, #648]
+.Lendif1493:
+    movz x9, #0x0, lsl #0
+    ldr x16, [x18, #688]
     ldr x9, [x16, x9, lsl #3]
     movn x10, #0xffff, lsl #48
     and x9, x9, x10
     add x9, x9, x19
-    movz x10, #0x1, lsl #0
-    ldr x16, [x18, #648]
+    movz x10, #0x0, lsl #0
+    ldr x16, [x18, #688]
     str x9, [x16, x10, lsl #3]
     b .Lhookr1439
     // boundary profile: body
     // inlined clock_now  meaning b6b274efcf14
     // primitive mrs
-.Lhookb1442:
+.Lhookb1443:
+    mrs x9, cntvct_el0
+    mov x0, x9
+    movn x10, #0xff00, lsl #48
+    and x9, x0, x10
+    mov x28, x9
+    b .Linl1495
+.Linl1495:
+    b .Lhookr1444
+    // boundary profile: body
+    // inlined clock_now  meaning b6b274efcf14
+    // primitive mrs
+.Lhookb1446:
+    mrs x9, cntvct_el0
+    mov x0, x9
+    movn x10, #0xff00, lsl #48
+    and x9, x0, x10
+    str x9, [sp, #32]
+    b .Linl1496
+    // td = ...
+.Linl1496:
+    ldr x9, [sp, #32]
+    movn x11, #0xff00, lsl #48
+    and x10, x28, x11
+    sub x9, x9, x10
+    mov x19, x9
+    cmp x19, #0
+    b.lt .Ls1499
+    movz x10, #0x2, lsl #0
+    adrp x16, #0xe000
+    add x16, x16, #888
+    ldr x10, [x16, x10, lsl #3]
+    movz x11, #0xffff, lsl #0
+    movk x11, #0xffff, lsl #16
+    and x10, x10, x11
+    cmp x19, x10
+    b.le .Lendif1498
+    // td = ...
+.Ls1499:
+    movz x9, #0x0, lsl #0
+    mov x19, x9
+.Lendif1498:
+    movz x9, #0x1, lsl #0
+    ldr x16, [x18, #688]
+    ldr x9, [x16, x9, lsl #3]
+    movn x10, #0xffff, lsl #48
+    and x9, x9, x10
+    add x9, x9, x19
+    movz x10, #0x1, lsl #0
+    ldr x16, [x18, #688]
+    str x9, [x16, x10, lsl #3]
+    b .Lhookr1447
+    // boundary profile: body
+    // inlined clock_now  meaning b6b274efcf14
+    // primitive mrs
+.Lhookb1450:
     mrs x9, cntvct_el0
     mov x0, x9
     movn x10, #0xff00, lsl #48
     and x9, x0, x10
     str x9, [sp, #0]
-    b .Linl1492
-.Linl1492:
-    b .Lhookr1443
+    b .Linl1500
+.Linl1500:
+    b .Lhookr1451
     // boundary profile: body
     // inlined clock_now  meaning b6b274efcf14
     // primitive mrs
-.Lhookb1452:
+.Lhookb1460:
     mrs x9, cntvct_el0
     mov x0, x9
     movn x10, #0xff00, lsl #48
     and x9, x0, x10
     str x9, [sp, #40]
-    b .Linl1493
+    b .Linl1501
     // td = ...
-.Linl1493:
+.Linl1501:
     ldr x9, [sp, #40]
     ldr x10, [sp, #0]
     movn x11, #0xff00, lsl #48
@@ -20639,43 +20788,31 @@ serve_pass:
     sub x9, x9, x10
     mov x19, x9
     cmp x19, #0
-    b.lt .Ls1496
+    b.lt .Ls1504
     movz x10, #0x2, lsl #0
-    adrp x16, #0xc000
+    adrp x16, #0xe000
     add x16, x16, #888
     ldr x10, [x16, x10, lsl #3]
     movz x11, #0xffff, lsl #0
     movk x11, #0xffff, lsl #16
     and x10, x10, x11
     cmp x19, x10
-    b.le .Lendif1495
+    b.le .Lendif1503
     // td = ...
-.Ls1496:
+.Ls1504:
     movz x9, #0x0, lsl #0
     mov x19, x9
-.Lendif1495:
+.Lendif1503:
     movz x9, #0x5, lsl #0
-    ldr x16, [x18, #648]
+    ldr x16, [x18, #688]
     ldr x9, [x16, x9, lsl #3]
     movn x10, #0xffff, lsl #48
     and x9, x9, x10
     add x9, x9, x19
     movz x10, #0x5, lsl #0
-    ldr x16, [x18, #648]
+    ldr x16, [x18, #688]
     str x9, [x16, x10, lsl #3]
-    b .Lhookr1453
-    // boundary profile: body
-    // inlined clock_now  meaning b6b274efcf14
-    // primitive mrs
-.Lhookb1455:
-    mrs x9, cntvct_el0
-    mov x0, x9
-    movn x10, #0xff00, lsl #48
-    and x9, x0, x10
-    str x9, [sp, #8]
-    b .Linl1497
-.Linl1497:
-    b .Lhookr1456
+    b .Lhookr1461
     // boundary profile: body
     // inlined clock_now  meaning b6b274efcf14
     // primitive mrs
@@ -20684,10 +20821,22 @@ serve_pass:
     mov x0, x9
     movn x10, #0xff00, lsl #48
     and x9, x0, x10
+    str x9, [sp, #8]
+    b .Linl1505
+.Linl1505:
+    b .Lhookr1464
+    // boundary profile: body
+    // inlined clock_now  meaning b6b274efcf14
+    // primitive mrs
+.Lhookb1471:
+    mrs x9, cntvct_el0
+    mov x0, x9
+    movn x10, #0xff00, lsl #48
+    and x9, x0, x10
     str x9, [sp, #48]
-    b .Linl1498
+    b .Linl1506
     // td = ...
-.Linl1498:
+.Linl1506:
     ldr x9, [sp, #48]
     ldr x10, [sp, #8]
     movn x11, #0xff00, lsl #48
@@ -20695,55 +20844,55 @@ serve_pass:
     sub x9, x9, x10
     mov x19, x9
     cmp x19, #0
-    b.lt .Ls1501
+    b.lt .Ls1509
     movz x10, #0x2, lsl #0
-    adrp x16, #0xc000
+    adrp x16, #0xe000
     add x16, x16, #888
     ldr x10, [x16, x10, lsl #3]
     movz x11, #0xffff, lsl #0
     movk x11, #0xffff, lsl #16
     and x10, x10, x11
     cmp x19, x10
-    b.le .Lendif1500
+    b.le .Lendif1508
     // td = ...
-.Ls1501:
+.Ls1509:
     movz x9, #0x0, lsl #0
     mov x19, x9
-.Lendif1500:
+.Lendif1508:
     movz x9, #0x5, lsl #0
-    ldr x16, [x18, #648]
+    ldr x16, [x18, #688]
     ldr x9, [x16, x9, lsl #3]
     movn x10, #0xffff, lsl #48
     and x9, x9, x10
     add x9, x9, x19
     movz x10, #0x5, lsl #0
-    ldr x16, [x18, #648]
+    ldr x16, [x18, #688]
     str x9, [x16, x10, lsl #3]
-    b .Lhookr1464
+    b .Lhookr1472
     // boundary profile: body
     // inlined clock_now  meaning b6b274efcf14
     // primitive mrs
-.Lhookb1466:
+.Lhookb1474:
     mrs x9, cntvct_el0
     mov x0, x9
     movn x10, #0xff00, lsl #48
     and x9, x0, x10
     str x9, [sp, #16]
-    b .Linl1502
-.Linl1502:
-    b .Lhookr1467
+    b .Linl1510
+.Linl1510:
+    b .Lhookr1475
     // boundary profile: body
     // inlined clock_now  meaning b6b274efcf14
     // primitive mrs
-.Lhookb1469:
+.Lhookb1477:
     mrs x9, cntvct_el0
     mov x0, x9
     movn x10, #0xff00, lsl #48
     and x9, x0, x10
     str x9, [sp, #56]
-    b .Linl1503
+    b .Linl1511
     // td = ...
-.Linl1503:
+.Linl1511:
     ldr x9, [sp, #56]
     ldr x10, [sp, #16]
     movn x11, #0xff00, lsl #48
@@ -20751,154 +20900,199 @@ serve_pass:
     sub x9, x9, x10
     mov x19, x9
     cmp x19, #0
-    b.lt .Ls1506
+    b.lt .Ls1514
     movz x10, #0x2, lsl #0
-    adrp x16, #0xc000
+    adrp x16, #0xe000
     add x16, x16, #888
     ldr x10, [x16, x10, lsl #3]
     movz x11, #0xffff, lsl #0
     movk x11, #0xffff, lsl #16
     and x10, x10, x11
     cmp x19, x10
-    b.le .Lendif1505
+    b.le .Lendif1513
     // td = ...
-.Ls1506:
+.Ls1514:
     movz x9, #0x0, lsl #0
     mov x19, x9
-.Lendif1505:
+.Lendif1513:
     movz x9, #0x6, lsl #0
-    ldr x16, [x18, #648]
+    ldr x16, [x18, #688]
     ldr x9, [x16, x9, lsl #3]
     movn x10, #0xffff, lsl #48
     and x9, x9, x10
     add x9, x9, x19
     movz x10, #0x6, lsl #0
-    ldr x16, [x18, #648]
+    ldr x16, [x18, #688]
     str x9, [x16, x10, lsl #3]
-    b .Lhookr1470
+    b .Lhookr1478
     // boundary log: body
     // call log_flush
-.Lhookb1477:
+.Lhookb1485:
     mov x0, x21
     bl log_flush
-    b .Lhookr1478
+    b .Lhookr1486
     // boundary profile: body
-.Lhookb1480:
+.Lhookb1488:
     movz x9, #0x8, lsl #0
-    ldr x16, [x18, #648]
+    ldr x16, [x18, #688]
     ldr x9, [x16, x9, lsl #3]
     movn x10, #0xffff, lsl #48
     and x9, x9, x10
     add x9, x9, #1
     movz x10, #0x8, lsl #0
-    ldr x16, [x18, #648]
+    ldr x16, [x18, #688]
     str x9, [x16, x10, lsl #3]
-    b .Lhookr1481
-    // fn serve0  meaning a9f0baec0330  intents C-1, T-1, N-11
+    b .Lhookr1489
+    // fn serve0  meaning 4edc11e7fc3e  intents C-1, T-1, N-11
 serve0:
-    sub sp, sp, #128
-    stp x29, x30, [sp, #112]
-    add x29, sp, #112
-    stp x19, x20, [sp, #32]
-    stp x21, x22, [sp, #48]
-    stp x23, x24, [sp, #64]
-    stp x25, x26, [sp, #80]
-    stp x27, x28, [sp, #96]
-    mov x26, x0
-    mov x22, x1
+    sub sp, sp, #144
+    stp x29, x30, [sp, #128]
+    add x29, sp, #128
+    stp x19, x20, [sp, #48]
+    stp x21, x22, [sp, #64]
+    stp x23, x24, [sp, #80]
+    stp x25, x26, [sp, #96]
+    stp x27, x28, [sp, #112]
+    str x0, [sp, #0]
+    mov x23, x1
+    str x2, [sp, #8]
     // seen = ...
     movz x9, #0x0, lsl #0
-    str x9, [sp, #0]
+    str x9, [sp, #24]
     // cseen = ...
     movz x9, #0x0, lsl #0
-    mov x27, x9
+    str x9, [sp, #16]
     // pc = ...
     movz x9, #0x0, lsl #0
-    mov x25, x9
+    mov x27, x9
+    // quiet = ...
+    movz x9, #0x0, lsl #0
+    mov x22, x9
     // loop (io-driven)
     // pc = ...
-.Lloop1507:
+.Lloop1515:
     movn x10, #0xffff, lsl #48
-    and x9, x25, x10
+    and x9, x27, x10
     add x9, x9, #1
-    mov x25, x9
-    cmp x26, #1
-    b.ne .Lelse1509
+    mov x27, x9
+    ldr x9, [sp, #0]
+    cmp x9, #1
+    b.ne .Lelse1517
     // tk = ...
     movz x9, #0x0, lsl #0
-    adrp x16, #0x3c000
-    add x16, x16, #296
+    ldr x16, [x18, #680]
     ldr x9, [x16, x9, lsl #3]
-    mov x23, x9
-    b .Lendif1510
+    mov x24, x9
+    b .Lendif1518
     // tk = ...
-.Lelse1509:
+.Lelse1517:
     movz x10, #0x6, lsl #0
-    lsr x9, x25, x10
-    mov x23, x9
+    lsr x9, x27, x10
+    mov x24, x9
     // scan = ...
-.Lendif1510:
+.Lendif1518:
     movz x9, #0x0, lsl #0
     mov x28, x9
-    ldr x10, [sp, #0]
-    cmp x23, x10
-    b.eq .Lendif1512
+    ldr x10, [sp, #24]
+    cmp x24, x10
+    b.eq .Lendif1520
     // scan = ...
     movz x9, #0x1, lsl #0
     mov x28, x9
     // seen = ...
-    str x23, [sp, #0]
+    str x24, [sp, #24]
     // call serve_pass
-.Lendif1512:
+.Lendif1520:
     mov x0, x28
     bl serve_pass
-    lsr x9, x23, x22
-    cmp x9, x27
-    b.eq .Lendif1514
+    mov x26, x0
+    cmp x26, #0
+    b.eq .Lelse1521
+    // quiet = ...
+    movz x9, #0x0, lsl #0
+    mov x22, x9
+    b .Lendif1522
+.Lelse1521:
+    cmp x28, #1
+    b.ne .Lendif1524
+    cmp x22, #16
+    b.ge .Lendif1524
+    // quiet = ...
+    add x9, x22, #1
+    mov x22, x9
+.Lendif1524:
+.Lendif1522:
+    ldr x9, [sp, #8]
+    cmp x9, #1
+    b.ne .Lendif1526
+    cmp x26, #0
+    b.ne .Lendif1526
+    movz x9, #0x0, lsl #0
+    ldr x16, [x18, #552]
+    ldr w9, [x16, x9, lsl #2]
+    movz x10, #0xffff, lsl #0
+    movk x10, #0xffff, lsl #16
+    and x9, x9, x10
+    movz x10, #0x0, lsl #0
+    ldr x16, [x18, #560]
+    ldr w10, [x16, x10, lsl #2]
+    movz x11, #0xffff, lsl #0
+    movk x11, #0xffff, lsl #16
+    and x10, x10, x11
+    cmp x9, x10
+    b.ne .Lendif1526
+    // call sleep
+    mov x0, x22
+    bl sleep
+.Lendif1526:
+    lsr x9, x24, x23
+    ldr x10, [sp, #16]
+    cmp x9, x10
+    b.eq .Lendif1528
     // cseen = ...
-    lsr x9, x23, x22
-    mov x27, x9
-    // boundary profile: off (on: b .Lhookb1516)
-.Lhook1515:
+    lsr x9, x24, x23
+    str x9, [sp, #16]
+    // boundary profile: off (on: b .Lhookb1530)
+.Lhook1529:
     nop
     // call uart_try
-.Lhookr1517:
+.Lhookr1531:
     bl uart_try
     mov x21, x0
-    // boundary profile: off (on: b .Lhookb1519)
-.Lhook1518:
+    // boundary profile: off (on: b .Lhookb1533)
+.Lhook1532:
     nop
-.Lhookr1520:
+.Lhookr1534:
     cmp x21, #113
-    b.ne .Lendif1522
+    b.ne .Lendif1536
     // call put_cmsg
-    movz x9, #0x25b, lsl #0
+    movz x9, #0x2b8, lsl #0
     movz x10, #0x5, lsl #0
     mov x0, x9
     mov x1, x10
     bl put_cmsg
-    b .Ldone1508
+    b .Ldone1516
     // acquire lock s, a stripe
-.Lendif1522:
+.Lendif1536:
     movz x10, #0x0, lsl #0
-    adrp x16, #0x1d000
+    adrp x16, #0x1f000
     add x16, x16, #192
     add x16, x16, x10, lsl #6
     movz x17, #0x1, lsl #0
-.Lspin1523:
+.Lspin1537:
     ldaxr x9, [x16]
-    cbnz x9, .Lspin1523
+    cbnz x9, .Lspin1537
     stxr w9, x17, [x16]
-    cbnz x9, .Lspin1523
+    cbnz x9, .Lspin1537
     add x11, x10, #1
-    ldr x16, [x18, #328]
+    ldr x16, [x18, #336]
     strb w11, [x16]
     cmp x21, #49
-    b.ne .Lendif1525
+    b.ne .Lendif1539
     // bo = ...
     movz x9, #0x0, lsl #0
-    adrp x16, #0x3c000
-    add x16, x16, #320
+    adrp x16, #0x3e000
+    add x16, x16, #328
     ldrb w9, [x16, x9]
     movz x10, #0x1, lsl #0
     and x9, x9, x10
@@ -20912,47 +21106,47 @@ serve0:
     bl __hook_set
     mov x20, x0
     cmp x20, #1
-    b.ne .Lendif1527
+    b.ne .Lendif1541
     movz x10, #0x0, lsl #0
-    adrp x16, #0x3c000
-    add x16, x16, #320
+    adrp x16, #0x3e000
+    add x16, x16, #328
     strb w19, [x16, x10]
-.Lendif1527:
+.Lendif1541:
     cmp x20, #1
-    b.ne .Lelse1528
+    b.ne .Lelse1542
     cmp x19, #1
-    b.ne .Lelse1530
+    b.ne .Lelse1544
     // call put_cmsg
     movz x9, #0x7a, lsl #0
     movz x10, #0x16, lsl #0
     mov x0, x9
     mov x1, x10
     bl put_cmsg
-    b .Lendif1531
+    b .Lendif1545
     // call put_cmsg
-.Lelse1530:
+.Lelse1544:
     movz x9, #0x90, lsl #0
     movz x10, #0x17, lsl #0
     mov x0, x9
     mov x1, x10
     bl put_cmsg
-.Lendif1531:
-    b .Lendif1529
+.Lendif1545:
+    b .Lendif1543
     // call put_cmsg
-.Lelse1528:
+.Lelse1542:
     movz x9, #0x161, lsl #0
     movz x10, #0x4a, lsl #0
     mov x0, x9
     mov x1, x10
     bl put_cmsg
-.Lendif1529:
-.Lendif1525:
+.Lendif1543:
+.Lendif1539:
     cmp x21, #50
-    b.ne .Lendif1533
+    b.ne .Lendif1547
     // bo = ...
     movz x9, #0x1, lsl #0
-    adrp x16, #0x3c000
-    add x16, x16, #320
+    adrp x16, #0x3e000
+    add x16, x16, #328
     ldrb w9, [x16, x9]
     movz x10, #0x1, lsl #0
     and x9, x9, x10
@@ -20966,47 +21160,47 @@ serve0:
     bl __hook_set
     mov x20, x0
     cmp x20, #1
-    b.ne .Lendif1535
+    b.ne .Lendif1549
     movz x10, #0x1, lsl #0
-    adrp x16, #0x3c000
-    add x16, x16, #320
+    adrp x16, #0x3e000
+    add x16, x16, #328
     strb w19, [x16, x10]
-.Lendif1535:
+.Lendif1549:
     cmp x20, #1
-    b.ne .Lelse1536
+    b.ne .Lelse1550
     cmp x19, #1
-    b.ne .Lelse1538
+    b.ne .Lelse1552
     // call put_cmsg
     movz x9, #0xa7, lsl #0
     movz x10, #0x13, lsl #0
     mov x0, x9
     mov x1, x10
     bl put_cmsg
-    b .Lendif1539
+    b .Lendif1553
     // call put_cmsg
-.Lelse1538:
+.Lelse1552:
     movz x9, #0xba, lsl #0
     movz x10, #0x14, lsl #0
     mov x0, x9
     mov x1, x10
     bl put_cmsg
-.Lendif1539:
-    b .Lendif1537
+.Lendif1553:
+    b .Lendif1551
     // call put_cmsg
-.Lelse1536:
+.Lelse1550:
     movz x9, #0x161, lsl #0
     movz x10, #0x4a, lsl #0
     mov x0, x9
     mov x1, x10
     bl put_cmsg
-.Lendif1537:
-.Lendif1533:
+.Lendif1551:
+.Lendif1547:
     cmp x21, #51
-    b.ne .Lendif1541
+    b.ne .Lendif1555
     // bo = ...
     movz x9, #0x2, lsl #0
-    adrp x16, #0x3c000
-    add x16, x16, #320
+    adrp x16, #0x3e000
+    add x16, x16, #328
     ldrb w9, [x16, x9]
     movz x10, #0x1, lsl #0
     and x9, x9, x10
@@ -21020,47 +21214,47 @@ serve0:
     bl __hook_set
     mov x20, x0
     cmp x20, #1
-    b.ne .Lendif1543
+    b.ne .Lendif1557
     movz x10, #0x2, lsl #0
-    adrp x16, #0x3c000
-    add x16, x16, #320
+    adrp x16, #0x3e000
+    add x16, x16, #328
     strb w19, [x16, x10]
-.Lendif1543:
+.Lendif1557:
     cmp x20, #1
-    b.ne .Lelse1544
+    b.ne .Lelse1558
     cmp x19, #1
-    b.ne .Lelse1546
+    b.ne .Lelse1560
     // call put_cmsg
     movz x9, #0xce, lsl #0
     movz x10, #0x15, lsl #0
     mov x0, x9
     mov x1, x10
     bl put_cmsg
-    b .Lendif1547
+    b .Lendif1561
     // call put_cmsg
-.Lelse1546:
+.Lelse1560:
     movz x9, #0xe3, lsl #0
     movz x10, #0x16, lsl #0
     mov x0, x9
     mov x1, x10
     bl put_cmsg
-.Lendif1547:
-    b .Lendif1545
+.Lendif1561:
+    b .Lendif1559
     // call put_cmsg
-.Lelse1544:
+.Lelse1558:
     movz x9, #0x161, lsl #0
     movz x10, #0x4a, lsl #0
     mov x0, x9
     mov x1, x10
     bl put_cmsg
-.Lendif1545:
-.Lendif1541:
+.Lendif1559:
+.Lendif1555:
     cmp x21, #52
-    b.ne .Lendif1549
+    b.ne .Lendif1563
     // bo = ...
     movz x9, #0x3, lsl #0
-    adrp x16, #0x3c000
-    add x16, x16, #320
+    adrp x16, #0x3e000
+    add x16, x16, #328
     ldrb w9, [x16, x9]
     movz x10, #0x1, lsl #0
     and x9, x9, x10
@@ -21071,11 +21265,11 @@ serve0:
     movz x9, #0x0, lsl #0
     mov x20, x9
     movz x9, #0x0, lsl #0
-    adrp x16, #0x47000
+    adrp x16, #0x49000
     add x16, x16, #512
     ldr x9, [x16, x9, lsl #3]
     cmp x9, #1
-    b.ne .Lendif1551
+    b.ne .Lendif1565
     // primitive hook_set
     movz x9, #0x3, lsl #0
     mov x0, x9
@@ -21083,129 +21277,129 @@ serve0:
     bl __hook_set
     mov x20, x0
     cmp x20, #1
-    b.ne .Lendif1553
+    b.ne .Lendif1567
     movz x10, #0x3, lsl #0
-    adrp x16, #0x3c000
-    add x16, x16, #320
+    adrp x16, #0x3e000
+    add x16, x16, #328
     strb w19, [x16, x10]
-.Lendif1553:
-.Lendif1551:
+.Lendif1567:
+.Lendif1565:
     cmp x20, #1
-    b.ne .Lelse1554
+    b.ne .Lelse1568
     cmp x19, #1
-    b.ne .Lelse1556
+    b.ne .Lelse1570
     // call put_cmsg
     movz x9, #0xf9, lsl #0
     movz x10, #0x11, lsl #0
     mov x0, x9
     mov x1, x10
     bl put_cmsg
-    b .Lendif1557
+    b .Lendif1571
     // call put_cmsg
-.Lelse1556:
+.Lelse1570:
     movz x9, #0x10a, lsl #0
     movz x10, #0x12, lsl #0
     mov x0, x9
     mov x1, x10
     bl put_cmsg
-.Lendif1557:
-    b .Lendif1555
+.Lendif1571:
+    b .Lendif1569
     // call put_cmsg
-.Lelse1554:
+.Lelse1568:
     movz x9, #0x161, lsl #0
     movz x10, #0x4a, lsl #0
     mov x0, x9
     mov x1, x10
     bl put_cmsg
     // release lock s, the stripe held
-.Lendif1555:
-.Lendif1549:
-    ldr x16, [x18, #328]
+.Lendif1569:
+.Lendif1563:
+    ldr x16, [x18, #336]
     ldrb w9, [x16]
     sub x9, x9, #1
-    adrp x17, #0x1d000
+    adrp x17, #0x1f000
     add x17, x17, #192
     add x17, x17, x9, lsl #6
     stlr xzr, [x17]
     strb wzr, [x16]
-.Lendif1514:
-    b .Lloop1507
-.Ldone1508:
+.Lendif1528:
+    b .Lloop1515
+.Ldone1516:
 .Lepi_serve0:
-    ldp x19, x20, [sp, #32]
-    ldp x21, x22, [sp, #48]
-    ldp x23, x24, [sp, #64]
-    ldp x25, x26, [sp, #80]
-    ldp x27, x28, [sp, #96]
-    ldp x29, x30, [sp, #112]
-    add sp, sp, #128
+    ldp x19, x20, [sp, #48]
+    ldp x21, x22, [sp, #64]
+    ldp x23, x24, [sp, #80]
+    ldp x25, x26, [sp, #96]
+    ldp x27, x28, [sp, #112]
+    ldp x29, x30, [sp, #128]
+    add sp, sp, #144
     ret
     // boundary profile: body
     // inlined clock_now  meaning b6b274efcf14
     // primitive mrs
-.Lhookb1516:
+.Lhookb1530:
     mrs x9, cntvct_el0
     mov x0, x9
     movn x10, #0xff00, lsl #48
     and x9, x0, x10
-    str x9, [sp, #8]
-    b .Linl1558
-.Linl1558:
-    b .Lhookr1517
+    str x9, [sp, #32]
+    b .Linl1572
+.Linl1572:
+    b .Lhookr1531
     // boundary profile: body
     // inlined clock_now  meaning b6b274efcf14
     // primitive mrs
-.Lhookb1519:
+.Lhookb1533:
     mrs x9, cntvct_el0
     mov x0, x9
     movn x10, #0xff00, lsl #48
     and x9, x0, x10
-    str x9, [sp, #16]
-    b .Linl1559
+    str x9, [sp, #40]
+    b .Linl1573
     // td = ...
-.Linl1559:
-    ldr x9, [sp, #16]
-    ldr x10, [sp, #8]
+.Linl1573:
+    ldr x9, [sp, #40]
+    ldr x10, [sp, #32]
     movn x11, #0xff00, lsl #48
     and x10, x10, x11
     sub x9, x9, x10
-    mov x24, x9
-    cmp x24, #0
-    b.lt .Ls1562
+    mov x25, x9
+    cmp x25, #0
+    b.lt .Ls1576
     movz x10, #0x2, lsl #0
-    adrp x16, #0xc000
+    adrp x16, #0xe000
     add x16, x16, #888
     ldr x10, [x16, x10, lsl #3]
     movz x11, #0xffff, lsl #0
     movk x11, #0xffff, lsl #16
     and x10, x10, x11
-    cmp x24, x10
-    b.le .Lendif1561
+    cmp x25, x10
+    b.le .Lendif1575
     // td = ...
-.Ls1562:
+.Ls1576:
     movz x9, #0x0, lsl #0
-    mov x24, x9
-.Lendif1561:
+    mov x25, x9
+.Lendif1575:
     movz x9, #0x7, lsl #0
-    ldr x16, [x18, #648]
+    ldr x16, [x18, #688]
     ldr x9, [x16, x9, lsl #3]
     movn x10, #0xffff, lsl #48
     and x9, x9, x10
-    add x9, x9, x24
+    add x9, x9, x25
     movz x10, #0x7, lsl #0
-    ldr x16, [x18, #648]
+    ldr x16, [x18, #688]
     str x9, [x16, x10, lsl #3]
-    b .Lhookr1520
-    // fn main  meaning 1464e90b6144  intents C-1, T-1, N-11
+    b .Lhookr1534
+    // fn main  meaning b4db0180dee5  intents C-1, T-1, N-11
 main:
-    sub sp, sp, #224
-    stp x29, x30, [sp, #208]
-    add x29, sp, #208
-    stp x19, x20, [sp, #128]
-    stp x21, x22, [sp, #144]
-    stp x23, x24, [sp, #160]
-    stp x25, x26, [sp, #176]
-    stp x27, x28, [sp, #192]
+    sub sp, sp, #256
+    stp x29, x30, [sp, #240]
+    add x29, sp, #240
+    stp x19, x20, [sp, #160]
+    stp x21, x22, [sp, #176]
+    stp x23, x24, [sp, #192]
+    stp x25, x26, [sp, #208]
+    stp x27, x28, [sp, #224]
     // call put_cmsg
     movz x9, #0x0, lsl #0
     movz x10, #0x60, lsl #0
@@ -21216,25 +21410,25 @@ main:
     movz x9, #0x0, lsl #0
     mov x28, x9
     // loop (bound 8, proved)
-.Lloop1563:
+.Lloop1577:
     cmp x28, #8
-    b.ge .Ldone1564
+    b.ge .Ldone1578
     // acquire lock s, a stripe
-    adrp x16, #0x1d000
+    adrp x16, #0x1f000
     add x16, x16, #192
     add x16, x16, x28, lsl #6
     movz x17, #0x1, lsl #0
-.Lspin1565:
+.Lspin1579:
     ldaxr x9, [x16]
-    cbnz x9, .Lspin1565
+    cbnz x9, .Lspin1579
     stxr w9, x17, [x16]
-    cbnz x9, .Lspin1565
+    cbnz x9, .Lspin1579
     add x11, x28, #1
-    ldr x16, [x18, #328]
+    ldr x16, [x18, #336]
     strb w11, [x16]
     // ib = ...
     movz x9, #0x0, lsl #0
-    ldr x16, [x18, #328]
+    ldr x16, [x18, #336]
     ldrb w9, [x16, x9]
     sub x9, x9, #1
     movz x10, #0xad23, lsl #0
@@ -21242,7 +21436,7 @@ main:
     mov x19, x9
     // cb = ...
     movz x9, #0x0, lsl #0
-    ldr x16, [x18, #328]
+    ldr x16, [x18, #336]
     ldrb w9, [x16, x9]
     sub x9, x9, #1
     movz x10, #0x2, lsl #16
@@ -21251,72 +21445,72 @@ main:
     // z0 = ...
     mov x27, x19
     // loop (bound 44323, proved)
-.Lloop1566:
+.Lloop1580:
     movz x11, #0xad23, lsl #0
     add x10, x19, x11
     cmp x27, x10
-    b.ge .Ldone1567
-    ldr x16, [x18, #456]
+    b.ge .Ldone1581
+    ldr x16, [x18, #472]
     ldr w9, [x16, x27, lsl #2]
     cmp x9, #0
-    b.eq .Lendif1569
+    b.eq .Lendif1583
     // release lock s, the stripe held
-    ldr x16, [x18, #328]
+    ldr x16, [x18, #336]
     ldrb w9, [x16]
     sub x9, x9, #1
-    adrp x17, #0x1d000
+    adrp x17, #0x1f000
     add x17, x17, #192
     add x17, x17, x9, lsl #6
     stlr xzr, [x17]
     strb wzr, [x16]
     b .Lepi_main
     // z0 = ...
-.Lendif1569:
+.Lendif1583:
     add x9, x27, #1
     mov x27, x9
-    b .Lloop1566
+    b .Lloop1580
     // a = ...
-.Ldone1567:
+.Ldone1581:
     mov x21, x20
     // loop (bound 131072, proved)
-.Lloop1570:
+.Lloop1584:
     movz x11, #0x2, lsl #16
     add x10, x20, x11
     cmp x21, x10
-    b.ge .Ldone1571
+    b.ge .Ldone1585
     movn x9, #0x0, lsl #0
-    adrp x16, #0x34c000
-    add x16, x16, #1440
+    adrp x16, #0x371000
+    add x16, x16, #1504
     ldr x16, [x16, #0]
     str x9, [x16, x21, lsl #3]
     // a = ...
     add x9, x21, #1
     mov x21, x9
-    b .Lloop1570
+    b .Lloop1584
     // b = ...
-.Ldone1571:
+.Ldone1585:
     mov x22, x19
     // loop (bound 44323, proved)
-.Lloop1572:
+.Lloop1586:
     movz x11, #0xad23, lsl #0
     add x10, x19, x11
     cmp x22, x10
-    b.ge .Ldone1573
+    b.ge .Ldone1587
     movz x9, #0x0, lsl #0
-    adrp x16, #0x34c000
-    add x16, x16, #1416
+    adrp x16, #0x371000
+    add x16, x16, #1480
     ldr x16, [x16, #0]
     strb w9, [x16, x22]
     // b = ...
     add x9, x22, #1
     mov x22, x9
-    b .Lloop1572
+    b .Lloop1586
     // release lock s, the stripe held
-.Ldone1573:
-    ldr x16, [x18, #328]
+.Ldone1587:
+    ldr x16, [x18, #336]
     ldrb w9, [x16]
     sub x9, x9, #1
-    adrp x17, #0x1d000
+    adrp x17, #0x1f000
     add x17, x17, #192
     add x17, x17, x9, lsl #6
     stlr xzr, [x17]
@@ -21324,71 +21518,71 @@ main:
     // k0 = ...
     add x9, x28, #1
     mov x28, x9
-    b .Lloop1563
+    b .Lloop1577
     // e = ...
-.Ldone1564:
+.Ldone1578:
     movz x9, #0x0, lsl #0
     mov x23, x9
     // loop (bound 128, proved)
-.Lloop1574:
+.Lloop1588:
     cmp x23, #128
-    b.ge .Ldone1575
+    b.ge .Ldone1589
     movz x9, #0x0, lsl #0
     ldr x16, [x18, #40]
     strb w9, [x16, x23]
     // e = ...
     add x9, x23, #1
     mov x23, x9
-    b .Lloop1574
+    b .Lloop1588
     // f = ...
-.Ldone1575:
+.Ldone1589:
     movz x9, #0x0, lsl #0
     mov x24, x9
     // loop (bound 128, proved)
-.Lloop1576:
+.Lloop1590:
     cmp x24, #128
-    b.ge .Ldone1577
+    b.ge .Ldone1591
     movn x9, #0x0, lsl #0
-    ldr x16, [x18, #112]
+    ldr x16, [x18, #120]
     str x9, [x16, x24, lsl #3]
     // f = ...
     add x9, x24, #1
     mov x24, x9
-    b .Lloop1576
+    b .Lloop1590
     // g = ...
-.Ldone1577:
+.Ldone1591:
     movz x9, #0x0, lsl #0
     mov x25, x9
     // loop (bound 4096, proved)
-.Lloop1578:
+.Lloop1592:
     movz x10, #0x1000, lsl #0
     cmp x25, x10
-    b.ge .Ldone1579
+    b.ge .Ldone1593
     movn x9, #0x0, lsl #0
-    ldr x16, [x18, #464]
+    ldr x16, [x18, #480]
     str x9, [x16, x25, lsl #3]
     // g = ...
     add x9, x25, #1
     mov x25, x9
-    b .Lloop1578
+    b .Lloop1592
     // h = ...
-.Ldone1579:
+.Ldone1593:
     movz x9, #0x0, lsl #0
     mov x26, x9
     // loop (bound 1024, proved)
-.Lloop1580:
+.Lloop1594:
     cmp x26, #1024
-    b.ge .Ldone1581
+    b.ge .Ldone1595
     movn x9, #0x0, lsl #0
     ldr x16, [x18, #88]
     str x9, [x16, x26, lsl #3]
     // h = ...
     add x9, x26, #1
     mov x26, x9
-    b .Lloop1580
+    b .Lloop1594
     // inlined clock_init  meaning a56bbd92f87d
     // primitive mrs
-.Ldone1581:
+.Ldone1595:
     mrs x9, cntfrq_el0
     mov x0, x9
     // f@clock_init129 = ...
@@ -21397,36 +21591,48 @@ main:
     and x9, x0, x10
     mov x0, x9
     cmp x0, #0
-    b.ne .Lendif1584
+    b.ne .Lendif1598
     // f@clock_init129 = ...
     movz x9, #0xaca0, lsl #0
     movk x9, #0x3b9, lsl #16
     mov x0, x9
-.Lendif1584:
+.Lendif1598:
     movz x10, #0x5, lsl #0
     sdiv x9, x0, x10
     add x9, x9, #1
     movz x10, #0x0, lsl #0
-    adrp x16, #0xc000
+    adrp x16, #0xe000
     add x16, x16, #888
     str x9, [x16, x10, lsl #3]
     movz x10, #0x4, lsl #0
     mul x9, x0, x10
     movz x10, #0x1, lsl #0
-    adrp x16, #0xc000
+    adrp x16, #0xe000
     add x16, x16, #888
     str x9, [x16, x10, lsl #3]
     movz x10, #0x2, lsl #0
-    adrp x16, #0xc000
+    adrp x16, #0xe000
     add x16, x16, #888
     str x0, [x16, x10, lsl #3]
+    // slp = ...
+.Linl1596:
+    movz x9, #0x0, lsl #0
+    str x9, [sp, #16]
+    movz x9, #0x1, lsl #0
+    movz x10, #0x1, lsl #0
+    ldr x16, [x18, #352]
+    str x9, [x16, x10, lsl #3]
+    // call irq_setup
+    movz x9, #0x2, lsl #0
+    mov x0, x9
+    bl irq_setup
+    str x0, [sp, #16]
     // call net_init
-.Linl1582:
     bl net_init
-    str x0, [sp, #80]
-    ldr x9, [sp, #80]
+    str x0, [sp, #104]
+    ldr x9, [sp, #104]
     cmp x9, #0
-    b.ne .Lendif1586
+    b.ne .Lendif1600
     // call put_cmsg
     movz x9, #0x60, lsl #0
     movz x10, #0x1a, lsl #0
@@ -21434,51 +21640,20 @@ main:
     mov x1, x10
     bl put_cmsg
     b .Lepi_main
-    // call tick_init
-.Lendif1586:
-    bl tick_init
-    str x0, [sp, #8]
-    ldr x9, [sp, #8]
-    cmp x9, #1
-    b.ne .Lelse1587
-    // call put_cmsg
-    movz x9, #0x206, lsl #0
-    movz x10, #0x22, lsl #0
-    mov x0, x9
-    mov x1, x10
-    bl put_cmsg
-    b .Lendif1588
-    // call put_cmsg
-.Lelse1587:
-    movz x9, #0x228, lsl #0
-    movz x10, #0x21, lsl #0
-    mov x0, x9
-    mov x1, x10
-    bl put_cmsg
-    // csh = ...
-.Lendif1588:
-    movz x9, #0x2, lsl #0
-    str x9, [sp, #24]
-    ldr x9, [sp, #8]
-    cmp x9, #1
-    b.ne .Lendif1590
-    // csh = ...
-    movz x9, #0x0, lsl #0
-    str x9, [sp, #24]
     // acquire lock s, a stripe
-.Lendif1590:
+.Lendif1600:
     movz x10, #0x0, lsl #0
-    adrp x16, #0x1d000
+    adrp x16, #0x1f000
     add x16, x16, #192
     add x16, x16, x10, lsl #6
     movz x17, #0x1, lsl #0
-.Lspin1591:
+.Lspin1601:
     ldaxr x9, [x16]
-    cbnz x9, .Lspin1591
+    cbnz x9, .Lspin1601
     stxr w9, x17, [x16]
-    cbnz x9, .Lspin1591
+    cbnz x9, .Lspin1601
     add x11, x10, #1
-    ldr x16, [x18, #328]
+    ldr x16, [x18, #336]
     strb w11, [x16]
     // primitive hook_set
     movz x9, #0x0, lsl #0
@@ -21486,37 +21661,37 @@ main:
     mov x0, x9
     mov x1, x10
     bl __hook_set
-    str x0, [sp, #16]
-    ldr x9, [sp, #16]
+    str x0, [sp, #24]
+    ldr x9, [sp, #24]
     cmp x9, #1
-    b.ne .Lendif1593
+    b.ne .Lendif1603
     movz x9, #0x1, lsl #0
     movz x10, #0x0, lsl #0
-    adrp x16, #0x3c000
-    add x16, x16, #320
+    adrp x16, #0x3e000
+    add x16, x16, #328
     strb w9, [x16, x10]
     // primitive hook_set
-.Lendif1593:
+.Lendif1603:
     movz x9, #0x1, lsl #0
     movz x10, #0x1, lsl #0
     mov x0, x9
     mov x1, x10
     bl __hook_set
-    str x0, [sp, #16]
-    ldr x9, [sp, #16]
+    str x0, [sp, #24]
+    ldr x9, [sp, #24]
     cmp x9, #1
-    b.ne .Lendif1595
+    b.ne .Lendif1605
     movz x9, #0x1, lsl #0
     movz x10, #0x1, lsl #0
-    adrp x16, #0x3c000
-    add x16, x16, #320
+    adrp x16, #0x3e000
+    add x16, x16, #328
     strb w9, [x16, x10]
     // release lock s, the stripe held
-.Lendif1595:
-    ldr x16, [x18, #328]
+.Lendif1605:
+    ldr x16, [x18, #336]
     ldrb w9, [x16]
     sub x9, x9, #1
-    adrp x17, #0x1d000
+    adrp x17, #0x1f000
     add x17, x17, #192
     add x17, x17, x9, lsl #6
     stlr xzr, [x17]
@@ -21528,14 +21703,14 @@ main:
     mov x1, x10
     bl put_cmsg
     // call put_cmsg
-    movz x9, #0x249, lsl #0
+    movz x9, #0x2a6, lsl #0
     movz x10, #0x10, lsl #0
     mov x0, x9
     mov x1, x10
     bl put_cmsg
     // call put_hex
     movz x9, #0x1, lsl #0
-    ldr x16, [x18, #416]
+    ldr x16, [x18, #432]
     ldr x9, [x16, x9, lsl #3]
     movz x10, #0x8, lsl #0
     mov x0, x9
@@ -21543,173 +21718,248 @@ main:
     bl put_hex
     // call put_hex
     movz x9, #0x2, lsl #0
-    ldr x16, [x18, #416]
+    ldr x16, [x18, #432]
     ldr x9, [x16, x9, lsl #3]
     movz x10, #0x4, lsl #0
     mov x0, x9
     mov x1, x10
     bl put_hex
     // call put_cmsg
-    movz x9, #0x259, lsl #0
+    movz x9, #0x2b6, lsl #0
     movz x10, #0x2, lsl #0
     mov x0, x9
     mov x1, x10
     bl put_cmsg
     // call log_init
     bl log_init
-    str x0, [sp, #48]
-    ldr x9, [sp, #48]
+    str x0, [sp, #72]
+    ldr x9, [sp, #72]
     cmp x9, #1
-    b.ne .Lelse1596
+    b.ne .Lelse1606
     // call put_cmsg
     movz x9, #0x1ab, lsl #0
     movz x10, #0x47, lsl #0
     mov x0, x9
     mov x1, x10
     bl put_cmsg
-    b .Lendif1597
+    b .Lendif1607
     // call put_cmsg
-.Lelse1596:
+.Lelse1606:
     movz x9, #0x1f2, lsl #0
     movz x10, #0x14, lsl #0
     mov x0, x9
     mov x1, x10
     bl put_cmsg
-    // nq = ...
-.Lendif1597:
+    // call tick_init
+.Lendif1607:
+    bl tick_init
+    str x0, [sp, #32]
+    str x1, [sp, #64]
+    // ton = ...
+    movz x9, #0x0, lsl #0
+    str x9, [sp, #0]
+    ldr x9, [sp, #32]
+    cmp x9, #0
+    b.eq .Lendif1609
+    // ton = ...
     movz x9, #0x1, lsl #0
     str x9, [sp, #0]
+.Lendif1609:
+    ldr x9, [sp, #0]
+    cmp x9, #0
+    b.ne .Lendif1611
+    // slp = ...
+    movz x9, #0x0, lsl #0
+    str x9, [sp, #16]
+.Lendif1611:
+    ldr x9, [sp, #16]
+    cmp x9, #1
+    b.ne .Lelse1612
+    // call put_cmsg
+    movz x9, #0x206, lsl #0
+    movz x10, #0x39, lsl #0
+    mov x0, x9
+    mov x1, x10
+    bl put_cmsg
+    b .Lendif1613
+    // call put_cmsg
+.Lelse1612:
+    movz x9, #0x23f, lsl #0
+    movz x10, #0x24, lsl #0
+    mov x0, x9
+    mov x1, x10
+    bl put_cmsg
+.Lendif1613:
+    ldr x9, [sp, #0]
+    cmp x9, #1
+    b.ne .Lelse1614
+    // call put_cmsg
+    movz x9, #0x263, lsl #0
+    movz x10, #0x22, lsl #0
+    mov x0, x9
+    mov x1, x10
+    bl put_cmsg
+    b .Lendif1615
+    // call put_cmsg
+.Lelse1614:
+    movz x9, #0x285, lsl #0
+    movz x10, #0x21, lsl #0
+    mov x0, x9
+    mov x1, x10
+    bl put_cmsg
+    // csh = ...
+.Lendif1615:
+    movz x9, #0x2, lsl #0
+    str x9, [sp, #40]
+    ldr x9, [sp, #0]
+    cmp x9, #1
+    b.ne .Lendif1617
+    // csh = ...
+    movz x9, #0x0, lsl #0
+    str x9, [sp, #40]
+    // nq = ...
+.Lendif1617:
+    movz x9, #0x1, lsl #0
+    str x9, [sp, #8]
     movz x9, #0x11, lsl #0
-    ldr x16, [x18, #96]
+    ldr x16, [x18, #104]
     ldr x9, [x16, x9, lsl #3]
     movz x10, #0xffff, lsl #0
     and x9, x9, x10
     movz x10, #0x0, lsl #0
-    ldr x16, [x18, #488]
+    ldr x16, [x18, #504]
     strh w9, [x16, x10, lsl #1]
     // call cpu_find
     movz x9, #0x1, lsl #0
     mov x0, x9
     bl cpu_find
-    str x0, [sp, #72]
-    str x1, [sp, #40]
-    str x2, [sp, #32]
+    str x0, [sp, #96]
+    str x1, [sp, #56]
+    str x2, [sp, #48]
     // okc = ...
     movz x9, #0x0, lsl #0
-    str x9, [sp, #88]
+    str x9, [sp, #112]
     // qc = ...
     movz x9, #0x0, lsl #0
-    str x9, [sp, #104]
-    ldr x9, [sp, #32]
+    str x9, [sp, #128]
+    ldr x9, [sp, #48]
     cmp x9, #1
-    b.ne .Lendif1599
+    b.ne .Lendif1619
     // okc = ...
     movz x9, #0x1, lsl #0
-    str x9, [sp, #88]
+    str x9, [sp, #112]
     // mh = ...
     movz x9, #0x1, lsl #0
-    ldr x16, [x18, #416]
+    ldr x16, [x18, #432]
     ldr x9, [x16, x9, lsl #3]
-    str x9, [sp, #56]
+    str x9, [sp, #80]
     // ml = ...
     movz x9, #0x2, lsl #0
-    ldr x16, [x18, #416]
+    ldr x16, [x18, #432]
     ldr x9, [x16, x9, lsl #3]
-    str x9, [sp, #64]
+    str x9, [sp, #88]
     // as core 1: its per-core copies
-    adrp x18, #0x34c000
-    add x18, x18, #544
-    ldr x9, [sp, #8]
+    adrp x18, #0x370000
+    add x18, x18, #608
+    ldr x9, [sp, #0]
     movz x10, #0x0, lsl #0
-    ldr x16, [x18, #672]
+    ldr x16, [x18, #712]
     str x9, [x16, x10, lsl #3]
-    ldr x9, [sp, #56]
+    ldr x9, [sp, #16]
+    movz x10, #0x0, lsl #0
+    ldr x16, [x18, #624]
+    str x9, [x16, x10, lsl #3]
+    movz x9, #0x2, lsl #0
     movz x10, #0x1, lsl #0
-    ldr x16, [x18, #416]
+    ldr x16, [x18, #352]
     str x9, [x16, x10, lsl #3]
-    ldr x9, [sp, #64]
+    ldr x9, [sp, #80]
+    movz x10, #0x1, lsl #0
+    ldr x16, [x18, #432]
+    str x9, [x16, x10, lsl #3]
+    ldr x9, [sp, #88]
     movz x10, #0x2, lsl #0
-    ldr x16, [x18, #416]
+    ldr x16, [x18, #432]
     str x9, [x16, x10, lsl #3]
     // call net_queues
     bl net_queues
-    str x0, [sp, #88]
+    str x0, [sp, #112]
     // qc = ...
     movz x9, #0x11, lsl #0
-    ldr x16, [x18, #96]
+    ldr x16, [x18, #104]
     ldr x9, [x16, x9, lsl #3]
     movz x10, #0xffff, lsl #0
     and x9, x9, x10
-    str x9, [sp, #104]
+    str x9, [sp, #128]
     movz x9, #0x0, lsl #0
-    adrp x16, #0x47000
+    adrp x16, #0x48000
     add x16, x16, #512
     ldr x9, [x16, x9, lsl #3]
     cmp x9, #1
-    b.ne .Lendif1601
+    b.ne .Lendif1621
     // call log_queue
     movz x9, #0x2, lsl #0
     mov x0, x9
     bl log_queue
-    str x0, [sp, #96]
-    ldr x9, [sp, #96]
+    str x0, [sp, #120]
+    ldr x9, [sp, #120]
     cmp x9, #1
-    b.ne .Lendif1603
+    b.ne .Lendif1623
     // inlined log_place  meaning 8bcb795582e6
     // part@log_place130 = ...
     movz x9, #0x1, lsl #0
-    adrp x16, #0x47000
+    adrp x16, #0x48000
     add x16, x16, #512
     ldr x9, [x16, x9, lsl #3]
     mov x0, x9
     cmp x0, #128
-    b.lt .Ls1607
+    b.lt .Ls1627
     movz x10, #0x100, lsl #32
     cmp x0, x10
-    b.le .Lendif1606
-.Ls1607:
+    b.le .Lendif1626
+.Ls1627:
     movz x9, #0x0, lsl #0
     movz x10, #0x9, lsl #0
-    ldr x16, [x18, #368]
+    ldr x16, [x18, #384]
     str x9, [x16, x10, lsl #3]
-    b .Linl1604
-.Lendif1606:
+    b .Linl1624
+.Lendif1626:
     movz x10, #0x7, lsl #0
-    ldr x16, [x18, #368]
+    ldr x16, [x18, #384]
     str x0, [x16, x10, lsl #3]
     movz x9, #0x2, lsl #0
     sub x9, x9, #1
     mul x9, x9, x0
     add x9, x9, #8
     movz x10, #0x6, lsl #0
-    ldr x16, [x18, #368]
+    ldr x16, [x18, #384]
     str x9, [x16, x10, lsl #3]
     movz x9, #0x2, lsl #0
-    adrp x16, #0x47000
+    adrp x16, #0x48000
     add x16, x16, #512
     ldr x9, [x16, x9, lsl #3]
     movz x10, #0xffff, lsl #0
     movk x10, #0xffff, lsl #16
     and x9, x9, x10
     movz x10, #0xa, lsl #0
-    ldr x16, [x18, #368]
+    ldr x16, [x18, #384]
     str x9, [x16, x10, lsl #3]
-.Linl1604:
-.Lendif1603:
-.Lendif1601:
-    adrp x18, #0x34b000
-    add x18, x18, #3888
-.Lendif1599:
-    ldr x9, [sp, #88]
+.Linl1624:
+.Lendif1623:
+.Lendif1621:
+    adrp x18, #0x36f000
+    add x18, x18, #3912
+.Lendif1619:
+    ldr x9, [sp, #112]
     cmp x9, #1
-    b.ne .Lelse1608
+    b.ne .Lelse1628
     // primitive cpu_start
-    ldr x9, [sp, #72]
+    ldr x9, [sp, #96]
     mov x1, x9
-    ldr x9, [sp, #40]
+    ldr x9, [sp, #56]
     mov x4, x9
-    adrp x9, #0x34c000
-    add x9, x9, #1344
+    adrp x9, #0x370000
+    add x9, x9, #1408
     mrs x10, mair_el1
     str x10, [x9, #0]
     mrs x10, tcr_el1
@@ -21718,20 +21968,20 @@ main:
     str x10, [x9, #16]
     mrs x10, sctlr_el1
     str x10, [x9, #24]
-    adrp x10, #0x36c000
-    add x10, x10, #2192
+    adrp x10, #0x390000
+    add x10, x10, #2288
     str x10, [x9, #32]
-    adrp x10, #0x34c000
-    add x10, x10, #544
+    adrp x10, #0x370000
+    add x10, x10, #608
     str x10, [x9, #40]
-    adrp x10, #-0x11000
+    adrp x10, #-0x12000
     add x10, x10, #0
     str x10, [x9, #48]
     mrs x10, cpacr_el1
     str x10, [x9, #56]
     dc cvac, x9
-    adrp x10, #-0x10000
-    add x10, x10, #3272
+    adrp x10, #-0x11000
+    add x10, x10, #3608
     dc cvac, x10
     add x10, x10, #64
     dc cvac, x10
@@ -21741,92 +21991,118 @@ main:
     dsb sy
     movz x0, #0x3, lsl #0
     movk x0, #0xc400, lsl #16
-    adrp x2, #-0x10000
-    add x2, x2, #3272
+    adrp x2, #-0x11000
+    add x2, x2, #3608
     mov x3, x9
-    cbz x4, .Lsmc1610
+    cbz x4, .Lsmc1630
     hvc #0
-    b .Lpsci1611
-.Lsmc1610:
+    b .Lpsci1631
+.Lsmc1630:
     smc #0
-.Lpsci1611:
-    str x0, [sp, #112]
-    ldr x9, [sp, #112]
+.Lpsci1631:
+    str x0, [sp, #136]
+    ldr x9, [sp, #136]
     cmp x9, #0
-    b.ne .Lelse1612
+    b.ne .Lelse1632
     // call put_cmsg
-    movz x9, #0x260, lsl #0
+    movz x9, #0x2bd, lsl #0
     movz x10, #0x16, lsl #0
     mov x0, x9
     mov x1, x10
     bl put_cmsg
-    ldr x9, [sp, #104]
-    ldr x10, [sp, #0]
-    ldr x16, [x18, #488]
+    ldr x9, [sp, #128]
+    ldr x10, [sp, #8]
+    ldr x16, [x18, #504]
     strh w9, [x16, x10, lsl #1]
     // nq = ...
-    ldr x9, [sp, #0]
+    ldr x9, [sp, #8]
     add x9, x9, #1
-    str x9, [sp, #0]
-    b .Lendif1613
+    str x9, [sp, #8]
+    b .Lendif1633
     // call put_cmsg
-.Lelse1612:
-    movz x9, #0x276, lsl #0
+.Lelse1632:
+    movz x9, #0x2d3, lsl #0
     movz x10, #0x18, lsl #0
     mov x0, x9
     mov x1, x10
     bl put_cmsg
-.Lendif1613:
-    b .Lendif1609
+.Lendif1633:
+    b .Lendif1629
     // call put_cmsg
-.Lelse1608:
-    movz x9, #0x276, lsl #0
+.Lelse1628:
+    movz x9, #0x2d3, lsl #0
     movz x10, #0x18, lsl #0
     mov x0, x9
     mov x1, x10
     bl put_cmsg
-.Lendif1609:
-    ldr x9, [sp, #0]
+.Lendif1629:
+    ldr x9, [sp, #8]
     cmp x9, #1
-    b.le .Lendif1615
+    b.le .Lendif1635
     // call rss_set
-    ldr x9, [sp, #0]
+    ldr x9, [sp, #8]
     mov x0, x9
     bl rss_set
-    str x0, [sp, #120]
-    ldr x9, [sp, #120]
+    str x0, [sp, #144]
+    ldr x9, [sp, #144]
     cmp x9, #0
-    b.ne .Lelse1616
+    b.ne .Lelse1636
     // call put_cmsg
-    movz x9, #0x28e, lsl #0
+    movz x9, #0x2eb, lsl #0
     movz x10, #0x2c, lsl #0
     mov x0, x9
     mov x1, x10
     bl put_cmsg
-    b .Lendif1617
+    b .Lendif1637
     // call put_cmsg
-.Lelse1616:
-    movz x9, #0x2ba, lsl #0
+.Lelse1636:
+    movz x9, #0x317, lsl #0
     movz x10, #0x2e, lsl #0
     mov x0, x9
     mov x1, x10
     bl put_cmsg
+    // inlined tick_go  meaning 57aaff84792b
+.Lendif1637:
+.Lendif1635:
+    ldr x9, [sp, #32]
+    mov x0, x9
+    ldr x9, [sp, #64]
+    mov x1, x9
+    cmp x0, #0
+    b.ne .Lendif1640
+    movz x9, #0x0, lsl #0
+    str x9, [sp, #152]
+    b .Linl1638
+.Lendif1640:
+    movz x10, #0x0, lsl #0
+    ldr x16, [x18, #672]
+    str x0, [x16, x10, lsl #3]
+    movz x10, #0x1, lsl #0
+    ldr x16, [x18, #672]
+    str x1, [x16, x10, lsl #3]
+    // primitive irq_on
+    isb
+    msr daifclr, #0x2
+    movz x9, #0x1, lsl #0
+    str x9, [sp, #152]
+    b .Linl1638
     // call serve0
-.Lendif1617:
-.Lendif1615:
-    ldr x9, [sp, #8]
-    ldr x10, [sp, #24]
+.Linl1638:
+    ldr x9, [sp, #0]
+    ldr x10, [sp, #40]
+    ldr x11, [sp, #16]
     mov x0, x9
     mov x1, x10
+    mov x2, x11
     bl serve0
 .Lepi_main:
-    ldp x19, x20, [sp, #128]
-    ldp x21, x22, [sp, #144]
-    ldp x23, x24, [sp, #160]
-    ldp x25, x26, [sp, #176]
-    ldp x27, x28, [sp, #192]
-    ldp x29, x30, [sp, #208]
-    add sp, sp, #224
+    ldp x19, x20, [sp, #160]
+    ldp x21, x22, [sp, #176]
+    ldp x23, x24, [sp, #192]
+    ldp x25, x26, [sp, #208]
+    ldp x27, x28, [sp, #224]
+    ldp x29, x30, [sp, #240]
+    add sp, sp, #256
     ret
     // fn http_tenant  meaning 96352c0f8ee4  intents H-2
 http_tenant:
@@ -21838,51 +22114,7 @@ http_tenant:
     mov x20, x0
     mov x19, x1
     cmp x19, #2
-    b.ne .Lendif1619
-    // inlined http_same  meaning d21705c3bef1
-    mov x3, x20
-    mov x1, x19
-    // d@http_same131 = ...
-    movz x9, #0x0, lsl #0
-    mov x2, x9
-    // j@http_same131 = ...
-    movz x9, #0x0, lsl #0
-    mov x0, x9
-    // loop (bound 64, proved)
-.Lloop1621:
-    cmp x0, x1
-    b.ge .Ldone1622
-    add x9, x3, x0
-    ldr x16, [x18, #24]
-    ldrb w9, [x16, x9]
-    adrp x16, #0x42000
-    add x16, x16, #3016
-    ldrb w10, [x16, x0]
-    cmp x9, x10
-    b.eq .Lendif1624
-    // d@http_same131 = ...
-    movz x9, #0x1, lsl #0
-    mov x2, x9
-    // j@http_same131 = ...
-.Lendif1624:
-    add x9, x0, #1
-    mov x0, x9
-    b .Lloop1621
-.Ldone1622:
-    movz x9, #0x1, lsl #0
-    sub x9, x9, x2
-    mov x21, x9
-    b .Linl1620
-.Linl1620:
-    cmp x21, #1
-    b.ne .Lendif1626
-    movz x9, #0x0, lsl #0
-    mov x0, x9
-    b .Lepi_http_tenant
-.Lendif1626:
-.Lendif1619:
-    cmp x19, #2
-    b.ne .Lendif1628
+    b.ne .Lendif1642
     // inlined http_same  meaning d21705c3bef1
     mov x3, x20
     mov x1, x19
@@ -21893,39 +22125,83 @@ http_tenant:
     movz x9, #0x0, lsl #0
     mov x0, x9
     // loop (bound 64, proved)
-.Lloop1630:
+.Lloop1644:
     cmp x0, x1
-    b.ge .Ldone1631
+    b.ge .Ldone1645
+    add x9, x3, x0
+    ldr x16, [x18, #24]
+    ldrb w9, [x16, x9]
+    adrp x16, #0x44000
+    add x16, x16, #3024
+    ldrb w10, [x16, x0]
+    cmp x9, x10
+    b.eq .Lendif1647
+    // d@http_same132 = ...
+    movz x9, #0x1, lsl #0
+    mov x2, x9
+    // j@http_same132 = ...
+.Lendif1647:
+    add x9, x0, #1
+    mov x0, x9
+    b .Lloop1644
+.Ldone1645:
+    movz x9, #0x1, lsl #0
+    sub x9, x9, x2
+    mov x21, x9
+    b .Linl1643
+.Linl1643:
+    cmp x21, #1
+    b.ne .Lendif1649
+    movz x9, #0x0, lsl #0
+    mov x0, x9
+    b .Lepi_http_tenant
+.Lendif1649:
+.Lendif1642:
+    cmp x19, #2
+    b.ne .Lendif1651
+    // inlined http_same  meaning d21705c3bef1
+    mov x3, x20
+    mov x1, x19
+    // d@http_same133 = ...
+    movz x9, #0x0, lsl #0
+    mov x2, x9
+    // j@http_same133 = ...
+    movz x9, #0x0, lsl #0
+    mov x0, x9
+    // loop (bound 64, proved)
+.Lloop1653:
+    cmp x0, x1
+    b.ge .Ldone1654
     add x9, x3, x0
     ldr x16, [x18, #24]
     ldrb w9, [x16, x9]
     add x10, x0, #2
-    adrp x16, #0x42000
-    add x16, x16, #3016
+    adrp x16, #0x44000
+    add x16, x16, #3024
     ldrb w10, [x16, x10]
     cmp x9, x10
-    b.eq .Lendif1633
-    // d@http_same132 = ...
+    b.eq .Lendif1656
+    // d@http_same133 = ...
     movz x9, #0x1, lsl #0
     mov x2, x9
-    // j@http_same132 = ...
-.Lendif1633:
+    // j@http_same133 = ...
+.Lendif1656:
     add x9, x0, #1
     mov x0, x9
-    b .Lloop1630
-.Ldone1631:
+    b .Lloop1653
+.Ldone1654:
     movz x9, #0x1, lsl #0
     sub x9, x9, x2
     mov x21, x9
-    b .Linl1629
-.Linl1629:
+    b .Linl1652
+.Linl1652:
     cmp x21, #1
-    b.ne .Lendif1635
+    b.ne .Lendif1658
     movz x9, #0x1, lsl #0
     mov x0, x9
     b .Lepi_http_tenant
-.Lendif1635:
-.Lendif1628:
+.Lendif1658:
+.Lendif1651:
     movn x9, #0x0, lsl #0
     mov x0, x9
     b .Lepi_http_tenant
@@ -21954,347 +22230,347 @@ http_header:
     movz x9, #0x0, lsl #0
     mov x19, x9
     // loop (bound 2048, proved)
-.Lloop1636:
+.Lloop1659:
     cmp x19, x23
-    b.ge .Ldone1637
+    b.ge .Ldone1660
     ldr x16, [x18, #24]
     ldrb w9, [x16, x19]
     cmp x9, #58
-    b.ne .Lendif1639
+    b.ne .Lendif1662
     // p = ...
     mov x21, x19
-    b .Ldone1637
+    b .Ldone1660
     // i = ...
-.Lendif1639:
+.Lendif1662:
     add x9, x19, #1
     mov x19, x9
-    b .Lloop1636
-.Ldone1637:
+    b .Lloop1659
+.Ldone1660:
     cmp x21, #0
-    b.gt .Lendif1641
+    b.gt .Lendif1664
     movz x9, #0x1, lsl #0
     mov x0, x9
     b .Lepi_http_header
     // i = ...
-.Lendif1641:
+.Lendif1664:
     movz x9, #0x0, lsl #0
     mov x19, x9
     // loop (bound 2048, proved)
-.Lloop1642:
+.Lloop1665:
     cmp x19, x21
-    b.ge .Ldone1643
+    b.ge .Ldone1666
     movz x9, #0x0, lsl #0
     ldr x16, [x18, #24]
     ldrb w10, [x16, x19]
     cmp x10, #97
-    b.lt .Ls1648
+    b.lt .Ls1671
     ldr x16, [x18, #24]
     ldrb w10, [x16, x19]
     cmp x10, #122
-    b.le .Ls1647
-.Ls1648:
+    b.le .Ls1670
+.Ls1671:
     ldr x16, [x18, #24]
     ldrb w10, [x16, x19]
     cmp x10, #65
-    b.lt .Ls1649
+    b.lt .Ls1672
     ldr x16, [x18, #24]
     ldrb w10, [x16, x19]
     cmp x10, #90
-    b.le .Ls1647
-.Ls1649:
+    b.le .Ls1670
+.Ls1672:
     ldr x16, [x18, #24]
     ldrb w10, [x16, x19]
     cmp x10, #48
-    b.lt .Ls1650
+    b.lt .Ls1673
     ldr x16, [x18, #24]
     ldrb w10, [x16, x19]
     cmp x10, #57
-    b.le .Ls1647
-.Ls1650:
+    b.le .Ls1670
+.Ls1673:
     ldr x16, [x18, #24]
     ldrb w10, [x16, x19]
     cmp x10, #33
-    b.eq .Ls1647
+    b.eq .Ls1670
     ldr x16, [x18, #24]
     ldrb w10, [x16, x19]
     cmp x10, #35
-    b.eq .Ls1647
+    b.eq .Ls1670
     ldr x16, [x18, #24]
     ldrb w10, [x16, x19]
     cmp x10, #36
-    b.eq .Ls1647
+    b.eq .Ls1670
     ldr x16, [x18, #24]
     ldrb w10, [x16, x19]
     cmp x10, #37
-    b.eq .Ls1647
+    b.eq .Ls1670
     ldr x16, [x18, #24]
     ldrb w10, [x16, x19]
     cmp x10, #38
-    b.eq .Ls1647
+    b.eq .Ls1670
     ldr x16, [x18, #24]
     ldrb w10, [x16, x19]
     cmp x10, #39
-    b.eq .Ls1647
+    b.eq .Ls1670
     ldr x16, [x18, #24]
     ldrb w10, [x16, x19]
     cmp x10, #42
-    b.eq .Ls1647
+    b.eq .Ls1670
     ldr x16, [x18, #24]
     ldrb w10, [x16, x19]
     cmp x10, #43
-    b.eq .Ls1647
+    b.eq .Ls1670
     ldr x16, [x18, #24]
     ldrb w10, [x16, x19]
     cmp x10, #45
-    b.eq .Ls1647
+    b.eq .Ls1670
     ldr x16, [x18, #24]
     ldrb w10, [x16, x19]
     cmp x10, #46
-    b.eq .Ls1647
+    b.eq .Ls1670
     ldr x16, [x18, #24]
     ldrb w10, [x16, x19]
     cmp x10, #94
-    b.eq .Ls1647
+    b.eq .Ls1670
     ldr x16, [x18, #24]
     ldrb w10, [x16, x19]
     cmp x10, #95
-    b.eq .Ls1647
+    b.eq .Ls1670
     ldr x16, [x18, #24]
     ldrb w10, [x16, x19]
     cmp x10, #96
-    b.eq .Ls1647
+    b.eq .Ls1670
     ldr x16, [x18, #24]
     ldrb w10, [x16, x19]
     cmp x10, #124
-    b.eq .Ls1647
+    b.eq .Ls1670
     ldr x16, [x18, #24]
     ldrb w10, [x16, x19]
     cmp x10, #126
-    b.ne .Lf1646
-.Ls1647:
+    b.ne .Lf1669
+.Ls1670:
     movz x9, #0x1, lsl #0
-.Lf1646:
+.Lf1669:
     cmp x9, #0
-    b.ne .Lendif1645
+    b.ne .Lendif1668
     movz x9, #0x1, lsl #0
     mov x0, x9
     b .Lepi_http_header
     // i = ...
-.Lendif1645:
+.Lendif1668:
     add x9, x19, #1
     mov x19, x9
-    b .Lloop1642
+    b .Lloop1665
     // i = ...
-.Ldone1643:
+.Ldone1666:
     add x9, x21, #1
     mov x19, x9
     // loop (bound 2048, proved)
-.Lloop1651:
+.Lloop1674:
     cmp x19, x23
-    b.ge .Ldone1652
+    b.ge .Ldone1675
     // ch = ...
     ldr x16, [x18, #24]
     ldrb w9, [x16, x19]
     mov x24, x9
     cmp x24, #32
-    b.ge .Ls1656
+    b.ge .Ls1679
     cmp x24, #9
-    b.ne .Ls1655
-.Ls1656:
+    b.ne .Ls1678
+.Ls1679:
     cmp x24, #127
-    b.ne .Lendif1654
-.Ls1655:
+    b.ne .Lendif1677
+.Ls1678:
     movz x9, #0x1, lsl #0
     mov x0, x9
     b .Lepi_http_header
     // i = ...
-.Lendif1654:
+.Lendif1677:
     add x9, x19, #1
     mov x19, x9
-    b .Lloop1651
+    b .Lloop1674
     // v0 = ...
-.Ldone1652:
+.Ldone1675:
     add x9, x21, #1
     mov x20, x9
     // v1 = ...
     mov x22, x23
     // loop (bound 2048, proved)
-.Lloop1657:
+.Lloop1680:
     cmp x20, x22
-    b.ge .Ldone1658
+    b.ge .Ldone1681
     ldr x16, [x18, #24]
     ldrb w9, [x16, x20]
     cmp x9, #32
-    b.eq .Ls1659
+    b.eq .Ls1682
     ldr x16, [x18, #24]
     ldrb w9, [x16, x20]
     cmp x9, #9
-    b.ne .Ldone1658
+    b.ne .Ldone1681
     // v0 = ...
-.Ls1659:
+.Ls1682:
     add x9, x20, #1
     mov x20, x9
-    b .Lloop1657
+    b .Lloop1680
     // loop (bound 2048, proved)
-.Ldone1658:
-.Lloop1660:
+.Ldone1681:
+.Lloop1683:
     cmp x20, x22
-    b.ge .Ldone1661
+    b.ge .Ldone1684
     sub x9, x22, #1
     ldr x16, [x18, #24]
     ldrb w9, [x16, x9]
     cmp x9, #32
-    b.eq .Ls1662
+    b.eq .Ls1685
     sub x9, x22, #1
     ldr x16, [x18, #24]
     ldrb w9, [x16, x9]
     cmp x9, #9
-    b.ne .Ldone1661
+    b.ne .Ldone1684
     // v1 = ...
-.Ls1662:
+.Ls1685:
     sub x9, x22, #1
     mov x22, x9
-    b .Lloop1660
+    b .Lloop1683
     // vn = ...
-.Ldone1661:
+.Ldone1684:
     sub x9, x22, x20
     mov x26, x9
     // inlined http_word  meaning 5a99f5be81c9
     mov x1, x21
     cmp x1, #4
-    b.eq .Lendif1665
+    b.eq .Lendif1688
     movz x9, #0x0, lsl #0
     str x9, [sp, #0]
-    b .Linl1663
-    // j@http_word133 = ...
-.Lendif1665:
+    b .Linl1686
+    // j@http_word134 = ...
+.Lendif1688:
     movz x9, #0x0, lsl #0
     mov x0, x9
     // loop (bound 32, proved)
-.Lloop1666:
+.Lloop1689:
     cmp x0, x1
-    b.ge .Ldone1667
+    b.ge .Ldone1690
     ldr x16, [x18, #24]
     ldrb w9, [x16, x0]
     movz x10, #0x0, lsl #0
     ldr x16, [x18, #24]
     ldrb w11, [x16, x0]
     cmp x11, #65
-    b.lt .Lf1670
+    b.lt .Lf1693
     ldr x16, [x18, #24]
     ldrb w11, [x16, x0]
     cmp x11, #90
-    b.gt .Lf1670
+    b.gt .Lf1693
     movz x10, #0x1, lsl #0
-.Lf1670:
+.Lf1693:
     movz x11, #0x20, lsl #0
     mul x10, x10, x11
     add x9, x9, x10
     add x10, x0, #1305
-    adrp x16, #0x1d000
+    adrp x16, #0x1f000
     add x16, x16, #1072
     ldrb w10, [x16, x10]
     cmp x9, x10
-    b.eq .Lendif1669
+    b.eq .Lendif1692
     movz x9, #0x0, lsl #0
     str x9, [sp, #0]
-    b .Linl1663
-    // j@http_word133 = ...
-.Lendif1669:
+    b .Linl1686
+    // j@http_word134 = ...
+.Lendif1692:
     add x9, x0, #1
     mov x0, x9
-    b .Lloop1666
-.Ldone1667:
+    b .Lloop1689
+.Ldone1690:
     movz x9, #0x1, lsl #0
     str x9, [sp, #0]
-    b .Linl1663
-.Linl1663:
+    b .Linl1686
+.Linl1686:
     ldr x9, [sp, #0]
     cmp x9, #1
-    b.ne .Lendif1672
-    ldr x16, [x18, #216]
+    b.ne .Lendif1695
+    ldr x16, [x18, #224]
     ldrb w9, [x16, x25]
     cmp x9, #2
-    b.ge .Lendif1674
-    ldr x16, [x18, #216]
+    b.ge .Lendif1697
+    ldr x16, [x18, #224]
     ldrb w9, [x16, x25]
     add x9, x9, #1
-    ldr x16, [x18, #216]
+    ldr x16, [x18, #224]
     strb w9, [x16, x25]
-.Lendif1674:
+.Lendif1697:
     movz x9, #0x0, lsl #0
     mov x0, x9
     b .Lepi_http_header
     // inlined http_word  meaning 5a99f5be81c9
-.Lendif1672:
+.Lendif1695:
     mov x1, x21
     cmp x1, #14
-    b.eq .Lendif1677
+    b.eq .Lendif1700
     movz x9, #0x0, lsl #0
     str x9, [sp, #0]
-    b .Linl1675
-    // j@http_word134 = ...
-.Lendif1677:
+    b .Linl1698
+    // j@http_word135 = ...
+.Lendif1700:
     movz x9, #0x0, lsl #0
     mov x0, x9
     // loop (bound 32, proved)
-.Lloop1678:
+.Lloop1701:
     cmp x0, x1
-    b.ge .Ldone1679
+    b.ge .Ldone1702
     ldr x16, [x18, #24]
     ldrb w9, [x16, x0]
     movz x10, #0x0, lsl #0
     ldr x16, [x18, #24]
     ldrb w11, [x16, x0]
     cmp x11, #65
-    b.lt .Lf1682
+    b.lt .Lf1705
     ldr x16, [x18, #24]
     ldrb w11, [x16, x0]
     cmp x11, #90
-    b.gt .Lf1682
+    b.gt .Lf1705
     movz x10, #0x1, lsl #0
-.Lf1682:
+.Lf1705:
     movz x11, #0x20, lsl #0
     mul x10, x10, x11
     add x9, x9, x10
     add x10, x0, #1309
-    adrp x16, #0x1d000
+    adrp x16, #0x1f000
     add x16, x16, #1072
     ldrb w10, [x16, x10]
     cmp x9, x10
-    b.eq .Lendif1681
+    b.eq .Lendif1704
     movz x9, #0x0, lsl #0
     str x9, [sp, #0]
-    b .Linl1675
-    // j@http_word134 = ...
-.Lendif1681:
+    b .Linl1698
+    // j@http_word135 = ...
+.Lendif1704:
     add x9, x0, #1
     mov x0, x9
-    b .Lloop1678
-.Ldone1679:
+    b .Lloop1701
+.Ldone1702:
     movz x9, #0x1, lsl #0
     str x9, [sp, #0]
-    b .Linl1675
-.Linl1675:
+    b .Linl1698
+.Linl1698:
     ldr x9, [sp, #0]
     cmp x9, #1
-    b.ne .Lendif1684
+    b.ne .Lendif1707
     cmp x26, #0
-    b.ne .Lendif1686
+    b.ne .Lendif1709
     movz x9, #0x1, lsl #0
     mov x0, x9
     b .Lepi_http_header
     // v = ...
-.Lendif1686:
+.Lendif1709:
     movz x9, #0x0, lsl #0
     mov x28, x9
     // i = ...
     movz x9, #0x0, lsl #0
     mov x19, x9
     // loop (bound 2048, proved)
-.Lloop1687:
+.Lloop1710:
     cmp x19, x26
-    b.ge .Ldone1688
+    b.ge .Ldone1711
     // ch = ...
     add x9, x20, x19
     ldr x16, [x18, #24]
@@ -22302,22 +22578,22 @@ http_header:
     mov x24, x9
     movz x9, #0x0, lsl #0
     cmp x24, #48
-    b.lt .Lf1691
+    b.lt .Lf1714
     cmp x24, #57
-    b.gt .Lf1691
+    b.gt .Lf1714
     movz x9, #0x1, lsl #0
-.Lf1691:
+.Lf1714:
     cmp x9, #0
-    b.ne .Lendif1690
+    b.ne .Lendif1713
     movz x9, #0x1, lsl #0
     mov x0, x9
     b .Lepi_http_header
-.Lendif1690:
+.Lendif1713:
     movz x10, #0x1000, lsl #0
     movk x10, #0xd4a5, lsl #16
     movk x10, #0xe8, lsl #32
     cmp x28, x10
-    b.ge .Lendif1693
+    b.ge .Lendif1716
     // v = ...
     movz x10, #0xa, lsl #0
     mul x9, x28, x10
@@ -22325,98 +22601,98 @@ http_header:
     add x9, x9, x10
     mov x28, x9
     // i = ...
-.Lendif1693:
+.Lendif1716:
     add x9, x19, #1
     mov x19, x9
-    b .Lloop1687
-.Ldone1688:
-    ldr x16, [x18, #192]
+    b .Lloop1710
+.Ldone1711:
+    ldr x16, [x18, #200]
     ldr x9, [x16, x25, lsl #3]
     cmp x9, #0
-    b.lt .Lendif1695
-    ldr x16, [x18, #192]
+    b.lt .Lendif1718
+    ldr x16, [x18, #200]
     ldr x9, [x16, x25, lsl #3]
     cmp x9, x28
-    b.eq .Lendif1695
+    b.eq .Lendif1718
     movz x9, #0x1, lsl #0
     mov x0, x9
     b .Lepi_http_header
-.Lendif1695:
-    ldr x16, [x18, #192]
+.Lendif1718:
+    ldr x16, [x18, #200]
     str x28, [x16, x25, lsl #3]
     movz x9, #0x0, lsl #0
     mov x0, x9
     b .Lepi_http_header
     // inlined http_word  meaning 5a99f5be81c9
-.Lendif1684:
+.Lendif1707:
     mov x1, x21
     cmp x1, #17
-    b.eq .Lendif1698
+    b.eq .Lendif1721
     movz x9, #0x0, lsl #0
     str x9, [sp, #0]
-    b .Linl1696
-    // j@http_word135 = ...
-.Lendif1698:
+    b .Linl1719
+    // j@http_word136 = ...
+.Lendif1721:
     movz x9, #0x0, lsl #0
     mov x0, x9
     // loop (bound 32, proved)
-.Lloop1699:
+.Lloop1722:
     cmp x0, x1
-    b.ge .Ldone1700
+    b.ge .Ldone1723
     ldr x16, [x18, #24]
     ldrb w9, [x16, x0]
     movz x10, #0x0, lsl #0
     ldr x16, [x18, #24]
     ldrb w11, [x16, x0]
     cmp x11, #65
-    b.lt .Lf1703
+    b.lt .Lf1726
     ldr x16, [x18, #24]
     ldrb w11, [x16, x0]
     cmp x11, #90
-    b.gt .Lf1703
+    b.gt .Lf1726
     movz x10, #0x1, lsl #0
-.Lf1703:
+.Lf1726:
     movz x11, #0x20, lsl #0
     mul x10, x10, x11
     add x9, x9, x10
     add x10, x0, #1323
-    adrp x16, #0x1d000
+    adrp x16, #0x1f000
     add x16, x16, #1072
     ldrb w10, [x16, x10]
     cmp x9, x10
-    b.eq .Lendif1702
+    b.eq .Lendif1725
     movz x9, #0x0, lsl #0
     str x9, [sp, #0]
-    b .Linl1696
-    // j@http_word135 = ...
-.Lendif1702:
+    b .Linl1719
+    // j@http_word136 = ...
+.Lendif1725:
     add x9, x0, #1
     mov x0, x9
-    b .Lloop1699
-.Ldone1700:
+    b .Lloop1722
+.Ldone1723:
     movz x9, #0x1, lsl #0
     str x9, [sp, #0]
-    b .Linl1696
-.Linl1696:
+    b .Linl1719
+.Linl1719:
     ldr x9, [sp, #0]
     cmp x9, #1
-    b.ne .Lendif1705
+    b.ne .Lendif1728
     // inlined http_word  meaning 5a99f5be81c9
     mov x2, x20
     mov x1, x26
     cmp x1, #7
-    b.eq .Lendif1708
+    b.eq .Lendif1731
     movz x9, #0x0, lsl #0
     mov x24, x9
-    b .Linl1706
-    // j@http_word136 = ...
-.Lendif1708:
+    b .Linl1729
+    // j@http_word137 = ...
+.Lendif1731:
     movz x9, #0x0, lsl #0
     mov x0, x9
     // loop (bound 32, proved)
-.Lloop1709:
+.Lloop1732:
     cmp x0, x1
-    b.ge .Ldone1710
+    b.ge .Ldone1733
     add x9, x2, x0
     ldr x16, [x18, #24]
     ldrb w9, [x16, x9]
@@ -22425,104 +22701,104 @@ http_header:
     ldr x16, [x18, #24]
     ldrb w11, [x16, x11]
     cmp x11, #65
-    b.lt .Lf1713
+    b.lt .Lf1736
     add x11, x2, x0
     ldr x16, [x18, #24]
     ldrb w11, [x16, x11]
     cmp x11, #90
-    b.gt .Lf1713
+    b.gt .Lf1736
     movz x10, #0x1, lsl #0
-.Lf1713:
+.Lf1736:
     movz x11, #0x20, lsl #0
     mul x10, x10, x11
     add x9, x9, x10
     add x10, x0, #1359
-    adrp x16, #0x1d000
+    adrp x16, #0x1f000
     add x16, x16, #1072
     ldrb w10, [x16, x10]
     cmp x9, x10
-    b.eq .Lendif1712
+    b.eq .Lendif1735
     movz x9, #0x0, lsl #0
     mov x24, x9
-    b .Linl1706
-    // j@http_word136 = ...
-.Lendif1712:
+    b .Linl1729
+    // j@http_word137 = ...
+.Lendif1735:
     add x9, x0, #1
     mov x0, x9
-    b .Lloop1709
-.Ldone1710:
+    b .Lloop1732
+.Ldone1733:
     movz x9, #0x1, lsl #0
     mov x24, x9
-    b .Linl1706
-.Linl1706:
+    b .Linl1729
+.Linl1729:
     cmp x24, #1
-    b.ne .Lelse1714
+    b.ne .Lelse1737
     movz x9, #0x1, lsl #0
-    ldr x16, [x18, #184]
+    ldr x16, [x18, #192]
     strb w9, [x16, x25]
-    b .Lendif1715
-.Lelse1714:
+    b .Lendif1738
+.Lelse1737:
     movz x9, #0x1, lsl #0
-    ldr x16, [x18, #304]
+    ldr x16, [x18, #312]
     strb w9, [x16, x25]
-.Lendif1715:
+.Lendif1738:
     movz x9, #0x0, lsl #0
     mov x0, x9
     b .Lepi_http_header
     // inlined http_word  meaning 5a99f5be81c9
-.Lendif1705:
+.Lendif1728:
     mov x1, x21
     cmp x1, #10
-    b.eq .Lendif1718
+    b.eq .Lendif1741
     movz x9, #0x0, lsl #0
     str x9, [sp, #0]
-    b .Linl1716
-    // j@http_word137 = ...
-.Lendif1718:
+    b .Linl1739
+    // j@http_word138 = ...
+.Lendif1741:
     movz x9, #0x0, lsl #0
     mov x0, x9
     // loop (bound 32, proved)
-.Lloop1719:
+.Lloop1742:
     cmp x0, x1
-    b.ge .Ldone1720
+    b.ge .Ldone1743
     ldr x16, [x18, #24]
     ldrb w9, [x16, x0]
     movz x10, #0x0, lsl #0
     ldr x16, [x18, #24]
     ldrb w11, [x16, x0]
     cmp x11, #65
-    b.lt .Lf1723
+    b.lt .Lf1746
     ldr x16, [x18, #24]
     ldrb w11, [x16, x0]
     cmp x11, #90
-    b.gt .Lf1723
+    b.gt .Lf1746
     movz x10, #0x1, lsl #0
-.Lf1723:
+.Lf1746:
     movz x11, #0x20, lsl #0
     mul x10, x10, x11
     add x9, x9, x10
     add x10, x0, #1340
-    adrp x16, #0x1d000
+    adrp x16, #0x1f000
     add x16, x16, #1072
     ldrb w10, [x16, x10]
     cmp x9, x10
-    b.eq .Lendif1722
+    b.eq .Lendif1745
     movz x9, #0x0, lsl #0
     str x9, [sp, #0]
-    b .Linl1716
-    // j@http_word137 = ...
-.Lendif1722:
+    b .Linl1739
+    // j@http_word138 = ...
+.Lendif1745:
     add x9, x0, #1
     mov x0, x9
-    b .Lloop1719
-.Ldone1720:
+    b .Lloop1742
+.Ldone1743:
     movz x9, #0x1, lsl #0
     str x9, [sp, #0]
-    b .Linl1716
-.Linl1716:
+    b .Linl1739
+.Linl1739:
     ldr x9, [sp, #0]
     cmp x9, #1
-    b.ne .Lendif1725
+    b.ne .Lendif1748
     // co = ...
     movz x9, #0x556, lsl #0
     str x9, [sp, #16]
@@ -22541,31 +22817,31 @@ http_header:
     // i = ...
     mov x19, x20
     // loop (bound 2049, proved)
-.Lloop1726:
+.Lloop1749:
     cmp x19, x22
-    b.gt .Ldone1727
+    b.gt .Ldone1750
     // ch = ...
     movz x9, #0x2c, lsl #0
     mov x24, x9
     cmp x19, x22
-    b.ge .Lendif1729
+    b.ge .Lendif1752
     // ch = ...
     ldr x16, [x18, #24]
     ldrb w9, [x16, x19]
     mov x24, x9
-.Lendif1729:
+.Lendif1752:
     cmp x24, #44
-    b.ne .Lelse1730
+    b.ne .Lelse1753
     cmp x27, #5
-    b.ne .Lendif1733
+    b.ne .Lendif1756
     ldr x9, [sp, #8]
     cmp x9, #0
-    b.ne .Lendif1733
+    b.ne .Lendif1756
     movz x9, #0x1, lsl #0
-    ldr x16, [x18, #200]
+    ldr x16, [x18, #208]
     strb w9, [x16, x25]
     // tk = ...
-.Lendif1733:
+.Lendif1756:
     movz x9, #0x0, lsl #0
     mov x27, x9
     // bad = ...
@@ -22577,143 +22853,143 @@ http_header:
     // tr = ...
     movz x9, #0x0, lsl #0
     str x9, [sp, #40]
-    b .Lendif1731
-.Lelse1730:
+    b .Lendif1754
+.Lelse1753:
     cmp x24, #32
-    b.eq .Ls1736
+    b.eq .Ls1759
     cmp x24, #9
-    b.ne .Lelse1734
-.Ls1736:
+    b.ne .Lelse1757
+.Ls1759:
     ldr x9, [sp, #24]
     cmp x9, #1
-    b.ne .Lendif1738
+    b.ne .Lendif1761
     // tr = ...
     movz x9, #0x1, lsl #0
     str x9, [sp, #40]
-.Lendif1738:
-    b .Lendif1735
-.Lelse1734:
+.Lendif1761:
+    b .Lendif1758
+.Lelse1757:
     ldr x9, [sp, #40]
     cmp x9, #1
-    b.ne .Lendif1740
+    b.ne .Lendif1763
     // bad = ...
     movz x9, #0x1, lsl #0
     str x9, [sp, #8]
     // st = ...
-.Lendif1740:
+.Lendif1763:
     movz x9, #0x1, lsl #0
     str x9, [sp, #24]
     cmp x27, #5
-    b.ge .Lelse1741
+    b.ge .Lelse1764
     movz x10, #0x0, lsl #0
     cmp x24, #65
-    b.lt .Lf1743
+    b.lt .Lf1766
     cmp x24, #90
-    b.gt .Lf1743
+    b.gt .Lf1766
     movz x10, #0x1, lsl #0
-.Lf1743:
+.Lf1766:
     movz x11, #0x20, lsl #0
     mul x10, x10, x11
     add x9, x24, x10
     ldr x10, [sp, #16]
     add x10, x10, x27
-    adrp x16, #0x1d000
+    adrp x16, #0x1f000
     add x16, x16, #1072
     ldrb w10, [x16, x10]
     cmp x9, x10
-    b.ne .Lelse1741
+    b.ne .Lelse1764
     // tk = ...
     add x9, x27, #1
     mov x27, x9
-    b .Lendif1742
+    b .Lendif1765
     // bad = ...
-.Lelse1741:
+.Lelse1764:
     movz x9, #0x1, lsl #0
     str x9, [sp, #8]
     // i = ...
-.Lendif1742:
-.Lendif1735:
-.Lendif1731:
+.Lendif1765:
+.Lendif1758:
+.Lendif1754:
     add x9, x19, #1
     mov x19, x9
-    b .Lloop1726
-.Ldone1727:
+    b .Lloop1749
+.Ldone1750:
     movz x9, #0x0, lsl #0
     mov x0, x9
     b .Lepi_http_header
     // inlined http_word  meaning 5a99f5be81c9
-.Lendif1725:
+.Lendif1748:
     mov x1, x21
     cmp x1, #9
-    b.eq .Lendif1746
+    b.eq .Lendif1769
     movz x9, #0x0, lsl #0
     str x9, [sp, #0]
-    b .Linl1744
-    // j@http_word138 = ...
-.Lendif1746:
+    b .Linl1767
+    // j@http_word139 = ...
+.Lendif1769:
     movz x9, #0x0, lsl #0
     mov x0, x9
     // loop (bound 32, proved)
-.Lloop1747:
+.Lloop1770:
     cmp x0, x1
-    b.ge .Ldone1748
+    b.ge .Ldone1771
     ldr x16, [x18, #24]
     ldrb w9, [x16, x0]
     movz x10, #0x0, lsl #0
     ldr x16, [x18, #24]
     ldrb w11, [x16, x0]
     cmp x11, #65
-    b.lt .Lf1751
+    b.lt .Lf1774
     ldr x16, [x18, #24]
     ldrb w11, [x16, x0]
     cmp x11, #90
-    b.gt .Lf1751
+    b.gt .Lf1774
     movz x10, #0x1, lsl #0
-.Lf1751:
+.Lf1774:
     movz x11, #0x20, lsl #0
     mul x10, x10, x11
     add x9, x9, x10
     add x10, x0, #1350
-    adrp x16, #0x1d000
+    adrp x16, #0x1f000
     add x16, x16, #1072
     ldrb w10, [x16, x10]
     cmp x9, x10
-    b.eq .Lendif1750
+    b.eq .Lendif1773
     movz x9, #0x0, lsl #0
     str x9, [sp, #0]
-    b .Linl1744
-    // j@http_word138 = ...
-.Lendif1750:
+    b .Linl1767
+    // j@http_word139 = ...
+.Lendif1773:
     add x9, x0, #1
     mov x0, x9
-    b .Lloop1747
-.Ldone1748:
+    b .Lloop1770
+.Ldone1771:
     movz x9, #0x1, lsl #0
     str x9, [sp, #0]
-    b .Linl1744
-.Linl1744:
+    b .Linl1767
+.Linl1767:
     ldr x9, [sp, #0]
     cmp x9, #1
-    b.ne .Lendif1753
-    ldr x16, [x18, #248]
+    b.ne .Lendif1776
+    ldr x16, [x18, #256]
     ldrb w9, [x16, x25]
     cmp x9, #0
-    b.ne .Lendif1753
+    b.ne .Lendif1776
     movz x9, #0x1, lsl #0
-    ldr x16, [x18, #248]
+    ldr x16, [x18, #256]
     strb w9, [x16, x25]
     cmp x26, #64
-    b.gt .Lendif1755
+    b.gt .Lendif1778
     // call http_tenant
     mov x0, x20
     mov x1, x26
     bl http_tenant
     str x0, [sp, #32]
     ldr x9, [sp, #32]
-    ldr x16, [x18, #312]
+    ldr x16, [x18, #320]
     str x9, [x16, x25, lsl #3]
-.Lendif1755:
-.Lendif1753:
+.Lendif1778:
+.Lendif1776:
     movz x9, #0x0, lsl #0
     mov x0, x9
     b .Lepi_http_header
@@ -22741,38 +23017,38 @@ http_get:
     mov x22, x2
     // inlined copy_key  meaning 34da93880d75
     mov x1, x20
-    // j@copy_key139 = ...
+    // j@copy_key140 = ...
     movz x9, #0x0, lsl #0
     mov x0, x9
     // loop (bound 31, proved)
-.Lloop1757:
+.Lloop1780:
     add x9, x0, #8
     cmp x9, x1
-    b.gt .Ldone1758
+    b.gt .Ldone1781
     ldr x16, [x18, #24]
     ldr x9, [x16, x0]
-    ldr x16, [x18, #344]
+    ldr x16, [x18, #360]
     str x9, [x16, x0]
-    // j@copy_key139 = ...
+    // j@copy_key140 = ...
     add x9, x0, #8
     mov x0, x9
-    b .Lloop1757
+    b .Lloop1780
     // loop (bound 7, proved)
-.Ldone1758:
-.Lloop1759:
+.Ldone1781:
+.Lloop1782:
     cmp x0, x1
-    b.ge .Ldone1760
+    b.ge .Ldone1783
     ldr x16, [x18, #24]
     ldrb w9, [x16, x0]
-    ldr x16, [x18, #344]
+    ldr x16, [x18, #360]
     strb w9, [x16, x0]
-    // j@copy_key139 = ...
+    // j@copy_key140 = ...
     add x9, x0, #1
     mov x0, x9
-    b .Lloop1759
+    b .Lloop1782
     // call key_hash
-.Ldone1760:
-.Linl1756:
+.Ldone1783:
+.Linl1779:
     mov x0, x20
     bl key_hash
     mov x24, x0
@@ -22782,17 +23058,17 @@ http_get:
     and x10, x24, x11
     movz x11, #0xe, lsl #0
     lsr x10, x10, x11
-    adrp x16, #0x1c000
+    adrp x16, #0x1d000
     add x16, x16, #192
     add x16, x16, x10, lsl #6
     movz x17, #0x1, lsl #0
-.Lspin1761:
+.Lspin1784:
     ldaxr x9, [x16]
-    cbnz x9, .Lspin1761
+    cbnz x9, .Lspin1784
     stxr w9, x17, [x16]
-    cbnz x9, .Lspin1761
+    cbnz x9, .Lspin1784
     add x11, x10, #1
-    ldr x16, [x18, #328]
+    ldr x16, [x18, #336]
     strb w11, [x16]
     // call mc_find
     mov x0, x20
@@ -22804,16 +23080,16 @@ http_get:
     mov x28, x3
     movn x10, #0x0, lsl #0
     cmp x23, x10
-    b.ne .Lendif1763
-    // boundary counters: off (on: b .Lhookb1765)
-.Lhook1764:
+    b.ne .Lendif1786
+    // boundary counters: off (on: b .Lhookb1788)
+.Lhook1787:
     nop
     // release lock s, the stripe held
-.Lhookr1766:
-    ldr x16, [x18, #328]
+.Lhookr1789:
+    ldr x16, [x18, #336]
     ldrb w9, [x16]
     sub x9, x9, #1
-    adrp x17, #0x1c000
+    adrp x17, #0x1d000
     add x17, x17, #192
     add x17, x17, x9, lsl #6
     stlr xzr, [x17]
@@ -22831,7 +23107,7 @@ http_get:
     mov x1, x10
     bl mc_say
     cmp x22, #1
-    b.ne .Lendif1768
+    b.ne .Lendif1791
     // call mc_say
     movz x9, #0x3b4, lsl #0
     movz x10, #0x13, lsl #0
@@ -22839,32 +23115,32 @@ http_get:
     mov x1, x10
     bl mc_say
     // call mc_say
-.Lendif1768:
+.Lendif1791:
     movz x9, #0x3b, lsl #0
     movz x10, #0x2, lsl #0
     mov x0, x9
     mov x1, x10
     bl mc_say
     b .Lepi_http_get
-    // boundary counters: off (on: b .Lhookb1770)
-.Lendif1763:
-.Lhook1769:
+    // boundary counters: off (on: b .Lhookb1793)
+.Lendif1786:
+.Lhook1792:
     nop
     // x = ...
-.Lhookr1771:
-    adrp x16, #0x34b000
-    add x16, x16, #1440
+.Lhookr1794:
+    adrp x16, #0x36f000
+    add x16, x16, #1504
     ldr x16, [x16, #0]
     ldr x9, [x16, x23, lsl #3]
     mov x19, x9
     movz x9, #0x1, lsl #0
-    adrp x16, #0x34b000
-    add x16, x16, #1424
+    adrp x16, #0x36f000
+    add x16, x16, #1488
     ldr x16, [x16, #0]
     strb w9, [x16, x19]
     // vn = ...
-    adrp x16, #0x34b000
-    add x16, x16, #1408
+    adrp x16, #0x36f000
+    add x16, x16, #1472
     ldr x16, [x16, #0]
     movz x17, #0x30, lsl #0
     mul x17, x19, x17
@@ -22872,8 +23148,8 @@ http_get:
     ldr w9, [x16, #28]
     mov x21, x9
     // xb = ...
-    adrp x16, #0x34b000
-    add x16, x16, #1408
+    adrp x16, #0x36f000
+    add x16, x16, #1472
     ldr x16, [x16, #0]
     movz x17, #0x30, lsl #0
     mul x17, x19, x17
@@ -22881,8 +23157,8 @@ http_get:
     ldr x9, [x16, #8]
     mov x27, x9
     // xk = ...
-    adrp x16, #0x34b000
-    add x16, x16, #1408
+    adrp x16, #0x36f000
+    add x16, x16, #1472
     ldr x16, [x16, #0]
     movz x17, #0x30, lsl #0
     mul x17, x19, x17
@@ -22905,7 +23181,7 @@ http_get:
     mov x1, x10
     bl mc_say
     cmp x22, #1
-    b.ne .Lendif1773
+    b.ne .Lendif1796
     // call mc_say
     movz x9, #0x3b4, lsl #0
     movz x10, #0x13, lsl #0
@@ -22913,14 +23189,14 @@ http_get:
     mov x1, x10
     bl mc_say
     // call mc_say
-.Lendif1773:
+.Lendif1796:
     movz x9, #0x3b, lsl #0
     movz x10, #0x2, lsl #0
     mov x0, x9
     mov x1, x10
     bl mc_say
     movz x10, #0x0, lsl #0
-    ldr x16, [x18, #328]
+    ldr x16, [x18, #336]
     ldrb w10, [x16, x10]
     sub x10, x10, #1
     movz x11, #0xad23, lsl #0
@@ -22928,50 +23204,50 @@ http_get:
     movz x11, #0x9d90, lsl #0
     add x10, x10, x11
     cmp x19, x10
-    b.ge .Lelse1774
+    b.ge .Lelse1797
     // call out_data
     add x9, x27, x25
     mov x0, x9
     mov x1, x21
     bl out_data
-    b .Lendif1775
-.Lelse1774:
-    ldr x16, [x18, #448]
+    b .Lendif1798
+.Lelse1797:
+    ldr x16, [x18, #464]
     ldr w9, [x16, x19, lsl #2]
     cmp x9, #0
-    b.eq .Ls1778
-    ldr x16, [x18, #448]
+    b.eq .Ls1801
+    ldr x16, [x18, #464]
     ldr w9, [x16, x19, lsl #2]
     cmp x9, #128
-    b.le .Lendif1777
+    b.le .Lendif1800
     // inlined pin_item  meaning c29cb72a44a0
-.Ls1778:
+.Ls1801:
     mov x0, x19
     movz x9, #0x0, lsl #0
-    ldr x16, [x18, #328]
+    ldr x16, [x18, #336]
     ldrb w9, [x16, x9]
     sub x9, x9, #1
-    ldr x16, [x18, #408]
+    ldr x16, [x18, #424]
     ldr x9, [x16, x9, lsl #3]
     movz x10, #0x1, lsl #0
     and x9, x9, x10
     add x9, x9, #256
-    ldr x16, [x18, #448]
+    ldr x16, [x18, #464]
     str w9, [x16, x0, lsl #2]
     // call push_item
-.Linl1779:
+.Linl1802:
     mov x0, x26
     mov x1, x19
     mov x2, x25
     mov x3, x21
     bl push_item
     // release lock s, the stripe held
-.Lendif1777:
-.Lendif1775:
-    ldr x16, [x18, #328]
+.Lendif1800:
+.Lendif1798:
+    ldr x16, [x18, #336]
     ldrb w9, [x16]
     sub x9, x9, #1
-    adrp x17, #0x1c000
+    adrp x17, #0x1d000
     add x17, x17, #192
     add x17, x17, x9, lsl #6
     stlr xzr, [x17]
@@ -22986,57 +23262,57 @@ http_get:
     add sp, sp, #112
     ret
     // boundary counters: body
-.Lhookb1765:
+.Lhookb1788:
     movz x9, #0x0, lsl #0
-    ldr x16, [x18, #328]
+    ldr x16, [x18, #336]
     ldrb w9, [x16, x9]
     sub x9, x9, #1
     movz x10, #0x18, lsl #0
     mul x9, x9, x10
     add x9, x9, #1
-    adrp x16, #0x1d000
+    adrp x16, #0x1e000
     add x16, x16, #2456
     ldr x9, [x16, x9, lsl #3]
     movn x10, #0xffff, lsl #48
     and x9, x9, x10
     add x9, x9, #1
     movz x10, #0x0, lsl #0
-    ldr x16, [x18, #328]
+    ldr x16, [x18, #336]
     ldrb w10, [x16, x10]
     sub x10, x10, #1
     movz x11, #0x18, lsl #0
     mul x10, x10, x11
     add x10, x10, #1
-    adrp x16, #0x1d000
+    adrp x16, #0x1e000
     add x16, x16, #2456
     str x9, [x16, x10, lsl #3]
-    b .Lhookr1766
+    b .Lhookr1789
     // boundary counters: body
-.Lhookb1770:
+.Lhookb1793:
     movz x9, #0x0, lsl #0
-    ldr x16, [x18, #328]
+    ldr x16, [x18, #336]
     ldrb w9, [x16, x9]
     sub x9, x9, #1
     movz x10, #0x18, lsl #0
     mul x9, x9, x10
     add x9, x9, #0
-    adrp x16, #0x1d000
+    adrp x16, #0x1e000
     add x16, x16, #2456
     ldr x9, [x16, x9, lsl #3]
     movn x10, #0xffff, lsl #48
     and x9, x9, x10
     add x9, x9, #1
     movz x10, #0x0, lsl #0
-    ldr x16, [x18, #328]
+    ldr x16, [x18, #336]
     ldrb w10, [x16, x10]
     sub x10, x10, #1
     movz x11, #0x18, lsl #0
     mul x10, x10, x11
     add x10, x10, #0
-    adrp x16, #0x1d000
+    adrp x16, #0x1e000
     add x16, x16, #2456
     str x9, [x16, x10, lsl #3]
-    b .Lhookr1771
+    b .Lhookr1794
     // fn http_delete  meaning f4fa6de87e81  intents H-1, H-2, C-5
 http_delete:
     sub sp, sp, #96
@@ -23052,38 +23328,38 @@ http_delete:
     mov x20, x2
     // inlined copy_key  meaning 34da93880d75
     mov x1, x19
-    // j@copy_key141 = ...
+    // j@copy_key142 = ...
     movz x9, #0x0, lsl #0
     mov x0, x9
     // loop (bound 31, proved)
-.Lloop1781:
+.Lloop1804:
     add x9, x0, #8
     cmp x9, x1
-    b.gt .Ldone1782
+    b.gt .Ldone1805
     ldr x16, [x18, #24]
     ldr x9, [x16, x0]
-    ldr x16, [x18, #344]
+    ldr x16, [x18, #360]
     str x9, [x16, x0]
-    // j@copy_key141 = ...
+    // j@copy_key142 = ...
     add x9, x0, #8
     mov x0, x9
-    b .Lloop1781
+    b .Lloop1804
     // loop (bound 7, proved)
-.Ldone1782:
-.Lloop1783:
+.Ldone1805:
+.Lloop1806:
     cmp x0, x1
-    b.ge .Ldone1784
+    b.ge .Ldone1807
     ldr x16, [x18, #24]
     ldrb w9, [x16, x0]
-    ldr x16, [x18, #344]
+    ldr x16, [x18, #360]
     strb w9, [x16, x0]
-    // j@copy_key141 = ...
+    // j@copy_key142 = ...
     add x9, x0, #1
     mov x0, x9
-    b .Lloop1783
+    b .Lloop1806
     // call key_hash
-.Ldone1784:
-.Linl1780:
+.Ldone1807:
+.Linl1803:
     mov x0, x19
     bl key_hash
     mov x22, x0
@@ -23096,17 +23372,17 @@ http_delete:
     and x10, x22, x11
     movz x11, #0xe, lsl #0
     lsr x10, x10, x11
-    adrp x16, #0x1b000
+    adrp x16, #0x1d000
     add x16, x16, #192
     add x16, x16, x10, lsl #6
     movz x17, #0x1, lsl #0
-.Lspin1785:
+.Lspin1808:
     ldaxr x9, [x16]
-    cbnz x9, .Lspin1785
+    cbnz x9, .Lspin1808
     stxr w9, x17, [x16]
-    cbnz x9, .Lspin1785
+    cbnz x9, .Lspin1808
     add x11, x10, #1
-    ldr x16, [x18, #328]
+    ldr x16, [x18, #336]
     strb w11, [x16]
     // call mc_find
     mov x0, x19
@@ -23118,7 +23394,7 @@ http_delete:
     mov x25, x3
     movn x10, #0x0, lsl #0
     cmp x21, x10
-    b.eq .Lendif1787
+    b.eq .Lendif1810
     // call unlink
     mov x0, x21
     bl unlink
@@ -23126,17 +23402,17 @@ http_delete:
     movz x9, #0x1, lsl #0
     mov x23, x9
     // release lock s, the stripe held
-.Lendif1787:
-    ldr x16, [x18, #328]
+.Lendif1810:
+    ldr x16, [x18, #336]
     ldrb w9, [x16]
     sub x9, x9, #1
-    adrp x17, #0x1b000
+    adrp x17, #0x1d000
     add x17, x17, #192
     add x17, x17, x9, lsl #6
     stlr xzr, [x17]
     strb wzr, [x16]
     cmp x23, #1
-    b.ne .Lelse1788
+    b.ne .Lelse1811
     // call mc_say
     movz x9, #0x2d0, lsl #0
     movz x10, #0x19, lsl #0
@@ -23144,7 +23420,7 @@ http_delete:
     mov x1, x10
     bl mc_say
     cmp x20, #1
-    b.ne .Lendif1791
+    b.ne .Lendif1814
     // call mc_say
     movz x9, #0x3b4, lsl #0
     movz x10, #0x13, lsl #0
@@ -23152,15 +23428,15 @@ http_delete:
     mov x1, x10
     bl mc_say
     // call mc_say
-.Lendif1791:
+.Lendif1814:
     movz x9, #0x3b, lsl #0
     movz x10, #0x2, lsl #0
     mov x0, x9
     mov x1, x10
     bl mc_say
-    b .Lendif1789
+    b .Lendif1812
     // call mc_say
-.Lelse1788:
+.Lelse1811:
     movz x9, #0x31e, lsl #0
     movz x10, #0x18, lsl #0
     mov x0, x9
@@ -23173,7 +23449,7 @@ http_delete:
     mov x1, x10
     bl mc_say
     cmp x20, #1
-    b.ne .Lendif1793
+    b.ne .Lendif1816
     // call mc_say
     movz x9, #0x3b4, lsl #0
     movz x10, #0x13, lsl #0
@@ -23181,13 +23457,13 @@ http_delete:
     mov x1, x10
     bl mc_say
     // call mc_say
-.Lendif1793:
+.Lendif1816:
     movz x9, #0x3b, lsl #0
     movz x10, #0x2, lsl #0
     mov x0, x9
     mov x1, x10
     bl mc_say
-.Lendif1789:
+.Lendif1812:
 .Lepi_http_delete:
     ldp x19, x20, [sp, #0]
     ldp x21, x22, [sp, #16]
@@ -23220,7 +23496,7 @@ http_put:
     mov x24, x0
     movn x10, #0x0, lsl #0
     cmp x24, x10
-    b.ne .Lendif1795
+    b.ne .Lendif1818
     // call mc_say
     movz x9, #0x37e, lsl #0
     movz x10, #0x23, lsl #0
@@ -23234,7 +23510,7 @@ http_put:
     mov x1, x10
     bl mc_say
     cmp x22, #1
-    b.ne .Lendif1797
+    b.ne .Lendif1820
     // call mc_say
     movz x9, #0x3b4, lsl #0
     movz x10, #0x13, lsl #0
@@ -23242,7 +23518,7 @@ http_put:
     mov x1, x10
     bl mc_say
     // call mc_say
-.Lendif1797:
+.Lendif1820:
     movz x9, #0x3b, lsl #0
     movz x10, #0x2, lsl #0
     mov x0, x9
@@ -23252,11 +23528,11 @@ http_put:
     mov x0, x9
     b .Lepi_http_put
     // deadline = ...
-.Lendif1795:
+.Lendif1818:
     movz x9, #0x0, lsl #0
     mov x27, x9
     cmp x23, #0
-    b.le .Lendif1799
+    b.le .Lendif1822
     // inlined clock_now  meaning b6b274efcf14
     // primitive mrs
     mrs x9, cntvct_el0
@@ -23264,12 +23540,12 @@ http_put:
     movn x10, #0xff00, lsl #48
     and x9, x0, x10
     str x9, [sp, #8]
-    b .Linl1800
+    b .Linl1823
     // deadline = ...
-.Linl1800:
+.Linl1823:
     ldr x9, [sp, #8]
     movz x11, #0x2, lsl #0
-    adrp x16, #0xa000
+    adrp x16, #0xc000
     add x16, x16, #888
     ldr x11, [x16, x11, lsl #3]
     movz x12, #0xffff, lsl #0
@@ -23279,64 +23555,64 @@ http_put:
     add x9, x9, x10
     mov x27, x9
     // inlined http_tokens  meaning c07c959491ec
-.Lendif1799:
+.Lendif1822:
     mov x1, x20
-    // t@http_tokens143 = ...
+    // t@http_tokens144 = ...
     movz x9, #0x0, lsl #0
     mov x0, x9
     // loop (bound 15, proved)
-.Lloop1802:
+.Lloop1825:
     cmp x0, #15
-    b.ge .Ldone1803
+    b.ge .Ldone1826
     movz x9, #0x0, lsl #0
-    ldr x16, [x18, #664]
+    ldr x16, [x18, #704]
     str x9, [x16, x0, lsl #3]
     movz x9, #0x0, lsl #0
-    ldr x16, [x18, #656]
+    ldr x16, [x18, #696]
     str x9, [x16, x0, lsl #3]
-    // t@http_tokens143 = ...
+    // t@http_tokens144 = ...
     add x9, x0, #1
     mov x0, x9
-    b .Lloop1802
-.Ldone1803:
+    b .Lloop1825
+.Ldone1826:
     movz x10, #0x1, lsl #0
-    ldr x16, [x18, #656]
+    ldr x16, [x18, #696]
     str x1, [x16, x10, lsl #3]
     // inlined copy_key  meaning 34da93880d75
-.Linl1801:
+.Linl1824:
     mov x1, x20
-    // j@copy_key144 = ...
+    // j@copy_key145 = ...
     movz x9, #0x0, lsl #0
     mov x0, x9
     // loop (bound 31, proved)
-.Lloop1805:
+.Lloop1828:
     add x9, x0, #8
     cmp x9, x1
-    b.gt .Ldone1806
+    b.gt .Ldone1829
     ldr x16, [x18, #24]
     ldr x9, [x16, x0]
-    ldr x16, [x18, #344]
+    ldr x16, [x18, #360]
     str x9, [x16, x0]
-    // j@copy_key144 = ...
+    // j@copy_key145 = ...
     add x9, x0, #8
     mov x0, x9
-    b .Lloop1805
+    b .Lloop1828
     // loop (bound 7, proved)
-.Ldone1806:
-.Lloop1807:
+.Ldone1829:
+.Lloop1830:
     cmp x0, x1
-    b.ge .Ldone1808
+    b.ge .Ldone1831
     ldr x16, [x18, #24]
     ldrb w9, [x16, x0]
-    ldr x16, [x18, #344]
+    ldr x16, [x18, #360]
     strb w9, [x16, x0]
-    // j@copy_key144 = ...
+    // j@copy_key145 = ...
     add x9, x0, #1
     mov x0, x9
-    b .Lloop1807
+    b .Lloop1830
     // call key_hash
-.Ldone1808:
-.Linl1804:
+.Ldone1831:
+.Linl1827:
     mov x0, x20
     bl key_hash
     mov x28, x0
@@ -23348,17 +23624,17 @@ http_put:
     lsr x9, x9, x10
     mov x26, x9
     // acquire lock s, a stripe
-    adrp x16, #0x1b000
+    adrp x16, #0x1d000
     add x16, x16, #192
     add x16, x16, x26, lsl #6
     movz x17, #0x1, lsl #0
-.Lspin1809:
+.Lspin1832:
     ldaxr x9, [x16]
-    cbnz x9, .Lspin1809
+    cbnz x9, .Lspin1832
     stxr w9, x17, [x16]
-    cbnz x9, .Lspin1809
+    cbnz x9, .Lspin1832
     add x11, x26, #1
-    ldr x16, [x18, #328]
+    ldr x16, [x18, #336]
     strb w11, [x16]
     // mn = ...
     movz x9, #0x8, lsl #0
@@ -23378,23 +23654,23 @@ http_put:
     bl mc_alloc
     mov x25, x0
     cmp x25, #1
-    b.ne .Lendif1811
+    b.ne .Lendif1834
     cmp x21, #0
-    b.ne .Lendif1811
-    ldr x16, [x18, #112]
+    b.ne .Lendif1834
+    ldr x16, [x18, #120]
     ldr x9, [x16, x19, lsl #3]
     movz x10, #0x0, lsl #0
-    ldr x16, [x18, #328]
+    ldr x16, [x18, #336]
     ldrb w10, [x16, x10]
     sub x10, x10, #1
     movz x11, #0xad23, lsl #0
     mul x10, x10, x11
     cmp x9, x10
-    b.lt .Lendif1813
-    ldr x16, [x18, #112]
+    b.lt .Lendif1836
+    ldr x16, [x18, #120]
     ldr x9, [x16, x19, lsl #3]
     movz x10, #0x0, lsl #0
-    ldr x16, [x18, #328]
+    ldr x16, [x18, #336]
     ldrb w10, [x16, x10]
     sub x10, x10, #1
     movz x11, #0xad23, lsl #0
@@ -23402,25 +23678,25 @@ http_put:
     movz x11, #0xad23, lsl #0
     add x10, x10, x11
     cmp x9, x10
-    b.ge .Lendif1813
+    b.ge .Lendif1836
     // call mc_commit
     mov x0, x19
     bl mc_commit
     // release lock s, the stripe held
-.Lendif1813:
-.Lendif1811:
-    ldr x16, [x18, #328]
+.Lendif1836:
+.Lendif1834:
+    ldr x16, [x18, #336]
     ldrb w9, [x16]
     sub x9, x9, #1
-    adrp x17, #0x1b000
+    adrp x17, #0x1d000
     add x17, x17, #192
     add x17, x17, x9, lsl #6
     stlr xzr, [x17]
     strb wzr, [x16]
-    ldr x16, [x18, #152]
+    ldr x16, [x18, #160]
     str x26, [x16, x19, lsl #3]
     cmp x25, #0
-    b.ne .Lendif1815
+    b.ne .Lendif1838
     // call mc_say
     movz x9, #0x37e, lsl #0
     movz x10, #0x23, lsl #0
@@ -23434,7 +23710,7 @@ http_put:
     mov x1, x10
     bl mc_say
     cmp x22, #1
-    b.ne .Lendif1817
+    b.ne .Lendif1840
     // call mc_say
     movz x9, #0x3b4, lsl #0
     movz x10, #0x13, lsl #0
@@ -23442,7 +23718,7 @@ http_put:
     mov x1, x10
     bl mc_say
     // call mc_say
-.Lendif1817:
+.Lendif1840:
     movz x9, #0x3b, lsl #0
     movz x10, #0x2, lsl #0
     mov x0, x9
@@ -23451,7 +23727,7 @@ http_put:
     movz x9, #0x0, lsl #0
     mov x0, x9
     b .Lepi_http_put
-.Lendif1815:
+.Lendif1838:
     movz x9, #0x1, lsl #0
     mov x0, x9
     b .Lepi_http_put
@@ -23476,12 +23752,12 @@ http_exec:
     stp x27, x28, [sp, #96]
     mov x19, x0
     movz x9, #0x0, lsl #0
-    ldr x16, [x18, #296]
+    ldr x16, [x18, #304]
     strb w9, [x16, x19]
-    ldr x16, [x18, #216]
+    ldr x16, [x18, #224]
     ldrb w9, [x16, x19]
     cmp x9, #0
-    b.ne .Lendif1819
+    b.ne .Lendif1842
     // call mc_say
     movz x9, #0x414, lsl #0
     movz x10, #0x38, lsl #0
@@ -23505,11 +23781,11 @@ http_exec:
     mov x0, x9
     mov x1, x10
     b .Lepi_http_exec
-.Lendif1819:
-    ldr x16, [x18, #216]
+.Lendif1842:
+    ldr x16, [x18, #224]
     ldrb w9, [x16, x19]
     cmp x9, #1
-    b.le .Lendif1821
+    b.le .Lendif1844
     // call mc_say
     movz x9, #0x2e9, lsl #0
     movz x10, #0x1a, lsl #0
@@ -23533,11 +23809,11 @@ http_exec:
     mov x0, x9
     mov x1, x10
     b .Lepi_http_exec
-.Lendif1821:
-    ldr x16, [x18, #304]
+.Lendif1844:
+    ldr x16, [x18, #312]
     ldrb w9, [x16, x19]
     cmp x9, #1
-    b.ne .Lendif1823
+    b.ne .Lendif1846
     // call mc_say
     movz x9, #0x4de, lsl #0
     movz x10, #0x1e, lsl #0
@@ -23562,56 +23838,56 @@ http_exec:
     mov x1, x10
     b .Lepi_http_exec
     // body = ...
-.Lendif1823:
-    ldr x16, [x18, #192]
+.Lendif1846:
+    ldr x16, [x18, #200]
     ldr x9, [x16, x19, lsl #3]
     mov x25, x9
     cmp x25, #0
-    b.ge .Lendif1825
+    b.ge .Lendif1848
     // body = ...
     movz x9, #0x0, lsl #0
     mov x25, x9
     // chunk = ...
-.Lendif1825:
-    ldr x16, [x18, #184]
+.Lendif1848:
+    ldr x16, [x18, #192]
     ldrb w9, [x16, x19]
     str x9, [sp, #8]
     // asked = ...
-    ldr x16, [x18, #200]
+    ldr x16, [x18, #208]
     ldrb w9, [x16, x19]
     mov x24, x9
     cmp x24, #1
-    b.le .Lendif1827
+    b.le .Lendif1850
     // asked = ...
     movz x9, #0x1, lsl #0
     mov x24, x9
     // tc = ...
-.Lendif1827:
+.Lendif1850:
     mov x20, x24
     movz x10, #0x4, lsl #16
     cmp x25, x10
-    b.gt .Ls1830
+    b.gt .Ls1853
     ldr x9, [sp, #8]
     cmp x9, #1
-    b.ne .Lendif1829
+    b.ne .Lendif1852
     // tc = ...
-.Ls1830:
+.Ls1853:
     movz x9, #0x1, lsl #0
     mov x20, x9
     // sw = ...
-.Lendif1829:
+.Lendif1852:
     movz x9, #0x1, lsl #0
     sub x9, x9, x20
     mul x9, x9, x25
     mov x23, x9
     // m = ...
-    ldr x16, [x18, #256]
-    ldrb w9, [x16, x19]
-    mov x26, x9
     ldr x16, [x18, #264]
     ldrb w9, [x16, x19]
+    mov x26, x9
+    ldr x16, [x18, #272]
+    ldrb w9, [x16, x19]
     cmp x9, #0
-    b.ne .Lendif1832
+    b.ne .Lendif1855
     // call mc_say
     movz x9, #0x31e, lsl #0
     movz x10, #0x18, lsl #0
@@ -23625,7 +23901,7 @@ http_exec:
     mov x1, x10
     bl mc_say
     cmp x20, #1
-    b.ne .Lendif1834
+    b.ne .Lendif1857
     // call mc_say
     movz x9, #0x3b4, lsl #0
     movz x10, #0x13, lsl #0
@@ -23633,7 +23909,7 @@ http_exec:
     mov x1, x10
     bl mc_say
     // call mc_say
-.Lendif1834:
+.Lendif1857:
     movz x9, #0x3b, lsl #0
     movz x10, #0x2, lsl #0
     mov x0, x9
@@ -23643,16 +23919,16 @@ http_exec:
     mov x1, x23
     b .Lepi_http_exec
     // ten = ...
-.Lendif1832:
-    ldr x16, [x18, #312]
+.Lendif1855:
+    ldr x16, [x18, #320]
     ldr x9, [x16, x19, lsl #3]
     mov x27, x9
     cmp x27, #0
-    b.lt .Ls1837
+    b.lt .Ls1860
     cmp x27, #2
-    b.lt .Lendif1836
+    b.lt .Lendif1859
     // call mc_say
-.Ls1837:
+.Ls1860:
     movz x9, #0x303, lsl #0
     movz x10, #0x1b, lsl #0
     mov x0, x9
@@ -23665,7 +23941,7 @@ http_exec:
     mov x1, x10
     bl mc_say
     cmp x20, #1
-    b.ne .Lendif1839
+    b.ne .Lendif1862
     // call mc_say
     movz x9, #0x3b4, lsl #0
     movz x10, #0x13, lsl #0
@@ -23673,7 +23949,7 @@ http_exec:
     mov x1, x10
     bl mc_say
     // call mc_say
-.Lendif1839:
+.Lendif1862:
     movz x9, #0x3b, lsl #0
     movz x10, #0x2, lsl #0
     mov x0, x9
@@ -23682,13 +23958,13 @@ http_exec:
     mov x0, x20
     mov x1, x23
     b .Lepi_http_exec
-.Lendif1836:
+.Lendif1859:
     cmp x26, #1
-    b.lt .Ls1842
+    b.lt .Ls1865
     cmp x26, #3
-    b.le .Lendif1841
+    b.le .Lendif1864
     // call mc_say
-.Ls1842:
+.Ls1865:
     movz x9, #0x336, lsl #0
     movz x10, #0x21, lsl #0
     mov x0, x9
@@ -23701,7 +23977,7 @@ http_exec:
     mov x1, x10
     bl mc_say
     cmp x20, #1
-    b.ne .Lendif1844
+    b.ne .Lendif1867
     // call mc_say
     movz x9, #0x3b4, lsl #0
     movz x10, #0x13, lsl #0
@@ -23709,7 +23985,7 @@ http_exec:
     mov x1, x10
     bl mc_say
     // call mc_say
-.Lendif1844:
+.Lendif1867:
     movz x9, #0x3b, lsl #0
     movz x10, #0x2, lsl #0
     mov x0, x9
@@ -23719,66 +23995,66 @@ http_exec:
     mov x1, x23
     b .Lepi_http_exec
     // kl = ...
-.Lendif1841:
-    ldr x16, [x18, #232]
+.Lendif1864:
+    ldr x16, [x18, #240]
     ldr x9, [x16, x19, lsl #3]
     mov x22, x9
-    ldr x16, [x18, #240]
+    ldr x16, [x18, #248]
     ldrb w9, [x16, x19]
     cmp x9, #0
-    b.eq .Ls1847
+    b.eq .Ls1870
     cmp x22, #1
-    b.lt .Ls1847
+    b.lt .Ls1870
     cmp x22, #200
-    b.gt .Ls1847
-    ldr x16, [x18, #272]
-    ldrb w9, [x16, x19]
-    cmp x9, #1
-    b.ne .Lendif1846
-    cmp x26, #2
-    b.eq .Lendif1846
-    // call mc_say
-.Ls1847:
-    movz x9, #0x2e9, lsl #0
-    movz x10, #0x1a, lsl #0
-    mov x0, x9
-    mov x1, x10
-    bl mc_say
-    // call mc_say
-    movz x9, #0x3a1, lsl #0
-    movz x10, #0x13, lsl #0
-    mov x0, x9
-    mov x1, x10
-    bl mc_say
-    cmp x20, #1
-    b.ne .Lendif1849
-    // call mc_say
-    movz x9, #0x3b4, lsl #0
-    movz x10, #0x13, lsl #0
-    mov x0, x9
-    mov x1, x10
-    bl mc_say
-    // call mc_say
-.Lendif1849:
-    movz x9, #0x3b, lsl #0
-    movz x10, #0x2, lsl #0
-    mov x0, x9
-    mov x1, x10
-    bl mc_say
-    mov x0, x20
-    mov x1, x23
-    b .Lepi_http_exec
-.Lendif1846:
-    cmp x26, #2
-    b.ne .Lendif1851
-    ldr x16, [x18, #272]
-    ldrb w9, [x16, x19]
-    cmp x9, #1
-    b.ne .Lendif1853
+    b.gt .Ls1870
     ldr x16, [x18, #280]
     ldrb w9, [x16, x19]
+    cmp x9, #1
+    b.ne .Lendif1869
+    cmp x26, #2
+    b.eq .Lendif1869
+    // call mc_say
+.Ls1870:
+    movz x9, #0x2e9, lsl #0
+    movz x10, #0x1a, lsl #0
+    mov x0, x9
+    mov x1, x10
+    bl mc_say
+    // call mc_say
+    movz x9, #0x3a1, lsl #0
+    movz x10, #0x13, lsl #0
+    mov x0, x9
+    mov x1, x10
+    bl mc_say
+    cmp x20, #1
+    b.ne .Lendif1872
+    // call mc_say
+    movz x9, #0x3b4, lsl #0
+    movz x10, #0x13, lsl #0
+    mov x0, x9
+    mov x1, x10
+    bl mc_say
+    // call mc_say
+.Lendif1872:
+    movz x9, #0x3b, lsl #0
+    movz x10, #0x2, lsl #0
+    mov x0, x9
+    mov x1, x10
+    bl mc_say
+    mov x0, x20
+    mov x1, x23
+    b .Lepi_http_exec
+.Lendif1869:
+    cmp x26, #2
+    b.ne .Lendif1874
+    ldr x16, [x18, #280]
+    ldrb w9, [x16, x19]
+    cmp x9, #1
+    b.ne .Lendif1876
+    ldr x16, [x18, #288]
+    ldrb w9, [x16, x19]
     cmp x9, #0
-    b.ne .Lendif1853
+    b.ne .Lendif1876
     // call mc_say
     movz x9, #0x2e9, lsl #0
     movz x10, #0x1a, lsl #0
@@ -23792,7 +24068,7 @@ http_exec:
     mov x1, x10
     bl mc_say
     cmp x20, #1
-    b.ne .Lendif1855
+    b.ne .Lendif1878
     // call mc_say
     movz x9, #0x3b4, lsl #0
     movz x10, #0x13, lsl #0
@@ -23800,7 +24076,7 @@ http_exec:
     mov x1, x10
     bl mc_say
     // call mc_say
-.Lendif1855:
+.Lendif1878:
     movz x9, #0x3b, lsl #0
     movz x10, #0x2, lsl #0
     mov x0, x9
@@ -23809,10 +24085,10 @@ http_exec:
     mov x0, x20
     mov x1, x23
     b .Lepi_http_exec
-.Lendif1853:
+.Lendif1876:
     ldr x9, [sp, #8]
     cmp x9, #1
-    b.ne .Lendif1857
+    b.ne .Lendif1880
     // call mc_say
     movz x9, #0x2e9, lsl #0
     movz x10, #0x1a, lsl #0
@@ -23842,10 +24118,10 @@ http_exec:
     mov x0, x9
     mov x1, x10
     b .Lepi_http_exec
-.Lendif1857:
+.Lendif1880:
     movz x10, #0x1, lsl #16
     cmp x25, x10
-    b.le .Lendif1859
+    b.le .Lendif1882
     // call mc_say
     movz x9, #0x357, lsl #0
     movz x10, #0x27, lsl #0
@@ -23875,8 +24151,8 @@ http_exec:
     mov x0, x9
     mov x1, x10
     b .Lepi_http_exec
-.Lendif1859:
-.Lendif1851:
+.Lendif1882:
+.Lendif1874:
     movz x9, #0x30, lsl #0
     add x9, x9, x27
     movz x10, #0x0, lsl #0
@@ -23890,13 +24166,13 @@ http_exec:
     movz x9, #0x0, lsl #0
     mov x21, x9
     // loop (bound 200, proved)
-.Lloop1860:
+.Lloop1883:
     cmp x21, x22
-    b.ge .Ldone1861
+    b.ge .Ldone1884
     movz x10, #0xc8, lsl #0
     mul x9, x19, x10
     add x9, x9, x21
-    ldr x16, [x18, #224]
+    ldr x16, [x18, #232]
     ldrb w9, [x16, x9]
     movz x10, #0x2, lsl #0
     add x10, x10, x21
@@ -23905,13 +24181,13 @@ http_exec:
     // i = ...
     add x9, x21, #1
     mov x21, x9
-    b .Lloop1860
+    b .Lloop1883
     // ck = ...
-.Ldone1861:
+.Ldone1884:
     add x9, x22, #2
     mov x28, x9
     cmp x26, #1
-    b.ne .Lendif1863
+    b.ne .Lendif1886
     // call http_get
     mov x0, x19
     mov x1, x28
@@ -23920,9 +24196,9 @@ http_exec:
     mov x0, x20
     mov x1, x23
     b .Lepi_http_exec
-.Lendif1863:
+.Lendif1886:
     cmp x26, #3
-    b.ne .Lendif1865
+    b.ne .Lendif1888
     // call http_delete
     mov x0, x19
     mov x1, x28
@@ -23932,28 +24208,28 @@ http_exec:
     mov x1, x23
     b .Lepi_http_exec
     // ttl = ...
-.Lendif1865:
-    ldr x16, [x18, #320]
+.Lendif1888:
+    ldr x16, [x18, #328]
     ldr x9, [x16, x19, lsl #3]
     str x9, [sp, #0]
     ldr x9, [sp, #0]
     cmp x9, #0
-    b.lt .Ls1868
+    b.lt .Ls1891
     ldr x9, [sp, #0]
     movz x10, #0x8d00, lsl #0
     movk x10, #0x27, lsl #16
     cmp x9, x10
-    b.gt .Ls1868
-    ldr x16, [x18, #272]
+    b.gt .Ls1891
+    ldr x16, [x18, #280]
     ldrb w9, [x16, x19]
     cmp x9, #0
-    b.ne .Lendif1867
+    b.ne .Lendif1890
     // ttl = ...
-.Ls1868:
+.Ls1891:
     movz x9, #0x0, lsl #0
     str x9, [sp, #0]
     // call http_put
-.Lendif1867:
+.Lendif1890:
     ldr x12, [sp, #0]
     mov x0, x19
     mov x1, x28
@@ -23964,15 +24240,15 @@ http_exec:
     str x0, [sp, #16]
     ldr x9, [sp, #16]
     cmp x9, #1
-    b.ne .Lendif1870
-    ldr x16, [x18, #288]
+    b.ne .Lendif1893
+    ldr x16, [x18, #296]
     strb w24, [x16, x19]
     movz x9, #0x0, lsl #0
     movz x10, #0x0, lsl #0
     mov x0, x9
     mov x1, x10
     b .Lepi_http_exec
-.Lendif1870:
+.Lendif1893:
     movz x10, #0x1, lsl #0
     sub x10, x10, x24
     mul x10, x10, x25
@@ -24001,9 +24277,9 @@ http_line:
     mov x19, x0
     mov x22, x1
     movz x9, #0x8000, lsl #0
-    ldr x16, [x18, #696]
+    ldr x16, [x18, #736]
     ldr w10, [x16, x19, lsl #2]
-    ldr x16, [x18, #680]
+    ldr x16, [x18, #720]
     ldr w11, [x16, x19, lsl #2]
     sub x10, x10, x11
     movz x11, #0xffff, lsl #0
@@ -24011,24 +24287,24 @@ http_line:
     and x10, x10, x11
     sub x9, x9, x10
     cmp x9, #1536
-    b.lt .Ls1873
-    ldr x16, [x18, #432]
+    b.lt .Ls1896
+    ldr x16, [x18, #448]
     ldr w9, [x16, x19, lsl #2]
     cmp x9, #30
-    b.le .Lendif1872
-.Ls1873:
+    b.le .Lendif1895
+.Ls1896:
     movz x9, #0x2, lsl #0
     movz x10, #0x0, lsl #0
     mov x0, x9
     mov x1, x10
     b .Lepi_http_line
-.Lendif1872:
-    ldr x16, [x18, #296]
+.Lendif1895:
+    ldr x16, [x18, #304]
     ldrb w9, [x16, x19]
     cmp x9, #0
-    b.ne .Lendif1875
+    b.ne .Lendif1898
     cmp x22, #0
-    b.ne .Lendif1877
+    b.ne .Lendif1900
     // call mc_say
     movz x9, #0x2e9, lsl #0
     movz x10, #0x1a, lsl #0
@@ -24053,661 +24329,661 @@ http_line:
     mov x1, x10
     b .Lepi_http_line
     // inlined http_reqline  meaning 38908690e7d3
-.Lendif1877:
+.Lendif1900:
     mov x1, x19
     mov x21, x22
-    // sp1@http_reqline145 = ...
+    // sp1@http_reqline146 = ...
     movn x9, #0x0, lsl #0
     mov x6, x9
-    // i@http_reqline145 = ...
+    // i@http_reqline146 = ...
     movz x9, #0x0, lsl #0
     mov x0, x9
     // loop (bound 2048, proved)
-.Lloop1879:
+.Lloop1902:
     cmp x0, x21
-    b.ge .Ldone1880
+    b.ge .Ldone1903
     ldr x16, [x18, #24]
     ldrb w9, [x16, x0]
     cmp x9, #32
-    b.ne .Lendif1882
-    // sp1@http_reqline145 = ...
+    b.ne .Lendif1905
+    // sp1@http_reqline146 = ...
     mov x6, x0
-    b .Ldone1880
-    // i@http_reqline145 = ...
-.Lendif1882:
+    b .Ldone1903
+    // i@http_reqline146 = ...
+.Lendif1905:
     add x9, x0, #1
     mov x0, x9
-    b .Lloop1879
-.Ldone1880:
+    b .Lloop1902
+.Ldone1903:
     cmp x6, #0
-    b.gt .Lendif1884
+    b.gt .Lendif1907
     movz x9, #0x1, lsl #0
     mov x26, x9
-    b .Linl1878
-    // i@http_reqline145 = ...
-.Lendif1884:
+    b .Linl1901
+    // i@http_reqline146 = ...
+.Lendif1907:
     movz x9, #0x0, lsl #0
     mov x0, x9
     // loop (bound 2048, proved)
-.Lloop1885:
+.Lloop1908:
     cmp x0, x6
-    b.ge .Ldone1886
+    b.ge .Ldone1909
     movz x9, #0x0, lsl #0
     ldr x16, [x18, #24]
     ldrb w10, [x16, x0]
     cmp x10, #97
-    b.lt .Ls1891
+    b.lt .Ls1914
     ldr x16, [x18, #24]
     ldrb w10, [x16, x0]
     cmp x10, #122
-    b.le .Ls1890
-.Ls1891:
+    b.le .Ls1913
+.Ls1914:
     ldr x16, [x18, #24]
     ldrb w10, [x16, x0]
     cmp x10, #65
-    b.lt .Ls1892
+    b.lt .Ls1915
     ldr x16, [x18, #24]
     ldrb w10, [x16, x0]
     cmp x10, #90
-    b.le .Ls1890
-.Ls1892:
+    b.le .Ls1913
+.Ls1915:
     ldr x16, [x18, #24]
     ldrb w10, [x16, x0]
     cmp x10, #48
-    b.lt .Ls1893
+    b.lt .Ls1916
     ldr x16, [x18, #24]
     ldrb w10, [x16, x0]
     cmp x10, #57
-    b.le .Ls1890
-.Ls1893:
+    b.le .Ls1913
+.Ls1916:
     ldr x16, [x18, #24]
     ldrb w10, [x16, x0]
     cmp x10, #33
-    b.eq .Ls1890
+    b.eq .Ls1913
     ldr x16, [x18, #24]
     ldrb w10, [x16, x0]
     cmp x10, #35
-    b.eq .Ls1890
+    b.eq .Ls1913
     ldr x16, [x18, #24]
     ldrb w10, [x16, x0]
     cmp x10, #36
-    b.eq .Ls1890
+    b.eq .Ls1913
     ldr x16, [x18, #24]
     ldrb w10, [x16, x0]
     cmp x10, #37
-    b.eq .Ls1890
+    b.eq .Ls1913
     ldr x16, [x18, #24]
     ldrb w10, [x16, x0]
     cmp x10, #38
-    b.eq .Ls1890
+    b.eq .Ls1913
     ldr x16, [x18, #24]
     ldrb w10, [x16, x0]
     cmp x10, #39
-    b.eq .Ls1890
+    b.eq .Ls1913
     ldr x16, [x18, #24]
     ldrb w10, [x16, x0]
     cmp x10, #42
-    b.eq .Ls1890
+    b.eq .Ls1913
     ldr x16, [x18, #24]
     ldrb w10, [x16, x0]
     cmp x10, #43
-    b.eq .Ls1890
+    b.eq .Ls1913
     ldr x16, [x18, #24]
     ldrb w10, [x16, x0]
     cmp x10, #45
-    b.eq .Ls1890
+    b.eq .Ls1913
     ldr x16, [x18, #24]
     ldrb w10, [x16, x0]
     cmp x10, #46
-    b.eq .Ls1890
+    b.eq .Ls1913
     ldr x16, [x18, #24]
     ldrb w10, [x16, x0]
     cmp x10, #94
-    b.eq .Ls1890
+    b.eq .Ls1913
     ldr x16, [x18, #24]
     ldrb w10, [x16, x0]
     cmp x10, #95
-    b.eq .Ls1890
+    b.eq .Ls1913
     ldr x16, [x18, #24]
     ldrb w10, [x16, x0]
     cmp x10, #96
-    b.eq .Ls1890
+    b.eq .Ls1913
     ldr x16, [x18, #24]
     ldrb w10, [x16, x0]
     cmp x10, #124
-    b.eq .Ls1890
+    b.eq .Ls1913
     ldr x16, [x18, #24]
     ldrb w10, [x16, x0]
     cmp x10, #126
-    b.ne .Lf1889
-.Ls1890:
+    b.ne .Lf1912
+.Ls1913:
     movz x9, #0x1, lsl #0
-.Lf1889:
+.Lf1912:
     cmp x9, #0
-    b.ne .Lendif1888
+    b.ne .Lendif1911
     movz x9, #0x1, lsl #0
     mov x26, x9
-    b .Linl1878
-    // i@http_reqline145 = ...
-.Lendif1888:
+    b .Linl1901
+    // i@http_reqline146 = ...
+.Lendif1911:
     add x9, x0, #1
     mov x0, x9
-    b .Lloop1885
-    // sp2@http_reqline145 = ...
-.Ldone1886:
+    b .Lloop1908
+    // sp2@http_reqline146 = ...
+.Ldone1909:
     movn x9, #0x0, lsl #0
     mov x4, x9
-    // i@http_reqline145 = ...
+    // i@http_reqline146 = ...
     add x9, x6, #1
     mov x0, x9
     // loop (bound 2048, proved)
-.Lloop1894:
+.Lloop1917:
     cmp x0, x21
-    b.ge .Ldone1895
+    b.ge .Ldone1918
     ldr x16, [x18, #24]
     ldrb w9, [x16, x0]
     cmp x9, #32
-    b.ne .Lendif1897
-    // sp2@http_reqline145 = ...
+    b.ne .Lendif1920
+    // sp2@http_reqline146 = ...
     mov x4, x0
-    b .Ldone1895
-    // i@http_reqline145 = ...
-.Lendif1897:
+    b .Ldone1918
+    // i@http_reqline146 = ...
+.Lendif1920:
     add x9, x0, #1
     mov x0, x9
-    b .Lloop1894
-.Ldone1895:
+    b .Lloop1917
+.Ldone1918:
     movn x10, #0x0, lsl #0
     cmp x4, x10
-    b.eq .Ls1900
+    b.eq .Ls1923
     add x10, x6, #1
     cmp x4, x10
-    b.ne .Lendif1899
-.Ls1900:
+    b.ne .Lendif1922
+.Ls1923:
     movz x9, #0x1, lsl #0
     mov x26, x9
-    b .Linl1878
-    // p@http_reqline145 = ...
-.Lendif1899:
+    b .Linl1901
+    // p@http_reqline146 = ...
+.Lendif1922:
     add x9, x4, #1
     mov x3, x9
     sub x9, x21, x3
     cmp x9, #8
-    b.eq .Lendif1902
+    b.eq .Lendif1925
     movz x9, #0x1, lsl #0
     mov x26, x9
-    b .Linl1878
-.Lendif1902:
+    b .Linl1901
+.Lendif1925:
     ldr x16, [x18, #24]
     ldrb w9, [x16, x3]
     cmp x9, #72
-    b.ne .Ls1905
+    b.ne .Ls1928
     add x9, x3, #1
     ldr x16, [x18, #24]
     ldrb w9, [x16, x9]
     cmp x9, #84
-    b.ne .Ls1905
+    b.ne .Ls1928
     add x9, x3, #2
     ldr x16, [x18, #24]
     ldrb w9, [x16, x9]
     cmp x9, #84
-    b.ne .Ls1905
+    b.ne .Ls1928
     add x9, x3, #3
     ldr x16, [x18, #24]
     ldrb w9, [x16, x9]
     cmp x9, #80
-    b.ne .Ls1905
+    b.ne .Ls1928
     add x9, x3, #4
     ldr x16, [x18, #24]
     ldrb w9, [x16, x9]
     cmp x9, #47
-    b.ne .Ls1905
+    b.ne .Ls1928
     add x9, x3, #6
     ldr x16, [x18, #24]
     ldrb w9, [x16, x9]
     cmp x9, #46
-    b.ne .Ls1905
+    b.ne .Ls1928
     movz x9, #0x0, lsl #0
     add x10, x3, #5
     ldr x16, [x18, #24]
     ldrb w10, [x16, x10]
     cmp x10, #48
-    b.lt .Lf1906
+    b.lt .Lf1929
     add x10, x3, #5
     ldr x16, [x18, #24]
     ldrb w10, [x16, x10]
     cmp x10, #57
-    b.gt .Lf1906
+    b.gt .Lf1929
     movz x9, #0x1, lsl #0
-.Lf1906:
+.Lf1929:
     cmp x9, #0
-    b.eq .Ls1905
+    b.eq .Ls1928
     movz x9, #0x0, lsl #0
     add x10, x3, #7
     ldr x16, [x18, #24]
     ldrb w10, [x16, x10]
     cmp x10, #48
-    b.lt .Lf1907
+    b.lt .Lf1930
     add x10, x3, #7
     ldr x16, [x18, #24]
     ldrb w10, [x16, x10]
     cmp x10, #57
-    b.gt .Lf1907
+    b.gt .Lf1930
     movz x9, #0x1, lsl #0
-.Lf1907:
+.Lf1930:
     cmp x9, #0
-    b.ne .Lendif1904
-.Ls1905:
+    b.ne .Lendif1927
+.Ls1928:
     movz x9, #0x1, lsl #0
     mov x26, x9
-    b .Linl1878
-.Lendif1904:
+    b .Linl1901
+.Lendif1927:
     add x9, x3, #5
     ldr x16, [x18, #24]
     ldrb w9, [x16, x9]
     cmp x9, #49
-    b.ne .Ls1910
+    b.ne .Ls1933
     add x9, x3, #7
     ldr x16, [x18, #24]
     ldrb w9, [x16, x9]
     cmp x9, #49
-    b.eq .Lendif1909
-.Ls1910:
+    b.eq .Lendif1932
+.Ls1933:
     movz x9, #0x2, lsl #0
     mov x26, x9
-    b .Linl1878
-    // m@http_reqline145 = ...
-.Lendif1909:
+    b .Linl1901
+    // m@http_reqline146 = ...
+.Lendif1932:
     movz x9, #0x0, lsl #0
     str x9, [sp, #16]
     cmp x6, #3
-    b.ne .Lendif1912
+    b.ne .Lendif1935
     movz x9, #0x0, lsl #0
     ldr x16, [x18, #24]
     ldrb w9, [x16, x9]
     cmp x9, #71
-    b.ne .Lendif1912
+    b.ne .Lendif1935
     movz x9, #0x1, lsl #0
     ldr x16, [x18, #24]
     ldrb w9, [x16, x9]
     cmp x9, #69
-    b.ne .Lendif1912
+    b.ne .Lendif1935
     movz x9, #0x2, lsl #0
     ldr x16, [x18, #24]
     ldrb w9, [x16, x9]
     cmp x9, #84
-    b.ne .Lendif1912
-    // m@http_reqline145 = ...
+    b.ne .Lendif1935
+    // m@http_reqline146 = ...
     movz x9, #0x1, lsl #0
     str x9, [sp, #16]
-.Lendif1912:
+.Lendif1935:
     cmp x6, #3
-    b.ne .Lendif1914
+    b.ne .Lendif1937
     movz x9, #0x0, lsl #0
     ldr x16, [x18, #24]
     ldrb w9, [x16, x9]
     cmp x9, #80
-    b.ne .Lendif1914
+    b.ne .Lendif1937
     movz x9, #0x1, lsl #0
     ldr x16, [x18, #24]
     ldrb w9, [x16, x9]
     cmp x9, #85
-    b.ne .Lendif1914
+    b.ne .Lendif1937
     movz x9, #0x2, lsl #0
     ldr x16, [x18, #24]
     ldrb w9, [x16, x9]
     cmp x9, #84
-    b.ne .Lendif1914
-    // m@http_reqline145 = ...
+    b.ne .Lendif1937
+    // m@http_reqline146 = ...
     movz x9, #0x2, lsl #0
     str x9, [sp, #16]
-.Lendif1914:
+.Lendif1937:
     cmp x6, #6
-    b.ne .Lendif1916
+    b.ne .Lendif1939
     movz x9, #0x0, lsl #0
     ldr x16, [x18, #24]
     ldrb w9, [x16, x9]
     cmp x9, #68
-    b.ne .Lendif1916
+    b.ne .Lendif1939
     movz x9, #0x1, lsl #0
     ldr x16, [x18, #24]
     ldrb w9, [x16, x9]
     cmp x9, #69
-    b.ne .Lendif1916
+    b.ne .Lendif1939
     movz x9, #0x2, lsl #0
     ldr x16, [x18, #24]
     ldrb w9, [x16, x9]
     cmp x9, #76
-    b.ne .Lendif1916
+    b.ne .Lendif1939
     movz x9, #0x3, lsl #0
     ldr x16, [x18, #24]
     ldrb w9, [x16, x9]
     cmp x9, #69
-    b.ne .Lendif1916
+    b.ne .Lendif1939
     movz x9, #0x4, lsl #0
     ldr x16, [x18, #24]
     ldrb w9, [x16, x9]
     cmp x9, #84
-    b.ne .Lendif1916
+    b.ne .Lendif1939
     movz x9, #0x5, lsl #0
     ldr x16, [x18, #24]
     ldrb w9, [x16, x9]
     cmp x9, #69
-    b.ne .Lendif1916
-    // m@http_reqline145 = ...
+    b.ne .Lendif1939
+    // m@http_reqline146 = ...
     movz x9, #0x3, lsl #0
     str x9, [sp, #16]
-.Lendif1916:
+.Lendif1939:
     ldr x9, [sp, #16]
-    ldr x16, [x18, #256]
+    ldr x16, [x18, #264]
     strb w9, [x16, x1]
-    // t@http_reqline145 = ...
+    // t@http_reqline146 = ...
     add x9, x6, #1
     mov x7, x9
-    // path@http_reqline145 = ...
+    // path@http_reqline146 = ...
     movz x9, #0x0, lsl #0
     str x9, [sp, #0]
     sub x9, x4, x7
     cmp x9, #6
-    b.lt .Lendif1918
+    b.lt .Lendif1941
     ldr x16, [x18, #24]
     ldrb w9, [x16, x7]
     cmp x9, #47
-    b.ne .Lendif1920
+    b.ne .Lendif1943
     add x9, x7, #1
     ldr x16, [x18, #24]
     ldrb w9, [x16, x9]
     cmp x9, #105
-    b.ne .Lendif1920
+    b.ne .Lendif1943
     add x9, x7, #2
     ldr x16, [x18, #24]
     ldrb w9, [x16, x9]
     cmp x9, #116
-    b.ne .Lendif1920
+    b.ne .Lendif1943
     add x9, x7, #3
     ldr x16, [x18, #24]
     ldrb w9, [x16, x9]
     cmp x9, #101
-    b.ne .Lendif1920
+    b.ne .Lendif1943
     add x9, x7, #4
     ldr x16, [x18, #24]
     ldrb w9, [x16, x9]
     cmp x9, #109
-    b.ne .Lendif1920
+    b.ne .Lendif1943
     add x9, x7, #5
     ldr x16, [x18, #24]
     ldrb w9, [x16, x9]
     cmp x9, #47
-    b.ne .Lendif1920
-    // path@http_reqline145 = ...
+    b.ne .Lendif1943
+    // path@http_reqline146 = ...
     movz x9, #0x1, lsl #0
     str x9, [sp, #0]
-.Lendif1920:
-.Lendif1918:
+.Lendif1943:
+.Lendif1941:
     ldr x9, [sp, #0]
-    ldr x16, [x18, #264]
+    ldr x16, [x18, #272]
     strb w9, [x16, x1]
-    // k0@http_reqline145 = ...
+    // k0@http_reqline146 = ...
     add x9, x7, #6
     mov x24, x9
     cmp x24, x4
-    b.le .Lendif1922
-    // k0@http_reqline145 = ...
+    b.le .Lendif1945
+    // k0@http_reqline146 = ...
     mov x24, x4
-    // q@http_reqline145 = ...
-.Lendif1922:
+    // q@http_reqline146 = ...
+.Lendif1945:
     movn x9, #0x0, lsl #0
     mov x5, x9
-    // i@http_reqline145 = ...
+    // i@http_reqline146 = ...
     mov x0, x24
     // loop (bound 2048, proved)
-.Lloop1923:
+.Lloop1946:
     cmp x0, x4
-    b.ge .Ldone1924
+    b.ge .Ldone1947
     ldr x16, [x18, #24]
     ldrb w9, [x16, x0]
     cmp x9, #63
-    b.ne .Lendif1926
-    // q@http_reqline145 = ...
+    b.ne .Lendif1949
+    // q@http_reqline146 = ...
     mov x5, x0
-    b .Ldone1924
-    // i@http_reqline145 = ...
-.Lendif1926:
+    b .Ldone1947
+    // i@http_reqline146 = ...
+.Lendif1949:
     add x9, x0, #1
     mov x0, x9
-    b .Lloop1923
-    // ke@http_reqline145 = ...
-.Ldone1924:
+    b .Lloop1946
+    // ke@http_reqline146 = ...
+.Ldone1947:
     str x4, [sp, #8]
     movn x10, #0x0, lsl #0
     cmp x5, x10
-    b.eq .Lendif1928
-    // ke@http_reqline145 = ...
+    b.eq .Lendif1951
+    // ke@http_reqline146 = ...
     str x5, [sp, #8]
-.Lendif1928:
+.Lendif1951:
     movn x10, #0x0, lsl #0
     cmp x5, x10
-    b.eq .Lelse1929
+    b.eq .Lelse1952
     movz x9, #0x1, lsl #0
-    ldr x16, [x18, #272]
+    ldr x16, [x18, #280]
     strb w9, [x16, x1]
-    b .Lendif1930
-.Lelse1929:
+    b .Lendif1953
+.Lelse1952:
     movz x9, #0x0, lsl #0
-    ldr x16, [x18, #272]
+    ldr x16, [x18, #280]
     strb w9, [x16, x1]
-    // kl@http_reqline145 = ...
-.Lendif1930:
+    // kl@http_reqline146 = ...
+.Lendif1953:
     ldr x9, [sp, #8]
     sub x9, x9, x24
     mov x20, x9
-    // kok@http_reqline145 = ...
+    // kok@http_reqline146 = ...
     movz x9, #0x1, lsl #0
     mov x28, x9
     ldr x9, [sp, #0]
     cmp x9, #0
-    b.eq .Ls1933
+    b.eq .Ls1956
     cmp x20, #1
-    b.lt .Ls1933
+    b.lt .Ls1956
     cmp x20, #200
-    b.le .Lendif1932
-    // kok@http_reqline145 = ...
-.Ls1933:
+    b.le .Lendif1955
+    // kok@http_reqline146 = ...
+.Ls1956:
     movz x9, #0x0, lsl #0
     mov x28, x9
-.Lendif1932:
+.Lendif1955:
     cmp x28, #1
-    b.ne .Lendif1935
-    // i@http_reqline145 = ...
+    b.ne .Lendif1958
+    // i@http_reqline146 = ...
     movz x9, #0x0, lsl #0
     mov x0, x9
     // loop (bound 200, proved)
-.Lloop1936:
+.Lloop1959:
     cmp x0, x20
-    b.ge .Ldone1937
-    // ch@http_reqline145 = ...
+    b.ge .Ldone1960
+    // ch@http_reqline146 = ...
     add x9, x24, x0
     ldr x16, [x18, #24]
     ldrb w9, [x16, x9]
     mov x2, x9
     movz x9, #0x0, lsl #0
     cmp x2, #97
-    b.lt .Ls1942
+    b.lt .Ls1965
     cmp x2, #122
-    b.le .Ls1941
-.Ls1942:
+    b.le .Ls1964
+.Ls1965:
     cmp x2, #65
-    b.lt .Ls1943
+    b.lt .Ls1966
     cmp x2, #90
-    b.le .Ls1941
-.Ls1943:
+    b.le .Ls1964
+.Ls1966:
     cmp x2, #48
-    b.lt .Ls1944
+    b.lt .Ls1967
     cmp x2, #57
-    b.le .Ls1941
-.Ls1944:
+    b.le .Ls1964
+.Ls1967:
     cmp x2, #46
-    b.eq .Ls1941
+    b.eq .Ls1964
     cmp x2, #95
-    b.eq .Ls1941
+    b.eq .Ls1964
     cmp x2, #126
-    b.eq .Ls1941
+    b.eq .Ls1964
     cmp x2, #45
-    b.ne .Lf1940
-.Ls1941:
+    b.ne .Lf1963
+.Ls1964:
     movz x9, #0x1, lsl #0
-.Lf1940:
+.Lf1963:
     cmp x9, #0
-    b.ne .Lendif1939
-    // kok@http_reqline145 = ...
+    b.ne .Lendif1962
+    // kok@http_reqline146 = ...
     movz x9, #0x0, lsl #0
     mov x28, x9
-    b .Ldone1937
-.Lendif1939:
+    b .Ldone1960
+.Lendif1962:
     movz x11, #0xc8, lsl #0
     mul x10, x1, x11
     add x10, x10, x0
-    ldr x16, [x18, #224]
+    ldr x16, [x18, #232]
     strb w2, [x16, x10]
-    // i@http_reqline145 = ...
+    // i@http_reqline146 = ...
     add x9, x0, #1
     mov x0, x9
-    b .Lloop1936
-.Ldone1937:
-.Lendif1935:
-    ldr x16, [x18, #240]
+    b .Lloop1959
+.Ldone1960:
+.Lendif1958:
+    ldr x16, [x18, #248]
     strb w28, [x16, x1]
-    ldr x16, [x18, #232]
+    ldr x16, [x18, #240]
     str x20, [x16, x1, lsl #3]
-    // qok@http_reqline145 = ...
+    // qok@http_reqline146 = ...
     movz x9, #0x0, lsl #0
     str x9, [sp, #24]
-    // ttl@http_reqline145 = ...
+    // ttl@http_reqline146 = ...
     movz x9, #0x0, lsl #0
     mov x25, x9
     movn x10, #0x0, lsl #0
     cmp x5, x10
-    b.eq .Lendif1946
-    // d0@http_reqline145 = ...
+    b.eq .Lendif1969
+    // d0@http_reqline146 = ...
     add x9, x5, #5
     mov x27, x9
-    // dn@http_reqline145 = ...
+    // dn@http_reqline146 = ...
     sub x9, x4, x27
     mov x23, x9
     cmp x23, #1
-    b.lt .Lendif1948
+    b.lt .Lendif1971
     cmp x23, #7
-    b.gt .Lendif1948
+    b.gt .Lendif1971
     add x9, x5, #1
     ldr x16, [x18, #24]
     ldrb w9, [x16, x9]
     cmp x9, #116
-    b.ne .Lendif1948
+    b.ne .Lendif1971
     add x9, x5, #2
     ldr x16, [x18, #24]
     ldrb w9, [x16, x9]
     cmp x9, #116
-    b.ne .Lendif1948
+    b.ne .Lendif1971
     add x9, x5, #3
     ldr x16, [x18, #24]
     ldrb w9, [x16, x9]
     cmp x9, #108
-    b.ne .Lendif1948
+    b.ne .Lendif1971
     add x9, x5, #4
     ldr x16, [x18, #24]
     ldrb w9, [x16, x9]
     cmp x9, #61
-    b.ne .Lendif1948
-    // qok@http_reqline145 = ...
+    b.ne .Lendif1971
+    // qok@http_reqline146 = ...
     movz x9, #0x1, lsl #0
     str x9, [sp, #24]
-    // i@http_reqline145 = ...
+    // i@http_reqline146 = ...
     movz x9, #0x0, lsl #0
     mov x0, x9
     // loop (bound 7, proved)
-.Lloop1949:
+.Lloop1972:
     cmp x0, x23
-    b.ge .Ldone1950
-    // ch@http_reqline145 = ...
+    b.ge .Ldone1973
+    // ch@http_reqline146 = ...
     add x9, x27, x0
     ldr x16, [x18, #24]
     ldrb w9, [x16, x9]
     mov x2, x9
     movz x9, #0x0, lsl #0
     cmp x2, #48
-    b.lt .Lf1954
+    b.lt .Lf1977
     cmp x2, #57
-    b.gt .Lf1954
+    b.gt .Lf1977
     movz x9, #0x1, lsl #0
-.Lf1954:
+.Lf1977:
     cmp x9, #0
-    b.eq .Ls1953
+    b.eq .Ls1976
     movz x10, #0x4240, lsl #0
     movk x10, #0xf, lsl #16
     cmp x25, x10
-    b.lt .Lendif1952
-    // qok@http_reqline145 = ...
-.Ls1953:
+    b.lt .Lendif1975
+    // qok@http_reqline146 = ...
+.Ls1976:
     movz x9, #0x0, lsl #0
     str x9, [sp, #24]
-    b .Ldone1950
-    // ttl@http_reqline145 = ...
-.Lendif1952:
+    b .Ldone1973
+    // ttl@http_reqline146 = ...
+.Lendif1975:
     movz x10, #0xa, lsl #0
     mul x9, x25, x10
     sub x10, x2, #48
     add x9, x9, x10
     mov x25, x9
-    // i@http_reqline145 = ...
+    // i@http_reqline146 = ...
     add x9, x0, #1
     mov x0, x9
-    b .Lloop1949
-.Ldone1950:
+    b .Lloop1972
+.Ldone1973:
     movz x10, #0x8d00, lsl #0
     movk x10, #0x27, lsl #16
     cmp x25, x10
-    b.le .Lendif1956
-    // qok@http_reqline145 = ...
+    b.le .Lendif1979
+    // qok@http_reqline146 = ...
     movz x9, #0x0, lsl #0
     str x9, [sp, #24]
-.Lendif1956:
-.Lendif1948:
-.Lendif1946:
+.Lendif1979:
+.Lendif1971:
+.Lendif1969:
     ldr x9, [sp, #24]
-    ldr x16, [x18, #280]
+    ldr x16, [x18, #288]
     strb w9, [x16, x1]
-    ldr x16, [x18, #320]
+    ldr x16, [x18, #328]
     str x25, [x16, x1, lsl #3]
     movn x9, #0x0, lsl #0
-    ldr x16, [x18, #312]
+    ldr x16, [x18, #320]
     str x9, [x16, x1, lsl #3]
     movz x9, #0x0, lsl #0
-    ldr x16, [x18, #248]
+    ldr x16, [x18, #256]
     strb w9, [x16, x1]
     movn x9, #0x0, lsl #0
-    ldr x16, [x18, #192]
+    ldr x16, [x18, #200]
     str x9, [x16, x1, lsl #3]
     movz x9, #0x0, lsl #0
-    ldr x16, [x18, #184]
+    ldr x16, [x18, #192]
     strb w9, [x16, x1]
     movz x9, #0x0, lsl #0
+    ldr x16, [x18, #312]
+    strb w9, [x16, x1]
+    movz x9, #0x0, lsl #0
+    ldr x16, [x18, #208]
+    strb w9, [x16, x1]
+    movz x9, #0x0, lsl #0
+    ldr x16, [x18, #224]
+    strb w9, [x16, x1]
+    movz x9, #0x1, lsl #0
     ldr x16, [x18, #304]
     strb w9, [x16, x1]
     movz x9, #0x0, lsl #0
-    ldr x16, [x18, #200]
-    strb w9, [x16, x1]
-    movz x9, #0x0, lsl #0
-    ldr x16, [x18, #216]
-    strb w9, [x16, x1]
-    movz x9, #0x1, lsl #0
-    ldr x16, [x18, #296]
-    strb w9, [x16, x1]
-    movz x9, #0x0, lsl #0
     mov x26, x9
-    b .Linl1878
-.Linl1878:
+    b .Linl1901
+.Linl1901:
     cmp x26, #1
-    b.ne .Lendif1958
+    b.ne .Lendif1981
     // call mc_say
     movz x9, #0x2e9, lsl #0
     movz x10, #0x1a, lsl #0
@@ -24731,9 +25007,9 @@ http_line:
     mov x0, x9
     mov x1, x10
     b .Lepi_http_line
-.Lendif1958:
+.Lendif1981:
     cmp x26, #2
-    b.ne .Lendif1960
+    b.ne .Lendif1983
     // call mc_say
     movz x9, #0x479, lsl #0
     movz x10, #0x29, lsl #0
@@ -24775,15 +25051,15 @@ http_line:
     mov x0, x9
     mov x1, x10
     b .Lepi_http_line
-.Lendif1960:
+.Lendif1983:
     movz x9, #0x0, lsl #0
     movz x10, #0x0, lsl #0
     mov x0, x9
     mov x1, x10
     b .Lepi_http_line
-.Lendif1875:
+.Lendif1898:
     cmp x22, #0
-    b.ne .Lendif1962
+    b.ne .Lendif1985
     // call http_exec
     mov x0, x19
     bl http_exec
@@ -24795,13 +25071,13 @@ http_line:
     mov x1, x10
     b .Lepi_http_line
     // call http_header
-.Lendif1962:
+.Lendif1985:
     mov x0, x19
     mov x1, x22
     bl http_header
     mov x26, x0
     cmp x26, #1
-    b.ne .Lendif1964
+    b.ne .Lendif1987
     // call mc_say
     movz x9, #0x2e9, lsl #0
     movz x10, #0x1a, lsl #0
@@ -24825,7 +25101,7 @@ http_line:
     mov x0, x9
     mov x1, x10
     b .Lepi_http_line
-.Lendif1964:
+.Lendif1987:
     movz x9, #0x0, lsl #0
     movz x10, #0x0, lsl #0
     mov x0, x9
@@ -24863,11 +25139,11 @@ log_put:
     movn x10, #0xff00, lsl #48
     and x9, x0, x10
     mov x23, x9
-    b .Linl1965
-.Linl1965:
+    b .Linl1988
+.Linl1988:
     movz x9, #0x5a00, lsl #48
     movz x10, #0x9, lsl #0
-    ldr x16, [x18, #368]
+    ldr x16, [x18, #384]
     ldr x10, [x16, x10, lsl #3]
     movz x11, #0x7, lsl #0
     and x10, x10, x11
@@ -24882,44 +25158,44 @@ log_put:
     movn x11, #0xffff, lsl #48
     and x10, x10, x11
     add x9, x9, x10
-    ldr x16, [x18, #360]
+    ldr x16, [x18, #376]
     str x9, [x16, x19]
     add x10, x19, #8
-    ldr x16, [x18, #360]
+    ldr x16, [x18, #376]
     str x23, [x16, x10]
     add x10, x19, #16
-    ldr x16, [x18, #360]
+    ldr x16, [x18, #376]
     str x21, [x16, x10]
     add x10, x19, #24
-    ldr x16, [x18, #360]
+    ldr x16, [x18, #376]
     str x22, [x16, x10]
     movz x9, #0x0, lsl #0
-    ldr x16, [x18, #344]
+    ldr x16, [x18, #360]
     ldr x9, [x16, x9]
     add x10, x19, #32
-    ldr x16, [x18, #360]
+    ldr x16, [x18, #376]
     str x9, [x16, x10]
     movz x9, #0x8, lsl #0
-    ldr x16, [x18, #344]
+    ldr x16, [x18, #360]
     ldr x9, [x16, x9]
     add x10, x19, #40
-    ldr x16, [x18, #360]
+    ldr x16, [x18, #376]
     str x9, [x16, x10]
     movz x9, #0x10, lsl #0
-    ldr x16, [x18, #344]
+    ldr x16, [x18, #360]
     ldr x9, [x16, x9]
     add x10, x19, #48
-    ldr x16, [x18, #360]
+    ldr x16, [x18, #376]
     str x9, [x16, x10]
     movz x9, #0x18, lsl #0
-    ldr x16, [x18, #344]
+    ldr x16, [x18, #360]
     ldr x9, [x16, x9]
     add x10, x19, #56
-    ldr x16, [x18, #360]
+    ldr x16, [x18, #376]
     str x9, [x16, x10]
     add x9, x20, #64
     movz x10, #0x0, lsl #0
-    ldr x16, [x18, #368]
+    ldr x16, [x18, #384]
     str x9, [x16, x10, lsl #3]
 .Lepi_log_put:
     ldp x19, x20, [sp, #0]
@@ -24941,50 +25217,50 @@ log_rec:
     mov x23, x2
     mov x24, x3
     movz x9, #0x9, lsl #0
-    ldr x16, [x18, #368]
+    ldr x16, [x18, #384]
     ldr x9, [x16, x9, lsl #3]
     cmp x9, #0
-    b.ne .Lendif1967
+    b.ne .Lendif1990
     b .Lepi_log_rec
     // p = ...
-.Lendif1967:
+.Lendif1990:
     movz x9, #0x0, lsl #0
-    ldr x16, [x18, #368]
+    ldr x16, [x18, #384]
     ldr x9, [x16, x9, lsl #3]
     mov x19, x9
     // hd = ...
     movz x9, #0x1, lsl #0
-    ldr x16, [x18, #368]
+    ldr x16, [x18, #384]
     ldr x9, [x16, x9, lsl #3]
     mov x20, x9
     cmp x19, #0
-    b.lt .Ls1970
+    b.lt .Ls1993
     movz x10, #0x1000, lsl #48
     cmp x19, x10
-    b.gt .Ls1970
+    b.gt .Ls1993
     cmp x20, #0
-    b.lt .Ls1971
+    b.lt .Ls1994
     movz x10, #0x1000, lsl #48
     cmp x20, x10
-    b.le .Lendif1969
-.Ls1971:
-.Ls1970:
+    b.le .Lendif1992
+.Ls1994:
+.Ls1993:
     b .Lepi_log_rec
-.Lendif1969:
+.Lendif1992:
     movz x10, #0x2, lsl #0
-    ldr x16, [x18, #368]
+    ldr x16, [x18, #384]
     ldr x10, [x16, x10, lsl #3]
     cmp x19, x10
-    b.lt .Lelse1972
+    b.lt .Lelse1995
     add x9, x19, #64
     movz x11, #0x40, lsl #16
     add x10, x20, x11
     cmp x9, x10
-    b.gt .Lelse1972
+    b.gt .Lelse1995
     movz x10, #0x3f, lsl #0
     and x9, x19, x10
     cmp x9, #0
-    b.ne .Lelse1972
+    b.ne .Lelse1995
     // call log_put
     movz x12, #0x10, lsl #0
     lsl x11, x22, x12
@@ -24993,7 +25269,7 @@ log_rec:
     lsl x11, x23, x12
     add x10, x10, x11
     movz x12, #0xa, lsl #0
-    ldr x16, [x18, #368]
+    ldr x16, [x18, #384]
     ldr x12, [x16, x12, lsl #3]
     movz x13, #0xffff, lsl #0
     movk x13, #0x3fff, lsl #16
@@ -25005,18 +25281,18 @@ log_rec:
     mov x1, x10
     mov x2, x11
     bl log_put
-    b .Lendif1973
-.Lelse1972:
+    b .Lendif1996
+.Lelse1995:
     movz x9, #0x3, lsl #0
-    ldr x16, [x18, #368]
+    ldr x16, [x18, #384]
     ldr x9, [x16, x9, lsl #3]
     movn x10, #0xffff, lsl #48
     and x9, x9, x10
     add x9, x9, #1
     movz x10, #0x3, lsl #0
-    ldr x16, [x18, #368]
+    ldr x16, [x18, #384]
     str x9, [x16, x10, lsl #3]
-.Lendif1973:
+.Lendif1996:
 .Lepi_log_rec:
     ldp x19, x20, [sp, #0]
     ldp x21, x22, [sp, #16]
@@ -25041,7 +25317,7 @@ io_cmd:
     mov x24, x4
     // t = ...
     movz x9, #0x4, lsl #0
-    ldr x16, [x18, #368]
+    ldr x16, [x18, #384]
     ldr x9, [x16, x9, lsl #3]
     movz x10, #0xf, lsl #0
     and x9, x9, x10
@@ -25054,32 +25330,32 @@ io_cmd:
     movz x9, #0x0, lsl #0
     mov x20, x9
     // loop (bound 16, proved)
-.Lloop1974:
+.Lloop1997:
     cmp x20, #16
-    b.ge .Ldone1975
+    b.ge .Ldone1998
     movz x9, #0x0, lsl #0
     add x10, x19, x20
-    ldr x16, [x18, #392]
+    ldr x16, [x18, #408]
     str w9, [x16, x10, lsl #2]
     // j = ...
     add x9, x20, #1
     mov x20, x9
-    b .Lloop1974
-.Ldone1975:
+    b .Lloop1997
+.Ldone1998:
     movz x11, #0x10, lsl #0
     lsl x10, x21, x11
     add x9, x26, x10
-    ldr x16, [x18, #392]
+    ldr x16, [x18, #408]
     str w9, [x16, x19, lsl #2]
     movz x9, #0x1, lsl #0
     add x10, x19, #1
-    ldr x16, [x18, #392]
+    ldr x16, [x18, #408]
     str w9, [x16, x10, lsl #2]
     movz x10, #0xffff, lsl #0
     movk x10, #0xffff, lsl #16
     and x9, x23, x10
     add x10, x19, #6
-    ldr x16, [x18, #392]
+    ldr x16, [x18, #408]
     str w9, [x16, x10, lsl #2]
     movz x10, #0x20, lsl #0
     lsr x9, x23, x10
@@ -25087,13 +25363,13 @@ io_cmd:
     movk x10, #0xffff, lsl #16
     and x9, x9, x10
     add x10, x19, #7
-    ldr x16, [x18, #392]
+    ldr x16, [x18, #408]
     str w9, [x16, x10, lsl #2]
     movz x10, #0xffff, lsl #0
     movk x10, #0xffff, lsl #16
     and x9, x24, x10
     add x10, x19, #8
-    ldr x16, [x18, #392]
+    ldr x16, [x18, #408]
     str w9, [x16, x10, lsl #2]
     movz x10, #0x20, lsl #0
     lsr x9, x24, x10
@@ -25101,13 +25377,13 @@ io_cmd:
     movk x10, #0xffff, lsl #16
     and x9, x9, x10
     add x10, x19, #9
-    ldr x16, [x18, #392]
+    ldr x16, [x18, #408]
     str w9, [x16, x10, lsl #2]
     movz x10, #0xffff, lsl #0
     movk x10, #0xffff, lsl #16
     and x9, x22, x10
     add x10, x19, #10
-    ldr x16, [x18, #392]
+    ldr x16, [x18, #408]
     str w9, [x16, x10, lsl #2]
     movz x10, #0x20, lsl #0
     lsr x9, x22, x10
@@ -25115,11 +25391,11 @@ io_cmd:
     movk x10, #0xffff, lsl #16
     and x9, x9, x10
     add x10, x19, #11
-    ldr x16, [x18, #392]
+    ldr x16, [x18, #408]
     str w9, [x16, x10, lsl #2]
     sub x9, x27, #1
     add x10, x19, #12
-    ldr x16, [x18, #392]
+    ldr x16, [x18, #408]
     str w9, [x16, x10, lsl #2]
     // primitive dsb
     dsb sy
@@ -25129,26 +25405,26 @@ io_cmd:
     and x9, x9, x10
     mov x25, x9
     movz x10, #0x4, lsl #0
-    ldr x16, [x18, #368]
+    ldr x16, [x18, #384]
     str x25, [x16, x10, lsl #3]
     // primitive dev_w32
     movz x10, #0x1000, lsl #0
     movz x11, #0x9, lsl #0
-    ldr x16, [x18, #368]
+    ldr x16, [x18, #384]
     ldr x11, [x16, x11, lsl #3]
     movz x12, #0x7, lsl #0
     and x11, x11, x12
     movz x12, #0x2, lsl #0
     mul x11, x11, x12
     movz x12, #0x8, lsl #0
-    ldr x16, [x18, #368]
+    ldr x16, [x18, #384]
     ldr x12, [x16, x12, lsl #3]
     movz x13, #0x3c, lsl #0
     and x12, x12, x13
     mul x11, x11, x12
     add x10, x10, x11
-    adrp x16, #0x5a000
-    add x16, x16, #560
+    adrp x16, #0x7f000
+    add x16, x16, #48
     ldr x16, [x16, #0]
     add x16, x16, x10
     str w25, [x16]
@@ -25171,176 +25447,15 @@ io_wait:
     movz x9, #0x0, lsl #0
     mov x19, x9
     // loop (bound 5000000, proved)
-.Lloop1976:
+.Lloop1999:
     movz x10, #0x4b40, lsl #0
     movk x10, #0x4c, lsl #16
     cmp x19, x10
-    b.ge .Ldone1977
-    // inlined io_done  meaning ecef9a51d9f0
-    // hd@io_done147 = ...
-    movz x9, #0x5, lsl #0
-    ldr x16, [x18, #368]
-    ldr x9, [x16, x9, lsl #3]
-    movz x10, #0xffff, lsl #0
-    and x9, x9, x10
-    mov x0, x9
-    // i@io_done147 = ...
-    movz x10, #0xf, lsl #0
-    and x9, x0, x10
-    mov x3, x9
-    // ph@io_done147 = ...
-    movz x9, #0x1, lsl #0
-    movz x11, #0x4, lsl #0
-    lsr x10, x0, x11
-    movz x11, #0x1, lsl #0
-    and x10, x10, x11
-    sub x9, x9, x10
-    mov x4, x9
-    // primitive dmb
-    dmb sy
-    // w@io_done147 = ...
-    movz x10, #0x4, lsl #0
-    mul x9, x3, x10
-    add x9, x9, #3
-    ldr x16, [x18, #352]
-    ldr w9, [x16, x9, lsl #2]
-    mov x2, x9
-    movz x10, #0x10, lsl #0
-    lsr x9, x2, x10
-    movz x10, #0x1, lsl #0
-    and x9, x9, x10
-    cmp x9, x4
-    b.eq .Lendif1980
-    movn x9, #0x0, lsl #0
-    mov x20, x9
-    b .Linl1978
-    // h1@io_done147 = ...
-.Lendif1980:
-    add x9, x0, #1
-    movz x10, #0xffff, lsl #0
-    and x9, x9, x10
-    mov x1, x9
-    movz x10, #0x5, lsl #0
-    ldr x16, [x18, #368]
-    str x1, [x16, x10, lsl #3]
-    // primitive dev_w32
-    movz x10, #0xf, lsl #0
-    and x9, x1, x10
-    movz x10, #0x9, lsl #0
-    ldr x16, [x18, #368]
-    ldr x10, [x16, x10, lsl #3]
-    movz x11, #0x7, lsl #0
-    and x10, x10, x11
-    movz x11, #0x2, lsl #0
-    mul x10, x10, x11
-    add x10, x10, #1
-    movz x11, #0x8, lsl #0
-    ldr x16, [x18, #368]
-    ldr x11, [x16, x11, lsl #3]
-    movz x12, #0x3c, lsl #0
-    and x11, x11, x12
-    mul x10, x10, x11
-    movz x11, #0x1000, lsl #0
-    add x10, x10, x11
-    adrp x16, #0x5a000
-    add x16, x16, #560
-    ldr x16, [x16, #0]
-    add x16, x16, x10
-    str w9, [x16]
-    movz x10, #0x11, lsl #0
-    lsr x9, x2, x10
-    movz x10, #0x7fff, lsl #0
-    and x9, x9, x10
-    mov x20, x9
-    b .Linl1978
-.Linl1978:
-    movn x10, #0x0, lsl #0
-    cmp x20, x10
-    b.eq .Lendif1982
-    mov x0, x20
-    b .Lepi_io_wait
-    // k = ...
-.Lendif1982:
-    add x9, x19, #1
-    mov x19, x9
-    b .Lloop1976
-.Ldone1977:
-    movn x9, #0x0, lsl #0
-    mov x0, x9
-    b .Lepi_io_wait
-.Lepi_io_wait:
-    ldp x19, x20, [sp, #0]
-    ldp x29, x30, [sp, #16]
-    add sp, sp, #32
-    ret
-    // fn log_flush  meaning b402228e0dab  intents N-14
-log_flush:
-    sub sp, sp, #160
-    stp x29, x30, [sp, #144]
-    add x29, sp, #144
-    stp x19, x20, [sp, #64]
-    stp x21, x22, [sp, #80]
-    stp x23, x24, [sp, #96]
-    stp x25, x26, [sp, #112]
-    stp x27, x28, [sp, #128]
-    str x0, [sp, #40]
-    movz x9, #0x9, lsl #0
-    ldr x16, [x18, #368]
-    ldr x9, [x16, x9, lsl #3]
-    cmp x9, #0
-    b.ne .Lendif1984
-    b .Lepi_log_flush
-    // hd = ...
-.Lendif1984:
-    movz x9, #0x1, lsl #0
-    ldr x16, [x18, #368]
-    ldr x9, [x16, x9, lsl #3]
-    mov x19, x9
-    // fl = ...
-    movz x9, #0x2, lsl #0
-    ldr x16, [x18, #368]
-    ldr x9, [x16, x9, lsl #3]
-    mov x23, x9
-    // tl = ...
-    movz x9, #0x0, lsl #0
-    ldr x16, [x18, #368]
-    ldr x9, [x16, x9, lsl #3]
-    mov x24, x9
-    cmp x19, #0
-    b.lt .Ls1987
-    movz x10, #0x1000, lsl #48
-    cmp x19, x10
-    b.gt .Ls1987
-    cmp x23, x19
-    b.lt .Ls1988
-    movz x10, #0x1000, lsl #48
-    cmp x24, x10
-    b.le .Lendif1986
-.Ls1988:
-.Ls1987:
-    b .Lepi_log_flush
-.Lendif1986:
-    cmp x24, x23
-    b.lt .Ls1991
-    movz x11, #0x40, lsl #16
-    add x10, x19, x11
-    cmp x24, x10
-    b.le .Lendif1990
-.Ls1991:
-    b .Lepi_log_flush
-.Lendif1990:
-    cmp x23, x19
-    b.ne .Ls1994
-    movz x9, #0xe, lsl #0
-    ldr x16, [x18, #368]
-    ldr x9, [x16, x9, lsl #3]
-    cmp x9, #1
-    b.ne .Lendif1993
+    b.ge .Ldone2000
     // inlined io_done  meaning ecef9a51d9f0
     // hd@io_done148 = ...
-.Ls1994:
     movz x9, #0x5, lsl #0
-    ldr x16, [x18, #368]
+    ldr x16, [x18, #384]
     ldr x9, [x16, x9, lsl #3]
     movz x10, #0xffff, lsl #0
     and x9, x9, x10
@@ -25363,7 +25478,7 @@ log_flush:
     movz x10, #0x4, lsl #0
     mul x9, x3, x10
     add x9, x9, #3
-    ldr x16, [x18, #352]
+    ldr x16, [x18, #368]
     ldr w9, [x16, x9, lsl #2]
     mov x2, x9
     movz x10, #0x10, lsl #0
@@ -25371,24 +25486,24 @@ log_flush:
     movz x10, #0x1, lsl #0
     and x9, x9, x10
     cmp x9, x4
-    b.eq .Lendif1997
+    b.eq .Lendif2003
     movn x9, #0x0, lsl #0
-    str x9, [sp, #32]
-    b .Linl1995
+    mov x20, x9
+    b .Linl2001
     // h1@io_done148 = ...
-.Lendif1997:
+.Lendif2003:
     add x9, x0, #1
     movz x10, #0xffff, lsl #0
     and x9, x9, x10
     mov x1, x9
     movz x10, #0x5, lsl #0
-    ldr x16, [x18, #368]
+    ldr x16, [x18, #384]
     str x1, [x16, x10, lsl #3]
     // primitive dev_w32
     movz x10, #0xf, lsl #0
     and x9, x1, x10
     movz x10, #0x9, lsl #0
-    ldr x16, [x18, #368]
+    ldr x16, [x18, #384]
     ldr x10, [x16, x10, lsl #3]
     movz x11, #0x7, lsl #0
     and x10, x10, x11
@@ -25396,15 +25511,176 @@ log_flush:
     mul x10, x10, x11
     add x10, x10, #1
     movz x11, #0x8, lsl #0
-    ldr x16, [x18, #368]
+    ldr x16, [x18, #384]
     ldr x11, [x16, x11, lsl #3]
     movz x12, #0x3c, lsl #0
     and x11, x11, x12
     mul x10, x10, x11
     movz x11, #0x1000, lsl #0
     add x10, x10, x11
-    adrp x16, #0x5a000
-    add x16, x16, #560
+    adrp x16, #0x7e000
+    add x16, x16, #48
+    ldr x16, [x16, #0]
+    add x16, x16, x10
+    str w9, [x16]
+    movz x10, #0x11, lsl #0
+    lsr x9, x2, x10
+    movz x10, #0x7fff, lsl #0
+    and x9, x9, x10
+    mov x20, x9
+    b .Linl2001
+.Linl2001:
+    movn x10, #0x0, lsl #0
+    cmp x20, x10
+    b.eq .Lendif2005
+    mov x0, x20
+    b .Lepi_io_wait
+    // k = ...
+.Lendif2005:
+    add x9, x19, #1
+    mov x19, x9
+    b .Lloop1999
+.Ldone2000:
+    movn x9, #0x0, lsl #0
+    mov x0, x9
+    b .Lepi_io_wait
+.Lepi_io_wait:
+    ldp x19, x20, [sp, #0]
+    ldp x29, x30, [sp, #16]
+    add sp, sp, #32
+    ret
+    // fn log_flush  meaning b402228e0dab  intents N-14
+log_flush:
+    sub sp, sp, #160
+    stp x29, x30, [sp, #144]
+    add x29, sp, #144
+    stp x19, x20, [sp, #64]
+    stp x21, x22, [sp, #80]
+    stp x23, x24, [sp, #96]
+    stp x25, x26, [sp, #112]
+    stp x27, x28, [sp, #128]
+    str x0, [sp, #40]
+    movz x9, #0x9, lsl #0
+    ldr x16, [x18, #384]
+    ldr x9, [x16, x9, lsl #3]
+    cmp x9, #0
+    b.ne .Lendif2007
+    b .Lepi_log_flush
+    // hd = ...
+.Lendif2007:
+    movz x9, #0x1, lsl #0
+    ldr x16, [x18, #384]
+    ldr x9, [x16, x9, lsl #3]
+    mov x19, x9
+    // fl = ...
+    movz x9, #0x2, lsl #0
+    ldr x16, [x18, #384]
+    ldr x9, [x16, x9, lsl #3]
+    mov x23, x9
+    // tl = ...
+    movz x9, #0x0, lsl #0
+    ldr x16, [x18, #384]
+    ldr x9, [x16, x9, lsl #3]
+    mov x24, x9
+    cmp x19, #0
+    b.lt .Ls2010
+    movz x10, #0x1000, lsl #48
+    cmp x19, x10
+    b.gt .Ls2010
+    cmp x23, x19
+    b.lt .Ls2011
+    movz x10, #0x1000, lsl #48
+    cmp x24, x10
+    b.le .Lendif2009
+.Ls2011:
+.Ls2010:
+    b .Lepi_log_flush
+.Lendif2009:
+    cmp x24, x23
+    b.lt .Ls2014
+    movz x11, #0x40, lsl #16
+    add x10, x19, x11
+    cmp x24, x10
+    b.le .Lendif2013
+.Ls2014:
+    b .Lepi_log_flush
+.Lendif2013:
+    cmp x23, x19
+    b.ne .Ls2017
+    movz x9, #0xe, lsl #0
+    ldr x16, [x18, #384]
+    ldr x9, [x16, x9, lsl #3]
+    cmp x9, #1
+    b.ne .Lendif2016
+    // inlined io_done  meaning ecef9a51d9f0
+    // hd@io_done149 = ...
+.Ls2017:
+    movz x9, #0x5, lsl #0
+    ldr x16, [x18, #384]
+    ldr x9, [x16, x9, lsl #3]
+    movz x10, #0xffff, lsl #0
+    and x9, x9, x10
+    mov x0, x9
+    // i@io_done149 = ...
+    movz x10, #0xf, lsl #0
+    and x9, x0, x10
+    mov x3, x9
+    // ph@io_done149 = ...
+    movz x9, #0x1, lsl #0
+    movz x11, #0x4, lsl #0
+    lsr x10, x0, x11
+    movz x11, #0x1, lsl #0
+    and x10, x10, x11
+    sub x9, x9, x10
+    mov x4, x9
+    // primitive dmb
+    dmb sy
+    // w@io_done149 = ...
+    movz x10, #0x4, lsl #0
+    mul x9, x3, x10
+    add x9, x9, #3
+    ldr x16, [x18, #368]
+    ldr w9, [x16, x9, lsl #2]
+    mov x2, x9
+    movz x10, #0x10, lsl #0
+    lsr x9, x2, x10
+    movz x10, #0x1, lsl #0
+    and x9, x9, x10
+    cmp x9, x4
+    b.eq .Lendif2020
+    movn x9, #0x0, lsl #0
+    str x9, [sp, #32]
+    b .Linl2018
+    // h1@io_done149 = ...
+.Lendif2020:
+    add x9, x0, #1
+    movz x10, #0xffff, lsl #0
+    and x9, x9, x10
+    mov x1, x9
+    movz x10, #0x5, lsl #0
+    ldr x16, [x18, #384]
+    str x1, [x16, x10, lsl #3]
+    // primitive dev_w32
+    movz x10, #0xf, lsl #0
+    and x9, x1, x10
+    movz x10, #0x9, lsl #0
+    ldr x16, [x18, #384]
+    ldr x10, [x16, x10, lsl #3]
+    movz x11, #0x7, lsl #0
+    and x10, x10, x11
+    movz x11, #0x2, lsl #0
+    mul x10, x10, x11
+    add x10, x10, #1
+    movz x11, #0x8, lsl #0
+    ldr x16, [x18, #384]
+    ldr x11, [x16, x11, lsl #3]
+    movz x12, #0x3c, lsl #0
+    and x11, x11, x12
+    mul x10, x10, x11
+    movz x11, #0x1000, lsl #0
+    add x10, x10, x11
+    adrp x16, #0x7e000
+    add x16, x16, #48
     ldr x16, [x16, #0]
     add x16, x16, x10
     str w9, [x16]
@@ -25413,40 +25689,40 @@ log_flush:
     movz x10, #0x7fff, lsl #0
     and x9, x9, x10
     str x9, [sp, #32]
-    b .Linl1995
-.Linl1995:
+    b .Linl2018
+.Linl2018:
     ldr x9, [sp, #32]
     movn x10, #0x0, lsl #0
     cmp x9, x10
-    b.ne .Lendif1999
+    b.ne .Lendif2022
     b .Lepi_log_flush
-.Lendif1999:
+.Lendif2022:
     ldr x9, [sp, #32]
     cmp x9, #0
-    b.eq .Lendif2001
+    b.eq .Lendif2024
     movz x9, #0xb, lsl #0
-    ldr x16, [x18, #368]
+    ldr x16, [x18, #384]
     ldr x9, [x16, x9, lsl #3]
     movn x10, #0xffff, lsl #48
     and x9, x9, x10
     add x9, x9, #1
     movz x10, #0xb, lsl #0
-    ldr x16, [x18, #368]
+    ldr x16, [x18, #384]
     str x9, [x16, x10, lsl #3]
-.Lendif2001:
+.Lendif2024:
     movz x9, #0xe, lsl #0
-    ldr x16, [x18, #368]
+    ldr x16, [x18, #384]
     ldr x9, [x16, x9, lsl #3]
     cmp x9, #1
-    b.ne .Lelse2002
+    b.ne .Lelse2025
     movz x9, #0x0, lsl #0
     movz x10, #0xe, lsl #0
-    ldr x16, [x18, #368]
+    ldr x16, [x18, #384]
     str x9, [x16, x10, lsl #3]
-    b .Lendif2003
-.Lelse2002:
+    b .Lendif2026
+.Lelse2025:
     movz x9, #0xc, lsl #0
-    ldr x16, [x18, #368]
+    ldr x16, [x18, #384]
     ldr x9, [x16, x9, lsl #3]
     movn x10, #0xffff, lsl #48
     and x9, x9, x10
@@ -25455,71 +25731,71 @@ log_flush:
     lsr x10, x10, x11
     add x9, x9, x10
     movz x10, #0xc, lsl #0
-    ldr x16, [x18, #368]
+    ldr x16, [x18, #384]
     str x9, [x16, x10, lsl #3]
     movz x10, #0x1, lsl #0
-    ldr x16, [x18, #368]
+    ldr x16, [x18, #384]
     str x23, [x16, x10, lsl #3]
     // hd = ...
     mov x19, x23
     // av = ...
-.Lendif2003:
-.Lendif1993:
+.Lendif2026:
+.Lendif2016:
     sub x9, x24, x19
     movn x10, #0x1ff, lsl #0
     movk x10, #0x3fff, lsl #48
     and x9, x9, x10
     str x9, [sp, #0]
     cmp x24, x19
-    b.ne .Lendif2005
+    b.ne .Lendif2028
     b .Lepi_log_flush
-.Lendif2005:
+.Lendif2028:
     ldr x9, [sp, #0]
     movz x10, #0x1, lsl #16
     cmp x9, x10
-    b.ge .Lendif2007
+    b.ge .Lendif2030
     // ag = ...
     movz x9, #0xd, lsl #0
-    ldr x16, [x18, #368]
+    ldr x16, [x18, #384]
     ldr x9, [x16, x9, lsl #3]
     movz x10, #0xff, lsl #0
     and x9, x9, x10
     mov x28, x9
     ldr x9, [sp, #40]
     cmp x9, #1
-    b.ne .Lendif2009
+    b.ne .Lendif2032
     // ag = ...
     add x9, x28, #1
     mov x28, x9
     movz x10, #0xd, lsl #0
-    ldr x16, [x18, #368]
+    ldr x16, [x18, #384]
     str x28, [x16, x10, lsl #3]
-.Lendif2009:
+.Lendif2032:
     cmp x28, #8
-    b.ge .Lendif2011
+    b.ge .Lendif2034
     b .Lepi_log_flush
-.Lendif2011:
-.Lendif2007:
+.Lendif2034:
+.Lendif2030:
     ldr x9, [sp, #0]
     cmp x9, #0
-    b.ne .Lendif2013
+    b.ne .Lendif2036
     // call log_part
     mov x0, x19
     mov x1, x24
     bl log_part
     b .Lepi_log_flush
     // n = ...
-.Lendif2013:
+.Lendif2036:
     ldr x9, [sp, #0]
     mov x21, x9
     movz x10, #0x1, lsl #16
     cmp x21, x10
-    b.le .Lendif2015
+    b.le .Lendif2038
     // n = ...
     movz x9, #0x1, lsl #16
     mov x21, x9
     // o = ...
-.Lendif2015:
+.Lendif2038:
     movz x10, #0xffff, lsl #0
     movk x10, #0x3f, lsl #16
     and x9, x19, x10
@@ -25528,27 +25804,27 @@ log_flush:
     ldr x11, [sp, #24]
     sub x10, x10, x11
     cmp x21, x10
-    b.le .Lendif2017
+    b.le .Lendif2040
     // n = ...
     movz x9, #0x40, lsl #16
     ldr x10, [sp, #24]
     sub x9, x9, x10
     mov x21, x9
     // part = ...
-.Lendif2017:
+.Lendif2040:
     movz x9, #0x7, lsl #0
-    ldr x16, [x18, #368]
+    ldr x16, [x18, #384]
     ldr x9, [x16, x9, lsl #3]
     mov x25, x9
     cmp x25, #128
-    b.lt .Ls2020
+    b.lt .Ls2043
     movz x10, #0x100, lsl #32
     cmp x25, x10
-    b.le .Lendif2019
-.Ls2020:
+    b.le .Lendif2042
+.Ls2043:
     b .Lepi_log_flush
     // blk = ...
-.Lendif2019:
+.Lendif2042:
     movz x10, #0x9, lsl #0
     lsr x9, x19, x10
     sdiv x17, x9, x25
@@ -25559,7 +25835,7 @@ log_flush:
     movz x11, #0x200, lsl #0
     mul x10, x10, x11
     cmp x21, x10
-    b.le .Lendif2022
+    b.le .Lendif2045
     // n = ...
     ldr x10, [sp, #8]
     sub x9, x25, x10
@@ -25567,30 +25843,30 @@ log_flush:
     mul x9, x9, x10
     mov x21, x9
     // n = ...
-.Lendif2022:
+.Lendif2045:
     movn x10, #0x1ff, lsl #0
     movk x10, #0x3fff, lsl #48
     and x9, x21, x10
     mov x21, x9
     cmp x21, #512
-    b.ge .Lendif2024
+    b.ge .Lendif2047
     b .Lepi_log_flush
     // a = ...
-.Lendif2024:
+.Lendif2047:
     ldr x9, [sp, #24]
-    ldr x16, [x18, #360]
+    ldr x16, [x18, #376]
     add x16, x16, x9
     mov x9, x16
     mov x20, x9
     cmp x20, #0
-    b.lt .Ls2027
+    b.lt .Ls2050
     movn x10, #0xffff, lsl #48
     cmp x20, x10
-    b.le .Lendif2026
-.Ls2027:
+    b.le .Lendif2049
+.Ls2050:
     b .Lepi_log_flush
     // r1 = ...
-.Lendif2026:
+.Lendif2049:
     movz x9, #0x1000, lsl #0
     movz x11, #0xfff, lsl #0
     and x10, x20, x11
@@ -25600,30 +25876,30 @@ log_flush:
     movz x9, #0x0, lsl #0
     str x9, [sp, #48]
     cmp x21, x27
-    b.le .Lendif2029
+    b.le .Lendif2052
     movz x11, #0x1000, lsl #0
     add x10, x27, x11
     cmp x21, x10
-    b.gt .Lelse2030
+    b.gt .Lelse2053
     // p2 = ...
     add x9, x20, x27
     str x9, [sp, #48]
-    b .Lendif2031
+    b .Lendif2054
     // k = ...
-.Lelse2030:
+.Lelse2053:
     movz x9, #0x0, lsl #0
     mov x22, x9
     // q = ...
     add x9, x20, x27
     mov x26, x9
     // loop (bound 32, proved)
-.Lloop2032:
+.Lloop2055:
     cmp x22, #32
-    b.ge .Ldone2033
+    b.ge .Ldone2056
     sub x9, x26, x20
     cmp x9, x21
-    b.ge .Ldone2033
-    ldr x16, [x18, #376]
+    b.ge .Ldone2056
+    ldr x16, [x18, #392]
     str x26, [x16, x22, lsl #3]
     // q = ...
     movz x10, #0x1000, lsl #0
@@ -25632,34 +25908,34 @@ log_flush:
     // k = ...
     add x9, x22, #1
     mov x22, x9
-    b .Lloop2032
+    b .Lloop2055
     // p2 = ...
-.Ldone2033:
+.Ldone2056:
     movz x9, #0x0, lsl #0
-    ldr x16, [x18, #376]
+    ldr x16, [x18, #392]
     add x16, x16, x9, lsl #3
     mov x9, x16
     str x9, [sp, #48]
     // primitive dsb
-.Lendif2031:
-.Lendif2029:
+.Lendif2054:
+.Lendif2052:
     dsb sy
     // bs = ...
     movz x9, #0x6, lsl #0
-    ldr x16, [x18, #368]
+    ldr x16, [x18, #384]
     ldr x9, [x16, x9, lsl #3]
     str x9, [sp, #16]
     ldr x9, [sp, #16]
     cmp x9, #8
-    b.lt .Ls2036
+    b.lt .Ls2059
     ldr x9, [sp, #16]
     movz x10, #0x100, lsl #32
     cmp x9, x10
-    b.le .Lendif2035
-.Ls2036:
+    b.le .Lendif2058
+.Ls2059:
     b .Lepi_log_flush
     // call io_cmd
-.Lendif2035:
+.Lendif2058:
     movz x9, #0x1, lsl #0
     ldr x10, [sp, #16]
     ldr x11, [sp, #8]
@@ -25675,11 +25951,11 @@ log_flush:
     bl io_cmd
     add x9, x19, x21
     movz x10, #0x2, lsl #0
-    ldr x16, [x18, #368]
+    ldr x16, [x18, #384]
     str x9, [x16, x10, lsl #3]
     movz x9, #0x0, lsl #0
     movz x10, #0xd, lsl #0
-    ldr x16, [x18, #368]
+    ldr x16, [x18, #384]
     str x9, [x16, x10, lsl #3]
 .Lepi_log_flush:
     ldp x19, x20, [sp, #64]
@@ -25702,41 +25978,41 @@ log_part:
     mov x21, x0
     mov x22, x1
     movz x10, #0xf, lsl #0
-    ldr x16, [x18, #368]
+    ldr x16, [x18, #384]
     ldr x10, [x16, x10, lsl #3]
     cmp x22, x10
-    b.ne .Lendif2038
+    b.ne .Lendif2061
     movz x9, #0x0, lsl #0
     movz x10, #0xd, lsl #0
-    ldr x16, [x18, #368]
+    ldr x16, [x18, #384]
     str x9, [x16, x10, lsl #3]
     b .Lepi_log_part
     // part = ...
-.Lendif2038:
+.Lendif2061:
     movz x9, #0x7, lsl #0
-    ldr x16, [x18, #368]
+    ldr x16, [x18, #384]
     ldr x9, [x16, x9, lsl #3]
     mov x25, x9
     // bs = ...
     movz x9, #0x6, lsl #0
-    ldr x16, [x18, #368]
+    ldr x16, [x18, #384]
     ldr x9, [x16, x9, lsl #3]
     mov x23, x9
     cmp x25, #128
-    b.lt .Ls2041
+    b.lt .Ls2064
     movz x10, #0x100, lsl #32
     cmp x25, x10
-    b.gt .Ls2041
+    b.gt .Ls2064
     cmp x23, #8
-    b.lt .Ls2042
+    b.lt .Ls2065
     movz x10, #0x100, lsl #32
     cmp x23, x10
-    b.le .Lendif2040
-.Ls2042:
-.Ls2041:
+    b.le .Lendif2063
+.Ls2065:
+.Ls2064:
     b .Lepi_log_part
     // o = ...
-.Lendif2040:
+.Lendif2063:
     movz x10, #0xfe00, lsl #0
     movk x10, #0x3f, lsl #16
     and x9, x21, x10
@@ -25748,32 +26024,32 @@ log_part:
     movz x9, #0x0, lsl #0
     mov x19, x9
     // loop (bound 64, proved)
-.Lloop2043:
+.Lloop2066:
     cmp x19, #64
-    b.ge .Ldone2044
+    b.ge .Ldone2067
     // j = ...
     movz x10, #0x8, lsl #0
     mul x9, x19, x10
     mov x20, x9
     cmp x20, x26
-    b.ge .Lelse2045
+    b.ge .Lelse2068
     add x9, x24, x20
-    ldr x16, [x18, #360]
+    ldr x16, [x18, #376]
     ldr x9, [x16, x9]
-    ldr x16, [x18, #400]
+    ldr x16, [x18, #416]
     str x9, [x16, x20]
-    b .Lendif2046
-.Lelse2045:
+    b .Lendif2069
+.Lelse2068:
     movz x9, #0x0, lsl #0
-    ldr x16, [x18, #400]
+    ldr x16, [x18, #416]
     str x9, [x16, x20]
     // k = ...
-.Lendif2046:
+.Lendif2069:
     add x9, x19, #1
     mov x19, x9
-    b .Lloop2043
+    b .Lloop2066
     // primitive dsb
-.Ldone2044:
+.Ldone2067:
     dsb sy
     // call io_cmd
     movz x9, #0x1, lsl #0
@@ -25784,7 +26060,7 @@ log_part:
     add x10, x23, x11
     movz x11, #0x1, lsl #0
     movz x12, #0x0, lsl #0
-    ldr x16, [x18, #400]
+    ldr x16, [x18, #416]
     add x16, x16, x12
     mov x12, x16
     movz x13, #0x0, lsl #0
@@ -25796,14 +26072,14 @@ log_part:
     bl io_cmd
     movz x9, #0x1, lsl #0
     movz x10, #0xe, lsl #0
-    ldr x16, [x18, #368]
+    ldr x16, [x18, #384]
     str x9, [x16, x10, lsl #3]
     movz x10, #0xf, lsl #0
-    ldr x16, [x18, #368]
+    ldr x16, [x18, #384]
     str x22, [x16, x10, lsl #3]
     movz x9, #0x0, lsl #0
     movz x10, #0xd, lsl #0
-    ldr x16, [x18, #368]
+    ldr x16, [x18, #384]
     str x9, [x16, x10, lsl #3]
 .Lepi_log_part:
     ldp x19, x20, [sp, #0]
@@ -25830,7 +26106,7 @@ nvme_admin:
     str x4, [sp, #24]
     // t = ...
     movz x9, #0x0, lsl #0
-    adrp x16, #0x45000
+    adrp x16, #0x47000
     add x16, x16, #128
     ldr x9, [x16, x9, lsl #3]
     movz x10, #0x7, lsl #0
@@ -25844,36 +26120,36 @@ nvme_admin:
     movz x9, #0x0, lsl #0
     mov x20, x9
     // loop (bound 16, proved)
-.Lloop2047:
+.Lloop2070:
     cmp x20, #16
-    b.ge .Ldone2048
+    b.ge .Ldone2071
     movz x9, #0x0, lsl #0
     add x10, x19, x20
-    adrp x16, #0x44000
+    adrp x16, #0x46000
     add x16, x16, #0
     str w9, [x16, x10, lsl #2]
     // j = ...
     add x9, x20, #1
     mov x20, x9
-    b .Lloop2047
-.Ldone2048:
+    b .Lloop2070
+.Ldone2071:
     ldr x9, [sp, #0]
     movz x11, #0x10, lsl #0
     lsl x10, x21, x11
     add x9, x9, x10
-    adrp x16, #0x44000
+    adrp x16, #0x46000
     add x16, x16, #0
     str w9, [x16, x19, lsl #2]
     ldr x9, [sp, #8]
     add x10, x19, #1
-    adrp x16, #0x44000
+    adrp x16, #0x46000
     add x16, x16, #0
     str w9, [x16, x10, lsl #2]
     movz x10, #0xffff, lsl #0
     movk x10, #0xffff, lsl #16
     and x9, x25, x10
     add x10, x19, #6
-    adrp x16, #0x44000
+    adrp x16, #0x46000
     add x16, x16, #0
     str w9, [x16, x10, lsl #2]
     movz x10, #0x20, lsl #0
@@ -25882,17 +26158,17 @@ nvme_admin:
     movk x10, #0xffff, lsl #16
     and x9, x9, x10
     add x10, x19, #7
-    adrp x16, #0x44000
+    adrp x16, #0x46000
     add x16, x16, #0
     str w9, [x16, x10, lsl #2]
     ldr x9, [sp, #16]
     add x10, x19, #10
-    adrp x16, #0x44000
+    adrp x16, #0x46000
     add x16, x16, #0
     str w9, [x16, x10, lsl #2]
     ldr x9, [sp, #24]
     add x10, x19, #11
-    adrp x16, #0x44000
+    adrp x16, #0x46000
     add x16, x16, #0
     str w9, [x16, x10, lsl #2]
     // primitive dsb
@@ -25903,19 +26179,19 @@ nvme_admin:
     and x9, x9, x10
     mov x27, x9
     movz x10, #0x0, lsl #0
-    adrp x16, #0x45000
+    adrp x16, #0x47000
     add x16, x16, #128
     str x27, [x16, x10, lsl #3]
     // primitive dev_w32
     movz x10, #0x1000, lsl #0
-    adrp x16, #0x59000
-    add x16, x16, #560
+    adrp x16, #0x7e000
+    add x16, x16, #48
     ldr x16, [x16, #0]
     add x16, x16, x10
     str w27, [x16]
     // hd = ...
     movz x9, #0x1, lsl #0
-    adrp x16, #0x45000
+    adrp x16, #0x47000
     add x16, x16, #128
     ldr x9, [x16, x9, lsl #3]
     movz x10, #0xffff, lsl #0
@@ -25937,18 +26213,18 @@ nvme_admin:
     movz x9, #0x0, lsl #0
     mov x22, x9
     // loop (bound 5000000, proved)
-.Lloop2049:
+.Lloop2072:
     movz x10, #0x4b40, lsl #0
     movk x10, #0x4c, lsl #16
     cmp x22, x10
-    b.ge .Ldone2050
+    b.ge .Ldone2073
     // primitive dmb
     dmb sy
     // w = ...
     movz x10, #0x4, lsl #0
     mul x9, x24, x10
     add x9, x9, #3
-    adrp x16, #0x45000
+    adrp x16, #0x47000
     add x16, x16, #0
     ldr w9, [x16, x9, lsl #2]
     mov x28, x9
@@ -25958,14 +26234,14 @@ nvme_admin:
     and x9, x9, x10
     ldr x10, [sp, #32]
     cmp x9, x10
-    b.ne .Lendif2052
+    b.ne .Lendif2075
     // h1 = ...
     add x9, x23, #1
     movz x10, #0xffff, lsl #0
     and x9, x9, x10
     mov x26, x9
     movz x10, #0x1, lsl #0
-    adrp x16, #0x45000
+    adrp x16, #0x47000
     add x16, x16, #128
     str x26, [x16, x10, lsl #3]
     // primitive dev_w32
@@ -25973,14 +26249,14 @@ nvme_admin:
     and x9, x26, x10
     movz x10, #0x1000, lsl #0
     movz x11, #0x3, lsl #0
-    adrp x16, #0x43000
+    adrp x16, #0x45000
     add x16, x16, #512
     ldr x11, [x16, x11, lsl #3]
     movz x12, #0x3c, lsl #0
     and x11, x11, x12
     add x10, x10, x11
-    adrp x16, #0x59000
-    add x16, x16, #560
+    adrp x16, #0x7e000
+    add x16, x16, #48
     ldr x16, [x16, #0]
     add x16, x16, x10
     str w9, [x16]
@@ -25991,11 +26267,11 @@ nvme_admin:
     mov x0, x9
     b .Lepi_nvme_admin
     // k = ...
-.Lendif2052:
+.Lendif2075:
     add x9, x22, #1
     mov x22, x9
-    b .Lloop2049
-.Ldone2050:
+    b .Lloop2072
+.Ldone2073:
     movn x9, #0x0, lsl #0
     mov x0, x9
     b .Lepi_nvme_admin
@@ -26018,16 +26294,16 @@ nvme_up:
     stp x23, x24, [sp, #32]
     // primitive dev_r32
     movz x9, #0x0, lsl #0
-    adrp x16, #0x59000
-    add x16, x16, #560
+    adrp x16, #0x7e000
+    add x16, x16, #48
     ldr x16, [x16, #0]
     add x16, x16, x9
     ldr w9, [x16]
     mov x20, x9
     // primitive dev_r32
     movz x9, #0x4, lsl #0
-    adrp x16, #0x59000
-    add x16, x16, #560
+    adrp x16, #0x7e000
+    add x16, x16, #48
     ldr x16, [x16, #0]
     add x16, x16, x9
     ldr w9, [x16]
@@ -26035,67 +26311,67 @@ nvme_up:
     movz x10, #0xffff, lsl #0
     and x9, x20, x10
     cmp x9, #7
-    b.ge .Lendif2054
+    b.ge .Lendif2077
     movz x9, #0x0, lsl #0
     mov x0, x9
     b .Lepi_nvme_up
-.Lendif2054:
+.Lendif2077:
     movz x10, #0xffff, lsl #0
     and x9, x20, x10
     cmp x9, #15
-    b.ge .Lendif2056
+    b.ge .Lendif2079
     movz x9, #0x0, lsl #0
     mov x0, x9
     b .Lepi_nvme_up
     // dstrd = ...
-.Lendif2056:
+.Lendif2079:
     movz x10, #0xf, lsl #0
     and x9, x21, x10
     mov x22, x9
     cmp x22, #3
-    b.le .Lendif2058
+    b.le .Lendif2081
     movz x9, #0x0, lsl #0
     mov x0, x9
     b .Lepi_nvme_up
-.Lendif2058:
+.Lendif2081:
     movz x10, #0x10, lsl #0
     lsr x9, x21, x10
     movz x10, #0xf, lsl #0
     and x9, x9, x10
     cmp x9, #0
-    b.eq .Lendif2060
+    b.eq .Lendif2083
     movz x9, #0x0, lsl #0
     mov x0, x9
     b .Lepi_nvme_up
-.Lendif2060:
+.Lendif2083:
     movz x9, #0x4, lsl #0
     lsl x9, x9, x22
     movz x10, #0x3, lsl #0
-    adrp x16, #0x43000
+    adrp x16, #0x45000
     add x16, x16, #512
     str x9, [x16, x10, lsl #3]
     // primitive dev_w32
     movz x9, #0x0, lsl #0
     movz x10, #0x14, lsl #0
-    adrp x16, #0x59000
-    add x16, x16, #560
+    adrp x16, #0x7e000
+    add x16, x16, #48
     ldr x16, [x16, #0]
     add x16, x16, x10
     str w9, [x16]
     // inlined nvme_wait  meaning 674fdd7b4f73
-    // k@nvme_wait149 = ...
+    // k@nvme_wait150 = ...
     movz x9, #0x0, lsl #0
     mov x0, x9
     // loop (bound 5000000, proved)
-.Lloop2062:
+.Lloop2085:
     movz x10, #0x4b40, lsl #0
     movk x10, #0x4c, lsl #16
     cmp x0, x10
-    b.ge .Ldone2063
+    b.ge .Ldone2086
     // primitive dev_r32
     movz x9, #0x1c, lsl #0
-    adrp x16, #0x59000
-    add x16, x16, #560
+    adrp x16, #0x7e000
+    add x16, x16, #48
     ldr x16, [x16, #0]
     add x16, x16, x9
     ldr w9, [x16]
@@ -26103,72 +26379,72 @@ nvme_up:
     movz x10, #0x2, lsl #0
     and x9, x1, x10
     cmp x9, #2
-    b.ne .Lendif2065
+    b.ne .Lendif2088
     movz x9, #0x0, lsl #0
     mov x23, x9
-    b .Linl2061
-.Lendif2065:
+    b .Linl2084
+.Lendif2088:
     movz x10, #0x1, lsl #0
     and x9, x1, x10
     cmp x9, #0
-    b.ne .Lendif2067
+    b.ne .Lendif2090
     movz x9, #0x1, lsl #0
     mov x23, x9
-    b .Linl2061
-    // k@nvme_wait149 = ...
-.Lendif2067:
+    b .Linl2084
+    // k@nvme_wait150 = ...
+.Lendif2090:
     add x9, x0, #1
     mov x0, x9
-    b .Lloop2062
-.Ldone2063:
+    b .Lloop2085
+.Ldone2086:
     movz x9, #0x0, lsl #0
     mov x23, x9
-    b .Linl2061
-.Linl2061:
+    b .Linl2084
+.Linl2084:
     cmp x23, #0
-    b.ne .Lendif2069
+    b.ne .Lendif2092
     movz x9, #0x0, lsl #0
     mov x0, x9
     b .Lepi_nvme_up
     // j = ...
-.Lendif2069:
+.Lendif2092:
     movz x9, #0x0, lsl #0
     mov x19, x9
     // loop (bound 32, proved)
-.Lloop2070:
+.Lloop2093:
     cmp x19, #32
-    b.ge .Ldone2071
+    b.ge .Ldone2094
     movz x9, #0x0, lsl #0
-    adrp x16, #0x45000
+    adrp x16, #0x47000
     add x16, x16, #0
     str w9, [x16, x19, lsl #2]
     // j = ...
     add x9, x19, #1
     mov x19, x9
-    b .Lloop2070
-.Ldone2071:
+    b .Lloop2093
+.Ldone2094:
     movz x9, #0x0, lsl #0
     movz x10, #0x0, lsl #0
-    adrp x16, #0x45000
+    adrp x16, #0x47000
     add x16, x16, #128
     str x9, [x16, x10, lsl #3]
     movz x9, #0x0, lsl #0
     movz x10, #0x1, lsl #0
-    adrp x16, #0x45000
+    adrp x16, #0x47000
     add x16, x16, #128
     str x9, [x16, x10, lsl #3]
     // primitive dev_w32
     movz x9, #0x7, lsl #0
     movk x9, #0x7, lsl #16
     movz x10, #0x24, lsl #0
-    adrp x16, #0x59000
-    add x16, x16, #560
+    adrp x16, #0x7e000
+    add x16, x16, #48
     ldr x16, [x16, #0]
     add x16, x16, x10
     str w9, [x16]
     // primitive dev_w32
     movz x9, #0x0, lsl #0
-    adrp x16, #0x44000
+    adrp x16, #0x46000
     add x16, x16, #0
     add x16, x16, x9, lsl #2
     mov x9, x16
@@ -26176,14 +26452,14 @@ nvme_up:
     movk x10, #0xffff, lsl #16
     and x9, x9, x10
     movz x10, #0x28, lsl #0
-    adrp x16, #0x59000
-    add x16, x16, #560
+    adrp x16, #0x7e000
+    add x16, x16, #48
     ldr x16, [x16, #0]
     add x16, x16, x10
     str w9, [x16]
     // primitive dev_w32
     movz x9, #0x0, lsl #0
-    adrp x16, #0x44000
+    adrp x16, #0x46000
     add x16, x16, #0
     add x16, x16, x9, lsl #2
     mov x9, x16
@@ -26193,14 +26469,14 @@ nvme_up:
     movk x10, #0xffff, lsl #16
     and x9, x9, x10
     movz x10, #0x2c, lsl #0
-    adrp x16, #0x59000
-    add x16, x16, #560
+    adrp x16, #0x7e000
+    add x16, x16, #48
     ldr x16, [x16, #0]
     add x16, x16, x10
     str w9, [x16]
     // primitive dev_w32
     movz x9, #0x0, lsl #0
-    adrp x16, #0x45000
+    adrp x16, #0x47000
     add x16, x16, #0
     add x16, x16, x9, lsl #2
     mov x9, x16
@@ -26208,14 +26484,14 @@ nvme_up:
     movk x10, #0xffff, lsl #16
     and x9, x9, x10
     movz x10, #0x30, lsl #0
-    adrp x16, #0x59000
-    add x16, x16, #560
+    adrp x16, #0x7e000
+    add x16, x16, #48
     ldr x16, [x16, #0]
     add x16, x16, x10
     str w9, [x16]
     // primitive dev_w32
     movz x9, #0x0, lsl #0
-    adrp x16, #0x45000
+    adrp x16, #0x47000
     add x16, x16, #0
     add x16, x16, x9, lsl #2
     mov x9, x16
@@ -26225,8 +26501,8 @@ nvme_up:
     movk x10, #0xffff, lsl #16
     and x9, x9, x10
     movz x10, #0x34, lsl #0
-    adrp x16, #0x59000
-    add x16, x16, #560
+    adrp x16, #0x7e000
+    add x16, x16, #48
     ldr x16, [x16, #0]
     add x16, x16, x10
     str w9, [x16]
@@ -26236,25 +26512,25 @@ nvme_up:
     movz x9, #0x1, lsl #0
     movk x9, #0x46, lsl #16
     movz x10, #0x14, lsl #0
-    adrp x16, #0x59000
-    add x16, x16, #560
+    adrp x16, #0x7e000
+    add x16, x16, #48
     ldr x16, [x16, #0]
     add x16, x16, x10
     str w9, [x16]
     // inlined nvme_wait  meaning 674fdd7b4f73
-    // k@nvme_wait150 = ...
+    // k@nvme_wait151 = ...
     movz x9, #0x0, lsl #0
     mov x0, x9
     // loop (bound 5000000, proved)
-.Lloop2073:
+.Lloop2096:
     movz x10, #0x4b40, lsl #0
     movk x10, #0x4c, lsl #16
     cmp x0, x10
-    b.ge .Ldone2074
+    b.ge .Ldone2097
     // primitive dev_r32
     movz x9, #0x1c, lsl #0
-    adrp x16, #0x59000
-    add x16, x16, #560
+    adrp x16, #0x7e000
+    add x16, x16, #48
     ldr x16, [x16, #0]
     add x16, x16, x9
     ldr w9, [x16]
@@ -26262,34 +26538,34 @@ nvme_up:
     movz x10, #0x2, lsl #0
     and x9, x1, x10
     cmp x9, #2
-    b.ne .Lendif2076
+    b.ne .Lendif2099
     movz x9, #0x0, lsl #0
     mov x24, x9
-    b .Linl2072
-.Lendif2076:
+    b .Linl2095
+.Lendif2099:
     movz x10, #0x1, lsl #0
     and x9, x1, x10
     cmp x9, #1
-    b.ne .Lendif2078
+    b.ne .Lendif2101
     movz x9, #0x1, lsl #0
     mov x24, x9
-    b .Linl2072
-    // k@nvme_wait150 = ...
-.Lendif2078:
+    b .Linl2095
+    // k@nvme_wait151 = ...
+.Lendif2101:
     add x9, x0, #1
     mov x0, x9
-    b .Lloop2073
-.Ldone2074:
+    b .Lloop2096
+.Ldone2097:
     movz x9, #0x0, lsl #0
     mov x24, x9
-    b .Linl2072
-.Linl2072:
+    b .Linl2095
+.Linl2095:
     cmp x24, #0
-    b.ne .Lendif2080
+    b.ne .Lendif2103
     movz x9, #0x0, lsl #0
     mov x0, x9
     b .Lepi_nvme_up
-.Lendif2080:
+.Lendif2103:
     movz x9, #0x1, lsl #0
     mov x0, x9
     b .Lepi_nvme_up
@@ -26312,37 +26588,37 @@ log_queue:
     movz x9, #0x0, lsl #0
     mov x19, x9
     // loop (bound 64, proved)
-.Lloop2081:
+.Lloop2104:
     cmp x19, #64
-    b.ge .Ldone2082
+    b.ge .Ldone2105
     movz x9, #0x0, lsl #0
-    ldr x16, [x18, #352]
+    ldr x16, [x18, #368]
     str w9, [x16, x19, lsl #2]
     // j = ...
     add x9, x19, #1
     mov x19, x9
-    b .Lloop2081
+    b .Lloop2104
     // j = ...
-.Ldone2082:
+.Ldone2105:
     movz x9, #0x0, lsl #0
     mov x19, x9
     // loop (bound 16, proved)
-.Lloop2083:
+.Lloop2106:
     cmp x19, #16
-    b.ge .Ldone2084
+    b.ge .Ldone2107
     movz x9, #0x0, lsl #0
-    ldr x16, [x18, #368]
+    ldr x16, [x18, #384]
     str x9, [x16, x19, lsl #3]
     // j = ...
     add x9, x19, #1
     mov x19, x9
-    b .Lloop2083
+    b .Lloop2106
     // call nvme_admin
-.Ldone2084:
+.Ldone2107:
     movz x9, #0x5, lsl #0
     movz x10, #0x0, lsl #0
     movz x11, #0x0, lsl #0
-    ldr x16, [x18, #352]
+    ldr x16, [x18, #368]
     add x16, x16, x11, lsl #2
     mov x11, x16
     movz x13, #0xf, lsl #16
@@ -26356,16 +26632,16 @@ log_queue:
     bl nvme_admin
     mov x21, x0
     cmp x21, #0
-    b.eq .Lendif2086
+    b.eq .Lendif2109
     movz x9, #0x0, lsl #0
     mov x0, x9
     b .Lepi_log_queue
     // call nvme_admin
-.Lendif2086:
+.Lendif2109:
     movz x9, #0x1, lsl #0
     movz x10, #0x0, lsl #0
     movz x11, #0x0, lsl #0
-    ldr x16, [x18, #392]
+    ldr x16, [x18, #408]
     add x16, x16, x11, lsl #2
     mov x11, x16
     movz x13, #0xf, lsl #16
@@ -26382,22 +26658,22 @@ log_queue:
     bl nvme_admin
     mov x22, x0
     cmp x22, #0
-    b.eq .Lendif2088
+    b.eq .Lendif2111
     movz x9, #0x0, lsl #0
     mov x0, x9
     b .Lepi_log_queue
-.Lendif2088:
+.Lendif2111:
     movz x9, #0x3, lsl #0
-    adrp x16, #0x43000
+    adrp x16, #0x45000
     add x16, x16, #512
     ldr x9, [x16, x9, lsl #3]
     movz x10, #0x3c, lsl #0
     and x9, x9, x10
     movz x10, #0x8, lsl #0
-    ldr x16, [x18, #368]
+    ldr x16, [x18, #384]
     str x9, [x16, x10, lsl #3]
     movz x10, #0x9, lsl #0
-    ldr x16, [x18, #368]
+    ldr x16, [x18, #384]
     str x20, [x16, x10, lsl #3]
     movz x9, #0x1, lsl #0
     mov x0, x9
@@ -26421,7 +26697,7 @@ nvme_nth:
     mov x26, x0
     // rsdp = ...
     movz x9, #0x5, lsl #0
-    adrp x16, #0x8000
+    adrp x16, #0xa000
     add x16, x16, #912
     ldr x9, [x16, x9, lsl #3]
     movn x10, #0xffff, lsl #48
@@ -26429,12 +26705,12 @@ nvme_nth:
     str x9, [sp, #8]
     ldr x9, [sp, #8]
     cmp x9, #0
-    b.ne .Lendif2090
+    b.ne .Lendif2113
     movz x9, #0x0, lsl #0
     mov x0, x9
     b .Lepi_nvme_nth
     // call acpi_find
-.Lendif2090:
+.Lendif2113:
     ldr x9, [sp, #8]
     movz x10, #0x434d, lsl #0
     movk x10, #0x4746, lsl #16
@@ -26443,12 +26719,12 @@ nvme_nth:
     bl acpi_find
     mov x25, x0
     cmp x25, #0
-    b.ne .Lendif2092
+    b.ne .Lendif2115
     movz x9, #0x0, lsl #0
     mov x0, x9
     b .Lepi_nvme_nth
     // primitive fw_r64
-.Lendif2092:
+.Lendif2115:
     add x9, x25, #44
     ldr x9, [x9]
     str x9, [sp, #0]
@@ -26476,8 +26752,8 @@ nvme_nth:
     mov x24, x9
     // primitive dev_bind
     ldr x9, [sp, #0]
-    adrp x16, #0x59000
-    add x16, x16, #528
+    adrp x16, #0x7d000
+    add x16, x16, #0
     str x9, [x16, #0]
     // seen = ...
     movz x9, #0x0, lsl #0
@@ -26492,18 +26768,18 @@ nvme_nth:
     ldr x9, [sp, #16]
     mov x19, x9
     // loop (bound 256, proved)
-.Lloop2093:
+.Lloop2116:
     cmp x19, x24
-    b.gt .Ldone2094
+    b.gt .Ldone2117
     cmp x21, #0
-    b.ge .Ldone2094
+    b.ge .Ldone2117
     // dev = ...
     movz x9, #0x0, lsl #0
     mov x20, x9
     // loop (bound 32, proved)
-.Lloop2095:
+.Lloop2118:
     cmp x20, #32
-    b.ge .Ldone2096
+    b.ge .Ldone2119
     // primitive dev_r32
     movz x10, #0x10, lsl #16
     mul x9, x19, x10
@@ -26511,8 +26787,8 @@ nvme_nth:
     mul x10, x20, x11
     add x9, x9, x10
     add x9, x9, #0
-    adrp x16, #0x59000
-    add x16, x16, #528
+    adrp x16, #0x7d000
+    add x16, x16, #0
     ldr x16, [x16, #0]
     add x16, x16, x9
     ldr w9, [x16]
@@ -26522,7 +26798,7 @@ nvme_nth:
     and x9, x9, x10
     movz x10, #0xffff, lsl #0
     cmp x9, x10
-    b.eq .Lendif2098
+    b.eq .Lendif2121
     // primitive dev_r32
     movz x10, #0x10, lsl #16
     mul x9, x19, x10
@@ -26530,8 +26806,8 @@ nvme_nth:
     mul x10, x20, x11
     add x9, x9, x10
     add x9, x9, #8
-    adrp x16, #0x59000
-    add x16, x16, #528
+    adrp x16, #0x7d000
+    add x16, x16, #0
     ldr x16, [x16, #0]
     add x16, x16, x9
     ldr w9, [x16]
@@ -26545,45 +26821,45 @@ nvme_nth:
     movz x10, #0x802, lsl #0
     movk x10, #0x1, lsl #16
     cmp x9, x10
-    b.ne .Lendif2100
+    b.ne .Lendif2123
     cmp x23, x26
-    b.ne .Lendif2102
+    b.ne .Lendif2125
     // fbus = ...
     mov x21, x19
     // fdev = ...
     mov x22, x20
-    b .Ldone2096
+    b .Ldone2119
     // seen = ...
-.Lendif2102:
+.Lendif2125:
     add x9, x23, #1
     mov x23, x9
     // dev = ...
-.Lendif2100:
-.Lendif2098:
+.Lendif2123:
+.Lendif2121:
     add x9, x20, #1
     mov x20, x9
-    b .Lloop2095
+    b .Lloop2118
     // bus = ...
-.Ldone2096:
+.Ldone2119:
     add x9, x19, #1
     mov x19, x9
-    b .Lloop2093
-.Ldone2094:
+    b .Lloop2116
+.Ldone2117:
     cmp x21, #0
-    b.ge .Lendif2104
+    b.ge .Lendif2127
     movz x9, #0x0, lsl #0
     mov x0, x9
     b .Lepi_nvme_nth
     // primitive dev_r32
-.Lendif2104:
+.Lendif2127:
     movz x10, #0x10, lsl #16
     mul x9, x21, x10
     movz x11, #0x8000, lsl #0
     mul x10, x22, x11
     add x9, x9, x10
     add x9, x9, #4
-    adrp x16, #0x59000
-    add x16, x16, #528
+    adrp x16, #0x7d000
+    add x16, x16, #0
     ldr x16, [x16, #0]
     add x16, x16, x9
     ldr w9, [x16]
@@ -26600,8 +26876,8 @@ nvme_nth:
     mul x11, x22, x12
     add x10, x10, x11
     add x10, x10, #4
-    adrp x16, #0x59000
-    add x16, x16, #528
+    adrp x16, #0x7d000
+    add x16, x16, #0
     ldr x16, [x16, #0]
     add x16, x16, x10
     str w9, [x16]
@@ -26612,8 +26888,8 @@ nvme_nth:
     mul x10, x22, x11
     add x9, x9, x10
     add x9, x9, #16
-    adrp x16, #0x59000
-    add x16, x16, #528
+    adrp x16, #0x7d000
+    add x16, x16, #0
     ldr x16, [x16, #0]
     add x16, x16, x9
     ldr w9, [x16]
@@ -26624,7 +26900,7 @@ nvme_nth:
     movz x10, #0x6, lsl #0
     and x9, x27, x10
     cmp x9, #4
-    b.ne .Lendif2106
+    b.ne .Lendif2129
     // primitive dev_r32
     movz x10, #0x10, lsl #16
     mul x9, x21, x10
@@ -26632,14 +26908,14 @@ nvme_nth:
     mul x10, x22, x11
     add x9, x9, x10
     add x9, x9, #20
-    adrp x16, #0x59000
-    add x16, x16, #528
+    adrp x16, #0x7d000
+    add x16, x16, #0
     ldr x16, [x16, #0]
     add x16, x16, x9
     ldr w9, [x16]
     str x9, [sp, #40]
     // bar = ...
-.Lendif2106:
+.Lendif2129:
     movz x10, #0xfff0, lsl #0
     movk x10, #0xffff, lsl #16
     and x9, x27, x10
@@ -26653,14 +26929,14 @@ nvme_nth:
     and x9, x9, x10
     mov x28, x9
     cmp x28, #0
-    b.ne .Lendif2108
+    b.ne .Lendif2131
     movz x9, #0x0, lsl #0
     mov x0, x9
     b .Lepi_nvme_nth
     // primitive dev_bind
-.Lendif2108:
-    adrp x16, #0x59000
-    add x16, x16, #560
+.Lendif2131:
+    adrp x16, #0x7d000
+    add x16, x16, #48
     str x28, [x16, #0]
     movz x9, #0x1, lsl #0
     mov x0, x9
@@ -26688,19 +26964,19 @@ nvme_try:
     bl nvme_up
     mov x27, x0
     cmp x27, #0
-    b.ne .Lendif2110
+    b.ne .Lendif2133
     movz x9, #0x0, lsl #0
     mov x0, x9
     b .Lepi_nvme_try
     // ok = ...
-.Lendif2110:
+.Lendif2133:
     movz x9, #0x0, lsl #0
     mov x20, x9
     // call nvme_admin
     movz x9, #0x6, lsl #0
     movz x10, #0x0, lsl #0
     movz x11, #0x0, lsl #0
-    adrp x16, #0x46000
+    adrp x16, #0x47000
     add x16, x16, #0
     add x16, x16, x11
     mov x11, x16
@@ -26714,27 +26990,27 @@ nvme_try:
     bl nvme_admin
     mov x24, x0
     cmp x24, #0
-    b.ne .Lendif2112
+    b.ne .Lendif2135
     // mdts = ...
     movz x9, #0x4d, lsl #0
-    adrp x16, #0x46000
+    adrp x16, #0x47000
     add x16, x16, #0
     ldrb w9, [x16, x9]
     movz x10, #0xff, lsl #0
     and x9, x9, x10
     mov x21, x9
     cmp x21, #0
-    b.eq .Ls2115
+    b.eq .Ls2138
     cmp x21, #4
-    b.lt .Lendif2114
+    b.lt .Lendif2137
     // ok = ...
-.Ls2115:
+.Ls2138:
     movz x9, #0x1, lsl #0
     mov x20, x9
-.Lendif2114:
-.Lendif2112:
+.Lendif2137:
+.Lendif2135:
     cmp x20, #1
-    b.ne .Lendif2117
+    b.ne .Lendif2140
     // ok = ...
     movz x9, #0x0, lsl #0
     mov x20, x9
@@ -26742,7 +27018,7 @@ nvme_try:
     movz x9, #0x6, lsl #0
     movz x10, #0x1, lsl #0
     movz x11, #0x0, lsl #0
-    adrp x16, #0x45000
+    adrp x16, #0x47000
     add x16, x16, #0
     add x16, x16, x11
     mov x11, x16
@@ -26756,16 +27032,16 @@ nvme_try:
     bl nvme_admin
     mov x25, x0
     cmp x25, #0
-    b.ne .Lendif2119
+    b.ne .Lendif2142
     // nsze = ...
     movz x9, #0x0, lsl #0
-    adrp x16, #0x45000
+    adrp x16, #0x47000
     add x16, x16, #0
     ldr x9, [x16, x9]
     mov x19, x9
     // fx = ...
     movz x9, #0x1a, lsl #0
-    adrp x16, #0x45000
+    adrp x16, #0x47000
     add x16, x16, #0
     ldrb w9, [x16, x9]
     movz x10, #0xf, lsl #0
@@ -26776,30 +27052,30 @@ nvme_try:
     mul x10, x22, x11
     add x9, x9, x10
     add x9, x9, #2
-    adrp x16, #0x45000
+    adrp x16, #0x47000
     add x16, x16, #0
     ldrb w9, [x16, x9]
     movz x10, #0xff, lsl #0
     and x9, x9, x10
     cmp x9, #9
-    b.ne .Lendif2121
+    b.ne .Lendif2144
     cmp x19, #0
-    b.le .Lendif2121
+    b.le .Lendif2144
     movz x10, #0x100, lsl #32
     cmp x19, x10
-    b.ge .Lendif2121
+    b.ge .Lendif2144
     movz x10, #0x4, lsl #0
-    adrp x16, #0x42000
+    adrp x16, #0x44000
     add x16, x16, #512
     str x19, [x16, x10, lsl #3]
     // ok = ...
     movz x9, #0x1, lsl #0
     mov x20, x9
-.Lendif2121:
-.Lendif2119:
-.Lendif2117:
+.Lendif2144:
+.Lendif2142:
+.Lendif2140:
     cmp x20, #1
-    b.ne .Lendif2123
+    b.ne .Lendif2146
     // ok = ...
     movz x9, #0x0, lsl #0
     mov x20, x9
@@ -26809,13 +27085,13 @@ nvme_try:
     bl log_queue
     mov x23, x0
     cmp x23, #1
-    b.ne .Lendif2125
+    b.ne .Lendif2148
     // call io_cmd
     movz x9, #0x2, lsl #0
     movz x10, #0x0, lsl #0
     movz x11, #0x1, lsl #0
     movz x12, #0x0, lsl #0
-    adrp x16, #0x45000
+    adrp x16, #0x47000
     add x16, x16, #0
     add x16, x16, x12
     mov x12, x16
@@ -26830,9 +27106,9 @@ nvme_try:
     bl io_wait
     mov x26, x0
     cmp x26, #0
-    b.ne .Lendif2127
+    b.ne .Lendif2150
     movz x9, #0x0, lsl #0
-    adrp x16, #0x45000
+    adrp x16, #0x47000
     add x16, x16, #0
     ldr x9, [x16, x9]
     movz x10, #0x4449, lsl #0
@@ -26840,31 +27116,31 @@ nvme_try:
     movk x10, #0x4f4c, lsl #32
     movk x10, #0x3147, lsl #48
     cmp x9, x10
-    b.ne .Lendif2127
+    b.ne .Lendif2150
     // ok = ...
     movz x9, #0x1, lsl #0
     mov x20, x9
-.Lendif2127:
-.Lendif2125:
-.Lendif2123:
+.Lendif2150:
+.Lendif2148:
+.Lendif2146:
     cmp x20, #0
-    b.ne .Lendif2129
+    b.ne .Lendif2152
     movz x9, #0x0, lsl #0
     movz x10, #0x9, lsl #0
-    ldr x16, [x18, #368]
+    ldr x16, [x18, #384]
     str x9, [x16, x10, lsl #3]
     // primitive dev_w32
     movz x9, #0x0, lsl #0
     movz x10, #0x14, lsl #0
-    adrp x16, #0x58000
-    add x16, x16, #560
+    adrp x16, #0x7d000
+    add x16, x16, #48
     ldr x16, [x16, #0]
     add x16, x16, x10
     str w9, [x16]
     movz x9, #0x0, lsl #0
     mov x0, x9
     b .Lepi_nvme_try
-.Lendif2129:
+.Lendif2152:
     movz x9, #0x1, lsl #0
     mov x0, x9
     b .Lepi_nvme_try
@@ -26888,12 +27164,12 @@ log_init:
     stp x25, x26, [sp, #48]
     movz x9, #0x0, lsl #0
     movz x10, #0x0, lsl #0
-    adrp x16, #0x42000
+    adrp x16, #0x44000
     add x16, x16, #512
     str x9, [x16, x10, lsl #3]
     movz x9, #0x0, lsl #0
     movz x10, #0x9, lsl #0
-    ldr x16, [x18, #368]
+    ldr x16, [x18, #384]
     str x9, [x16, x10, lsl #3]
     // i = ...
     movz x9, #0x0, lsl #0
@@ -26902,36 +27178,36 @@ log_init:
     movz x9, #0x0, lsl #0
     mov x20, x9
     // loop (bound 16, proved)
-.Lloop2130:
+.Lloop2153:
     cmp x19, #16
-    b.ge .Ldone2131
+    b.ge .Ldone2154
     cmp x20, #0
-    b.ne .Ldone2131
+    b.ne .Ldone2154
     // call nvme_nth
     mov x0, x19
     bl nvme_nth
     mov x24, x0
     cmp x24, #0
-    b.ne .Lendif2133
-    b .Ldone2131
+    b.ne .Lendif2156
+    b .Ldone2154
     // call nvme_try
-.Lendif2133:
+.Lendif2156:
     bl nvme_try
     mov x20, x0
     // i = ...
     add x9, x19, #1
     mov x19, x9
-    b .Lloop2130
-.Ldone2131:
+    b .Lloop2153
+.Ldone2154:
     cmp x20, #0
-    b.ne .Lendif2135
+    b.ne .Lendif2158
     movz x9, #0x0, lsl #0
     mov x0, x9
     b .Lepi_log_init
     // run = ...
-.Lendif2135:
+.Lendif2158:
     movz x9, #0x8, lsl #0
-    adrp x16, #0x45000
+    adrp x16, #0x47000
     add x16, x16, #0
     ldr x9, [x16, x9]
     movz x10, #0xffff, lsl #0
@@ -26943,7 +27219,7 @@ log_init:
     and x9, x9, x10
     mov x23, x9
     movz x10, #0x8, lsl #0
-    adrp x16, #0x45000
+    adrp x16, #0x47000
     add x16, x16, #0
     str x23, [x16, x10]
     // call io_cmd
@@ -26951,7 +27227,7 @@ log_init:
     movz x10, #0x0, lsl #0
     movz x11, #0x1, lsl #0
     movz x12, #0x0, lsl #0
-    adrp x16, #0x45000
+    adrp x16, #0x47000
     add x16, x16, #0
     add x16, x16, x12
     mov x12, x16
@@ -26966,36 +27242,36 @@ log_init:
     bl io_wait
     mov x25, x0
     cmp x25, #0
-    b.eq .Lendif2137
+    b.eq .Lendif2160
     movz x9, #0x0, lsl #0
     movz x10, #0x9, lsl #0
-    ldr x16, [x18, #368]
+    ldr x16, [x18, #384]
     str x9, [x16, x10, lsl #3]
     movz x9, #0x0, lsl #0
     mov x0, x9
     b .Lepi_log_init
     // ns = ...
-.Lendif2137:
+.Lendif2160:
     movz x9, #0x4, lsl #0
-    adrp x16, #0x42000
+    adrp x16, #0x44000
     add x16, x16, #512
     ldr x9, [x16, x9, lsl #3]
     mov x21, x9
     cmp x21, #8
-    b.lt .Ls2140
+    b.lt .Ls2163
     movz x10, #0x100, lsl #32
     cmp x21, x10
-    b.le .Lendif2139
-.Ls2140:
+    b.le .Lendif2162
+.Ls2163:
     movz x9, #0x0, lsl #0
     movz x10, #0x9, lsl #0
-    ldr x16, [x18, #368]
+    ldr x16, [x18, #384]
     str x9, [x16, x10, lsl #3]
     movz x9, #0x0, lsl #0
     mov x0, x9
     b .Lepi_log_init
     // part = ...
-.Lendif2139:
+.Lendif2162:
     sub x9, x21, #8
     movz x10, #0x2, lsl #0
     sdiv x9, x9, x10
@@ -27004,66 +27280,66 @@ log_init:
     and x9, x9, x10
     mov x22, x9
     cmp x22, #128
-    b.ge .Lendif2142
+    b.ge .Lendif2165
     movz x9, #0x0, lsl #0
     movz x10, #0x9, lsl #0
-    ldr x16, [x18, #368]
+    ldr x16, [x18, #384]
     str x9, [x16, x10, lsl #3]
     movz x9, #0x0, lsl #0
     mov x0, x9
     b .Lepi_log_init
-.Lendif2142:
+.Lendif2165:
     movz x10, #0x1, lsl #0
-    adrp x16, #0x42000
+    adrp x16, #0x44000
     add x16, x16, #512
     str x22, [x16, x10, lsl #3]
     movz x10, #0x2, lsl #0
-    adrp x16, #0x42000
+    adrp x16, #0x44000
     add x16, x16, #512
     str x23, [x16, x10, lsl #3]
     // inlined log_place  meaning 8bcb795582e6
-    // part@log_place151 = ...
+    // part@log_place152 = ...
     movz x9, #0x1, lsl #0
-    adrp x16, #0x42000
+    adrp x16, #0x44000
     add x16, x16, #512
     ldr x9, [x16, x9, lsl #3]
     mov x0, x9
     cmp x0, #128
-    b.lt .Ls2146
+    b.lt .Ls2169
     movz x10, #0x100, lsl #32
     cmp x0, x10
-    b.le .Lendif2145
-.Ls2146:
+    b.le .Lendif2168
+.Ls2169:
     movz x9, #0x0, lsl #0
     movz x10, #0x9, lsl #0
-    ldr x16, [x18, #368]
+    ldr x16, [x18, #384]
     str x9, [x16, x10, lsl #3]
-    b .Linl2143
-.Lendif2145:
+    b .Linl2166
+.Lendif2168:
     movz x10, #0x7, lsl #0
-    ldr x16, [x18, #368]
+    ldr x16, [x18, #384]
     str x0, [x16, x10, lsl #3]
     movz x9, #0x1, lsl #0
     sub x9, x9, #1
     mul x9, x9, x0
     add x9, x9, #8
     movz x10, #0x6, lsl #0
-    ldr x16, [x18, #368]
+    ldr x16, [x18, #384]
     str x9, [x16, x10, lsl #3]
     movz x9, #0x2, lsl #0
-    adrp x16, #0x42000
+    adrp x16, #0x44000
     add x16, x16, #512
     ldr x9, [x16, x9, lsl #3]
     movz x10, #0xffff, lsl #0
     movk x10, #0xffff, lsl #16
     and x9, x9, x10
     movz x10, #0xa, lsl #0
-    ldr x16, [x18, #368]
+    ldr x16, [x18, #384]
     str x9, [x16, x10, lsl #3]
-.Linl2143:
+.Linl2166:
     movz x9, #0x1, lsl #0
     movz x10, #0x0, lsl #0
-    adrp x16, #0x42000
+    adrp x16, #0x44000
     add x16, x16, #512
     str x9, [x16, x10, lsl #3]
     movz x9, #0x1, lsl #0
@@ -27077,7 +27353,7 @@ log_init:
     ldp x29, x30, [sp, #64]
     add sp, sp, #80
     ret
-    // fn tick  meaning c664acd300fc  intents N-11
+    // fn tick  meaning 3873d4fc7e1f  intents N-11
 tick:
     sub sp, sp, #32
     stp x29, x30, [sp, #16]
@@ -27092,16 +27368,18 @@ tick:
     and x9, x19, x10
     mov x19, x9
     cmp x19, #1020
-    b.ge .Lendif2148
+    b.lt .Ls2172
+    movz x10, #0x2000, lsl #0
+    cmp x19, x10
+    b.lt .Lendif2171
+.Ls2172:
     movz x10, #0x1, lsl #0
-    adrp x16, #0x37000
-    add x16, x16, #304
+    ldr x16, [x18, #672]
     ldr x10, [x16, x10, lsl #3]
     cmp x19, x10
-    b.ne .Lendif2150
+    b.ne .Lendif2174
     movz x9, #0x0, lsl #0
-    adrp x16, #0x37000
-    add x16, x16, #296
+    ldr x16, [x18, #680]
     ldr x9, [x16, x9, lsl #3]
     movn x10, #0xffff, lsl #48
     and x9, x9, x10
@@ -27109,53 +27387,53 @@ tick:
     movn x10, #0xffff, lsl #48
     and x9, x9, x10
     movz x10, #0x0, lsl #0
-    adrp x16, #0x37000
-    add x16, x16, #296
+    ldr x16, [x18, #680]
     str x9, [x16, x10, lsl #3]
     // primitive msr
     movz x9, #0x0, lsl #0
-    adrp x16, #0x37000
-    add x16, x16, #304
+    ldr x16, [x18, #672]
     ldr x9, [x16, x9, lsl #3]
     msr cntv_tval_el0, x9
     isb
     // primitive msr
-.Lendif2150:
+.Lendif2174:
     msr icc_eoir1_el1, x19
     isb
-.Lendif2148:
+.Lendif2171:
 .Lepi_tick:
     ldp x19, x20, [sp, #0]
     ldp x29, x30, [sp, #16]
     add sp, sp, #32
     ret
-    // fn tick_init  meaning dd294397b75c  intents N-11
+    // fn tick_init  meaning f3b0c225fe4b  intents N-11
 tick_init:
-    sub sp, sp, #288
-    stp x29, x30, [sp, #272]
-    add x29, sp, #272
-    stp x19, x20, [sp, #192]
-    stp x21, x22, [sp, #208]
-    stp x23, x24, [sp, #224]
-    stp x25, x26, [sp, #240]
-    stp x27, x28, [sp, #256]
+    sub sp, sp, #304
+    stp x29, x30, [sp, #288]
+    add x29, sp, #288
+    stp x19, x20, [sp, #208]
+    stp x21, x22, [sp, #224]
+    stp x23, x24, [sp, #240]
+    stp x25, x26, [sp, #256]
+    stp x27, x28, [sp, #272]
     // primitive mrs
     mrs x9, id_aa64pfr0_el1
-    str x9, [sp, #144]
-    ldr x9, [sp, #144]
+    str x9, [sp, #152]
+    ldr x9, [sp, #152]
     movz x10, #0x18, lsl #0
     lsr x9, x9, x10
     movz x10, #0xf, lsl #0
     and x9, x9, x10
     cmp x9, #0
-    b.ne .Lendif2152
+    b.ne .Lendif2176
     movz x9, #0x0, lsl #0
+    movz x10, #0x0, lsl #0
     mov x0, x9
+    mov x1, x10
     b .Lepi_tick_init
     // rsdp = ...
-.Lendif2152:
+.Lendif2176:
     movz x9, #0x5, lsl #0
-    adrp x16, #0x7000
+    adrp x16, #0x9000
     add x16, x16, #912
     ldr x9, [x16, x9, lsl #3]
     movn x10, #0xffff, lsl #48
@@ -27163,12 +27441,14 @@ tick_init:
     str x9, [sp, #32]
     ldr x9, [sp, #32]
     cmp x9, #0
-    b.ne .Lendif2154
+    b.ne .Lendif2178
     movz x9, #0x0, lsl #0
+    movz x10, #0x0, lsl #0
     mov x0, x9
+    mov x1, x10
     b .Lepi_tick_init
     // call acpi_find
-.Lendif2154:
+.Lendif2178:
     ldr x9, [sp, #32]
     movz x10, #0x5041, lsl #0
     movk x10, #0x4349, lsl #16
@@ -27177,12 +27457,14 @@ tick_init:
     bl acpi_find
     mov x20, x0
     cmp x20, #0
-    b.ne .Lendif2156
+    b.ne .Lendif2180
     movz x9, #0x0, lsl #0
+    movz x10, #0x0, lsl #0
     mov x0, x9
+    mov x1, x10
     b .Lepi_tick_init
     // intid = ...
-.Lendif2156:
+.Lendif2180:
     movz x9, #0x1b, lsl #0
     str x9, [sp, #16]
     // call acpi_find
@@ -27195,31 +27477,33 @@ tick_init:
     str x0, [sp, #48]
     ldr x9, [sp, #48]
     cmp x9, #0
-    b.eq .Lendif2158
+    b.eq .Lendif2182
     // primitive fw_r32
     ldr x9, [sp, #48]
     add x9, x9, #64
     ldr w9, [x9]
-    str x9, [sp, #176]
+    str x9, [sp, #184]
     // intid = ...
-    ldr x9, [sp, #176]
+    ldr x9, [sp, #184]
     movz x10, #0xffff, lsl #0
     movk x10, #0xffff, lsl #16
     and x9, x9, x10
     str x9, [sp, #16]
-.Lendif2158:
+.Lendif2182:
     ldr x9, [sp, #16]
     cmp x9, #16
-    b.lt .Ls2161
+    b.lt .Ls2185
     ldr x9, [sp, #16]
     cmp x9, #32
-    b.lt .Lendif2160
-.Ls2161:
+    b.lt .Lendif2184
+.Ls2185:
     movz x9, #0x0, lsl #0
+    movz x10, #0x0, lsl #0
     mov x0, x9
+    mov x1, x10
     b .Lepi_tick_init
     // primitive mrs
-.Lendif2160:
+.Lendif2184:
     mrs x9, mpidr_el1
     str x9, [sp, #24]
     // aff = ...
@@ -27242,7 +27526,7 @@ tick_init:
     movk x10, #0xff, lsl #16
     movk x10, #0xff, lsl #32
     and x9, x9, x10
-    str x9, [sp, #120]
+    str x9, [sp, #128]
     // primitive fw_r32
     add x9, x20, #4
     ldr w9, [x9]
@@ -27254,12 +27538,12 @@ tick_init:
     mov x27, x9
     movz x10, #0x1, lsl #16
     cmp x27, x10
-    b.le .Lendif2163
+    b.le .Lendif2187
     // mlen = ...
     movz x9, #0x1, lsl #16
     mov x27, x9
     // gicd = ...
-.Lendif2163:
+.Lendif2187:
     movz x9, #0x0, lsl #0
     mov x24, x9
     // gver = ...
@@ -27278,10 +27562,10 @@ tick_init:
     movz x9, #0x2c, lsl #0
     mov x19, x9
     // loop (bound 65791, proved)
-.Lloop2164:
+.Lloop2188:
     add x9, x19, #2
     cmp x9, x27
-    b.ge .Ldone2165
+    b.ge .Ldone2189
     // primitive fw_r8
     add x9, x20, x19
     ldrb w9, [x9]
@@ -27301,12 +27585,12 @@ tick_init:
     and x9, x26, x10
     mov x26, x9
     cmp x26, #2
-    b.ge .Lendif2167
-    b .Ldone2165
-.Lendif2167:
+    b.ge .Lendif2191
+    b .Ldone2189
+.Lendif2191:
     ldr x9, [sp, #0]
     cmp x9, #12
-    b.ne .Lendif2169
+    b.ne .Lendif2193
     // primitive fw_r64
     add x9, x20, x19
     add x9, x9, #8
@@ -27326,12 +27610,12 @@ tick_init:
     movz x10, #0xff, lsl #0
     and x9, x9, x10
     str x9, [sp, #56]
-.Lendif2169:
+.Lendif2193:
     ldr x9, [sp, #0]
     cmp x9, #14
-    b.ne .Lendif2171
+    b.ne .Lendif2195
     cmp x21, #0
-    b.ne .Lendif2171
+    b.ne .Lendif2195
     // primitive fw_r64
     add x9, x20, x19
     add x9, x9, #4
@@ -27351,25 +27635,25 @@ tick_init:
     movk x10, #0xffff, lsl #16
     and x9, x28, x10
     mov x28, x9
-.Lendif2171:
+.Lendif2195:
     ldr x9, [sp, #0]
     cmp x9, #11
-    b.ne .Lendif2173
+    b.ne .Lendif2197
     cmp x26, #76
-    b.lt .Lendif2173
+    b.lt .Lendif2197
     // primitive fw_r64
     add x9, x20, x19
     add x9, x9, #68
     ldr x9, [x9]
-    str x9, [sp, #112]
-    ldr x9, [sp, #112]
+    str x9, [sp, #120]
+    ldr x9, [sp, #120]
     movz x10, #0xffff, lsl #0
     movk x10, #0xff, lsl #16
     movk x10, #0xff, lsl #32
     and x9, x9, x10
-    ldr x10, [sp, #120]
+    ldr x10, [sp, #128]
     cmp x9, x10
-    b.ne .Lendif2175
+    b.ne .Lendif2199
     // primitive fw_r64
     add x9, x20, x19
     add x9, x9, #60
@@ -27380,36 +27664,40 @@ tick_init:
     and x9, x22, x10
     mov x22, x9
     // off = ...
-.Lendif2175:
-.Lendif2173:
+.Lendif2199:
+.Lendif2197:
     add x9, x19, x26
     mov x19, x9
-    b .Lloop2164
-.Ldone2165:
+    b .Lloop2188
+.Ldone2189:
     cmp x24, #0
-    b.ne .Lendif2177
+    b.ne .Lendif2201
     movz x9, #0x0, lsl #0
+    movz x10, #0x0, lsl #0
     mov x0, x9
+    mov x1, x10
     b .Lepi_tick_init
-.Lendif2177:
+.Lendif2201:
     ldr x9, [sp, #56]
     cmp x9, #0
-    b.eq .Lendif2179
+    b.eq .Lendif2203
     ldr x9, [sp, #56]
     cmp x9, #3
-    b.ge .Lendif2179
+    b.ge .Lendif2203
     movz x9, #0x0, lsl #0
+    movz x10, #0x0, lsl #0
     mov x0, x9
+    mov x1, x10
     b .Lepi_tick_init
     // primitive dev_bind
-.Lendif2179:
-    adrp x16, #0x58000
-    add x16, x16, #544
+.Lendif2203:
+    adrp x16, #0x7d000
+    add x16, x16, #16
     str x24, [x16, #0]
     // primitive dev_r32
     movz x9, #0xffe8, lsl #0
-    adrp x16, #0x58000
-    add x16, x16, #544
+    adrp x16, #0x7d000
+    add x16, x16, #16
     ldr x16, [x16, #0]
     add x16, x16, x9
     ldr w9, [x16]
@@ -27420,24 +27708,26 @@ tick_init:
     movz x10, #0xf, lsl #0
     and x9, x9, x10
     cmp x9, #3
-    b.ge .Lendif2181
+    b.ge .Lendif2205
     movz x9, #0x0, lsl #0
+    movz x10, #0x0, lsl #0
     mov x0, x9
+    mov x1, x10
     b .Lepi_tick_init
     // found = ...
-.Lendif2181:
+.Lendif2205:
     movz x9, #0x0, lsl #0
     str x9, [sp, #8]
     cmp x22, #0
-    b.eq .Lendif2183
+    b.eq .Lendif2207
     // primitive dev_bind
-    adrp x16, #0x58000
-    add x16, x16, #552
+    adrp x16, #0x7d000
+    add x16, x16, #24
     str x22, [x16, #0]
     // primitive dev_r32
     movz x9, #0xc, lsl #0
-    adrp x16, #0x58000
-    add x16, x16, #552
+    adrp x16, #0x7d000
+    add x16, x16, #24
     ldr x16, [x16, #0]
     add x16, x16, x9
     ldr w9, [x16]
@@ -27448,39 +27738,39 @@ tick_init:
     ldr x9, [sp, #80]
     ldr x10, [sp, #40]
     cmp x9, x10
-    b.ne .Lendif2185
+    b.ne .Lendif2209
     // found = ...
     movz x9, #0x1, lsl #0
     str x9, [sp, #8]
-.Lendif2185:
-.Lendif2183:
+.Lendif2209:
+.Lendif2207:
     ldr x9, [sp, #8]
     cmp x9, #0
-    b.ne .Lendif2187
+    b.ne .Lendif2211
     cmp x21, #0
-    b.eq .Lendif2187
+    b.eq .Lendif2211
     // fr = ...
     mov x23, x21
     // n = ...
     movz x9, #0x0, lsl #0
     mov x25, x9
     // loop (bound 256, proved)
-.Lloop2188:
+.Lloop2212:
     cmp x25, #256
-    b.ge .Ldone2189
+    b.ge .Ldone2213
     add x10, x21, x28
     movn x11, #0xffff, lsl #48
     and x10, x10, x11
     cmp x23, x10
-    b.ge .Ldone2189
+    b.ge .Ldone2213
     // primitive dev_bind
-    adrp x16, #0x58000
-    add x16, x16, #552
+    adrp x16, #0x7d000
+    add x16, x16, #24
     str x23, [x16, #0]
     // primitive dev_r32
     movz x9, #0xc, lsl #0
-    adrp x16, #0x58000
-    add x16, x16, #552
+    adrp x16, #0x7d000
+    add x16, x16, #24
     ldr x16, [x16, #0]
     add x16, x16, x9
     ldr w9, [x16]
@@ -27491,20 +27781,20 @@ tick_init:
     ldr x9, [sp, #80]
     ldr x10, [sp, #40]
     cmp x9, x10
-    b.ne .Lendif2191
+    b.ne .Lendif2215
     // found = ...
     movz x9, #0x1, lsl #0
     str x9, [sp, #8]
-.Lendif2191:
+.Lendif2215:
     ldr x9, [sp, #8]
     cmp x9, #1
-    b.ne .Lendif2193
-    b .Ldone2189
+    b.ne .Lendif2217
+    b .Ldone2213
     // primitive dev_r32
-.Lendif2193:
+.Lendif2217:
     movz x9, #0x8, lsl #0
-    adrp x16, #0x58000
-    add x16, x16, #552
+    adrp x16, #0x7d000
+    add x16, x16, #24
     ldr x16, [x16, #0]
     add x16, x16, x9
     ldr w9, [x16]
@@ -27513,23 +27803,23 @@ tick_init:
     movz x10, #0x10, lsl #0
     and x9, x9, x10
     cmp x9, #0
-    b.eq .Lendif2195
-    b .Ldone2189
+    b.eq .Lendif2219
+    b .Ldone2213
     // st = ...
-.Lendif2195:
+.Lendif2219:
     movz x9, #0x2, lsl #16
-    str x9, [sp, #168]
+    str x9, [sp, #176]
     ldr x9, [sp, #72]
     movz x10, #0x2, lsl #0
     and x9, x9, x10
     cmp x9, #0
-    b.eq .Lendif2197
+    b.eq .Lendif2221
     // st = ...
     movz x9, #0x4, lsl #16
-    str x9, [sp, #168]
+    str x9, [sp, #176]
     // fr = ...
-.Lendif2197:
-    ldr x10, [sp, #168]
+.Lendif2221:
+    ldr x10, [sp, #176]
     add x9, x23, x10
     movn x10, #0xffff, lsl #48
     and x9, x9, x10
@@ -27537,23 +27827,25 @@ tick_init:
     // n = ...
     add x9, x25, #1
     mov x25, x9
-    b .Lloop2188
-.Ldone2189:
-.Lendif2187:
+    b .Lloop2212
+.Ldone2213:
+.Lendif2211:
     ldr x9, [sp, #8]
     cmp x9, #0
-    b.ne .Lendif2199
+    b.ne .Lendif2223
     movz x9, #0x0, lsl #0
+    movz x10, #0x0, lsl #0
     mov x0, x9
+    mov x1, x10
     b .Lepi_tick_init
-    // inlined tick_start  meaning fc825fff6f0b
-.Lendif2199:
+    // inlined tick_start  meaning dc28bacff718
+.Lendif2223:
     ldr x9, [sp, #16]
     mov x1, x9
     // primitive dev_r32
     movz x9, #0x0, lsl #0
-    adrp x16, #0x58000
-    add x16, x16, #544
+    adrp x16, #0x7d000
+    add x16, x16, #16
     ldr x16, [x16, #0]
     add x16, x16, x9
     ldr w9, [x16]
@@ -27561,7 +27853,7 @@ tick_init:
     movz x10, #0x10, lsl #0
     and x9, x2, x10
     cmp x9, #0
-    b.ne .Lendif2202
+    b.ne .Lendif2226
     // primitive dev_w32
     movz x10, #0xffec, lsl #0
     movk x10, #0xffff, lsl #16
@@ -27569,16 +27861,16 @@ tick_init:
     movz x10, #0x10, lsl #0
     orr x9, x9, x10
     movz x10, #0x0, lsl #0
-    adrp x16, #0x58000
-    add x16, x16, #544
+    adrp x16, #0x7d000
+    add x16, x16, #16
     ldr x16, [x16, #0]
     add x16, x16, x10
     str w9, [x16]
     // primitive dev_r32
-.Lendif2202:
+.Lendif2226:
     movz x9, #0x0, lsl #0
-    adrp x16, #0x58000
-    add x16, x16, #544
+    adrp x16, #0x7d000
+    add x16, x16, #16
     ldr x16, [x16, #0]
     add x16, x16, x9
     ldr w9, [x16]
@@ -27590,27 +27882,27 @@ tick_init:
     movz x10, #0x13, lsl #0
     orr x9, x9, x10
     movz x10, #0x0, lsl #0
-    adrp x16, #0x58000
-    add x16, x16, #544
+    adrp x16, #0x7d000
+    add x16, x16, #16
     ldr x16, [x16, #0]
     add x16, x16, x10
     str w9, [x16]
-    // w@tick_start152 = ...
+    // w@tick_start153 = ...
     movz x9, #0x0, lsl #0
     mov x0, x9
-    // ok@tick_start152 = ...
+    // ok@tick_start153 = ...
     movz x9, #0x0, lsl #0
     mov x5, x9
     // loop (bound 100000, proved)
-.Lloop2203:
+.Lloop2227:
     movz x10, #0x86a0, lsl #0
     movk x10, #0x1, lsl #16
     cmp x0, x10
-    b.ge .Ldone2204
+    b.ge .Ldone2228
     // primitive dev_r32
     movz x9, #0x0, lsl #0
-    adrp x16, #0x58000
-    add x16, x16, #544
+    adrp x16, #0x7d000
+    add x16, x16, #16
     ldr x16, [x16, #0]
     add x16, x16, x9
     ldr w9, [x16]
@@ -27618,58 +27910,60 @@ tick_init:
     movz x10, #0x8000, lsl #16
     and x9, x7, x10
     cmp x9, #0
-    b.ne .Lendif2206
-    // ok@tick_start152 = ...
+    b.ne .Lendif2230
+    // ok@tick_start153 = ...
     movz x9, #0x1, lsl #0
     mov x5, x9
-    b .Ldone2204
-    // w@tick_start152 = ...
-.Lendif2206:
+    b .Ldone2228
+    // w@tick_start153 = ...
+.Lendif2230:
     add x9, x0, #1
     mov x0, x9
-    b .Lloop2203
-.Ldone2204:
+    b .Lloop2227
+.Ldone2228:
     cmp x5, #0
-    b.ne .Lendif2208
+    b.ne .Lendif2232
     movz x9, #0x0, lsl #0
-    str x9, [sp, #128]
-    b .Linl2200
+    movz x10, #0x0, lsl #0
+    str x9, [sp, #144]
+    str x10, [sp, #112]
+    b .Linl2224
     // primitive dev_r32
-.Lendif2208:
+.Lendif2232:
     movz x9, #0x14, lsl #0
-    adrp x16, #0x58000
-    add x16, x16, #552
+    adrp x16, #0x7d000
+    add x16, x16, #24
     ldr x16, [x16, #0]
     add x16, x16, x9
     ldr w9, [x16]
-    str x9, [sp, #184]
+    str x9, [sp, #192]
     // primitive dev_w32
-    ldr x9, [sp, #184]
+    ldr x9, [sp, #192]
     movz x10, #0xfffd, lsl #0
     movk x10, #0xffff, lsl #16
     and x9, x9, x10
     movz x10, #0x14, lsl #0
-    adrp x16, #0x58000
-    add x16, x16, #552
+    adrp x16, #0x7c000
+    add x16, x16, #24
     ldr x16, [x16, #0]
     add x16, x16, x10
     str w9, [x16]
-    // w@tick_start152 = ...
+    // w@tick_start153 = ...
     movz x9, #0x0, lsl #0
     mov x0, x9
-    // ok@tick_start152 = ...
+    // ok@tick_start153 = ...
     movz x9, #0x0, lsl #0
     mov x5, x9
     // loop (bound 100000, proved)
-.Lloop2209:
+.Lloop2233:
     movz x10, #0x86a0, lsl #0
     movk x10, #0x1, lsl #16
     cmp x0, x10
-    b.ge .Ldone2210
+    b.ge .Ldone2234
     // primitive dev_r32
     movz x9, #0x14, lsl #0
-    adrp x16, #0x58000
-    add x16, x16, #552
+    adrp x16, #0x7c000
+    add x16, x16, #24
     ldr x16, [x16, #0]
     add x16, x16, x9
     ldr w9, [x16]
@@ -27677,32 +27971,34 @@ tick_init:
     movz x10, #0x4, lsl #0
     and x9, x7, x10
     cmp x9, #0
-    b.ne .Lendif2212
-    // ok@tick_start152 = ...
+    b.ne .Lendif2236
+    // ok@tick_start153 = ...
     movz x9, #0x1, lsl #0
     mov x5, x9
-    b .Ldone2210
-    // w@tick_start152 = ...
-.Lendif2212:
+    b .Ldone2234
+    // w@tick_start153 = ...
+.Lendif2236:
     add x9, x0, #1
     mov x0, x9
-    b .Lloop2209
-.Ldone2210:
+    b .Lloop2233
+.Ldone2234:
     cmp x5, #0
-    b.ne .Lendif2214
+    b.ne .Lendif2238
     movz x9, #0x0, lsl #0
-    str x9, [sp, #128]
-    b .Linl2200
-    // bit@tick_start152 = ...
-.Lendif2214:
+    movz x10, #0x0, lsl #0
+    str x9, [sp, #144]
+    str x10, [sp, #112]
+    b .Linl2224
+    // bit@tick_start153 = ...
+.Lendif2238:
     movz x9, #0x1, lsl #0
     lsl x9, x9, x1
     mov x4, x9
     // primitive dev_r32
     movz x9, #0x80, lsl #0
     movk x9, #0x1, lsl #16
-    adrp x16, #0x58000
-    add x16, x16, #552
+    adrp x16, #0x7c000
+    add x16, x16, #24
     ldr x16, [x16, #0]
     add x16, x16, x9
     ldr w9, [x16]
@@ -27712,33 +28008,33 @@ tick_init:
     orr x9, x9, x4
     movz x10, #0x80, lsl #0
     movk x10, #0x1, lsl #16
-    adrp x16, #0x58000
-    add x16, x16, #552
+    adrp x16, #0x7c000
+    add x16, x16, #24
     ldr x16, [x16, #0]
     add x16, x16, x10
     str w9, [x16]
-    // po@tick_start152 = ...
+    // po@tick_start153 = ...
     movz x10, #0x1c, lsl #0
     and x9, x1, x10
     movz x10, #0x400, lsl #0
     movk x10, #0x1, lsl #16
     add x9, x9, x10
     mov x6, x9
-    // sh@tick_start152 = ...
+    // sh@tick_start153 = ...
     movz x10, #0x3, lsl #0
     and x9, x1, x10
     movz x10, #0x8, lsl #0
     mul x9, x9, x10
     str x9, [sp, #64]
     // primitive dev_r32
-    adrp x16, #0x58000
-    add x16, x16, #552
+    adrp x16, #0x7c000
+    add x16, x16, #24
     ldr x16, [x16, #0]
     add x16, x16, x6
     ldr w9, [x16]
-    str x9, [sp, #152]
+    str x9, [sp, #160]
     // primitive dev_w32
-    ldr x9, [sp, #152]
+    ldr x9, [sp, #160]
     movz x10, #0xff, lsl #0
     ldr x11, [sp, #64]
     lsl x10, x10, x11
@@ -27750,24 +28046,24 @@ tick_init:
     ldr x11, [sp, #64]
     lsl x10, x10, x11
     orr x9, x9, x10
-    adrp x16, #0x58000
-    add x16, x16, #552
+    adrp x16, #0x7c000
+    add x16, x16, #24
     ldr x16, [x16, #0]
     add x16, x16, x6
     str w9, [x16]
     // primitive dev_w32
     movz x10, #0x100, lsl #0
     movk x10, #0x1, lsl #16
-    adrp x16, #0x58000
-    add x16, x16, #552
+    adrp x16, #0x7c000
+    add x16, x16, #24
     ldr x16, [x16, #0]
     add x16, x16, x10
     str w4, [x16]
     // primitive mrs
     mrs x9, icc_sre_el1
-    str x9, [sp, #160]
+    str x9, [sp, #168]
     // primitive msr
-    ldr x9, [sp, #160]
+    ldr x9, [sp, #168]
     movz x10, #0x1, lsl #0
     orr x9, x9, x10
     msr icc_sre_el1, x9
@@ -27783,7 +28079,7 @@ tick_init:
     // primitive mrs
     mrs x9, cntfrq_el0
     str x9, [sp, #88]
-    // per@tick_start152 = ...
+    // per@tick_start153 = ...
     ldr x9, [sp, #88]
     movz x10, #0xffff, lsl #0
     movk x10, #0xffff, lsl #16
@@ -27792,44 +28088,39 @@ tick_init:
     sdiv x9, x9, x10
     mov x3, x9
     cmp x3, #1
-    b.ge .Lendif2216
+    b.ge .Lendif2240
     movz x9, #0x0, lsl #0
-    str x9, [sp, #128]
-    b .Linl2200
-.Lendif2216:
     movz x10, #0x0, lsl #0
-    adrp x16, #0x37000
-    add x16, x16, #304
-    str x3, [x16, x10, lsl #3]
-    movz x10, #0x1, lsl #0
-    adrp x16, #0x37000
-    add x16, x16, #304
-    str x1, [x16, x10, lsl #3]
+    str x9, [sp, #144]
+    str x10, [sp, #112]
+    b .Linl2224
     // primitive msr
+.Lendif2240:
     msr cntv_tval_el0, x3
     isb
     // primitive msr
     movz x9, #0x1, lsl #0
     msr cntv_ctl_el0, x9
     isb
-    // primitive irq_on
-    isb
-    msr daifclr, #0x2
-    movz x9, #0x1, lsl #0
-    str x9, [sp, #128]
-    b .Linl2200
-.Linl2200:
-    ldr x9, [sp, #128]
+    mov x9, x3
+    mov x10, x1
+    str x9, [sp, #144]
+    str x10, [sp, #112]
+    b .Linl2224
+.Linl2224:
+    ldr x9, [sp, #144]
+    ldr x10, [sp, #112]
     mov x0, x9
+    mov x1, x10
     b .Lepi_tick_init
 .Lepi_tick_init:
-    ldp x19, x20, [sp, #192]
-    ldp x21, x22, [sp, #208]
-    ldp x23, x24, [sp, #224]
-    ldp x25, x26, [sp, #240]
-    ldp x27, x28, [sp, #256]
-    ldp x29, x30, [sp, #272]
-    add sp, sp, #288
+    ldp x19, x20, [sp, #208]
+    ldp x21, x22, [sp, #224]
+    ldp x23, x24, [sp, #240]
+    ldp x25, x26, [sp, #256]
+    ldp x27, x28, [sp, #272]
+    ldp x29, x30, [sp, #288]
+    add sp, sp, #304
     ret
     // fn ctl_execute  meaning 94c48366237e  intents N-13
 ctl_execute:
@@ -27842,9 +28133,9 @@ ctl_execute:
     mov x22, x0
     mov x24, x1
     movz x9, #0x8000, lsl #0
-    ldr x16, [x18, #696]
+    ldr x16, [x18, #736]
     ldr w10, [x16, x22, lsl #2]
-    ldr x16, [x18, #680]
+    ldr x16, [x18, #720]
     ldr w11, [x16, x22, lsl #2]
     sub x10, x10, x11
     movz x11, #0xffff, lsl #0
@@ -27852,70 +28143,70 @@ ctl_execute:
     and x10, x10, x11
     sub x9, x9, x10
     cmp x9, #512
-    b.lt .Ls2219
-    ldr x16, [x18, #432]
+    b.lt .Ls2243
+    ldr x16, [x18, #448]
     ldr w9, [x16, x22, lsl #2]
     cmp x9, #30
-    b.le .Lendif2218
-.Ls2219:
+    b.le .Lendif2242
+.Ls2243:
     movz x9, #0x2, lsl #0
     movz x10, #0x0, lsl #0
     mov x0, x9
     mov x1, x10
     b .Lepi_ctl_execute
     // call mc_tokens
-.Lendif2218:
+.Lendif2242:
     mov x0, x24
     bl mc_tokens
     mov x23, x0
     // inlined mc_word  meaning 774f56047414
     movz x9, #0x0, lsl #0
-    ldr x16, [x18, #664]
+    ldr x16, [x18, #704]
     ldr x9, [x16, x9, lsl #3]
     mov x2, x9
     movz x9, #0x0, lsl #0
-    ldr x16, [x18, #656]
+    ldr x16, [x18, #696]
     ldr x9, [x16, x9, lsl #3]
     mov x1, x9
     cmp x1, #6
-    b.eq .Lendif2222
+    b.eq .Lendif2246
     movz x9, #0x0, lsl #0
     mov x21, x9
-    b .Linl2220
-    // j@mc_word153 = ...
-.Lendif2222:
+    b .Linl2244
+    // j@mc_word154 = ...
+.Lendif2246:
     movz x9, #0x0, lsl #0
     mov x0, x9
     // loop (bound 70, proved)
-.Lloop2223:
+.Lloop2247:
     cmp x0, x1
-    b.ge .Ldone2224
+    b.ge .Ldone2248
     add x9, x2, x0
     ldr x16, [x18, #24]
     ldrb w9, [x16, x9]
     add x10, x0, #546
-    adrp x16, #0x19000
+    adrp x16, #0x1a000
     add x16, x16, #1072
     ldrb w10, [x16, x10]
     cmp x9, x10
-    b.eq .Lendif2226
+    b.eq .Lendif2250
     movz x9, #0x0, lsl #0
     mov x21, x9
-    b .Linl2220
-    // j@mc_word153 = ...
-.Lendif2226:
+    b .Linl2244
+    // j@mc_word154 = ...
+.Lendif2250:
     add x9, x0, #1
     mov x0, x9
-    b .Lloop2223
-.Ldone2224:
+    b .Lloop2247
+.Ldone2248:
     movz x9, #0x1, lsl #0
     mov x21, x9
-    b .Linl2220
-.Linl2220:
+    b .Linl2244
+.Linl2244:
     cmp x21, #1
-    b.ne .Lendif2228
+    b.ne .Lendif2252
     cmp x23, #1
-    b.ne .Lendif2228
+    b.ne .Lendif2252
     // call mc_say
     movz x9, #0x22c, lsl #0
     movz x10, #0x9, lsl #0
@@ -27929,27 +28220,27 @@ ctl_execute:
     mov x1, x10
     bl mc_say
     movz x9, #0x0, lsl #0
-    adrp x16, #0x37000
-    add x16, x16, #320
+    adrp x16, #0x38000
+    add x16, x16, #328
     ldrb w9, [x16, x9]
     cmp x9, #1
-    b.ne .Lelse2229
+    b.ne .Lelse2253
     // call mc_say
     movz x9, #0x24c, lsl #0
     movz x10, #0x5, lsl #0
     mov x0, x9
     mov x1, x10
     bl mc_say
-    b .Lendif2230
+    b .Lendif2254
     // call mc_say
-.Lelse2229:
+.Lelse2253:
     movz x9, #0x251, lsl #0
     movz x10, #0x6, lsl #0
     mov x0, x9
     mov x1, x10
     bl mc_say
     // call mc_say
-.Lendif2230:
+.Lendif2254:
     movz x9, #0x22c, lsl #0
     movz x10, #0x9, lsl #0
     mov x0, x9
@@ -27962,27 +28253,27 @@ ctl_execute:
     mov x1, x10
     bl mc_say
     movz x9, #0x1, lsl #0
-    adrp x16, #0x36000
-    add x16, x16, #320
+    adrp x16, #0x38000
+    add x16, x16, #328
     ldrb w9, [x16, x9]
     cmp x9, #1
-    b.ne .Lelse2231
+    b.ne .Lelse2255
     // call mc_say
     movz x9, #0x24c, lsl #0
     movz x10, #0x5, lsl #0
     mov x0, x9
     mov x1, x10
     bl mc_say
-    b .Lendif2232
+    b .Lendif2256
     // call mc_say
-.Lelse2231:
+.Lelse2255:
     movz x9, #0x251, lsl #0
     movz x10, #0x6, lsl #0
     mov x0, x9
     mov x1, x10
     bl mc_say
     // call mc_say
-.Lendif2232:
+.Lendif2256:
     movz x9, #0x22c, lsl #0
     movz x10, #0x9, lsl #0
     mov x0, x9
@@ -27995,27 +28286,27 @@ ctl_execute:
     mov x1, x10
     bl mc_say
     movz x9, #0x2, lsl #0
-    adrp x16, #0x36000
-    add x16, x16, #320
+    adrp x16, #0x38000
+    add x16, x16, #328
     ldrb w9, [x16, x9]
     cmp x9, #1
-    b.ne .Lelse2233
+    b.ne .Lelse2257
     // call mc_say
     movz x9, #0x24c, lsl #0
     movz x10, #0x5, lsl #0
     mov x0, x9
     mov x1, x10
     bl mc_say
-    b .Lendif2234
+    b .Lendif2258
     // call mc_say
-.Lelse2233:
+.Lelse2257:
     movz x9, #0x251, lsl #0
     movz x10, #0x6, lsl #0
     mov x0, x9
     mov x1, x10
     bl mc_say
     // call mc_say
-.Lendif2234:
+.Lendif2258:
     movz x9, #0x22c, lsl #0
     movz x10, #0x9, lsl #0
     mov x0, x9
@@ -28028,40 +28319,40 @@ ctl_execute:
     mov x1, x10
     bl mc_say
     movz x9, #0x3, lsl #0
-    adrp x16, #0x36000
-    add x16, x16, #320
+    adrp x16, #0x38000
+    add x16, x16, #328
     ldrb w9, [x16, x9]
     cmp x9, #1
-    b.ne .Lelse2235
+    b.ne .Lelse2259
     // call mc_say
     movz x9, #0x24c, lsl #0
     movz x10, #0x5, lsl #0
     mov x0, x9
     mov x1, x10
     bl mc_say
-    b .Lendif2236
+    b .Lendif2260
     // call mc_say
-.Lelse2235:
+.Lelse2259:
     movz x9, #0x251, lsl #0
     movz x10, #0x6, lsl #0
     mov x0, x9
     mov x1, x10
     bl mc_say
-.Lendif2236:
+.Lendif2260:
     movz x9, #0x9, lsl #0
-    ldr x16, [x18, #368]
+    ldr x16, [x18, #384]
     ldr x9, [x16, x9, lsl #3]
     cmp x9, #0
-    b.ne .Lelse2237
+    b.ne .Lelse2261
     // call mc_say
     movz x9, #0x27a, lsl #0
     movz x10, #0xb, lsl #0
     mov x0, x9
     mov x1, x10
     bl mc_say
-    b .Lendif2238
+    b .Lendif2262
     // call mc_say
-.Lelse2237:
+.Lelse2261:
     movz x9, #0x257, lsl #0
     movz x10, #0x9, lsl #0
     mov x0, x9
@@ -28069,7 +28360,7 @@ ctl_execute:
     bl mc_say
     // call put_dec
     movz x9, #0x9, lsl #0
-    ldr x16, [x18, #368]
+    ldr x16, [x18, #384]
     ldr x9, [x16, x9, lsl #3]
     movz x10, #0x7, lsl #0
     and x9, x9, x10
@@ -28086,7 +28377,7 @@ ctl_execute:
     bl mc_say
     // call put_dec
     movz x9, #0xc, lsl #0
-    ldr x16, [x18, #368]
+    ldr x16, [x18, #384]
     ldr x9, [x16, x9, lsl #3]
     movn x10, #0xffff, lsl #48
     and x9, x9, x10
@@ -28100,7 +28391,7 @@ ctl_execute:
     bl mc_say
     // call put_dec
     movz x9, #0x3, lsl #0
-    ldr x16, [x18, #368]
+    ldr x16, [x18, #384]
     ldr x9, [x16, x9, lsl #3]
     movn x10, #0xffff, lsl #48
     and x9, x9, x10
@@ -28114,14 +28405,14 @@ ctl_execute:
     bl mc_say
     // call put_dec
     movz x9, #0xb, lsl #0
-    ldr x16, [x18, #368]
+    ldr x16, [x18, #384]
     ldr x9, [x16, x9, lsl #3]
     movn x10, #0xffff, lsl #48
     and x9, x9, x10
     mov x0, x9
     bl put_dec
     // call mc_say
-.Lendif2238:
+.Lendif2262:
     movz x9, #0x3b, lsl #0
     movz x10, #0x2, lsl #0
     mov x0, x9
@@ -28139,262 +28430,126 @@ ctl_execute:
     mov x1, x10
     b .Lepi_ctl_execute
     // inlined mc_word  meaning 774f56047414
-.Lendif2228:
+.Lendif2252:
     movz x9, #0x0, lsl #0
-    ldr x16, [x18, #664]
+    ldr x16, [x18, #704]
     ldr x9, [x16, x9, lsl #3]
     mov x2, x9
     movz x9, #0x0, lsl #0
-    ldr x16, [x18, #656]
+    ldr x16, [x18, #696]
     ldr x9, [x16, x9, lsl #3]
     mov x1, x9
     cmp x1, #4
-    b.eq .Lendif2241
+    b.eq .Lendif2265
     movz x9, #0x0, lsl #0
     mov x21, x9
-    b .Linl2239
-    // j@mc_word154 = ...
-.Lendif2241:
+    b .Linl2263
+    // j@mc_word155 = ...
+.Lendif2265:
     movz x9, #0x0, lsl #0
     mov x0, x9
     // loop (bound 70, proved)
-.Lloop2242:
+.Lloop2266:
     cmp x0, x1
-    b.ge .Ldone2243
+    b.ge .Ldone2267
     add x9, x2, x0
     ldr x16, [x18, #24]
     ldrb w9, [x16, x9]
     add x10, x0, #413
-    adrp x16, #0x18000
+    adrp x16, #0x1a000
     add x16, x16, #1072
     ldrb w10, [x16, x10]
     cmp x9, x10
-    b.eq .Lendif2245
+    b.eq .Lendif2269
     movz x9, #0x0, lsl #0
     mov x21, x9
-    b .Linl2239
-    // j@mc_word154 = ...
-.Lendif2245:
+    b .Linl2263
+    // j@mc_word155 = ...
+.Lendif2269:
     add x9, x0, #1
     mov x0, x9
-    b .Lloop2242
-.Ldone2243:
+    b .Lloop2266
+.Ldone2267:
     movz x9, #0x1, lsl #0
     mov x21, x9
-    b .Linl2239
-.Linl2239:
+    b .Linl2263
+.Linl2263:
     cmp x21, #1
-    b.ne .Lendif2247
+    b.ne .Lendif2271
     movz x9, #0x1, lsl #0
     movz x10, #0x0, lsl #0
     mov x0, x9
     mov x1, x10
     b .Lepi_ctl_execute
     // on = ...
-.Lendif2247:
+.Lendif2271:
     movn x9, #0x0, lsl #0
     mov x19, x9
     // inlined mc_word  meaning 774f56047414
     movz x9, #0x0, lsl #0
-    ldr x16, [x18, #664]
+    ldr x16, [x18, #704]
     ldr x9, [x16, x9, lsl #3]
     mov x2, x9
     movz x9, #0x0, lsl #0
-    ldr x16, [x18, #656]
+    ldr x16, [x18, #696]
     ldr x9, [x16, x9, lsl #3]
     mov x1, x9
     cmp x1, #2
-    b.eq .Lendif2250
+    b.eq .Lendif2274
     movz x9, #0x0, lsl #0
     mov x21, x9
-    b .Linl2248
-    // j@mc_word155 = ...
-.Lendif2250:
+    b .Linl2272
+    // j@mc_word156 = ...
+.Lendif2274:
     movz x9, #0x0, lsl #0
     mov x0, x9
     // loop (bound 70, proved)
-.Lloop2251:
+.Lloop2275:
     cmp x0, x1
-    b.ge .Ldone2252
+    b.ge .Ldone2276
     add x9, x2, x0
     ldr x16, [x18, #24]
     ldrb w9, [x16, x9]
     add x10, x0, #541
-    adrp x16, #0x18000
+    adrp x16, #0x1a000
     add x16, x16, #1072
     ldrb w10, [x16, x10]
     cmp x9, x10
-    b.eq .Lendif2254
+    b.eq .Lendif2278
     movz x9, #0x0, lsl #0
     mov x21, x9
-    b .Linl2248
-    // j@mc_word155 = ...
-.Lendif2254:
+    b .Linl2272
+    // j@mc_word156 = ...
+.Lendif2278:
     add x9, x0, #1
     mov x0, x9
-    b .Lloop2251
-.Ldone2252:
+    b .Lloop2275
+.Ldone2276:
     movz x9, #0x1, lsl #0
     mov x21, x9
-    b .Linl2248
-.Linl2248:
+    b .Linl2272
+.Linl2272:
     cmp x21, #1
-    b.ne .Lendif2256
+    b.ne .Lendif2280
     // on = ...
     movz x9, #0x1, lsl #0
     mov x19, x9
     // inlined mc_word  meaning 774f56047414
-.Lendif2256:
+.Lendif2280:
     movz x9, #0x0, lsl #0
-    ldr x16, [x18, #664]
+    ldr x16, [x18, #704]
     ldr x9, [x16, x9, lsl #3]
     mov x2, x9
     movz x9, #0x0, lsl #0
-    ldr x16, [x18, #656]
+    ldr x16, [x18, #696]
     ldr x9, [x16, x9, lsl #3]
     mov x1, x9
     cmp x1, #3
-    b.eq .Lendif2259
-    movz x9, #0x0, lsl #0
-    mov x21, x9
-    b .Linl2257
-    // j@mc_word156 = ...
-.Lendif2259:
-    movz x9, #0x0, lsl #0
-    mov x0, x9
-    // loop (bound 70, proved)
-.Lloop2260:
-    cmp x0, x1
-    b.ge .Ldone2261
-    add x9, x2, x0
-    ldr x16, [x18, #24]
-    ldrb w9, [x16, x9]
-    add x10, x0, #543
-    adrp x16, #0x18000
-    add x16, x16, #1072
-    ldrb w10, [x16, x10]
-    cmp x9, x10
-    b.eq .Lendif2263
-    movz x9, #0x0, lsl #0
-    mov x21, x9
-    b .Linl2257
-    // j@mc_word156 = ...
-.Lendif2263:
-    add x9, x0, #1
-    mov x0, x9
-    b .Lloop2260
-.Ldone2261:
-    movz x9, #0x1, lsl #0
-    mov x21, x9
-    b .Linl2257
-.Linl2257:
-    cmp x21, #1
-    b.ne .Lendif2265
-    // on = ...
-    movz x9, #0x0, lsl #0
-    mov x19, x9
-.Lendif2265:
-    cmp x19, #0
-    b.lt .Lendif2267
-    cmp x23, #2
-    b.ne .Lendif2267
-    // inlined mc_word  meaning 774f56047414
-    movz x9, #0x1, lsl #0
-    ldr x16, [x18, #664]
-    ldr x9, [x16, x9, lsl #3]
-    mov x2, x9
-    movz x9, #0x1, lsl #0
-    ldr x16, [x18, #656]
-    ldr x9, [x16, x9, lsl #3]
-    mov x1, x9
-    cmp x1, #8
-    b.eq .Lendif2270
-    movz x9, #0x0, lsl #0
-    mov x21, x9
-    b .Linl2268
-    // j@mc_word157 = ...
-.Lendif2270:
-    movz x9, #0x0, lsl #0
-    mov x0, x9
-    // loop (bound 70, proved)
-.Lloop2271:
-    cmp x0, x1
-    b.ge .Ldone2272
-    add x9, x2, x0
-    ldr x16, [x18, #24]
-    ldrb w9, [x16, x9]
-    add x10, x0, #565
-    adrp x16, #0x18000
-    add x16, x16, #1072
-    ldrb w10, [x16, x10]
-    cmp x9, x10
-    b.eq .Lendif2274
-    movz x9, #0x0, lsl #0
-    mov x21, x9
-    b .Linl2268
-    // j@mc_word157 = ...
-.Lendif2274:
-    add x9, x0, #1
-    mov x0, x9
-    b .Lloop2271
-.Ldone2272:
-    movz x9, #0x1, lsl #0
-    mov x21, x9
-    b .Linl2268
-.Linl2268:
-    cmp x21, #1
-    b.ne .Lendif2276
-    // primitive hook_set
-    movz x9, #0x0, lsl #0
-    mov x0, x9
-    mov x1, x19
-    bl __hook_set
-    mov x20, x0
-    cmp x20, #1
-    b.ne .Lendif2278
-    movz x10, #0x0, lsl #0
-    adrp x16, #0x36000
-    add x16, x16, #320
-    strb w19, [x16, x10]
-.Lendif2278:
-    cmp x20, #1
-    b.ne .Lelse2279
-    // call mc_say
-    movz x9, #0x228, lsl #0
-    movz x10, #0x4, lsl #0
-    mov x0, x9
-    mov x1, x10
-    bl mc_say
-    b .Lendif2280
-    // call mc_say
-.Lelse2279:
-    movz x9, #0x2d, lsl #0
-    movz x10, #0x7, lsl #0
-    mov x0, x9
-    mov x1, x10
-    bl mc_say
-.Lendif2280:
-    movz x9, #0x0, lsl #0
-    movz x10, #0x0, lsl #0
-    mov x0, x9
-    mov x1, x10
-    b .Lepi_ctl_execute
-    // inlined mc_word  meaning 774f56047414
-.Lendif2276:
-    movz x9, #0x1, lsl #0
-    ldr x16, [x18, #664]
-    ldr x9, [x16, x9, lsl #3]
-    mov x2, x9
-    movz x9, #0x1, lsl #0
-    ldr x16, [x18, #656]
-    ldr x9, [x16, x9, lsl #3]
-    mov x1, x9
-    cmp x1, #5
     b.eq .Lendif2283
     movz x9, #0x0, lsl #0
     mov x21, x9
     b .Linl2281
-    // j@mc_word158 = ...
+    // j@mc_word157 = ...
 .Lendif2283:
     movz x9, #0x0, lsl #0
     mov x0, x9
@@ -28405,8 +28560,8 @@ ctl_execute:
     add x9, x2, x0
     ldr x16, [x18, #24]
     ldrb w9, [x16, x9]
-    add x10, x0, #573
-    adrp x16, #0x18000
+    add x10, x0, #543
+    adrp x16, #0x1a000
     add x16, x16, #1072
     ldrb w10, [x16, x10]
     cmp x9, x10
@@ -28414,7 +28569,7 @@ ctl_execute:
     movz x9, #0x0, lsl #0
     mov x21, x9
     b .Linl2281
-    // j@mc_word158 = ...
+    // j@mc_word157 = ...
 .Lendif2287:
     add x9, x0, #1
     mov x0, x9
@@ -28426,6 +28581,142 @@ ctl_execute:
 .Linl2281:
     cmp x21, #1
     b.ne .Lendif2289
+    // on = ...
+    movz x9, #0x0, lsl #0
+    mov x19, x9
+.Lendif2289:
+    cmp x19, #0
+    b.lt .Lendif2291
+    cmp x23, #2
+    b.ne .Lendif2291
+    // inlined mc_word  meaning 774f56047414
+    movz x9, #0x1, lsl #0
+    ldr x16, [x18, #704]
+    ldr x9, [x16, x9, lsl #3]
+    mov x2, x9
+    movz x9, #0x1, lsl #0
+    ldr x16, [x18, #696]
+    ldr x9, [x16, x9, lsl #3]
+    mov x1, x9
+    cmp x1, #8
+    b.eq .Lendif2294
+    movz x9, #0x0, lsl #0
+    mov x21, x9
+    b .Linl2292
+    // j@mc_word158 = ...
+.Lendif2294:
+    movz x9, #0x0, lsl #0
+    mov x0, x9
+    // loop (bound 70, proved)
+.Lloop2295:
+    cmp x0, x1
+    b.ge .Ldone2296
+    add x9, x2, x0
+    ldr x16, [x18, #24]
+    ldrb w9, [x16, x9]
+    add x10, x0, #565
+    adrp x16, #0x1a000
+    add x16, x16, #1072
+    ldrb w10, [x16, x10]
+    cmp x9, x10
+    b.eq .Lendif2298
+    movz x9, #0x0, lsl #0
+    mov x21, x9
+    b .Linl2292
+    // j@mc_word158 = ...
+.Lendif2298:
+    add x9, x0, #1
+    mov x0, x9
+    b .Lloop2295
+.Ldone2296:
+    movz x9, #0x1, lsl #0
+    mov x21, x9
+    b .Linl2292
+.Linl2292:
+    cmp x21, #1
+    b.ne .Lendif2300
+    // primitive hook_set
+    movz x9, #0x0, lsl #0
+    mov x0, x9
+    mov x1, x19
+    bl __hook_set
+    mov x20, x0
+    cmp x20, #1
+    b.ne .Lendif2302
+    movz x10, #0x0, lsl #0
+    adrp x16, #0x38000
+    add x16, x16, #328
+    strb w19, [x16, x10]
+.Lendif2302:
+    cmp x20, #1
+    b.ne .Lelse2303
+    // call mc_say
+    movz x9, #0x228, lsl #0
+    movz x10, #0x4, lsl #0
+    mov x0, x9
+    mov x1, x10
+    bl mc_say
+    b .Lendif2304
+    // call mc_say
+.Lelse2303:
+    movz x9, #0x2d, lsl #0
+    movz x10, #0x7, lsl #0
+    mov x0, x9
+    mov x1, x10
+    bl mc_say
+.Lendif2304:
+    movz x9, #0x0, lsl #0
+    movz x10, #0x0, lsl #0
+    mov x0, x9
+    mov x1, x10
+    b .Lepi_ctl_execute
+    // inlined mc_word  meaning 774f56047414
+.Lendif2300:
+    movz x9, #0x1, lsl #0
+    ldr x16, [x18, #704]
+    ldr x9, [x16, x9, lsl #3]
+    mov x2, x9
+    movz x9, #0x1, lsl #0
+    ldr x16, [x18, #696]
+    ldr x9, [x16, x9, lsl #3]
+    mov x1, x9
+    cmp x1, #5
+    b.eq .Lendif2307
+    movz x9, #0x0, lsl #0
+    mov x21, x9
+    b .Linl2305
+    // j@mc_word159 = ...
+.Lendif2307:
+    movz x9, #0x0, lsl #0
+    mov x0, x9
+    // loop (bound 70, proved)
+.Lloop2308:
+    cmp x0, x1
+    b.ge .Ldone2309
+    add x9, x2, x0
+    ldr x16, [x18, #24]
+    ldrb w9, [x16, x9]
+    add x10, x0, #573
+    adrp x16, #0x1a000
+    add x16, x16, #1072
+    ldrb w10, [x16, x10]
+    cmp x9, x10
+    b.eq .Lendif2311
+    movz x9, #0x0, lsl #0
+    mov x21, x9
+    b .Linl2305
+    // j@mc_word159 = ...
+.Lendif2311:
+    add x9, x0, #1
+    mov x0, x9
+    b .Lloop2308
+.Ldone2309:
+    movz x9, #0x1, lsl #0
+    mov x21, x9
+    b .Linl2305
+.Linl2305:
+    cmp x21, #1
+    b.ne .Lendif2313
     // primitive hook_set
     movz x9, #0x1, lsl #0
     mov x0, x9
@@ -28433,81 +28724,81 @@ ctl_execute:
     bl __hook_set
     mov x20, x0
     cmp x20, #1
-    b.ne .Lendif2291
+    b.ne .Lendif2315
     movz x10, #0x1, lsl #0
-    adrp x16, #0x36000
-    add x16, x16, #320
+    adrp x16, #0x38000
+    add x16, x16, #328
     strb w19, [x16, x10]
-.Lendif2291:
+.Lendif2315:
     cmp x20, #1
-    b.ne .Lelse2292
+    b.ne .Lelse2316
     // call mc_say
     movz x9, #0x228, lsl #0
     movz x10, #0x4, lsl #0
     mov x0, x9
     mov x1, x10
     bl mc_say
-    b .Lendif2293
+    b .Lendif2317
     // call mc_say
-.Lelse2292:
+.Lelse2316:
     movz x9, #0x2d, lsl #0
     movz x10, #0x7, lsl #0
     mov x0, x9
     mov x1, x10
     bl mc_say
-.Lendif2293:
+.Lendif2317:
     movz x9, #0x0, lsl #0
     movz x10, #0x0, lsl #0
     mov x0, x9
     mov x1, x10
     b .Lepi_ctl_execute
     // inlined mc_word  meaning 774f56047414
-.Lendif2289:
+.Lendif2313:
     movz x9, #0x1, lsl #0
-    ldr x16, [x18, #664]
+    ldr x16, [x18, #704]
     ldr x9, [x16, x9, lsl #3]
     mov x2, x9
     movz x9, #0x1, lsl #0
-    ldr x16, [x18, #656]
+    ldr x16, [x18, #696]
     ldr x9, [x16, x9, lsl #3]
     mov x1, x9
     cmp x1, #7
-    b.eq .Lendif2296
+    b.eq .Lendif2320
     movz x9, #0x0, lsl #0
     mov x21, x9
-    b .Linl2294
-    // j@mc_word159 = ...
-.Lendif2296:
+    b .Linl2318
+    // j@mc_word160 = ...
+.Lendif2320:
     movz x9, #0x0, lsl #0
     mov x0, x9
     // loop (bound 70, proved)
-.Lloop2297:
+.Lloop2321:
     cmp x0, x1
-    b.ge .Ldone2298
+    b.ge .Ldone2322
     add x9, x2, x0
     ldr x16, [x18, #24]
     ldrb w9, [x16, x9]
     add x10, x0, #578
-    adrp x16, #0x18000
+    adrp x16, #0x1a000
     add x16, x16, #1072
     ldrb w10, [x16, x10]
     cmp x9, x10
-    b.eq .Lendif2300
+    b.eq .Lendif2324
     movz x9, #0x0, lsl #0
     mov x21, x9
-    b .Linl2294
-    // j@mc_word159 = ...
-.Lendif2300:
+    b .Linl2318
+    // j@mc_word160 = ...
+.Lendif2324:
     add x9, x0, #1
     mov x0, x9
-    b .Lloop2297
-.Ldone2298:
+    b .Lloop2321
+.Ldone2322:
     movz x9, #0x1, lsl #0
     mov x21, x9
-    b .Linl2294
-.Linl2294:
+    b .Linl2318
+.Linl2318:
     cmp x21, #1
-    b.ne .Lendif2302
+    b.ne .Lendif2326
     // primitive hook_set
     movz x9, #0x2, lsl #0
     mov x0, x9
@@ -28515,90 +28806,90 @@ ctl_execute:
     bl __hook_set
     mov x20, x0
     cmp x20, #1
-    b.ne .Lendif2304
+    b.ne .Lendif2328
     movz x10, #0x2, lsl #0
-    adrp x16, #0x36000
-    add x16, x16, #320
+    adrp x16, #0x38000
+    add x16, x16, #328
     strb w19, [x16, x10]
-.Lendif2304:
+.Lendif2328:
     cmp x20, #1
-    b.ne .Lelse2305
+    b.ne .Lelse2329
     // call mc_say
     movz x9, #0x228, lsl #0
     movz x10, #0x4, lsl #0
     mov x0, x9
     mov x1, x10
     bl mc_say
-    b .Lendif2306
+    b .Lendif2330
     // call mc_say
-.Lelse2305:
+.Lelse2329:
     movz x9, #0x2d, lsl #0
     movz x10, #0x7, lsl #0
     mov x0, x9
     mov x1, x10
     bl mc_say
-.Lendif2306:
+.Lendif2330:
     movz x9, #0x0, lsl #0
     movz x10, #0x0, lsl #0
     mov x0, x9
     mov x1, x10
     b .Lepi_ctl_execute
     // inlined mc_word  meaning 774f56047414
-.Lendif2302:
+.Lendif2326:
     movz x9, #0x1, lsl #0
-    ldr x16, [x18, #664]
+    ldr x16, [x18, #704]
     ldr x9, [x16, x9, lsl #3]
     mov x2, x9
     movz x9, #0x1, lsl #0
-    ldr x16, [x18, #656]
+    ldr x16, [x18, #696]
     ldr x9, [x16, x9, lsl #3]
     mov x1, x9
     cmp x1, #3
-    b.eq .Lendif2309
+    b.eq .Lendif2333
     movz x9, #0x0, lsl #0
     mov x21, x9
-    b .Linl2307
-    // j@mc_word160 = ...
-.Lendif2309:
+    b .Linl2331
+    // j@mc_word161 = ...
+.Lendif2333:
     movz x9, #0x0, lsl #0
     mov x0, x9
     // loop (bound 70, proved)
-.Lloop2310:
+.Lloop2334:
     cmp x0, x1
-    b.ge .Ldone2311
+    b.ge .Ldone2335
     add x9, x2, x0
     ldr x16, [x18, #24]
     ldrb w9, [x16, x9]
     add x10, x0, #585
-    adrp x16, #0x18000
+    adrp x16, #0x1a000
     add x16, x16, #1072
     ldrb w10, [x16, x10]
     cmp x9, x10
-    b.eq .Lendif2313
+    b.eq .Lendif2337
     movz x9, #0x0, lsl #0
     mov x21, x9
-    b .Linl2307
-    // j@mc_word160 = ...
-.Lendif2313:
+    b .Linl2331
+    // j@mc_word161 = ...
+.Lendif2337:
     add x9, x0, #1
     mov x0, x9
-    b .Lloop2310
-.Ldone2311:
+    b .Lloop2334
+.Ldone2335:
     movz x9, #0x1, lsl #0
     mov x21, x9
-    b .Linl2307
-.Linl2307:
+    b .Linl2331
+.Linl2331:
     cmp x21, #1
-    b.ne .Lendif2315
+    b.ne .Lendif2339
     // hok = ...
     movz x9, #0x0, lsl #0
     mov x20, x9
     movz x9, #0x0, lsl #0
-    adrp x16, #0x41000
+    adrp x16, #0x43000
     add x16, x16, #512
     ldr x9, [x16, x9, lsl #3]
     cmp x9, #1
-    b.ne .Lendif2317
+    b.ne .Lendif2341
     // primitive hook_set
     movz x9, #0x3, lsl #0
     mov x0, x9
@@ -28606,38 +28897,38 @@ ctl_execute:
     bl __hook_set
     mov x20, x0
     cmp x20, #1
-    b.ne .Lendif2319
+    b.ne .Lendif2343
     movz x10, #0x3, lsl #0
-    adrp x16, #0x36000
-    add x16, x16, #320
+    adrp x16, #0x38000
+    add x16, x16, #328
     strb w19, [x16, x10]
-.Lendif2319:
-.Lendif2317:
+.Lendif2343:
+.Lendif2341:
     cmp x20, #1
-    b.ne .Lelse2320
+    b.ne .Lelse2344
     // call mc_say
     movz x9, #0x228, lsl #0
     movz x10, #0x4, lsl #0
     mov x0, x9
     mov x1, x10
     bl mc_say
-    b .Lendif2321
+    b .Lendif2345
     // call mc_say
-.Lelse2320:
+.Lelse2344:
     movz x9, #0x2d, lsl #0
     movz x10, #0x7, lsl #0
     mov x0, x9
     mov x1, x10
     bl mc_say
-.Lendif2321:
+.Lendif2345:
     movz x9, #0x0, lsl #0
     movz x10, #0x0, lsl #0
     mov x0, x9
     mov x1, x10
     b .Lepi_ctl_execute
     // call mc_say
-.Lendif2315:
-.Lendif2267:
+.Lendif2339:
+.Lendif2291:
     movz x9, #0x2d, lsl #0
     movz x10, #0x7, lsl #0
     mov x0, x9
@@ -28671,127 +28962,127 @@ uart_putc:
     mov x19, x9
     // kind = ...
     movz x9, #0x0, lsl #0
-    adrp x16, #0x6000
+    adrp x16, #0x8000
     add x16, x16, #912
     ldr x9, [x16, x9, lsl #3]
     mov x20, x9
     cmp x20, #1
-    b.ne .Lelse2322
+    b.ne .Lelse2346
     // primitive dev_r32
     movz x9, #0x18, lsl #0
-    adrp x16, #0x57000
-    add x16, x16, #568
+    adrp x16, #0x7c000
+    add x16, x16, #56
     ldr x16, [x16, #0]
     add x16, x16, x9
     ldr w9, [x16]
     mov x24, x9
     // loop (io-driven)
-.Lloop2324:
+.Lloop2348:
     movz x10, #0x20, lsl #0
     and x9, x24, x10
     cmp x9, #0
-    b.eq .Ldone2325
+    b.eq .Ldone2349
     // primitive dev_r32
     movz x9, #0x18, lsl #0
-    adrp x16, #0x57000
-    add x16, x16, #568
+    adrp x16, #0x7c000
+    add x16, x16, #56
     ldr x16, [x16, #0]
     add x16, x16, x9
     ldr w9, [x16]
     mov x24, x9
-    b .Lloop2324
+    b .Lloop2348
     // primitive dev_w32
-.Ldone2325:
+.Ldone2349:
     movz x10, #0x0, lsl #0
-    adrp x16, #0x57000
-    add x16, x16, #568
+    adrp x16, #0x7c000
+    add x16, x16, #56
     ldr x16, [x16, #0]
     add x16, x16, x10
     str w19, [x16]
-    b .Lendif2323
-.Lelse2322:
+    b .Lendif2347
+.Lelse2346:
     cmp x20, #2
-    b.ne .Lelse2326
+    b.ne .Lelse2350
     // primitive dev_r8
     movz x9, #0x5, lsl #0
-    adrp x16, #0x57000
-    add x16, x16, #568
+    adrp x16, #0x7c000
+    add x16, x16, #56
     ldr x16, [x16, #0]
     add x16, x16, x9
     ldrb w9, [x16]
     mov x22, x9
     // loop (io-driven)
-.Lloop2328:
+.Lloop2352:
     movz x10, #0x20, lsl #0
     and x9, x22, x10
     cmp x9, #0
-    b.ne .Ldone2329
+    b.ne .Ldone2353
     // primitive dev_r8
     movz x9, #0x5, lsl #0
-    adrp x16, #0x57000
-    add x16, x16, #568
+    adrp x16, #0x7c000
+    add x16, x16, #56
     ldr x16, [x16, #0]
     add x16, x16, x9
     ldrb w9, [x16]
     mov x22, x9
-    b .Lloop2328
+    b .Lloop2352
     // primitive dev_w8
-.Ldone2329:
+.Ldone2353:
     movz x10, #0x0, lsl #0
-    adrp x16, #0x57000
-    add x16, x16, #568
+    adrp x16, #0x7c000
+    add x16, x16, #56
     ldr x16, [x16, #0]
     add x16, x16, x10
     strb w19, [x16]
-    b .Lendif2327
-.Lelse2326:
+    b .Lendif2351
+.Lelse2350:
     cmp x20, #3
-    b.ne .Lelse2330
+    b.ne .Lelse2354
     // primitive dev_r32
     movz x9, #0x14, lsl #0
-    adrp x16, #0x57000
-    add x16, x16, #568
+    adrp x16, #0x7c000
+    add x16, x16, #56
     ldr x16, [x16, #0]
     add x16, x16, x9
     ldr w9, [x16]
     mov x22, x9
     // loop (io-driven)
-.Lloop2332:
+.Lloop2356:
     movz x10, #0x20, lsl #0
     and x9, x22, x10
     cmp x9, #0
-    b.ne .Ldone2333
+    b.ne .Ldone2357
     // primitive dev_r32
     movz x9, #0x14, lsl #0
-    adrp x16, #0x57000
-    add x16, x16, #568
+    adrp x16, #0x7c000
+    add x16, x16, #56
     ldr x16, [x16, #0]
     add x16, x16, x9
     ldr w9, [x16]
     mov x22, x9
-    b .Lloop2332
+    b .Lloop2356
     // primitive dev_w32
-.Ldone2333:
+.Ldone2357:
     movz x10, #0x0, lsl #0
-    adrp x16, #0x57000
-    add x16, x16, #568
+    adrp x16, #0x7c000
+    add x16, x16, #56
     ldr x16, [x16, #0]
     add x16, x16, x10
     str w19, [x16]
-    b .Lendif2331
-.Lelse2330:
+    b .Lendif2355
+.Lelse2354:
     cmp x20, #4
-    b.ne .Lendif2335
+    b.ne .Lendif2359
     movz x10, #0x0, lsl #0
-    ldr x16, [x18, #160]
+    ldr x16, [x18, #168]
     strh w19, [x16, x10, lsl #1]
     movz x9, #0x0, lsl #0
     movz x10, #0x1, lsl #0
-    ldr x16, [x18, #160]
+    ldr x16, [x18, #168]
     strh w9, [x16, x10, lsl #1]
     // co = ...
     movz x9, #0x2, lsl #0
-    adrp x16, #0x6000
+    adrp x16, #0x8000
     add x16, x16, #912
     ldr x9, [x16, x9, lsl #3]
     movn x10, #0xffff, lsl #48
@@ -28803,7 +29094,7 @@ uart_putc:
     mov x25, x9
     // primitive fw_call
     movz x11, #0x0, lsl #0
-    ldr x16, [x18, #160]
+    ldr x16, [x18, #168]
     add x16, x16, x11, lsl #1
     mov x11, x16
     mov x16, x25
@@ -28815,10 +29106,10 @@ uart_putc:
     ldr x18, [sp, #0]
     add sp, sp, #16
     mov x26, x0
-.Lendif2335:
-.Lendif2331:
-.Lendif2327:
-.Lendif2323:
+.Lendif2359:
+.Lendif2355:
+.Lendif2351:
+.Lendif2347:
 .Lepi_uart_putc:
     ldp x19, x20, [sp, #0]
     ldp x21, x22, [sp, #16]
@@ -28837,40 +29128,40 @@ uart_getc:
     stp x23, x24, [sp, #32]
     // kind = ...
     movz x9, #0x0, lsl #0
-    adrp x16, #0x6000
+    adrp x16, #0x8000
     add x16, x16, #912
     ldr x9, [x16, x9, lsl #3]
     mov x22, x9
     cmp x22, #1
-    b.ne .Lendif2337
+    b.ne .Lendif2361
     // primitive dev_r32
     movz x9, #0x18, lsl #0
-    adrp x16, #0x57000
-    add x16, x16, #568
+    adrp x16, #0x7c000
+    add x16, x16, #56
     ldr x16, [x16, #0]
     add x16, x16, x9
     ldr w9, [x16]
     mov x20, x9
     // loop (io-driven)
-.Lloop2338:
+.Lloop2362:
     movz x10, #0x10, lsl #0
     and x9, x20, x10
     cmp x9, #0
-    b.eq .Ldone2339
+    b.eq .Ldone2363
     // primitive dev_r32
     movz x9, #0x18, lsl #0
-    adrp x16, #0x57000
-    add x16, x16, #568
+    adrp x16, #0x7c000
+    add x16, x16, #56
     ldr x16, [x16, #0]
     add x16, x16, x9
     ldr w9, [x16]
     mov x20, x9
-    b .Lloop2338
+    b .Lloop2362
     // primitive dev_r32
-.Ldone2339:
+.Ldone2363:
     movz x9, #0x0, lsl #0
-    adrp x16, #0x57000
-    add x16, x16, #568
+    adrp x16, #0x7c000
+    add x16, x16, #56
     ldr x16, [x16, #0]
     add x16, x16, x9
     ldr w9, [x16]
@@ -28879,37 +29170,37 @@ uart_getc:
     and x9, x21, x10
     mov x0, x9
     b .Lepi_uart_getc
-.Lendif2337:
+.Lendif2361:
     cmp x22, #2
-    b.ne .Lendif2341
+    b.ne .Lendif2365
     // primitive dev_r8
     movz x9, #0x5, lsl #0
-    adrp x16, #0x57000
-    add x16, x16, #568
+    adrp x16, #0x7c000
+    add x16, x16, #56
     ldr x16, [x16, #0]
     add x16, x16, x9
     ldrb w9, [x16]
     mov x20, x9
     // loop (io-driven)
-.Lloop2342:
+.Lloop2366:
     movz x10, #0x1, lsl #0
     and x9, x20, x10
     cmp x9, #0
-    b.ne .Ldone2343
+    b.ne .Ldone2367
     // primitive dev_r8
     movz x9, #0x5, lsl #0
-    adrp x16, #0x57000
-    add x16, x16, #568
+    adrp x16, #0x7c000
+    add x16, x16, #56
     ldr x16, [x16, #0]
     add x16, x16, x9
     ldrb w9, [x16]
     mov x20, x9
-    b .Lloop2342
+    b .Lloop2366
     // primitive dev_r8
-.Ldone2343:
+.Ldone2367:
     movz x9, #0x0, lsl #0
-    adrp x16, #0x57000
-    add x16, x16, #568
+    adrp x16, #0x7b000
+    add x16, x16, #56
     ldr x16, [x16, #0]
     add x16, x16, x9
     ldrb w9, [x16]
@@ -28918,37 +29209,37 @@ uart_getc:
     and x9, x21, x10
     mov x0, x9
     b .Lepi_uart_getc
-.Lendif2341:
+.Lendif2365:
     cmp x22, #3
-    b.ne .Lendif2345
+    b.ne .Lendif2369
     // primitive dev_r32
     movz x9, #0x14, lsl #0
-    adrp x16, #0x57000
-    add x16, x16, #568
+    adrp x16, #0x7b000
+    add x16, x16, #56
     ldr x16, [x16, #0]
     add x16, x16, x9
     ldr w9, [x16]
     mov x20, x9
     // loop (io-driven)
-.Lloop2346:
+.Lloop2370:
     movz x10, #0x1, lsl #0
     and x9, x20, x10
     cmp x9, #0
-    b.ne .Ldone2347
+    b.ne .Ldone2371
     // primitive dev_r32
     movz x9, #0x14, lsl #0
-    adrp x16, #0x57000
-    add x16, x16, #568
+    adrp x16, #0x7b000
+    add x16, x16, #56
     ldr x16, [x16, #0]
     add x16, x16, x9
     ldr w9, [x16]
     mov x20, x9
-    b .Lloop2346
+    b .Lloop2370
     // primitive dev_r32
-.Ldone2347:
+.Ldone2371:
     movz x9, #0x0, lsl #0
-    adrp x16, #0x57000
-    add x16, x16, #568
+    adrp x16, #0x7b000
+    add x16, x16, #56
     ldr x16, [x16, #0]
     add x16, x16, x9
     ldr w9, [x16]
@@ -28958,9 +29249,9 @@ uart_getc:
     mov x0, x9
     b .Lepi_uart_getc
     // ci = ...
-.Lendif2345:
+.Lendif2369:
     movz x9, #0x3, lsl #0
-    adrp x16, #0x6000
+    adrp x16, #0x7000
     add x16, x16, #912
     ldr x9, [x16, x9, lsl #3]
     movn x10, #0xffff, lsl #48
@@ -28974,12 +29265,12 @@ uart_getc:
     movz x9, #0x0, lsl #0
     mov x19, x9
     // loop (io-driven)
-.Lloop2348:
+.Lloop2372:
     cmp x19, #0
-    b.ne .Ldone2349
+    b.ne .Ldone2373
     // primitive fw_call
     movz x11, #0x0, lsl #0
-    adrp x16, #0x6000
+    adrp x16, #0x7000
     add x16, x16, #984
     add x16, x16, x11, lsl #1
     mov x11, x16
@@ -28993,18 +29284,18 @@ uart_getc:
     add sp, sp, #16
     mov x20, x0
     cmp x20, #0
-    b.ne .Lendif2351
+    b.ne .Lendif2375
     // ch = ...
     movz x9, #0x1, lsl #0
-    adrp x16, #0x6000
+    adrp x16, #0x7000
     add x16, x16, #984
     ldrh w9, [x16, x9, lsl #1]
     movz x10, #0xff, lsl #0
     and x9, x9, x10
     mov x19, x9
-.Lendif2351:
-    b .Lloop2348
-.Ldone2349:
+.Lendif2375:
+    b .Lloop2372
+.Ldone2373:
     mov x0, x19
     b .Lepi_uart_getc
 .Lepi_uart_getc:
@@ -29023,14 +29314,14 @@ power_off:
     stp x21, x22, [sp, #16]
     // rt = ...
     movz x9, #0x4, lsl #0
-    adrp x16, #0x6000
+    adrp x16, #0x7000
     add x16, x16, #912
     ldr x9, [x16, x9, lsl #3]
     movn x10, #0xffff, lsl #48
     and x9, x9, x10
     mov x19, x9
     cmp x19, #0
-    b.eq .Lendif2353
+    b.eq .Lendif2377
     // primitive fw_r64
     add x9, x19, #104
     ldr x9, [x9]
@@ -29052,14 +29343,14 @@ power_off:
     add sp, sp, #16
     mov x21, x0
     // primitive psci_off
-.Lendif2353:
+.Lendif2377:
     movz x0, #0x8, lsl #0
     movk x0, #0x8400, lsl #16
     hvc #0
     // loop (io-driven)
-.Lloop2354:
-    b .Lloop2354
-.Ldone2355:
+.Lloop2378:
+    b .Lloop2378
+.Ldone2379:
 .Lepi_power_off:
     ldp x19, x20, [sp, #0]
     ldp x21, x22, [sp, #16]
@@ -29076,16 +29367,16 @@ uart_try:
     stp x23, x24, [sp, #32]
     // kind = ...
     movz x9, #0x0, lsl #0
-    adrp x16, #0x6000
+    adrp x16, #0x7000
     add x16, x16, #912
     ldr x9, [x16, x9, lsl #3]
     mov x20, x9
     cmp x20, #1
-    b.ne .Lendif2357
+    b.ne .Lendif2381
     // primitive dev_r32
     movz x9, #0x18, lsl #0
-    adrp x16, #0x57000
-    add x16, x16, #568
+    adrp x16, #0x7b000
+    add x16, x16, #56
     ldr x16, [x16, #0]
     add x16, x16, x9
     ldr w9, [x16]
@@ -29093,11 +29384,11 @@ uart_try:
     movz x10, #0x10, lsl #0
     and x9, x21, x10
     cmp x9, #0
-    b.ne .Lendif2359
+    b.ne .Lendif2383
     // primitive dev_r32
     movz x9, #0x0, lsl #0
-    adrp x16, #0x57000
-    add x16, x16, #568
+    adrp x16, #0x7b000
+    add x16, x16, #56
     ldr x16, [x16, #0]
     add x16, x16, x9
     ldr w9, [x16]
@@ -29106,17 +29397,17 @@ uart_try:
     and x9, x19, x10
     mov x0, x9
     b .Lepi_uart_try
-.Lendif2359:
+.Lendif2383:
     movn x9, #0x0, lsl #0
     mov x0, x9
     b .Lepi_uart_try
-.Lendif2357:
+.Lendif2381:
     cmp x20, #2
-    b.ne .Lendif2361
+    b.ne .Lendif2385
     // primitive dev_r8
     movz x9, #0x5, lsl #0
-    adrp x16, #0x57000
-    add x16, x16, #568
+    adrp x16, #0x7b000
+    add x16, x16, #56
     ldr x16, [x16, #0]
     add x16, x16, x9
     ldrb w9, [x16]
@@ -29124,11 +29415,11 @@ uart_try:
     movz x10, #0x1, lsl #0
     and x9, x21, x10
     cmp x9, #0
-    b.eq .Lendif2363
+    b.eq .Lendif2387
     // primitive dev_r8
     movz x9, #0x0, lsl #0
-    adrp x16, #0x57000
-    add x16, x16, #568
+    adrp x16, #0x7b000
+    add x16, x16, #56
     ldr x16, [x16, #0]
     add x16, x16, x9
     ldrb w9, [x16]
@@ -29137,17 +29428,17 @@ uart_try:
     and x9, x19, x10
     mov x0, x9
     b .Lepi_uart_try
-.Lendif2363:
+.Lendif2387:
     movn x9, #0x0, lsl #0
     mov x0, x9
     b .Lepi_uart_try
-.Lendif2361:
+.Lendif2385:
     cmp x20, #3
-    b.ne .Lendif2365
+    b.ne .Lendif2389
     // primitive dev_r32
     movz x9, #0x14, lsl #0
-    adrp x16, #0x57000
-    add x16, x16, #568
+    adrp x16, #0x7b000
+    add x16, x16, #56
     ldr x16, [x16, #0]
     add x16, x16, x9
     ldr w9, [x16]
@@ -29155,11 +29446,11 @@ uart_try:
     movz x10, #0x1, lsl #0
     and x9, x21, x10
     cmp x9, #0
-    b.eq .Lendif2367
+    b.eq .Lendif2391
     // primitive dev_r32
     movz x9, #0x0, lsl #0
-    adrp x16, #0x57000
-    add x16, x16, #568
+    adrp x16, #0x7b000
+    add x16, x16, #56
     ldr x16, [x16, #0]
     add x16, x16, x9
     ldr w9, [x16]
@@ -29168,14 +29459,14 @@ uart_try:
     and x9, x19, x10
     mov x0, x9
     b .Lepi_uart_try
-.Lendif2367:
+.Lendif2391:
     movn x9, #0x0, lsl #0
     mov x0, x9
     b .Lepi_uart_try
     // ci = ...
-.Lendif2365:
+.Lendif2389:
     movz x9, #0x3, lsl #0
-    adrp x16, #0x6000
+    adrp x16, #0x7000
     add x16, x16, #912
     ldr x9, [x16, x9, lsl #3]
     movn x10, #0xffff, lsl #48
@@ -29187,7 +29478,7 @@ uart_try:
     mov x24, x9
     // primitive fw_call
     movz x11, #0x0, lsl #0
-    adrp x16, #0x6000
+    adrp x16, #0x7000
     add x16, x16, #984
     add x16, x16, x11, lsl #1
     mov x11, x16
@@ -29201,16 +29492,16 @@ uart_try:
     add sp, sp, #16
     mov x23, x0
     cmp x23, #0
-    b.ne .Lendif2369
+    b.ne .Lendif2393
     movz x9, #0x1, lsl #0
-    adrp x16, #0x6000
+    adrp x16, #0x7000
     add x16, x16, #984
     ldrh w9, [x16, x9, lsl #1]
     movz x10, #0xff, lsl #0
     and x9, x9, x10
     mov x0, x9
     b .Lepi_uart_try
-.Lendif2369:
+.Lendif2393:
     movn x9, #0x0, lsl #0
     mov x0, x9
     b .Lepi_uart_try
@@ -29235,26 +29526,26 @@ fw_puts:
     movz x9, #0x0, lsl #0
     mov x19, x9
     // loop (bound 119, proved)
-.Lloop2370:
+.Lloop2394:
     cmp x19, x20
-    b.ge .Ldone2371
+    b.ge .Ldone2395
     add x9, x22, x19
-    adrp x16, #0x5000
+    adrp x16, #0x7000
     add x16, x16, #992
     ldrb w9, [x16, x9]
-    ldr x16, [x18, #168]
+    ldr x16, [x18, #176]
     strh w9, [x16, x19, lsl #1]
     // j = ...
     add x9, x19, #1
     mov x19, x9
-    b .Lloop2370
-.Ldone2371:
+    b .Lloop2394
+.Ldone2395:
     movz x9, #0x0, lsl #0
-    ldr x16, [x18, #168]
+    ldr x16, [x18, #176]
     strh w9, [x16, x20, lsl #1]
     // co = ...
     movz x9, #0x2, lsl #0
-    adrp x16, #0x5000
+    adrp x16, #0x7000
     add x16, x16, #912
     ldr x9, [x16, x9, lsl #3]
     movn x10, #0xffff, lsl #48
@@ -29266,7 +29557,7 @@ fw_puts:
     mov x23, x9
     // primitive fw_call
     movz x11, #0x0, lsl #0
-    ldr x16, [x18, #168]
+    ldr x16, [x18, #176]
     add x16, x16, x11, lsl #1
     mov x11, x16
     mov x16, x23
@@ -29300,9 +29591,9 @@ fw_hex:
     movz x9, #0x0, lsl #0
     mov x19, x9
     // loop (bound 16, proved)
-.Lloop2372:
+.Lloop2396:
     cmp x19, x20
-    b.ge .Ldone2373
+    b.ge .Ldone2397
     // d = ...
     sub x10, x20, #1
     sub x10, x10, x19
@@ -29313,27 +29604,27 @@ fw_hex:
     and x9, x9, x10
     mov x21, x9
     cmp x21, #10
-    b.ge .Lelse2374
+    b.ge .Lelse2398
     add x9, x21, #48
-    ldr x16, [x18, #168]
+    ldr x16, [x18, #176]
     strh w9, [x16, x19, lsl #1]
-    b .Lendif2375
-.Lelse2374:
+    b .Lendif2399
+.Lelse2398:
     add x9, x21, #87
-    ldr x16, [x18, #168]
+    ldr x16, [x18, #176]
     strh w9, [x16, x19, lsl #1]
     // k = ...
-.Lendif2375:
+.Lendif2399:
     add x9, x19, #1
     mov x19, x9
-    b .Lloop2372
-.Ldone2373:
+    b .Lloop2396
+.Ldone2397:
     movz x9, #0x0, lsl #0
-    ldr x16, [x18, #168]
+    ldr x16, [x18, #176]
     strh w9, [x16, x20, lsl #1]
     // co = ...
     movz x9, #0x2, lsl #0
-    adrp x16, #0x5000
+    adrp x16, #0x7000
     add x16, x16, #912
     ldr x9, [x16, x9, lsl #3]
     movn x10, #0xffff, lsl #48
@@ -29345,7 +29636,7 @@ fw_hex:
     mov x24, x9
     // primitive fw_call
     movz x11, #0x0, lsl #0
-    ldr x16, [x18, #168]
+    ldr x16, [x18, #176]
     add x16, x16, x11, lsl #1
     mov x11, x16
     mov x16, x24
@@ -29378,7 +29669,7 @@ fw_largest:
     mov x26, x0
     movz x9, #0x1, lsl #16
     movz x10, #0x0, lsl #0
-    adrp x16, #0x5000
+    adrp x16, #0x7000
     add x16, x16, #2384
     str x9, [x16, x10, lsl #3]
     // primitive fw_r64
@@ -29387,27 +29678,27 @@ fw_largest:
     mov x28, x9
     // primitive fw_call
     movz x10, #0x0, lsl #0
-    adrp x16, #0x5000
+    adrp x16, #0x7000
     add x16, x16, #2384
     add x16, x16, x10, lsl #3
     mov x10, x16
     movz x11, #0x0, lsl #0
-    adrp x16, #0x5000
+    adrp x16, #0x7000
     add x16, x16, #2432
     add x16, x16, x11
     mov x11, x16
     movz x12, #0x1, lsl #0
-    adrp x16, #0x5000
+    adrp x16, #0x7000
     add x16, x16, #2384
     add x16, x16, x12, lsl #3
     mov x12, x16
     movz x13, #0x2, lsl #0
-    adrp x16, #0x5000
+    adrp x16, #0x7000
     add x16, x16, #2384
     add x16, x16, x13, lsl #3
     mov x13, x16
     movz x14, #0x3, lsl #0
-    adrp x16, #0x5000
+    adrp x16, #0x7000
     add x16, x16, #2384
     add x16, x16, x14, lsl #3
     mov x14, x16
@@ -29425,16 +29716,16 @@ fw_largest:
     str x0, [sp, #0]
     ldr x9, [sp, #0]
     cmp x9, #0
-    b.eq .Lendif2377
+    b.eq .Lendif2401
     movz x9, #0x0, lsl #0
     movz x10, #0x0, lsl #0
     mov x0, x9
     mov x1, x10
     b .Lepi_fw_largest
     // size = ...
-.Lendif2377:
+.Lendif2401:
     movz x9, #0x0, lsl #0
-    adrp x16, #0x5000
+    adrp x16, #0x7000
     add x16, x16, #2384
     ldr x9, [x16, x9, lsl #3]
     movz x10, #0xffff, lsl #0
@@ -29443,21 +29734,21 @@ fw_largest:
     mov x25, x9
     // dsz = ...
     movz x9, #0x2, lsl #0
-    adrp x16, #0x5000
+    adrp x16, #0x7000
     add x16, x16, #2384
     ldr x9, [x16, x9, lsl #3]
     movz x10, #0xfff, lsl #0
     and x9, x9, x10
     mov x23, x9
     cmp x23, #32
-    b.ge .Lendif2379
+    b.ge .Lendif2403
     movz x9, #0x0, lsl #0
     movz x10, #0x0, lsl #0
     mov x0, x9
     mov x1, x10
     b .Lepi_fw_largest
     // best = ...
-.Lendif2379:
+.Lendif2403:
     movz x9, #0x0, lsl #0
     mov x21, x9
     // at = ...
@@ -29470,15 +29761,15 @@ fw_largest:
     movz x9, #0x0, lsl #0
     mov x20, x9
     // loop (bound 2048, proved)
-.Lloop2380:
+.Lloop2404:
     cmp x20, #2048
-    b.ge .Ldone2381
+    b.ge .Ldone2405
     add x9, x19, x23
     cmp x9, x25
-    b.gt .Ldone2381
+    b.gt .Ldone2405
     // d = ...
     movz x9, #0x0, lsl #0
-    adrp x16, #0x5000
+    adrp x16, #0x7000
     add x16, x16, #2432
     add x16, x16, x9
     mov x9, x16
@@ -29509,9 +29800,9 @@ fw_largest:
     movk x10, #0xffff, lsl #16
     and x9, x9, x10
     cmp x9, #7
-    b.ne .Lendif2383
+    b.ne .Lendif2407
     cmp x24, x21
-    b.le .Lendif2383
+    b.le .Lendif2407
     // best = ...
     mov x21, x24
     // at = ...
@@ -29520,14 +29811,14 @@ fw_largest:
     and x9, x9, x10
     mov x27, x9
     // off = ...
-.Lendif2383:
+.Lendif2407:
     add x9, x19, x23
     mov x19, x9
     // k = ...
     add x9, x20, #1
     mov x20, x9
-    b .Lloop2380
-.Ldone2381:
+    b .Lloop2404
+.Ldone2405:
     movz x10, #0x1000, lsl #0
     mul x9, x21, x10
     mov x0, x9
@@ -29595,27 +29886,27 @@ boot:
     and x9, x21, x10
     mov x21, x9
     movz x10, #0x1, lsl #0
-    adrp x16, #0x5000
+    adrp x16, #0x7000
     add x16, x16, #912
     str x25, [x16, x10, lsl #3]
     ldr x9, [sp, #88]
     movz x10, #0x2, lsl #0
-    adrp x16, #0x5000
+    adrp x16, #0x7000
     add x16, x16, #912
     str x9, [x16, x10, lsl #3]
     ldr x9, [sp, #80]
     movz x10, #0x3, lsl #0
-    adrp x16, #0x5000
+    adrp x16, #0x7000
     add x16, x16, #912
     str x9, [x16, x10, lsl #3]
     ldr x9, [sp, #152]
     movz x10, #0x4, lsl #0
-    adrp x16, #0x5000
+    adrp x16, #0x7000
     add x16, x16, #912
     str x9, [x16, x10, lsl #3]
     movz x9, #0x4, lsl #0
     movz x10, #0x0, lsl #0
-    adrp x16, #0x5000
+    adrp x16, #0x7000
     add x16, x16, #912
     str x9, [x16, x10, lsl #3]
     // primitive fw_r64
@@ -29665,12 +29956,12 @@ boot:
     movz x9, #0x0, lsl #0
     mov x19, x9
     // loop (bound 64, proved)
-.Lloop2384:
+.Lloop2408:
     ldr x10, [sp, #112]
     cmp x19, x10
-    b.ge .Ldone2385
+    b.ge .Ldone2409
     cmp x19, #64
-    b.ge .Ldone2385
+    b.ge .Ldone2409
     // e = ...
     ldr x9, [sp, #16]
     movz x11, #0x18, lsl #0
@@ -29690,14 +29981,14 @@ boot:
     movk x10, #0xe4f1, lsl #32
     movk x10, #0x11d3, lsl #48
     cmp x9, x10
-    b.ne .Lendif2387
+    b.ne .Lendif2411
     ldr x9, [sp, #104]
     movz x10, #0x22bc, lsl #0
     movk x10, #0x8000, lsl #16
     movk x10, #0x3cc7, lsl #32
     movk x10, #0x8188, lsl #48
     cmp x9, x10
-    b.ne .Lendif2387
+    b.ne .Lendif2411
     // primitive fw_r64
     add x9, x26, #16
     ldr x9, [x9]
@@ -29706,15 +29997,15 @@ boot:
     movn x10, #0xffff, lsl #48
     and x9, x27, x10
     mov x27, x9
-    b .Ldone2385
+    b .Ldone2409
     // k = ...
-.Lendif2387:
+.Lendif2411:
     add x9, x19, #1
     mov x19, x9
-    b .Lloop2384
-.Ldone2385:
+    b .Lloop2408
+.Ldone2409:
     cmp x27, #0
-    b.ne .Lendif2389
+    b.ne .Lendif2413
     // call fw_puts
     movz x9, #0x32, lsl #0
     movz x10, #0x40, lsl #0
@@ -29724,9 +30015,9 @@ boot:
     movz x9, #0x0, lsl #0
     mov x0, x9
     b .Lepi_boot
-.Lendif2389:
+.Lendif2413:
     movz x10, #0x5, lsl #0
-    adrp x16, #0x5000
+    adrp x16, #0x7000
     add x16, x16, #912
     str x27, [x16, x10, lsl #3]
     // primitive fw_r64
@@ -29756,12 +30047,12 @@ boot:
     movz x9, #0x0, lsl #0
     mov x22, x9
     // loop (bound 256, proved)
-.Lloop2390:
+.Lloop2414:
     ldr x10, [sp, #216]
     cmp x22, x10
-    b.ge .Ldone2391
+    b.ge .Ldone2415
     cmp x22, #256
-    b.ge .Ldone2391
+    b.ge .Ldone2415
     // primitive fw_r64
     ldr x9, [sp, #48]
     add x9, x9, #36
@@ -29783,19 +30074,19 @@ boot:
     movz x10, #0x5053, lsl #0
     movk x10, #0x5243, lsl #16
     cmp x9, x10
-    b.ne .Lendif2393
+    b.ne .Lendif2417
     // spcr = ...
     ldr x9, [sp, #40]
     mov x20, x9
-    b .Ldone2391
+    b .Ldone2415
     // i = ...
-.Lendif2393:
+.Lendif2417:
     add x9, x22, #1
     mov x22, x9
-    b .Lloop2390
-.Ldone2391:
+    b .Lloop2414
+.Ldone2415:
     cmp x20, #0
-    b.ne .Lendif2395
+    b.ne .Lendif2419
     // call fw_puts
     movz x9, #0x72, lsl #0
     movz x10, #0x3b, lsl #0
@@ -29806,7 +30097,7 @@ boot:
     mov x0, x9
     b .Lepi_boot
     // primitive fw_r8
-.Lendif2395:
+.Lendif2419:
     add x9, x20, #36
     ldrb w9, [x9]
     mov x23, x9
@@ -29900,53 +30191,53 @@ boot:
     movz x9, #0x0, lsl #0
     mov x24, x9
     cmp x23, #3
-    b.eq .Ls2398
+    b.eq .Ls2422
     cmp x23, #14
-    b.eq .Ls2398
+    b.eq .Ls2422
     cmp x23, #15
-    b.ne .Lendif2397
+    b.ne .Lendif2421
     // kind = ...
-.Ls2398:
+.Ls2422:
     movz x9, #0x1, lsl #0
     mov x24, x9
-.Lendif2397:
+.Lendif2421:
     cmp x23, #0
-    b.eq .Ls2401
+    b.eq .Ls2425
     cmp x23, #1
-    b.eq .Ls2401
+    b.eq .Ls2425
     cmp x23, #19
-    b.ne .Lendif2400
-.Ls2401:
+    b.ne .Lendif2424
+.Ls2425:
     ldr x9, [sp, #168]
     cmp x9, #32
-    b.eq .Ls2404
+    b.eq .Ls2428
     ldr x9, [sp, #56]
     cmp x9, #3
-    b.ne .Lelse2402
+    b.ne .Lelse2426
     // kind = ...
-.Ls2404:
+.Ls2428:
     movz x9, #0x3, lsl #0
     mov x24, x9
-    b .Lendif2403
+    b .Lendif2427
     // kind = ...
-.Lelse2402:
+.Lelse2426:
     movz x9, #0x2, lsl #0
     mov x24, x9
-.Lendif2403:
-.Lendif2400:
+.Lendif2427:
+.Lendif2424:
     ldr x9, [sp, #160]
     cmp x9, #0
-    b.ne .Ls2407
+    b.ne .Ls2431
     ldr x9, [sp, #8]
     cmp x9, #0
-    b.ne .Lendif2406
+    b.ne .Lendif2430
     // kind = ...
-.Ls2407:
+.Ls2431:
     movz x9, #0x0, lsl #0
     mov x24, x9
-.Lendif2406:
+.Lendif2430:
     cmp x24, #0
-    b.ne .Lendif2409
+    b.ne .Lendif2433
     // call fw_puts
     movz x9, #0xee, lsl #0
     movz x10, #0x45, lsl #0
@@ -29957,32 +30248,32 @@ boot:
     mov x0, x9
     b .Lepi_boot
     // primitive dev_bind
-.Lendif2409:
+.Lendif2433:
     ldr x9, [sp, #8]
-    adrp x16, #0x56000
-    add x16, x16, #568
+    adrp x16, #0x7b000
+    add x16, x16, #56
     str x9, [x16, #0]
     cmp x24, #2
-    b.ne .Lendif2411
+    b.ne .Lendif2435
     // primitive dev_w8
     movz x9, #0x5a, lsl #0
     movz x10, #0x7, lsl #0
-    adrp x16, #0x56000
-    add x16, x16, #568
+    adrp x16, #0x7b000
+    add x16, x16, #56
     ldr x16, [x16, #0]
     add x16, x16, x10
     strb w9, [x16]
     // primitive dev_r8
     movz x9, #0x7, lsl #0
-    adrp x16, #0x56000
-    add x16, x16, #568
+    adrp x16, #0x7b000
+    add x16, x16, #56
     ldr x16, [x16, #0]
     add x16, x16, x9
     ldrb w9, [x16]
     str x9, [sp, #120]
     ldr x9, [sp, #120]
     cmp x9, #90
-    b.eq .Lendif2413
+    b.eq .Lendif2437
     // call fw_puts
     movz x9, #0x133, lsl #0
     movz x10, #0x52, lsl #0
@@ -29992,22 +30283,22 @@ boot:
     movz x9, #0x0, lsl #0
     mov x0, x9
     b .Lepi_boot
-.Lendif2413:
-.Lendif2411:
+.Lendif2437:
+.Lendif2435:
     cmp x24, #3
-    b.ne .Lendif2415
+    b.ne .Lendif2439
     // primitive dev_w32
     movz x9, #0x5a, lsl #0
     movz x10, #0x1c, lsl #0
-    adrp x16, #0x56000
-    add x16, x16, #568
+    adrp x16, #0x7b000
+    add x16, x16, #56
     ldr x16, [x16, #0]
     add x16, x16, x10
     str w9, [x16]
     // primitive dev_r32
     movz x9, #0x1c, lsl #0
-    adrp x16, #0x56000
-    add x16, x16, #568
+    adrp x16, #0x7b000
+    add x16, x16, #56
     ldr x16, [x16, #0]
     add x16, x16, x9
     ldr w9, [x16]
@@ -30016,7 +30307,7 @@ boot:
     movz x10, #0xff, lsl #0
     and x9, x9, x10
     cmp x9, #90
-    b.eq .Lendif2417
+    b.eq .Lendif2441
     // call fw_puts
     movz x9, #0x133, lsl #0
     movz x10, #0x52, lsl #0
@@ -30026,43 +30317,43 @@ boot:
     movz x9, #0x0, lsl #0
     mov x0, x9
     b .Lepi_boot
-.Lendif2417:
-.Lendif2415:
+.Lendif2441:
+.Lendif2439:
     cmp x24, #1
-    b.ne .Lendif2419
+    b.ne .Lendif2443
     // call fw_puts
     movz x9, #0x185, lsl #0
     movz x10, #0x2f, lsl #0
     mov x0, x9
     mov x1, x10
     bl fw_puts
-.Lendif2419:
+.Lendif2443:
     cmp x24, #2
-    b.ne .Lendif2421
+    b.ne .Lendif2445
     // call fw_puts
     movz x9, #0x1b4, lsl #0
     movz x10, #0x41, lsl #0
     mov x0, x9
     mov x1, x10
     bl fw_puts
-.Lendif2421:
+.Lendif2445:
     cmp x24, #3
-    b.ne .Lendif2423
+    b.ne .Lendif2447
     // call fw_puts
     movz x9, #0x1f5, lsl #0
     movz x10, #0x42, lsl #0
     mov x0, x9
     mov x1, x10
     bl fw_puts
-.Lendif2423:
+.Lendif2447:
     movz x9, #0x0, lsl #0
     movz x10, #0x1, lsl #0
-    adrp x16, #0x15000
+    adrp x16, #0x17000
     add x16, x16, #2432
     str x9, [x16, x10, lsl #3]
     // hbytes = ...
     movz x9, #0x0, lsl #0
-    adrp x16, #0x15000
+    adrp x16, #0x17000
     add x16, x16, #2432
     ldr x9, [x16, x9, lsl #3]
     movn x10, #0xffff, lsl #48
@@ -30070,7 +30361,7 @@ boot:
     str x9, [sp, #24]
     ldr x9, [sp, #24]
     cmp x9, #0
-    b.le .Lendif2425
+    b.le .Lendif2449
     // call fw_puts
     movz x9, #0x3bd, lsl #0
     movz x10, #0x2c, lsl #0
@@ -30102,7 +30393,7 @@ boot:
     movz x13, #0x1000, lsl #0
     sdiv x12, x12, x13
     movz x13, #0x1, lsl #0
-    adrp x16, #0x15000
+    adrp x16, #0x17000
     add x16, x16, #2432
     add x16, x16, x13, lsl #3
     mov x13, x16
@@ -30119,17 +30410,17 @@ boot:
     str x0, [sp, #128]
     ldr x9, [sp, #128]
     cmp x9, #0
-    b.ne .Ls2428
+    b.ne .Ls2452
     movz x9, #0x1, lsl #0
-    adrp x16, #0x15000
+    adrp x16, #0x17000
     add x16, x16, #2432
     ldr x9, [x16, x9, lsl #3]
     cmp x9, #0
-    b.ne .Lendif2427
-.Ls2428:
+    b.ne .Lendif2451
+.Ls2452:
     movz x9, #0x0, lsl #0
     movz x10, #0x1, lsl #0
-    adrp x16, #0x15000
+    adrp x16, #0x17000
     add x16, x16, #2432
     str x9, [x16, x10, lsl #3]
     // call fw_largest
@@ -30192,20 +30483,20 @@ boot:
     movz x9, #0x0, lsl #0
     mov x0, x9
     b .Lepi_boot
-.Lendif2427:
-.Lendif2425:
+.Lendif2451:
+.Lendif2449:
     movz x9, #0x0, lsl #0
     movz x10, #0x6, lsl #0
-    adrp x16, #0x5000
+    adrp x16, #0x6000
     add x16, x16, #912
     str x9, [x16, x10, lsl #3]
     // primitive code_span
-    adrp x9, #-0x18000
+    adrp x9, #-0x19000
     add x9, x9, #0
     movn x17, #0xfff, lsl #0
     and x9, x9, x17
-    adrp x10, #0x3000
-    add x10, x10, #2208
+    adrp x10, #0x4000
+    add x10, x10, #2492
     movz x17, #0xfff, lsl #0
     add x10, x10, x17
     movn x17, #0xfff, lsl #0
@@ -30219,19 +30510,19 @@ boot:
     str x9, [sp, #248]
     movz x9, #0x0, lsl #0
     movz x10, #0x3, lsl #0
-    adrp x16, #0x5000
+    adrp x16, #0x6000
     add x16, x16, #2384
     str x9, [x16, x10, lsl #3]
     // primitive fw_call
     ldr x9, [sp, #248]
     movz x10, #0x0, lsl #0
-    adrp x16, #0x5000
+    adrp x16, #0x6000
     add x16, x16, #2416
     add x16, x16, x10
     mov x10, x16
     movz x11, #0x0, lsl #0
     movz x12, #0x3, lsl #0
-    adrp x16, #0x5000
+    adrp x16, #0x6000
     add x16, x16, #2384
     add x16, x16, x12, lsl #3
     mov x12, x16
@@ -30247,7 +30538,7 @@ boot:
     str x0, [sp, #144]
     // ma = ...
     movz x9, #0x3, lsl #0
-    adrp x16, #0x5000
+    adrp x16, #0x6000
     add x16, x16, #2384
     ldr x9, [x16, x9, lsl #3]
     movn x10, #0xffff, lsl #48
@@ -30255,10 +30546,10 @@ boot:
     str x9, [sp, #32]
     ldr x9, [sp, #144]
     cmp x9, #0
-    b.ne .Lendif2430
+    b.ne .Lendif2454
     ldr x9, [sp, #32]
     cmp x9, #0
-    b.eq .Lendif2430
+    b.eq .Lendif2454
     // primitive fw_r64
     ldr x9, [sp, #32]
     add x9, x9, #16
@@ -30283,29 +30574,29 @@ boot:
     str x0, [sp, #280]
     ldr x9, [sp, #280]
     cmp x9, #0
-    b.ne .Lendif2432
+    b.ne .Lendif2456
     movz x9, #0x1, lsl #0
     movz x10, #0x6, lsl #0
-    adrp x16, #0x5000
+    adrp x16, #0x6000
     add x16, x16, #912
     str x9, [x16, x10, lsl #3]
-.Lendif2432:
-.Lendif2430:
+.Lendif2456:
+.Lendif2454:
     movz x9, #0x6, lsl #0
-    adrp x16, #0x5000
+    adrp x16, #0x6000
     add x16, x16, #912
     ldr x9, [x16, x9, lsl #3]
     cmp x9, #1
-    b.ne .Lelse2433
+    b.ne .Lelse2457
     // call fw_puts
     movz x9, #0x28b, lsl #0
     movz x10, #0x4c, lsl #0
     mov x0, x9
     mov x1, x10
     bl fw_puts
-    b .Lendif2434
+    b .Lendif2458
     // call fw_puts
-.Lelse2433:
+.Lelse2457:
     movz x9, #0x316, lsl #0
     movz x10, #0x2f, lsl #0
     mov x0, x9
@@ -30332,12 +30623,12 @@ boot:
     movz x9, #0x0, lsl #0
     mov x19, x9
     // loop (bound 64, proved)
-.Lloop2435:
+.Lloop2459:
     ldr x10, [sp, #112]
     cmp x19, x10
-    b.ge .Ldone2436
+    b.ge .Ldone2460
     cmp x19, #64
-    b.ge .Ldone2436
+    b.ge .Ldone2460
     // e = ...
     ldr x9, [sp, #16]
     movz x11, #0x18, lsl #0
@@ -30357,14 +30648,14 @@ boot:
     movk x10, #0x6f02, lsl #32
     movk x10, #0x4214, lsl #48
     cmp x9, x10
-    b.ne .Lendif2438
+    b.ne .Lendif2462
     ldr x9, [sp, #104]
     movz x10, #0x2e95, lsl #0
     movk x10, #0xa04d, lsl #16
     movk x10, #0x8e39, lsl #32
     movk x10, #0xb92b, lsl #48
     cmp x9, x10
-    b.ne .Lendif2438
+    b.ne .Lendif2462
     // primitive fw_r64
     add x9, x26, #16
     ldr x9, [x9]
@@ -30373,15 +30664,15 @@ boot:
     movn x10, #0xffff, lsl #48
     and x9, x28, x10
     mov x28, x9
-    b .Ldone2436
+    b .Ldone2460
     // k = ...
-.Lendif2438:
+.Lendif2462:
     add x9, x19, #1
     mov x19, x9
-    b .Lloop2435
-.Ldone2436:
+    b .Lloop2459
+.Ldone2460:
     cmp x28, #0
-    b.eq .Lelse2439
+    b.eq .Lelse2463
     // primitive fw_r64
     add x9, x28, #64
     ldr x9, [x9]
@@ -30403,10 +30694,10 @@ boot:
     str x0, [sp, #136]
     ldr x9, [sp, #136]
     cmp x9, #0
-    b.ne .Lelse2441
+    b.ne .Lelse2465
     movz x9, #0x1, lsl #0
     movz x10, #0x6, lsl #0
-    adrp x16, #0x5000
+    adrp x16, #0x6000
     add x16, x16, #912
     str x9, [x16, x10, lsl #3]
     // call fw_puts
@@ -30415,9 +30706,9 @@ boot:
     mov x0, x9
     mov x1, x10
     bl fw_puts
-    b .Lendif2442
+    b .Lendif2466
     // call fw_puts
-.Lelse2441:
+.Lelse2465:
     movz x9, #0x345, lsl #0
     movz x10, #0x22, lsl #0
     mov x0, x9
@@ -30443,31 +30734,31 @@ boot:
     mov x0, x9
     mov x1, x10
     bl fw_puts
-.Lendif2442:
-    b .Lendif2440
+.Lendif2466:
+    b .Lendif2464
     // call fw_puts
-.Lelse2439:
+.Lelse2463:
     movz x9, #0x367, lsl #0
     movz x10, #0x56, lsl #0
     mov x0, x9
     mov x1, x10
     bl fw_puts
     // tries = ...
-.Lendif2440:
-.Lendif2434:
+.Lendif2464:
+.Lendif2458:
     movz x9, #0x0, lsl #0
     str x9, [sp, #0]
     // done = ...
     movz x9, #0x0, lsl #0
     str x9, [sp, #224]
     // loop (bound 3, proved)
-.Lloop2443:
+.Lloop2467:
     ldr x9, [sp, #0]
     cmp x9, #3
-    b.ge .Ldone2444
+    b.ge .Ldone2468
     movz x9, #0x1, lsl #16
     movz x10, #0x0, lsl #0
-    adrp x16, #0x4000
+    adrp x16, #0x6000
     add x16, x16, #2384
     str x9, [x16, x10, lsl #3]
     // primitive fw_r64
@@ -30477,27 +30768,27 @@ boot:
     // primitive fw_call
     ldr x9, [sp, #240]
     movz x10, #0x0, lsl #0
-    adrp x16, #0x4000
+    adrp x16, #0x6000
     add x16, x16, #2384
     add x16, x16, x10, lsl #3
     mov x10, x16
     movz x11, #0x0, lsl #0
-    adrp x16, #0x4000
+    adrp x16, #0x6000
     add x16, x16, #2432
     add x16, x16, x11
     mov x11, x16
     movz x12, #0x1, lsl #0
-    adrp x16, #0x4000
+    adrp x16, #0x6000
     add x16, x16, #2384
     add x16, x16, x12, lsl #3
     mov x12, x16
     movz x13, #0x2, lsl #0
-    adrp x16, #0x4000
+    adrp x16, #0x6000
     add x16, x16, #2384
     add x16, x16, x13, lsl #3
     mov x13, x16
     movz x14, #0x3, lsl #0
-    adrp x16, #0x4000
+    adrp x16, #0x6000
     add x16, x16, #2384
     add x16, x16, x14, lsl #3
     mov x14, x16
@@ -30515,7 +30806,7 @@ boot:
     str x0, [sp, #264]
     ldr x9, [sp, #264]
     cmp x9, #0
-    b.ne .Lendif2446
+    b.ne .Lendif2470
     // primitive fw_r64
     add x9, x21, #232
     ldr x9, [x9]
@@ -30524,7 +30815,7 @@ boot:
     ldr x9, [sp, #232]
     ldr x10, [sp, #176]
     movz x11, #0x1, lsl #0
-    adrp x16, #0x4000
+    adrp x16, #0x6000
     add x16, x16, #2384
     ldr x11, [x16, x11, lsl #3]
     mov x16, x9
@@ -30538,22 +30829,22 @@ boot:
     str x0, [sp, #272]
     ldr x9, [sp, #272]
     cmp x9, #0
-    b.ne .Lendif2448
+    b.ne .Lendif2472
     // done = ...
     movz x9, #0x1, lsl #0
     str x9, [sp, #224]
-    b .Ldone2444
+    b .Ldone2468
     // tries = ...
-.Lendif2448:
-.Lendif2446:
+.Lendif2472:
+.Lendif2470:
     ldr x9, [sp, #0]
     add x9, x9, #1
     str x9, [sp, #0]
-    b .Lloop2443
-.Ldone2444:
+    b .Lloop2467
+.Ldone2468:
     ldr x9, [sp, #224]
     cmp x9, #0
-    b.ne .Lendif2450
+    b.ne .Lendif2474
     // call fw_puts
     movz x9, #0x237, lsl #0
     movz x10, #0x54, lsl #0
@@ -30563,9 +30854,9 @@ boot:
     movz x9, #0x0, lsl #0
     mov x0, x9
     b .Lepi_boot
-.Lendif2450:
+.Lendif2474:
     movz x10, #0x0, lsl #0
-    adrp x16, #0x4000
+    adrp x16, #0x6000
     add x16, x16, #912
     str x24, [x16, x10, lsl #3]
     movz x9, #0x1, lsl #0
@@ -30614,26 +30905,26 @@ tx_post:
     // inlined txq_post0  meaning cadc77b66ff7
     mov x0, x19
     mov x22, x20
-    // tl@txq_post0161 = ...
+    // tl@txq_post0162 = ...
     movz x9, #0x2, lsl #0
-    ldr x16, [x18, #96]
+    ldr x16, [x18, #104]
     ldr x9, [x16, x9, lsl #3]
     movz x10, #0xffff, lsl #0
     and x9, x9, x10
     mov x4, x9
-    // need@txq_post0161 = ...
+    // need@txq_post0162 = ...
     movz x9, #0x1, lsl #0
     mov x2, x9
     movz x9, #0xa, lsl #0
-    ldr x16, [x18, #96]
+    ldr x16, [x18, #104]
     ldr x9, [x16, x9, lsl #3]
     cmp x9, #1
-    b.ne .Lendif2453
-    // need@txq_post0161 = ...
+    b.ne .Lendif2477
+    // need@txq_post0162 = ...
     movz x9, #0x0, lsl #0
     mov x2, x9
-    // ms@txq_post0161 = ...
-.Lendif2453:
+    // ms@txq_post0162 = ...
+.Lendif2477:
     movz x10, #0x3ff, lsl #0
     and x9, x4, x10
     mov x5, x9
@@ -30641,27 +30932,27 @@ tx_post:
     movz x11, #0x3ff, lsl #0
     and x10, x10, x11
     cmp x0, x10
-    b.eq .Lendif2455
+    b.eq .Lendif2479
     movz x9, #0x0, lsl #0
     mov x23, x9
-    b .Linl2451
-.Lendif2455:
+    b .Linl2475
+.Lendif2479:
     cmp x2, #1
-    b.ne .Lendif2457
-    ldr x16, [x18, #712]
+    b.ne .Lendif2481
+    ldr x16, [x18, #752]
     ldrb w9, [x16, x5]
     cmp x9, #0
-    b.eq .Lendif2457
+    b.eq .Lendif2481
     movz x9, #0x0, lsl #0
     mov x23, x9
-    b .Linl2451
-    // first@txq_post0161 = ...
-.Lendif2457:
+    b .Linl2475
+    // first@txq_post0162 = ...
+.Lendif2481:
     movz x9, #0x400, lsl #16
     mov x21, x9
     cmp x2, #1
-    b.ne .Lendif2459
-    // m@txq_post0161 = ...
+    b.ne .Lendif2483
+    // m@txq_post0162 = ...
     movz x10, #0x4, lsl #0
     mul x9, x5, x10
     mov x1, x9
@@ -30676,45 +30967,45 @@ tx_post:
     movz x11, #0x18, lsl #0
     lsl x10, x10, x11
     orr x9, x9, x10
-    ldr x16, [x18, #616]
+    ldr x16, [x18, #640]
     str w9, [x16, x1, lsl #2]
     movz x9, #0x0, lsl #0
     add x10, x1, #1
-    ldr x16, [x18, #616]
+    ldr x16, [x18, #640]
     str w9, [x16, x10, lsl #2]
     movz x9, #0xe14, lsl #0
     movk x9, #0x5, lsl #16
     add x10, x1, #2
-    ldr x16, [x18, #616]
+    ldr x16, [x18, #640]
     str w9, [x16, x10, lsl #2]
     movz x9, #0x0, lsl #0
     add x10, x1, #3
-    ldr x16, [x18, #616]
+    ldr x16, [x18, #640]
     str w9, [x16, x10, lsl #2]
     movz x9, #0x2, lsl #0
-    ldr x16, [x18, #712]
+    ldr x16, [x18, #752]
     strb w9, [x16, x5]
     movz x9, #0x1, lsl #0
     movz x10, #0xa, lsl #0
-    ldr x16, [x18, #96]
+    ldr x16, [x18, #104]
     str x9, [x16, x10, lsl #3]
-    // first@txq_post0161 = ...
+    // first@txq_post0162 = ...
     movz x9, #0x0, lsl #0
     mov x21, x9
-    // dt@txq_post0161 = ...
-.Lendif2459:
+    // dt@txq_post0162 = ...
+.Lendif2483:
     add x9, x4, x2
     movz x10, #0xffff, lsl #0
     and x9, x9, x10
     mov x7, x9
-    // a@txq_post0161 = ...
+    // a@txq_post0162 = ...
     movz x10, #0x2400, lsl #0
     mul x9, x0, x10
-    ldr x16, [x18, #704]
+    ldr x16, [x18, #744]
     add x16, x16, x9
     mov x9, x16
     mov x6, x9
-    // s@txq_post0161 = ...
+    // s@txq_post0162 = ...
     movz x10, #0x4, lsl #0
     mul x9, x0, x10
     mov x3, x9
@@ -30730,7 +31021,7 @@ tx_post:
     movz x11, #0x18, lsl #0
     lsl x10, x10, x11
     orr x9, x9, x10
-    ldr x16, [x18, #616]
+    ldr x16, [x18, #640]
     str w9, [x16, x3, lsl #2]
     movz x10, #0x16, lsl #0
     lsl x9, x0, x10
@@ -30738,34 +31029,34 @@ tx_post:
     movk x10, #0x2, lsl #16
     orr x9, x9, x10
     add x10, x3, #1
-    ldr x16, [x18, #616]
+    ldr x16, [x18, #640]
     str w9, [x16, x10, lsl #2]
     movz x10, #0xffff, lsl #0
     movk x10, #0xffff, lsl #16
     and x9, x6, x10
     add x10, x3, #2
-    ldr x16, [x18, #616]
+    ldr x16, [x18, #640]
     str w9, [x16, x10, lsl #2]
     movz x10, #0x20, lsl #0
     lsr x9, x6, x10
     movz x10, #0xffff, lsl #0
     and x9, x9, x10
     add x10, x3, #3
-    ldr x16, [x18, #616]
+    ldr x16, [x18, #640]
     str w9, [x16, x10, lsl #2]
     movz x9, #0x1, lsl #0
-    ldr x16, [x18, #712]
+    ldr x16, [x18, #752]
     strb w9, [x16, x0]
     add x9, x7, #1
     movz x10, #0xffff, lsl #0
     and x9, x9, x10
     movz x10, #0x2, lsl #0
-    ldr x16, [x18, #96]
+    ldr x16, [x18, #104]
     str x9, [x16, x10, lsl #3]
     movz x9, #0x1, lsl #0
     mov x23, x9
-    b .Linl2451
-.Linl2451:
+    b .Linl2475
+.Linl2475:
     mov x0, x23
     b .Lepi_tx_post
 .Lepi_tx_post:
@@ -30781,38 +31072,38 @@ tx_kick:
     stp x29, x30, [sp, #0]
     add x29, sp, #0
     // inlined txq_kick0  meaning 9ba8290d2898
-    // tl@txq_kick0162 = ...
+    // tl@txq_kick0163 = ...
     movz x9, #0x2, lsl #0
-    ldr x16, [x18, #96]
+    ldr x16, [x18, #104]
     ldr x9, [x16, x9, lsl #3]
     movz x10, #0xffff, lsl #0
     and x9, x9, x10
     mov x0, x9
     movz x10, #0x8, lsl #0
-    ldr x16, [x18, #96]
+    ldr x16, [x18, #104]
     ldr x10, [x16, x10, lsl #3]
     movz x11, #0xffff, lsl #0
     and x10, x10, x11
     cmp x0, x10
-    b.eq .Lendif2462
+    b.eq .Lendif2486
     // primitive dsb
     dsb sy
     // primitive dev_w32
     movz x10, #0x6, lsl #0
-    ldr x16, [x18, #96]
+    ldr x16, [x18, #104]
     ldr x10, [x16, x10, lsl #3]
     movz x11, #0xfffc, lsl #0
     and x10, x10, x11
-    adrp x16, #0x55000
-    add x16, x16, #536
+    adrp x16, #0x7a000
+    add x16, x16, #8
     ldr x16, [x16, #0]
     add x16, x16, x10
     str w0, [x16]
     movz x10, #0x8, lsl #0
-    ldr x16, [x18, #96]
+    ldr x16, [x18, #104]
     str x0, [x16, x10, lsl #3]
-.Lendif2462:
-.Linl2460:
+.Lendif2486:
+.Linl2484:
 .Lepi_tx_kick:
     ldp x29, x30, [sp, #0]
     add sp, sp, #16
@@ -30831,7 +31122,7 @@ rx_take:
     dmb sy
     // hd = ...
     movz x9, #0x1, lsl #0
-    ldr x16, [x18, #96]
+    ldr x16, [x18, #104]
     ldr x9, [x16, x9, lsl #3]
     movz x10, #0xffff, lsl #0
     and x9, x9, x10
@@ -30860,7 +31151,7 @@ rx_take:
     and x11, x11, x12
     sub x10, x10, x11
     cmp x9, x10
-    b.eq .Lendif2464
+    b.eq .Lendif2488
     movz x9, #0x0, lsl #0
     movz x10, #0x0, lsl #0
     movz x11, #0x0, lsl #0
@@ -30869,7 +31160,7 @@ rx_take:
     mov x2, x11
     b .Lepi_rx_take
     // primitive dmb
-.Lendif2464:
+.Lendif2488:
     dmb sy
     // w1 = ...
     add x9, x23, #1
@@ -30893,25 +31184,25 @@ rx_take:
     movz x10, #0xffff, lsl #0
     and x9, x9, x10
     movz x10, #0x1, lsl #0
-    ldr x16, [x18, #96]
+    ldr x16, [x18, #104]
     str x9, [x16, x10, lsl #3]
     cmp x19, #256
-    b.ge .Lendif2466
-    ldr x16, [x18, #584]
+    b.ge .Lendif2490
+    ldr x16, [x18, #600]
     ldrb w9, [x16, x19]
     cmp x9, #1
-    b.ne .Lendif2466
+    b.ne .Lendif2490
     movz x9, #0x0, lsl #0
-    ldr x16, [x18, #584]
+    ldr x16, [x18, #600]
     strb w9, [x16, x19]
     movz x10, #0x1a, lsl #0
     lsr x9, x25, x10
     movz x10, #0x3, lsl #0
     and x9, x9, x10
     cmp x9, #3
-    b.ne .Lendif2468
+    b.ne .Lendif2492
     cmp x24, #2036
-    b.gt .Lendif2468
+    b.gt .Lendif2492
     // n = ...
     mov x21, x24
     // b = ...
@@ -30921,79 +31212,79 @@ rx_take:
     // hc = ...
     mov x27, x21
     cmp x21, #54
-    b.lt .Lendif2470
+    b.lt .Lendif2494
     add x9, x20, #12
-    ldr x16, [x18, #560]
+    ldr x16, [x18, #576]
     ldrb w9, [x16, x9]
     cmp x9, #8
-    b.ne .Lendif2470
+    b.ne .Lendif2494
     add x9, x20, #13
-    ldr x16, [x18, #560]
+    ldr x16, [x18, #576]
     ldrb w9, [x16, x9]
     cmp x9, #0
-    b.ne .Lendif2470
+    b.ne .Lendif2494
     add x9, x20, #23
-    ldr x16, [x18, #560]
+    ldr x16, [x18, #576]
     ldrb w9, [x16, x9]
     cmp x9, #6
-    b.ne .Lendif2470
+    b.ne .Lendif2494
     cmp x21, #128
-    b.le .Lendif2472
+    b.le .Lendif2496
     // hc = ...
     movz x9, #0x80, lsl #0
     mov x27, x9
     // inlined rx_copy  meaning 01c00b367a6b
-.Lendif2472:
-.Lendif2470:
+.Lendif2496:
+.Lendif2494:
     mov x2, x19
     mov x1, x27
-    // j@rx_copy163 = ...
+    // j@rx_copy164 = ...
     movz x9, #0x0, lsl #0
     mov x0, x9
     // loop (bound 254, proved)
-.Lloop2474:
+.Lloop2498:
     add x9, x0, #8
     cmp x9, x1
-    b.gt .Ldone2475
+    b.gt .Ldone2499
     movz x10, #0x800, lsl #0
     mul x9, x2, x10
     add x9, x9, x0
-    ldr x16, [x18, #560]
+    ldr x16, [x18, #576]
     ldr x9, [x16, x9]
-    ldr x16, [x18, #568]
+    ldr x16, [x18, #584]
     str x9, [x16, x0]
-    // j@rx_copy163 = ...
+    // j@rx_copy164 = ...
     add x9, x0, #8
     mov x0, x9
-    b .Lloop2474
+    b .Lloop2498
     // loop (bound 7, proved)
-.Ldone2475:
-.Lloop2476:
+.Ldone2499:
+.Lloop2500:
     cmp x0, x1
-    b.ge .Ldone2477
+    b.ge .Ldone2501
     movz x10, #0x800, lsl #0
     mul x9, x2, x10
     add x9, x9, x0
-    ldr x16, [x18, #560]
+    ldr x16, [x18, #576]
     ldrb w9, [x16, x9]
-    ldr x16, [x18, #568]
+    ldr x16, [x18, #584]
     strb w9, [x16, x0]
-    // j@rx_copy163 = ...
+    // j@rx_copy164 = ...
     add x9, x0, #1
     mov x0, x9
-    b .Lloop2476
-.Ldone2477:
-.Linl2473:
+    b .Lloop2500
+.Ldone2501:
+.Linl2497:
     mov x0, x21
     mov x1, x19
     mov x2, x20
     b .Lepi_rx_take
     // inlined rx_release  meaning dcf262657b03
-.Lendif2468:
+.Lendif2492:
     mov x1, x19
-    // tl@rx_release164 = ...
+    // tl@rx_release165 = ...
     movz x9, #0x0, lsl #0
-    ldr x16, [x18, #96]
+    ldr x16, [x18, #104]
     ldr x9, [x16, x9, lsl #3]
     movz x10, #0xffff, lsl #0
     and x9, x9, x10
@@ -31014,18 +31305,18 @@ rx_take:
     and x10, x0, x11
     movz x11, #0x4, lsl #0
     mul x10, x10, x11
-    ldr x16, [x18, #608]
+    ldr x16, [x18, #632]
     str w9, [x16, x10, lsl #2]
     movz x11, #0xff, lsl #0
     and x10, x0, x11
     movz x11, #0x4, lsl #0
     mul x10, x10, x11
     add x10, x10, #1
-    ldr x16, [x18, #608]
+    ldr x16, [x18, #632]
     str w1, [x16, x10, lsl #2]
     movz x10, #0x800, lsl #0
     mul x9, x1, x10
-    ldr x16, [x18, #560]
+    ldr x16, [x18, #576]
     add x16, x16, x9
     mov x9, x16
     movz x10, #0xffff, lsl #0
@@ -31036,11 +31327,11 @@ rx_take:
     movz x11, #0x4, lsl #0
     mul x10, x10, x11
     add x10, x10, #2
-    ldr x16, [x18, #608]
+    ldr x16, [x18, #632]
     str w9, [x16, x10, lsl #2]
     movz x10, #0x800, lsl #0
     mul x9, x1, x10
-    ldr x16, [x18, #560]
+    ldr x16, [x18, #576]
     add x16, x16, x9
     mov x9, x16
     movz x10, #0x20, lsl #0
@@ -31052,19 +31343,19 @@ rx_take:
     movz x11, #0x4, lsl #0
     mul x10, x10, x11
     add x10, x10, #3
-    ldr x16, [x18, #608]
+    ldr x16, [x18, #632]
     str w9, [x16, x10, lsl #2]
     movz x9, #0x1, lsl #0
-    ldr x16, [x18, #584]
+    ldr x16, [x18, #600]
     strb w9, [x16, x1]
     add x9, x0, #1
     movz x10, #0xffff, lsl #0
     and x9, x9, x10
     movz x10, #0x0, lsl #0
-    ldr x16, [x18, #96]
+    ldr x16, [x18, #104]
     str x9, [x16, x10, lsl #3]
-.Linl2478:
-.Lendif2466:
+.Linl2502:
+.Lendif2490:
     movz x9, #0x0, lsl #0
     movz x10, #0x0, lsl #0
     movz x11, #0x0, lsl #0
@@ -31116,11 +31407,11 @@ acpi_find:
     movz x9, #0x0, lsl #0
     mov x19, x9
     // loop (bound 256, proved)
-.Lloop2479:
+.Lloop2503:
     cmp x19, x24
-    b.ge .Ldone2480
+    b.ge .Ldone2504
     cmp x19, #256
-    b.ge .Ldone2480
+    b.ge .Ldone2504
     // primitive fw_r64
     add x9, x21, #36
     movz x11, #0x8, lsl #0
@@ -31139,15 +31430,15 @@ acpi_find:
     movk x10, #0xffff, lsl #16
     and x9, x25, x10
     cmp x9, x23
-    b.ne .Lendif2482
+    b.ne .Lendif2506
     mov x0, x20
     b .Lepi_acpi_find
     // i = ...
-.Lendif2482:
+.Lendif2506:
     add x9, x19, #1
     mov x19, x9
-    b .Lloop2479
-.Ldone2480:
+    b .Lloop2503
+.Ldone2504:
     movz x9, #0x0, lsl #0
     mov x0, x9
     b .Lepi_acpi_find
@@ -31171,7 +31462,7 @@ ena_find:
     stp x27, x28, [sp, #112]
     // rsdp = ...
     movz x9, #0x5, lsl #0
-    adrp x16, #0x4000
+    adrp x16, #0x6000
     add x16, x16, #912
     ldr x9, [x16, x9, lsl #3]
     movn x10, #0xffff, lsl #48
@@ -31179,12 +31470,12 @@ ena_find:
     str x9, [sp, #8]
     ldr x9, [sp, #8]
     cmp x9, #0
-    b.ne .Lendif2484
+    b.ne .Lendif2508
     movz x9, #0x0, lsl #0
     mov x0, x9
     b .Lepi_ena_find
     // call acpi_find
-.Lendif2484:
+.Lendif2508:
     ldr x9, [sp, #8]
     movz x10, #0x434d, lsl #0
     movk x10, #0x4746, lsl #16
@@ -31193,12 +31484,12 @@ ena_find:
     bl acpi_find
     mov x25, x0
     cmp x25, #0
-    b.ne .Lendif2486
+    b.ne .Lendif2510
     movz x9, #0x0, lsl #0
     mov x0, x9
     b .Lepi_ena_find
     // primitive fw_r64
-.Lendif2486:
+.Lendif2510:
     add x9, x25, #44
     ldr x9, [x9]
     mov x28, x9
@@ -31224,8 +31515,8 @@ ena_find:
     and x9, x24, x10
     mov x24, x9
     // primitive dev_bind
-    adrp x16, #0x55000
-    add x16, x16, #528
+    adrp x16, #0x7a000
+    add x16, x16, #0
     str x28, [x16, #0]
     // fbus = ...
     movn x9, #0x0, lsl #0
@@ -31237,18 +31528,18 @@ ena_find:
     ldr x9, [sp, #16]
     mov x19, x9
     // loop (bound 256, proved)
-.Lloop2487:
+.Lloop2511:
     cmp x19, x24
-    b.gt .Ldone2488
+    b.gt .Ldone2512
     cmp x20, #0
-    b.ge .Ldone2488
+    b.ge .Ldone2512
     // dev = ...
     movz x9, #0x0, lsl #0
     mov x22, x9
     // loop (bound 32, proved)
-.Lloop2489:
+.Lloop2513:
     cmp x22, #32
-    b.ge .Ldone2490
+    b.ge .Ldone2514
     // primitive dev_r32
     movz x10, #0x10, lsl #16
     mul x9, x19, x10
@@ -31256,8 +31547,8 @@ ena_find:
     mul x10, x22, x11
     add x9, x9, x10
     add x9, x9, #0
-    adrp x16, #0x55000
-    add x16, x16, #528
+    adrp x16, #0x7a000
+    add x16, x16, #0
     ldr x16, [x16, #0]
     add x16, x16, x9
     ldr w9, [x16]
@@ -31274,51 +31565,51 @@ ena_find:
     and x9, x9, x10
     movz x10, #0x1d0f, lsl #0
     cmp x9, x10
-    b.ne .Lendif2492
+    b.ne .Lendif2516
     cmp x23, #3778
-    b.eq .Ls2493
+    b.eq .Ls2517
     movz x10, #0x1ec2, lsl #0
     cmp x23, x10
-    b.eq .Ls2493
+    b.eq .Ls2517
     movz x10, #0xec20, lsl #0
     cmp x23, x10
-    b.eq .Ls2494
+    b.eq .Ls2518
     movz x10, #0xec21, lsl #0
     cmp x23, x10
-    b.ne .Lendif2492
+    b.ne .Lendif2516
     // fbus = ...
-.Ls2494:
-.Ls2493:
+.Ls2518:
+.Ls2517:
     mov x20, x19
     // fdev = ...
     mov x21, x22
-    b .Ldone2490
+    b .Ldone2514
     // dev = ...
-.Lendif2492:
+.Lendif2516:
     add x9, x22, #1
     mov x22, x9
-    b .Lloop2489
+    b .Lloop2513
     // bus = ...
-.Ldone2490:
+.Ldone2514:
     add x9, x19, #1
     mov x19, x9
-    b .Lloop2487
-.Ldone2488:
+    b .Lloop2511
+.Ldone2512:
     cmp x20, #0
-    b.ge .Lendif2496
+    b.ge .Lendif2520
     movz x9, #0x0, lsl #0
     mov x0, x9
     b .Lepi_ena_find
     // primitive dev_r32
-.Lendif2496:
+.Lendif2520:
     movz x10, #0x10, lsl #16
     mul x9, x20, x10
     movz x11, #0x8000, lsl #0
     mul x10, x21, x11
     add x9, x9, x10
     add x9, x9, #4
-    adrp x16, #0x55000
-    add x16, x16, #528
+    adrp x16, #0x7a000
+    add x16, x16, #0
     ldr x16, [x16, #0]
     add x16, x16, x9
     ldr w9, [x16]
@@ -31335,8 +31626,8 @@ ena_find:
     mul x11, x21, x12
     add x10, x10, x11
     add x10, x10, #4
-    adrp x16, #0x55000
-    add x16, x16, #528
+    adrp x16, #0x7a000
+    add x16, x16, #0
     ldr x16, [x16, #0]
     add x16, x16, x10
     str w9, [x16]
@@ -31347,8 +31638,8 @@ ena_find:
     mul x10, x21, x11
     add x9, x9, x10
     add x9, x9, #16
-    adrp x16, #0x55000
-    add x16, x16, #528
+    adrp x16, #0x79000
+    add x16, x16, #0
     ldr x16, [x16, #0]
     add x16, x16, x9
     ldr w9, [x16]
@@ -31359,7 +31650,7 @@ ena_find:
     movz x10, #0x6, lsl #0
     and x9, x26, x10
     cmp x9, #4
-    b.ne .Lendif2498
+    b.ne .Lendif2522
     // primitive dev_r32
     movz x10, #0x10, lsl #16
     mul x9, x20, x10
@@ -31367,14 +31658,14 @@ ena_find:
     mul x10, x21, x11
     add x9, x9, x10
     add x9, x9, #20
-    adrp x16, #0x55000
-    add x16, x16, #528
+    adrp x16, #0x79000
+    add x16, x16, #0
     ldr x16, [x16, #0]
     add x16, x16, x9
     ldr w9, [x16]
     str x9, [sp, #32]
     // bar = ...
-.Lendif2498:
+.Lendif2522:
     movz x10, #0xfff0, lsl #0
     movk x10, #0xffff, lsl #16
     and x9, x26, x10
@@ -31388,14 +31679,14 @@ ena_find:
     and x9, x9, x10
     mov x27, x9
     cmp x27, #0
-    b.ne .Lendif2500
+    b.ne .Lendif2524
     movz x9, #0x0, lsl #0
     mov x0, x9
     b .Lepi_ena_find
     // primitive dev_bind
-.Lendif2500:
-    adrp x16, #0x55000
-    add x16, x16, #536
+.Lendif2524:
+    adrp x16, #0x79000
+    add x16, x16, #8
     str x27, [x16, #0]
     movz x9, #0x1, lsl #0
     mov x0, x9
@@ -31422,7 +31713,7 @@ admin_cmd:
     mov x26, x0
     // tl = ...
     movz x9, #0x0, lsl #0
-    adrp x16, #0x4c000
+    adrp x16, #0x4d000
     add x16, x16, #2064
     ldr x9, [x16, x9, lsl #3]
     movz x10, #0xffff, lsl #0
@@ -31444,10 +31735,10 @@ admin_cmd:
     movz x9, #0x1, lsl #0
     mov x19, x9
     // loop (bound 15, proved)
-.Lloop2501:
+.Lloop2525:
     cmp x19, #16
-    b.ge .Ldone2502
-    adrp x16, #0x4c000
+    b.ge .Ldone2526
+    adrp x16, #0x4d000
     add x16, x16, #2080
     ldr x9, [x16, x19, lsl #3]
     movz x10, #0xffff, lsl #0
@@ -31456,14 +31747,14 @@ admin_cmd:
     movz x11, #0x10, lsl #0
     mul x10, x21, x11
     add x10, x10, x19
-    adrp x16, #0x4a000
+    adrp x16, #0x4b000
     add x16, x16, #0
     str w9, [x16, x10, lsl #2]
     // j = ...
     add x9, x19, #1
     mov x19, x9
-    b .Lloop2501
-.Ldone2502:
+    b .Lloop2525
+.Ldone2526:
     movz x11, #0x10, lsl #0
     lsl x10, x26, x11
     orr x9, x21, x10
@@ -31472,7 +31763,7 @@ admin_cmd:
     orr x9, x9, x10
     movz x11, #0x10, lsl #0
     mul x10, x21, x11
-    adrp x16, #0x4a000
+    adrp x16, #0x4b000
     add x16, x16, #0
     str w9, [x16, x10, lsl #2]
     // primitive dsb
@@ -31481,7 +31772,7 @@ admin_cmd:
     movz x10, #0xffff, lsl #0
     and x9, x9, x10
     movz x10, #0x0, lsl #0
-    adrp x16, #0x4c000
+    adrp x16, #0x4d000
     add x16, x16, #2064
     str x9, [x16, x10, lsl #3]
     // primitive dev_w32
@@ -31489,14 +31780,14 @@ admin_cmd:
     movz x10, #0xffff, lsl #0
     and x9, x9, x10
     movz x10, #0x2c, lsl #0
-    adrp x16, #0x55000
-    add x16, x16, #536
+    adrp x16, #0x79000
+    add x16, x16, #8
     ldr x16, [x16, #0]
     add x16, x16, x10
     str w9, [x16]
     // hd = ...
     movz x9, #0x1, lsl #0
-    adrp x16, #0x4c000
+    adrp x16, #0x4d000
     add x16, x16, #2064
     ldr x9, [x16, x9, lsl #3]
     movz x10, #0xffff, lsl #0
@@ -31518,17 +31809,17 @@ admin_cmd:
     movz x9, #0x0, lsl #0
     mov x20, x9
     // loop (bound 5000000, proved)
-.Lloop2503:
+.Lloop2527:
     movz x10, #0x4b40, lsl #0
     movk x10, #0x4c, lsl #16
     cmp x20, x10
-    b.ge .Ldone2504
+    b.ge .Ldone2528
     // primitive dmb
     dmb sy
     // w = ...
     movz x10, #0x10, lsl #0
     mul x9, x23, x10
-    adrp x16, #0x4b000
+    adrp x16, #0x4c000
     add x16, x16, #0
     ldr w9, [x16, x9, lsl #2]
     movz x10, #0xffff, lsl #0
@@ -31540,12 +31831,12 @@ admin_cmd:
     movz x10, #0x1, lsl #0
     and x9, x9, x10
     cmp x9, x27
-    b.ne .Lendif2506
+    b.ne .Lendif2530
     add x9, x24, #1
     movz x10, #0xffff, lsl #0
     and x9, x9, x10
     movz x10, #0x1, lsl #0
-    adrp x16, #0x4c000
+    adrp x16, #0x4d000
     add x16, x16, #2064
     str x9, [x16, x10, lsl #3]
     movz x10, #0x10, lsl #0
@@ -31555,11 +31846,11 @@ admin_cmd:
     mov x0, x9
     b .Lepi_admin_cmd
     // k = ...
-.Lendif2506:
+.Lendif2530:
     add x9, x20, #1
     mov x20, x9
-    b .Lloop2503
-.Ldone2504:
+    b .Lloop2527
+.Ldone2528:
     movn x9, #0x0, lsl #0
     mov x0, x9
     b .Lepi_admin_cmd
@@ -31581,8 +31872,8 @@ ena_admin_init:
     stp x21, x22, [sp, #16]
     // primitive dev_r32
     movz x9, #0x58, lsl #0
-    adrp x16, #0x55000
-    add x16, x16, #536
+    adrp x16, #0x79000
+    add x16, x16, #8
     ldr x16, [x16, #0]
     add x16, x16, x9
     ldr w9, [x16]
@@ -31590,22 +31881,22 @@ ena_admin_init:
     movz x10, #0x1, lsl #0
     and x9, x22, x10
     cmp x9, #0
-    b.ne .Lendif2508
+    b.ne .Lendif2532
     movz x9, #0x0, lsl #0
     mov x0, x9
     b .Lepi_ena_admin_init
     // primitive dev_w32
-.Lendif2508:
+.Lendif2532:
     movz x9, #0x1, lsl #0
     movz x10, #0x54, lsl #0
-    adrp x16, #0x55000
-    add x16, x16, #536
+    adrp x16, #0x79000
+    add x16, x16, #8
     ldr x16, [x16, #0]
     add x16, x16, x10
     str w9, [x16]
     // primitive dev_w32
     movz x9, #0x0, lsl #0
-    adrp x16, #0x4c000
+    adrp x16, #0x4d000
     add x16, x16, #2048
     add x16, x16, x9, lsl #2
     mov x9, x16
@@ -31613,39 +31904,39 @@ ena_admin_init:
     movk x10, #0xffff, lsl #16
     and x9, x9, x10
     movz x10, #0x60, lsl #0
-    adrp x16, #0x55000
-    add x16, x16, #536
+    adrp x16, #0x79000
+    add x16, x16, #8
     ldr x16, [x16, #0]
     add x16, x16, x10
     str w9, [x16]
     // primitive dev_w32
     movz x9, #0x0, lsl #0
-    adrp x16, #0x4c000
+    adrp x16, #0x4d000
     add x16, x16, #2048
     add x16, x16, x9, lsl #2
     mov x9, x16
     movz x10, #0x20, lsl #0
     lsr x9, x9, x10
     movz x10, #0x64, lsl #0
-    adrp x16, #0x55000
-    add x16, x16, #536
+    adrp x16, #0x79000
+    add x16, x16, #8
     ldr x16, [x16, #0]
     add x16, x16, x10
     str w9, [x16]
     // inlined ena_wait  meaning b73380713730
-    // k@ena_wait165 = ...
+    // k@ena_wait166 = ...
     movz x9, #0x0, lsl #0
     mov x0, x9
     // loop (bound 5000000, proved)
-.Lloop2510:
+.Lloop2534:
     movz x10, #0x4b40, lsl #0
     movk x10, #0x4c, lsl #16
     cmp x0, x10
-    b.ge .Ldone2511
+    b.ge .Ldone2535
     // primitive dev_r32
     movz x9, #0x58, lsl #0
-    adrp x16, #0x54000
-    add x16, x16, #536
+    adrp x16, #0x79000
+    add x16, x16, #8
     ldr x16, [x16, #0]
     add x16, x16, x9
     ldr w9, [x16]
@@ -31653,48 +31944,48 @@ ena_admin_init:
     movz x10, #0x8, lsl #0
     and x9, x1, x10
     cmp x9, #8
-    b.ne .Lendif2513
+    b.ne .Lendif2537
     movz x9, #0x1, lsl #0
     mov x19, x9
-    b .Linl2509
-    // k@ena_wait165 = ...
-.Lendif2513:
+    b .Linl2533
+    // k@ena_wait166 = ...
+.Lendif2537:
     add x9, x0, #1
     mov x0, x9
-    b .Lloop2510
-.Ldone2511:
+    b .Lloop2534
+.Ldone2535:
     movz x9, #0x0, lsl #0
     mov x19, x9
-    b .Linl2509
-.Linl2509:
+    b .Linl2533
+.Linl2533:
     cmp x19, #0
-    b.ne .Lendif2515
+    b.ne .Lendif2539
     movz x9, #0x0, lsl #0
     mov x0, x9
     b .Lepi_ena_admin_init
     // primitive dev_w32
-.Lendif2515:
+.Lendif2539:
     movz x9, #0x0, lsl #0
     movz x10, #0x54, lsl #0
-    adrp x16, #0x54000
-    add x16, x16, #536
+    adrp x16, #0x79000
+    add x16, x16, #8
     ldr x16, [x16, #0]
     add x16, x16, x10
     str w9, [x16]
     // inlined ena_wait  meaning b73380713730
-    // k@ena_wait166 = ...
+    // k@ena_wait167 = ...
     movz x9, #0x0, lsl #0
     mov x0, x9
     // loop (bound 5000000, proved)
-.Lloop2517:
+.Lloop2541:
     movz x10, #0x4b40, lsl #0
     movk x10, #0x4c, lsl #16
     cmp x0, x10
-    b.ge .Ldone2518
+    b.ge .Ldone2542
     // primitive dev_r32
     movz x9, #0x58, lsl #0
-    adrp x16, #0x54000
-    add x16, x16, #536
+    adrp x16, #0x79000
+    add x16, x16, #8
     ldr x16, [x16, #0]
     add x16, x16, x9
     ldr w9, [x16]
@@ -31702,40 +31993,40 @@ ena_admin_init:
     movz x10, #0x8, lsl #0
     and x9, x1, x10
     cmp x9, #0
-    b.ne .Lendif2520
+    b.ne .Lendif2544
     movz x9, #0x1, lsl #0
     mov x20, x9
-    b .Linl2516
-    // k@ena_wait166 = ...
-.Lendif2520:
+    b .Linl2540
+    // k@ena_wait167 = ...
+.Lendif2544:
     add x9, x0, #1
     mov x0, x9
-    b .Lloop2517
-.Ldone2518:
+    b .Lloop2541
+.Ldone2542:
     movz x9, #0x0, lsl #0
     mov x20, x9
-    b .Linl2516
-.Linl2516:
+    b .Linl2540
+.Linl2540:
     cmp x20, #0
-    b.ne .Lendif2522
+    b.ne .Lendif2546
     movz x9, #0x0, lsl #0
     mov x0, x9
     b .Lepi_ena_admin_init
     // inlined ena_wait  meaning b73380713730
-    // k@ena_wait167 = ...
-.Lendif2522:
+    // k@ena_wait168 = ...
+.Lendif2546:
     movz x9, #0x0, lsl #0
     mov x0, x9
     // loop (bound 5000000, proved)
-.Lloop2524:
+.Lloop2548:
     movz x10, #0x4b40, lsl #0
     movk x10, #0x4c, lsl #16
     cmp x0, x10
-    b.ge .Ldone2525
+    b.ge .Ldone2549
     // primitive dev_r32
     movz x9, #0x58, lsl #0
-    adrp x16, #0x54000
-    add x16, x16, #536
+    adrp x16, #0x79000
+    add x16, x16, #8
     ldr x16, [x16, #0]
     add x16, x16, x9
     ldr w9, [x16]
@@ -31743,39 +32034,39 @@ ena_admin_init:
     movz x10, #0x1, lsl #0
     and x9, x1, x10
     cmp x9, #1
-    b.ne .Lendif2527
+    b.ne .Lendif2551
     movz x9, #0x1, lsl #0
     mov x21, x9
-    b .Linl2523
-    // k@ena_wait167 = ...
-.Lendif2527:
+    b .Linl2547
+    // k@ena_wait168 = ...
+.Lendif2551:
     add x9, x0, #1
     mov x0, x9
-    b .Lloop2524
-.Ldone2525:
+    b .Lloop2548
+.Ldone2549:
     movz x9, #0x0, lsl #0
     mov x21, x9
-    b .Linl2523
-.Linl2523:
+    b .Linl2547
+.Linl2547:
     cmp x21, #0
-    b.ne .Lendif2529
+    b.ne .Lendif2553
     movz x9, #0x0, lsl #0
     mov x0, x9
     b .Lepi_ena_admin_init
-.Lendif2529:
+.Lendif2553:
     movz x9, #0x0, lsl #0
     movz x10, #0x0, lsl #0
-    adrp x16, #0x4b000
+    adrp x16, #0x4d000
     add x16, x16, #2064
     str x9, [x16, x10, lsl #3]
     movz x9, #0x0, lsl #0
     movz x10, #0x1, lsl #0
-    adrp x16, #0x4b000
+    adrp x16, #0x4d000
     add x16, x16, #2064
     str x9, [x16, x10, lsl #3]
     // primitive dev_w32
     movz x9, #0x0, lsl #0
-    adrp x16, #0x49000
+    adrp x16, #0x4b000
     add x16, x16, #0
     add x16, x16, x9, lsl #2
     mov x9, x16
@@ -31783,28 +32074,28 @@ ena_admin_init:
     movk x10, #0xffff, lsl #16
     and x9, x9, x10
     movz x10, #0x10, lsl #0
-    adrp x16, #0x54000
-    add x16, x16, #536
+    adrp x16, #0x79000
+    add x16, x16, #8
     ldr x16, [x16, #0]
     add x16, x16, x10
     str w9, [x16]
     // primitive dev_w32
     movz x9, #0x0, lsl #0
-    adrp x16, #0x49000
+    adrp x16, #0x4b000
     add x16, x16, #0
     add x16, x16, x9, lsl #2
     mov x9, x16
     movz x10, #0x20, lsl #0
     lsr x9, x9, x10
     movz x10, #0x14, lsl #0
-    adrp x16, #0x54000
-    add x16, x16, #536
+    adrp x16, #0x79000
+    add x16, x16, #8
     ldr x16, [x16, #0]
     add x16, x16, x10
     str w9, [x16]
     // primitive dev_w32
     movz x9, #0x0, lsl #0
-    adrp x16, #0x4a000
+    adrp x16, #0x4c000
     add x16, x16, #0
     add x16, x16, x9, lsl #2
     mov x9, x16
@@ -31812,22 +32103,22 @@ ena_admin_init:
     movk x10, #0xffff, lsl #16
     and x9, x9, x10
     movz x10, #0x20, lsl #0
-    adrp x16, #0x54000
-    add x16, x16, #536
+    adrp x16, #0x79000
+    add x16, x16, #8
     ldr x16, [x16, #0]
     add x16, x16, x10
     str w9, [x16]
     // primitive dev_w32
     movz x9, #0x0, lsl #0
-    adrp x16, #0x4a000
+    adrp x16, #0x4c000
     add x16, x16, #0
     add x16, x16, x9, lsl #2
     mov x9, x16
     movz x10, #0x20, lsl #0
     lsr x9, x9, x10
     movz x10, #0x24, lsl #0
-    adrp x16, #0x54000
-    add x16, x16, #536
+    adrp x16, #0x79000
+    add x16, x16, #8
     ldr x16, [x16, #0]
     add x16, x16, x10
     str w9, [x16]
@@ -31835,8 +32126,8 @@ ena_admin_init:
     movz x9, #0x20, lsl #0
     movk x9, #0x40, lsl #16
     movz x10, #0x18, lsl #0
-    adrp x16, #0x54000
-    add x16, x16, #536
+    adrp x16, #0x79000
+    add x16, x16, #8
     ldr x16, [x16, #0]
     add x16, x16, x10
     str w9, [x16]
@@ -31844,14 +32135,14 @@ ena_admin_init:
     movz x9, #0x20, lsl #0
     movk x9, #0x40, lsl #16
     movz x10, #0x28, lsl #0
-    adrp x16, #0x54000
-    add x16, x16, #536
+    adrp x16, #0x79000
+    add x16, x16, #8
     ldr x16, [x16, #0]
     add x16, x16, x10
     str w9, [x16]
     // primitive dev_w32
     movz x9, #0x0, lsl #0
-    adrp x16, #0x4b000
+    adrp x16, #0x4d000
     add x16, x16, #0
     add x16, x16, x9, lsl #2
     mov x9, x16
@@ -31859,22 +32150,22 @@ ena_admin_init:
     movk x10, #0xffff, lsl #16
     and x9, x9, x10
     movz x10, #0x38, lsl #0
-    adrp x16, #0x54000
-    add x16, x16, #536
+    adrp x16, #0x79000
+    add x16, x16, #8
     ldr x16, [x16, #0]
     add x16, x16, x10
     str w9, [x16]
     // primitive dev_w32
     movz x9, #0x0, lsl #0
-    adrp x16, #0x4b000
+    adrp x16, #0x4d000
     add x16, x16, #0
     add x16, x16, x9, lsl #2
     mov x9, x16
     movz x10, #0x20, lsl #0
     lsr x9, x9, x10
     movz x10, #0x3c, lsl #0
-    adrp x16, #0x54000
-    add x16, x16, #536
+    adrp x16, #0x79000
+    add x16, x16, #8
     ldr x16, [x16, #0]
     add x16, x16, x10
     str w9, [x16]
@@ -31882,8 +32173,8 @@ ena_admin_init:
     movz x9, #0x20, lsl #0
     movk x9, #0x40, lsl #16
     movz x10, #0x34, lsl #0
-    adrp x16, #0x54000
-    add x16, x16, #536
+    adrp x16, #0x79000
+    add x16, x16, #8
     ldr x16, [x16, #0]
     add x16, x16, x10
     str w9, [x16]
@@ -31892,8 +32183,8 @@ ena_admin_init:
     // primitive dev_w32
     movz x9, #0x20, lsl #0
     movz x10, #0x40, lsl #0
-    adrp x16, #0x54000
-    add x16, x16, #536
+    adrp x16, #0x79000
+    add x16, x16, #8
     ldr x16, [x16, #0]
     add x16, x16, x10
     str w9, [x16]
@@ -31906,7 +32197,7 @@ ena_admin_init:
     ldp x29, x30, [sp, #32]
     add sp, sp, #48
     ret
-    // fn net_queues  meaning 178e23a73ae6  intents N-4
+    // fn net_queues  meaning c4ae55c6d412  intents N-4
 net_queues:
     sub sp, sp, #48
     stp x29, x30, [sp, #32]
@@ -31915,75 +32206,75 @@ net_queues:
     stp x21, x22, [sp, #16]
     movz x9, #0x0, lsl #0
     movz x10, #0x0, lsl #0
-    ldr x16, [x18, #96]
+    ldr x16, [x18, #104]
     str x9, [x16, x10, lsl #3]
     movz x9, #0x0, lsl #0
     movz x10, #0x1, lsl #0
-    ldr x16, [x18, #96]
+    ldr x16, [x18, #104]
     str x9, [x16, x10, lsl #3]
     movz x9, #0x0, lsl #0
     movz x10, #0x2, lsl #0
-    ldr x16, [x18, #96]
+    ldr x16, [x18, #104]
     str x9, [x16, x10, lsl #3]
     movz x9, #0x0, lsl #0
     movz x10, #0x3, lsl #0
-    ldr x16, [x18, #96]
+    ldr x16, [x18, #104]
     str x9, [x16, x10, lsl #3]
     movz x9, #0x0, lsl #0
     movz x10, #0x4, lsl #0
-    ldr x16, [x18, #96]
+    ldr x16, [x18, #104]
     str x9, [x16, x10, lsl #3]
     movz x9, #0x0, lsl #0
     movz x10, #0x5, lsl #0
-    ldr x16, [x18, #96]
+    ldr x16, [x18, #104]
     str x9, [x16, x10, lsl #3]
     movz x9, #0x0, lsl #0
     movz x10, #0x6, lsl #0
-    ldr x16, [x18, #96]
+    ldr x16, [x18, #104]
     str x9, [x16, x10, lsl #3]
     movz x9, #0x0, lsl #0
     movz x10, #0x7, lsl #0
-    ldr x16, [x18, #96]
+    ldr x16, [x18, #104]
     str x9, [x16, x10, lsl #3]
     movz x9, #0x0, lsl #0
     movz x10, #0x8, lsl #0
-    ldr x16, [x18, #96]
+    ldr x16, [x18, #104]
     str x9, [x16, x10, lsl #3]
     movz x9, #0x0, lsl #0
     movz x10, #0x9, lsl #0
-    ldr x16, [x18, #96]
+    ldr x16, [x18, #104]
     str x9, [x16, x10, lsl #3]
     movz x9, #0x0, lsl #0
     movz x10, #0xa, lsl #0
-    ldr x16, [x18, #96]
+    ldr x16, [x18, #104]
     str x9, [x16, x10, lsl #3]
     movz x9, #0x0, lsl #0
     movz x10, #0xb, lsl #0
-    ldr x16, [x18, #96]
+    ldr x16, [x18, #104]
     str x9, [x16, x10, lsl #3]
     movz x9, #0x0, lsl #0
     movz x10, #0xc, lsl #0
-    ldr x16, [x18, #96]
+    ldr x16, [x18, #104]
     str x9, [x16, x10, lsl #3]
     movz x9, #0x0, lsl #0
     movz x10, #0xd, lsl #0
-    ldr x16, [x18, #96]
+    ldr x16, [x18, #104]
     str x9, [x16, x10, lsl #3]
     movz x9, #0x0, lsl #0
     movz x10, #0xe, lsl #0
-    ldr x16, [x18, #96]
+    ldr x16, [x18, #104]
     str x9, [x16, x10, lsl #3]
     movz x9, #0x0, lsl #0
     movz x10, #0xf, lsl #0
-    ldr x16, [x18, #96]
+    ldr x16, [x18, #104]
     str x9, [x16, x10, lsl #3]
     movz x9, #0x0, lsl #0
     movz x10, #0x10, lsl #0
-    ldr x16, [x18, #96]
+    ldr x16, [x18, #104]
     str x9, [x16, x10, lsl #3]
     movz x9, #0x0, lsl #0
     movz x10, #0x11, lsl #0
-    ldr x16, [x18, #96]
+    ldr x16, [x18, #104]
     str x9, [x16, x10, lsl #3]
     // call setup_rxq
     bl setup_rxq
@@ -31995,53 +32286,53 @@ net_queues:
     movz x9, #0x1, lsl #0
     mov x22, x9
     cmp x20, #0
-    b.eq .Ls2532
+    b.eq .Ls2556
     cmp x21, #0
-    b.eq .Ls2532
+    b.eq .Ls2556
     cmp x22, #0
-    b.ne .Lendif2531
-.Ls2532:
+    b.ne .Lendif2555
+.Ls2556:
     movz x9, #0x0, lsl #0
     mov x0, x9
     b .Lepi_net_queues
     // i = ...
-.Lendif2531:
+.Lendif2555:
     movz x9, #0x0, lsl #0
     mov x19, x9
     // loop (bound 256, proved)
-.Lloop2533:
+.Lloop2557:
     cmp x19, #256
-    b.ge .Ldone2534
+    b.ge .Ldone2558
     movz x9, #0x0, lsl #0
-    ldr x16, [x18, #584]
+    ldr x16, [x18, #600]
     strb w9, [x16, x19]
     // i = ...
     add x9, x19, #1
     mov x19, x9
-    b .Lloop2533
+    b .Lloop2557
     // i = ...
-.Ldone2534:
+.Ldone2558:
     movz x9, #0x0, lsl #0
     mov x19, x9
     // loop (bound 1024, proved)
-.Lloop2535:
+.Lloop2559:
     cmp x19, #1024
-    b.ge .Ldone2536
+    b.ge .Ldone2560
     movz x9, #0x0, lsl #0
-    ldr x16, [x18, #712]
+    ldr x16, [x18, #752]
     strb w9, [x16, x19]
     // i = ...
     add x9, x19, #1
     mov x19, x9
-    b .Lloop2535
+    b .Lloop2559
     // i = ...
-.Ldone2536:
+.Ldone2560:
     movz x9, #0x0, lsl #0
     mov x19, x9
     // loop (bound 255, proved)
-.Lloop2537:
+.Lloop2561:
     cmp x19, #255
-    b.ge .Ldone2538
+    b.ge .Ldone2562
     movz x9, #0x800, lsl #0
     movz x10, #0x1c, lsl #0
     movz x11, #0x1, lsl #0
@@ -32058,18 +32349,18 @@ net_queues:
     and x10, x19, x11
     movz x11, #0x4, lsl #0
     mul x10, x10, x11
-    ldr x16, [x18, #608]
+    ldr x16, [x18, #632]
     str w9, [x16, x10, lsl #2]
     movz x11, #0xff, lsl #0
     and x10, x19, x11
     movz x11, #0x4, lsl #0
     mul x10, x10, x11
     add x10, x10, #1
-    ldr x16, [x18, #608]
+    ldr x16, [x18, #632]
     str w19, [x16, x10, lsl #2]
     movz x10, #0x800, lsl #0
     mul x9, x19, x10
-    ldr x16, [x18, #560]
+    ldr x16, [x18, #576]
     add x16, x16, x9
     mov x9, x16
     movz x10, #0xffff, lsl #0
@@ -32080,11 +32371,11 @@ net_queues:
     movz x11, #0x4, lsl #0
     mul x10, x10, x11
     add x10, x10, #2
-    ldr x16, [x18, #608]
+    ldr x16, [x18, #632]
     str w9, [x16, x10, lsl #2]
     movz x10, #0x800, lsl #0
     mul x9, x19, x10
-    ldr x16, [x18, #560]
+    ldr x16, [x18, #576]
     add x16, x16, x9
     mov x9, x16
     movz x10, #0x20, lsl #0
@@ -32096,31 +32387,31 @@ net_queues:
     movz x11, #0x4, lsl #0
     mul x10, x10, x11
     add x10, x10, #3
-    ldr x16, [x18, #608]
+    ldr x16, [x18, #632]
     str w9, [x16, x10, lsl #2]
     movz x9, #0x1, lsl #0
-    ldr x16, [x18, #584]
+    ldr x16, [x18, #600]
     strb w9, [x16, x19]
     // i = ...
     add x9, x19, #1
     mov x19, x9
-    b .Lloop2537
-.Ldone2538:
+    b .Lloop2561
+.Ldone2562:
     movz x9, #0xff, lsl #0
     movz x10, #0x0, lsl #0
-    ldr x16, [x18, #96]
+    ldr x16, [x18, #104]
     str x9, [x16, x10, lsl #3]
     // primitive dsb
     dsb sy
     // primitive dev_w32
     movz x9, #0xff, lsl #0
     movz x10, #0x4, lsl #0
-    ldr x16, [x18, #96]
+    ldr x16, [x18, #104]
     ldr x10, [x16, x10, lsl #3]
     movz x11, #0xfffc, lsl #0
     and x10, x10, x11
-    adrp x16, #0x54000
-    add x16, x16, #536
+    adrp x16, #0x79000
+    add x16, x16, #8
     ldr x16, [x16, #0]
     add x16, x16, x10
     str w9, [x16]
@@ -32145,105 +32436,105 @@ rss_set:
     movz x9, #0x0, lsl #0
     mov x19, x9
     // loop (bound 128, proved)
-.Lloop2539:
+.Lloop2563:
     cmp x19, #128
-    b.ge .Ldone2540
+    b.ge .Ldone2564
     sdiv x17, x19, x20
     msub x9, x17, x20, x19
-    ldr x16, [x18, #488]
+    ldr x16, [x18, #504]
     ldrh w9, [x16, x9, lsl #1]
-    adrp x16, #0x54000
+    adrp x16, #0x56000
     add x16, x16, #0
     str w9, [x16, x19, lsl #2]
     // i = ...
     add x9, x19, #1
     mov x19, x9
-    b .Lloop2539
+    b .Lloop2563
     // primitive dsb
-.Ldone2540:
+.Ldone2564:
     dsb sy
     movz x9, #0x0, lsl #0
     movz x10, #0x1, lsl #0
-    adrp x16, #0x4b000
+    adrp x16, #0x4d000
     add x16, x16, #2080
     str x9, [x16, x10, lsl #3]
     movz x9, #0x0, lsl #0
     movz x10, #0x2, lsl #0
-    adrp x16, #0x4b000
+    adrp x16, #0x4d000
     add x16, x16, #2080
     str x9, [x16, x10, lsl #3]
     movz x9, #0x0, lsl #0
     movz x10, #0x3, lsl #0
-    adrp x16, #0x4b000
+    adrp x16, #0x4d000
     add x16, x16, #2080
     str x9, [x16, x10, lsl #3]
     movz x9, #0x0, lsl #0
     movz x10, #0x4, lsl #0
-    adrp x16, #0x4b000
+    adrp x16, #0x4d000
     add x16, x16, #2080
     str x9, [x16, x10, lsl #3]
     movz x9, #0x0, lsl #0
     movz x10, #0x5, lsl #0
-    adrp x16, #0x4b000
+    adrp x16, #0x4d000
     add x16, x16, #2080
     str x9, [x16, x10, lsl #3]
     movz x9, #0x0, lsl #0
     movz x10, #0x6, lsl #0
-    adrp x16, #0x4b000
+    adrp x16, #0x4d000
     add x16, x16, #2080
     str x9, [x16, x10, lsl #3]
     movz x9, #0x0, lsl #0
     movz x10, #0x7, lsl #0
-    adrp x16, #0x4b000
+    adrp x16, #0x4d000
     add x16, x16, #2080
     str x9, [x16, x10, lsl #3]
     movz x9, #0x0, lsl #0
     movz x10, #0x8, lsl #0
-    adrp x16, #0x4b000
+    adrp x16, #0x4d000
     add x16, x16, #2080
     str x9, [x16, x10, lsl #3]
     movz x9, #0x0, lsl #0
     movz x10, #0x9, lsl #0
-    adrp x16, #0x4b000
+    adrp x16, #0x4d000
     add x16, x16, #2080
     str x9, [x16, x10, lsl #3]
     movz x9, #0x0, lsl #0
     movz x10, #0xa, lsl #0
-    adrp x16, #0x4b000
+    adrp x16, #0x4d000
     add x16, x16, #2080
     str x9, [x16, x10, lsl #3]
     movz x9, #0x0, lsl #0
     movz x10, #0xb, lsl #0
-    adrp x16, #0x4b000
+    adrp x16, #0x4d000
     add x16, x16, #2080
     str x9, [x16, x10, lsl #3]
     movz x9, #0x0, lsl #0
     movz x10, #0xc, lsl #0
-    adrp x16, #0x4b000
+    adrp x16, #0x4d000
     add x16, x16, #2080
     str x9, [x16, x10, lsl #3]
     movz x9, #0x0, lsl #0
     movz x10, #0xd, lsl #0
-    adrp x16, #0x4b000
+    adrp x16, #0x4d000
     add x16, x16, #2080
     str x9, [x16, x10, lsl #3]
     movz x9, #0x0, lsl #0
     movz x10, #0xe, lsl #0
-    adrp x16, #0x4b000
+    adrp x16, #0x4d000
     add x16, x16, #2080
     str x9, [x16, x10, lsl #3]
     movz x9, #0x0, lsl #0
     movz x10, #0xf, lsl #0
-    adrp x16, #0x4b000
+    adrp x16, #0x4d000
     add x16, x16, #2080
     str x9, [x16, x10, lsl #3]
     movz x9, #0x200, lsl #0
     movz x10, #0x1, lsl #0
-    adrp x16, #0x4b000
+    adrp x16, #0x4d000
     add x16, x16, #2080
     str x9, [x16, x10, lsl #3]
     movz x9, #0x0, lsl #0
-    adrp x16, #0x54000
+    adrp x16, #0x56000
     add x16, x16, #0
     add x16, x16, x9, lsl #2
     mov x9, x16
@@ -32251,11 +32542,11 @@ rss_set:
     movk x10, #0xffff, lsl #16
     and x9, x9, x10
     movz x10, #0x2, lsl #0
-    adrp x16, #0x4b000
+    adrp x16, #0x4d000
     add x16, x16, #2080
     str x9, [x16, x10, lsl #3]
     movz x9, #0x0, lsl #0
-    adrp x16, #0x54000
+    adrp x16, #0x56000
     add x16, x16, #0
     add x16, x16, x9, lsl #2
     mov x9, x16
@@ -32264,23 +32555,23 @@ rss_set:
     movz x10, #0xffff, lsl #0
     and x9, x9, x10
     movz x10, #0x3, lsl #0
-    adrp x16, #0x4b000
+    adrp x16, #0x4d000
     add x16, x16, #2080
     str x9, [x16, x10, lsl #3]
     movz x9, #0xc00, lsl #0
     movz x10, #0x4, lsl #0
-    adrp x16, #0x4b000
+    adrp x16, #0x4d000
     add x16, x16, #2080
     str x9, [x16, x10, lsl #3]
     movz x9, #0x7, lsl #0
     movz x10, #0x6, lsl #0
-    adrp x16, #0x4b000
+    adrp x16, #0x4d000
     add x16, x16, #2080
     str x9, [x16, x10, lsl #3]
     movz x9, #0xffff, lsl #0
     movk x9, #0xffff, lsl #16
     movz x10, #0x7, lsl #0
-    adrp x16, #0x4b000
+    adrp x16, #0x4d000
     add x16, x16, #2080
     str x9, [x16, x10, lsl #3]
     // call admin_cmd
@@ -32307,7 +32598,7 @@ txq_slot0:
     bl tx_reclaim
     // tl = ...
     movz x9, #0x2, lsl #0
-    ldr x16, [x18, #96]
+    ldr x16, [x18, #104]
     ldr x9, [x16, x9, lsl #3]
     movz x10, #0xffff, lsl #0
     and x9, x9, x10
@@ -32316,15 +32607,15 @@ txq_slot0:
     movz x9, #0x1, lsl #0
     mov x20, x9
     movz x9, #0xa, lsl #0
-    ldr x16, [x18, #96]
+    ldr x16, [x18, #104]
     ldr x9, [x16, x9, lsl #3]
     cmp x9, #1
-    b.ne .Lendif2542
+    b.ne .Lendif2566
     // need = ...
     movz x9, #0x0, lsl #0
     mov x20, x9
     // ms = ...
-.Lendif2542:
+.Lendif2566:
     movz x10, #0x3ff, lsl #0
     and x9, x21, x10
     mov x22, x9
@@ -32335,30 +32626,30 @@ txq_slot0:
     mov x19, x9
     movz x9, #0x0, lsl #0
     add x9, x9, x19
-    ldr x16, [x18, #712]
+    ldr x16, [x18, #752]
     ldrb w9, [x16, x9]
     cmp x9, #0
-    b.eq .Lendif2544
+    b.eq .Lendif2568
     movn x9, #0x0, lsl #0
     movz x10, #0x0, lsl #0
     mov x0, x9
     mov x1, x10
     b .Lepi_txq_slot0
-.Lendif2544:
+.Lendif2568:
     cmp x20, #1
-    b.ne .Lendif2546
+    b.ne .Lendif2570
     movz x9, #0x0, lsl #0
     add x9, x9, x22
-    ldr x16, [x18, #712]
+    ldr x16, [x18, #752]
     ldrb w9, [x16, x9]
     cmp x9, #0
-    b.eq .Lendif2546
+    b.eq .Lendif2570
     movn x9, #0x0, lsl #0
     movz x10, #0x0, lsl #0
     mov x0, x9
     mov x1, x10
     b .Lepi_txq_slot0
-.Lendif2546:
+.Lendif2570:
     movz x9, #0x0, lsl #0
     add x9, x9, x19
     movz x10, #0x2400, lsl #0
@@ -32373,6 +32664,2126 @@ txq_slot0:
     ldp x21, x22, [sp, #16]
     ldp x29, x30, [sp, #32]
     add sp, sp, #48
+    ret
+    // fn sleep_for  meaning 1e4081495ec1  intents N-15
+sleep_for:
+    sub sp, sp, #64
+    stp x29, x30, [sp, #48]
+    add x29, sp, #48
+    stp x19, x20, [sp, #0]
+    stp x21, x22, [sp, #16]
+    stp x23, x24, [sp, #32]
+    mov x24, x0
+    // per = ...
+    movz x9, #0x0, lsl #0
+    ldr x16, [x18, #672]
+    ldr x9, [x16, x9, lsl #3]
+    movz x10, #0xffff, lsl #0
+    movk x10, #0xff, lsl #16
+    and x9, x9, x10
+    mov x19, x9
+    // cap = ...
+    movz x10, #0xa, lsl #0
+    mul x9, x19, x10
+    mov x20, x9
+    cmp x24, #16
+    b.lt .Lendif2572
+    // cap = ...
+    movz x10, #0x64, lsl #0
+    mul x9, x19, x10
+    mov x20, x9
+    // due = ...
+.Lendif2572:
+    movz x9, #0x0, lsl #0
+    ldr x16, [x18, #96]
+    ldr x9, [x16, x9, lsl #3]
+    movn x10, #0xff00, lsl #48
+    and x9, x9, x10
+    mov x21, x9
+    cmp x21, #0
+    b.eq .Lendif2574
+    // inlined clock_now  meaning b6b274efcf14
+    // primitive mrs
+    mrs x9, cntvct_el0
+    mov x0, x9
+    movn x10, #0xff00, lsl #48
+    and x9, x0, x10
+    mov x22, x9
+    b .Linl2575
+    // rest = ...
+.Linl2575:
+    movz x9, #0x0, lsl #0
+    mov x23, x9
+    cmp x21, x22
+    b.le .Lendif2577
+    // rest = ...
+    sub x9, x21, x22
+    mov x23, x9
+.Lendif2577:
+    cmp x23, x20
+    b.ge .Lendif2579
+    // cap = ...
+    mov x20, x23
+.Lendif2579:
+.Lendif2574:
+    cmp x20, x19
+    b.ge .Lendif2581
+    // cap = ...
+    mov x20, x19
+.Lendif2581:
+    mov x0, x20
+    b .Lepi_sleep_for
+.Lepi_sleep_for:
+    ldp x19, x20, [sp, #0]
+    ldp x21, x22, [sp, #16]
+    ldp x23, x24, [sp, #32]
+    ldp x29, x30, [sp, #48]
+    add sp, sp, #64
+    ret
+    // fn sleep  meaning 5c8066d51359  intents N-15
+sleep:
+    sub sp, sp, #48
+    stp x29, x30, [sp, #32]
+    add x29, sp, #32
+    stp x19, x20, [sp, #0]
+    stp x21, x22, [sp, #16]
+    mov x19, x0
+    // call sleep_for
+    mov x0, x19
+    bl sleep_for
+    mov x20, x0
+    // primitive irq_off
+    msr daifset, #0x2
+    // primitive mrs
+    mrs x9, cntv_cval_el0
+    mov x21, x9
+    // primitive msr
+    msr cntv_tval_el0, x20
+    isb
+    // inlined rx_arm  meaning c080dad203f4
+    // primitive dev_w32
+    movz x9, #0x4000, lsl #16
+    movz x10, #0x0, lsl #0
+    ldr x16, [x18, #352]
+    ldr x10, [x16, x10, lsl #3]
+    movz x11, #0xfffc, lsl #0
+    and x10, x10, x11
+    adrp x16, #0x79000
+    add x16, x16, #8
+    ldr x16, [x16, #0]
+    add x16, x16, x10
+    str w9, [x16]
+    // primitive dsb
+    dsb sy
+    // inlined rx_ready  meaning cf944eabeabb
+    // primitive dmb
+.Linl2582:
+    dmb sy
+    // hd@rx_ready171 = ...
+    movz x9, #0x1, lsl #0
+    ldr x16, [x18, #104]
+    ldr x9, [x16, x9, lsl #3]
+    movz x10, #0xffff, lsl #0
+    and x9, x9, x10
+    mov x0, x9
+    // st@rx_ready171 = ...
+    movz x10, #0xff, lsl #0
+    and x9, x0, x10
+    movz x10, #0x4, lsl #0
+    mul x9, x9, x10
+    ldr x16, [x18, #48]
+    ldr w9, [x16, x9, lsl #2]
+    movz x10, #0xffff, lsl #0
+    movk x10, #0xffff, lsl #16
+    and x9, x9, x10
+    mov x1, x9
+    movz x10, #0x18, lsl #0
+    lsr x9, x1, x10
+    movz x10, #0x1, lsl #0
+    and x9, x9, x10
+    movz x10, #0x1, lsl #0
+    movz x12, #0x8, lsl #0
+    lsr x11, x0, x12
+    movz x12, #0x1, lsl #0
+    and x11, x11, x12
+    sub x10, x10, x11
+    cmp x9, x10
+    b.ne .Lendif2585
+    movz x9, #0x1, lsl #0
+    mov x22, x9
+    b .Linl2583
+.Lendif2585:
+    movz x9, #0x0, lsl #0
+    mov x22, x9
+    b .Linl2583
+.Linl2583:
+    cmp x22, #0
+    b.ne .Lendif2587
+    // primitive wfi
+    wfi
+    // primitive msr
+.Lendif2587:
+    msr cntv_cval_el0, x21
+    isb
+    // primitive irq_on
+    isb
+    msr daifclr, #0x2
+.Lepi_sleep:
+    ldp x19, x20, [sp, #0]
+    ldp x21, x22, [sp, #16]
+    ldp x29, x30, [sp, #32]
+    add sp, sp, #48
+    ret
+    // fn irq_setup  meaning c97db026c79f  intents N-15
+irq_setup:
+    sub sp, sp, #80
+    stp x29, x30, [sp, #64]
+    add x29, sp, #64
+    stp x19, x20, [sp, #0]
+    stp x21, x22, [sp, #16]
+    stp x23, x24, [sp, #32]
+    stp x25, x26, [sp, #48]
+    mov x21, x0
+    // call msix_find
+    bl msix_find
+    mov x22, x0
+    mov x19, x1
+    cmp x19, #0
+    b.eq .Ls2590
+    movz x10, #0xff00, lsl #0
+    movk x10, #0xfff, lsl #16
+    cmp x19, x10
+    b.lt .Lendif2589
+.Ls2590:
+    movz x9, #0x0, lsl #0
+    mov x0, x9
+    b .Lepi_irq_setup
+    // call its_init
+.Lendif2589:
+    movz x11, #0x0, lsl #0
+    mov x0, x22
+    mov x1, x21
+    mov x2, x11
+    bl its_init
+    mov x25, x0
+    mov x20, x1
+    cmp x25, #1
+    b.ne .Ls2593
+    movz x10, #0xffff, lsl #0
+    movk x10, #0x1, lsl #16
+    movk x10, #0x1, lsl #48
+    cmp x20, x10
+    b.le .Lendif2592
+.Ls2593:
+    movz x9, #0x0, lsl #0
+    mov x0, x9
+    b .Lepi_irq_setup
+    // call msix_enable
+.Lendif2592:
+    movz x10, #0x1, lsl #0
+    movz x12, #0x0, lsl #0
+    mov x0, x19
+    mov x1, x10
+    mov x2, x20
+    mov x3, x12
+    bl msix_enable
+    mov x23, x0
+    cmp x23, #0
+    b.ne .Lendif2595
+    movz x9, #0x0, lsl #0
+    mov x0, x9
+    b .Lepi_irq_setup
+.Lendif2595:
+    cmp x21, #2
+    b.ne .Lendif2597
+    // call msix_enable
+    movz x10, #0x2, lsl #0
+    movz x12, #0x1, lsl #0
+    mov x0, x19
+    mov x1, x10
+    mov x2, x20
+    mov x3, x12
+    bl msix_enable
+    mov x24, x0
+    cmp x24, #0
+    b.ne .Lendif2599
+    movz x9, #0x0, lsl #0
+    mov x0, x9
+    b .Lepi_irq_setup
+.Lendif2599:
+.Lendif2597:
+    movz x9, #0x1, lsl #0
+    mov x0, x9
+    b .Lepi_irq_setup
+.Lepi_irq_setup:
+    ldp x19, x20, [sp, #0]
+    ldp x21, x22, [sp, #16]
+    ldp x23, x24, [sp, #32]
+    ldp x25, x26, [sp, #48]
+    ldp x29, x30, [sp, #64]
+    add sp, sp, #80
+    ret
+    // fn gic_on  meaning b4b6e221ca0b  intents G-2
+gic_on:
+    sub sp, sp, #64
+    stp x29, x30, [sp, #48]
+    add x29, sp, #48
+    stp x19, x20, [sp, #0]
+    stp x21, x22, [sp, #16]
+    stp x23, x24, [sp, #32]
+    // primitive dev_r32
+    movz x9, #0x0, lsl #0
+    adrp x16, #0x78000
+    add x16, x16, #16
+    ldr x16, [x16, #0]
+    add x16, x16, x9
+    ldr w9, [x16]
+    mov x21, x9
+    // primitive dev_w32
+    movz x10, #0x12, lsl #0
+    orr x9, x21, x10
+    movz x10, #0xffff, lsl #0
+    movk x10, #0x7fff, lsl #16
+    and x9, x9, x10
+    movz x10, #0x0, lsl #0
+    adrp x16, #0x78000
+    add x16, x16, #16
+    ldr x16, [x16, #0]
+    add x16, x16, x10
+    str w9, [x16]
+    // inlined settle_gicd  meaning 6abc5cea0a3e
+    // k@settle_gicd172 = ...
+    movz x9, #0x0, lsl #0
+    mov x0, x9
+    // loop (bound 50000000, proved)
+.Lloop2601:
+    movz x10, #0xf080, lsl #0
+    movk x10, #0x2fa, lsl #16
+    cmp x0, x10
+    b.ge .Ldone2602
+    // primitive dev_r32
+    movz x9, #0x0, lsl #0
+    adrp x16, #0x78000
+    add x16, x16, #16
+    ldr x16, [x16, #0]
+    add x16, x16, x9
+    ldr w9, [x16]
+    mov x1, x9
+    movz x10, #0x8000, lsl #16
+    and x9, x1, x10
+    cmp x9, #0
+    b.ne .Lendif2604
+    movz x9, #0x1, lsl #0
+    mov x19, x9
+    b .Linl2600
+    // k@settle_gicd172 = ...
+.Lendif2604:
+    add x9, x0, #1
+    mov x0, x9
+    b .Lloop2601
+.Ldone2602:
+    movz x9, #0x0, lsl #0
+    mov x19, x9
+    b .Linl2600
+    // primitive dev_r32
+.Linl2600:
+    movz x9, #0x14, lsl #0
+    adrp x16, #0x78000
+    add x16, x16, #24
+    ldr x16, [x16, #0]
+    add x16, x16, x9
+    ldr w9, [x16]
+    mov x23, x9
+    // primitive dev_w32
+    movz x10, #0xfffd, lsl #0
+    movk x10, #0xffff, lsl #16
+    and x9, x23, x10
+    movz x10, #0x14, lsl #0
+    adrp x16, #0x78000
+    add x16, x16, #24
+    ldr x16, [x16, #0]
+    add x16, x16, x10
+    str w9, [x16]
+    // inlined settle_gicr  meaning 049924e72cf5
+    // k@settle_gicr173 = ...
+    movz x9, #0x0, lsl #0
+    mov x0, x9
+    // loop (bound 50000000, proved)
+.Lloop2606:
+    movz x10, #0xf080, lsl #0
+    movk x10, #0x2fa, lsl #16
+    cmp x0, x10
+    b.ge .Ldone2607
+    // primitive dev_r32
+    movz x9, #0x14, lsl #0
+    adrp x16, #0x78000
+    add x16, x16, #24
+    ldr x16, [x16, #0]
+    add x16, x16, x9
+    ldr w9, [x16]
+    mov x1, x9
+    movz x10, #0x4, lsl #0
+    and x9, x1, x10
+    cmp x9, #0
+    b.ne .Lendif2609
+    movz x9, #0x1, lsl #0
+    mov x20, x9
+    b .Linl2605
+    // k@settle_gicr173 = ...
+.Lendif2609:
+    add x9, x0, #1
+    mov x0, x9
+    b .Lloop2606
+.Ldone2607:
+    movz x9, #0x0, lsl #0
+    mov x20, x9
+    b .Linl2605
+    // primitive mrs
+.Linl2605:
+    mrs x9, icc_sre_el1
+    mov x22, x9
+    // primitive msr
+    movz x10, #0x1, lsl #0
+    orr x9, x22, x10
+    msr icc_sre_el1, x9
+    isb
+    // primitive msr
+    movz x9, #0xf0, lsl #0
+    msr icc_pmr_el1, x9
+    isb
+    // primitive msr
+    movz x9, #0x1, lsl #0
+    msr icc_igrpen1_el1, x9
+    isb
+    cmp x19, #1
+    b.ne .Lendif2611
+    cmp x20, #1
+    b.ne .Lendif2611
+    movz x9, #0x1, lsl #0
+    mov x0, x9
+    b .Lepi_gic_on
+.Lendif2611:
+    movz x9, #0x0, lsl #0
+    mov x0, x9
+    b .Lepi_gic_on
+.Lepi_gic_on:
+    ldp x19, x20, [sp, #0]
+    ldp x21, x22, [sp, #16]
+    ldp x23, x24, [sp, #32]
+    ldp x29, x30, [sp, #48]
+    add sp, sp, #64
+    ret
+    // fn lpi_on  meaning f933d1d05522  intents G-2
+lpi_on:
+    sub sp, sp, #48
+    stp x29, x30, [sp, #32]
+    add x29, sp, #32
+    stp x19, x20, [sp, #0]
+    stp x21, x22, [sp, #16]
+    mov x19, x0
+    // core = ...
+    mov x22, x19
+    // primitive dev_r32
+    movz x9, #0x0, lsl #0
+    adrp x16, #0x78000
+    add x16, x16, #24
+    ldr x16, [x16, #0]
+    add x16, x16, x9
+    ldr w9, [x16]
+    mov x19, x9
+    movz x10, #0x1, lsl #0
+    and x9, x19, x10
+    cmp x9, #0
+    b.eq .Lendif2613
+    movz x9, #0x0, lsl #0
+    mov x0, x9
+    b .Lepi_lpi_on
+.Lendif2613:
+    movz x9, #0xa1, lsl #0
+    movz x10, #0x0, lsl #0
+    adrp x16, #0x76000
+    add x16, x16, #0
+    strb w9, [x16, x10]
+    movz x9, #0xa1, lsl #0
+    movz x10, #0x1, lsl #0
+    adrp x16, #0x76000
+    add x16, x16, #0
+    strb w9, [x16, x10]
+    // primitive dsb
+    dsb sy
+    // p = ...
+    movz x9, #0x0, lsl #0
+    adrp x16, #0x76000
+    add x16, x16, #0
+    add x16, x16, x9
+    mov x9, x16
+    movz x10, #0x780, lsl #0
+    orr x9, x9, x10
+    movz x10, #0xd, lsl #0
+    orr x9, x9, x10
+    mov x20, x9
+    // primitive dev_w32
+    movz x10, #0xffff, lsl #0
+    movk x10, #0xffff, lsl #16
+    and x9, x20, x10
+    movz x10, #0x70, lsl #0
+    adrp x16, #0x78000
+    add x16, x16, #24
+    ldr x16, [x16, #0]
+    add x16, x16, x10
+    str w9, [x16]
+    // primitive dev_w32
+    movz x10, #0x20, lsl #0
+    lsr x9, x20, x10
+    movz x10, #0xffff, lsl #0
+    movk x10, #0xffff, lsl #16
+    and x9, x9, x10
+    movz x10, #0x74, lsl #0
+    adrp x16, #0x78000
+    add x16, x16, #24
+    ldr x16, [x16, #0]
+    add x16, x16, x10
+    str w9, [x16]
+    // q = ...
+    movz x9, #0x0, lsl #0
+    adrp x16, #0x367000
+    add x16, x16, #1560
+    ldr x16, [x16, #0]
+    add x16, x16, x9
+    mov x9, x16
+    movz x10, #0xffff, lsl #0
+    movk x10, #0xffff, lsl #16
+    and x9, x9, x10
+    movz x10, #0xffff, lsl #0
+    add x9, x9, x10
+    movz x10, #0xffff, lsl #16
+    movk x10, #0xffff, lsl #32
+    and x9, x9, x10
+    movz x11, #0x1, lsl #16
+    mul x10, x22, x11
+    add x9, x9, x10
+    movz x10, #0x780, lsl #0
+    orr x9, x9, x10
+    mov x21, x9
+    // primitive dev_w32
+    movz x10, #0xffff, lsl #0
+    movk x10, #0xffff, lsl #16
+    and x9, x21, x10
+    movz x10, #0x78, lsl #0
+    adrp x16, #0x78000
+    add x16, x16, #24
+    ldr x16, [x16, #0]
+    add x16, x16, x10
+    str w9, [x16]
+    // primitive dev_w32
+    movz x10, #0x20, lsl #0
+    lsr x9, x21, x10
+    movz x10, #0xffff, lsl #0
+    movk x10, #0xffff, lsl #16
+    and x9, x9, x10
+    movz x10, #0x4000, lsl #16
+    orr x9, x9, x10
+    movz x10, #0x7c, lsl #0
+    adrp x16, #0x78000
+    add x16, x16, #24
+    ldr x16, [x16, #0]
+    add x16, x16, x10
+    str w9, [x16]
+    // primitive dsb
+    dsb sy
+    // primitive dev_w32
+    movz x10, #0x1, lsl #0
+    orr x9, x19, x10
+    movz x10, #0xffff, lsl #0
+    movk x10, #0xffff, lsl #16
+    and x9, x9, x10
+    movz x10, #0x0, lsl #0
+    adrp x16, #0x78000
+    add x16, x16, #24
+    ldr x16, [x16, #0]
+    add x16, x16, x10
+    str w9, [x16]
+    // primitive dsb
+    dsb sy
+    movz x9, #0x1, lsl #0
+    mov x0, x9
+    b .Lepi_lpi_on
+.Lepi_lpi_on:
+    ldp x19, x20, [sp, #0]
+    ldp x21, x22, [sp, #16]
+    ldp x29, x30, [sp, #32]
+    add sp, sp, #48
+    ret
+    // fn cmdq_set  meaning 947bec8fabe4  intents G-2
+cmdq_set:
+    sub sp, sp, #32
+    stp x29, x30, [sp, #16]
+    add x29, sp, #16
+    stp x19, x20, [sp, #0]
+    // b = ...
+    movz x9, #0x0, lsl #0
+    adrp x16, #0x56000
+    add x16, x16, #0
+    add x16, x16, x9, lsl #3
+    mov x9, x16
+    movz x10, #0xffff, lsl #0
+    movk x10, #0xffff, lsl #16
+    and x9, x9, x10
+    movz x10, #0xffff, lsl #0
+    add x9, x9, x10
+    movz x10, #0xffff, lsl #16
+    movk x10, #0xffff, lsl #32
+    and x9, x9, x10
+    movz x10, #0x400, lsl #0
+    orr x9, x9, x10
+    mov x19, x9
+    // primitive dev_w32
+    movz x10, #0xffff, lsl #0
+    movk x10, #0xffff, lsl #16
+    and x9, x19, x10
+    movz x10, #0x80, lsl #0
+    adrp x16, #0x78000
+    add x16, x16, #32
+    ldr x16, [x16, #0]
+    add x16, x16, x10
+    str w9, [x16]
+    // primitive dev_w32
+    movz x9, #0xb800, lsl #16
+    movz x10, #0x84, lsl #0
+    adrp x16, #0x78000
+    add x16, x16, #32
+    ldr x16, [x16, #0]
+    add x16, x16, x10
+    str w9, [x16]
+    // inlined cmdq_word  meaning eb9cc25e8c17
+    movz x9, #0x1, lsl #16
+    movz x10, #0x0, lsl #0
+    adrp x16, #0x56000
+    add x16, x16, #0
+    add x16, x16, x10, lsl #3
+    mov x10, x16
+    movz x11, #0xffff, lsl #0
+    and x10, x10, x11
+    sub x9, x9, x10
+    movz x10, #0x3, lsl #0
+    lsr x9, x9, x10
+    movz x10, #0x1fff, lsl #0
+    and x9, x9, x10
+    mov x20, x9
+    b .Linl2614
+.Linl2614:
+    mov x0, x20
+    b .Lepi_cmdq_set
+.Lepi_cmdq_set:
+    ldp x19, x20, [sp, #0]
+    ldp x29, x30, [sp, #16]
+    add sp, sp, #32
+    ret
+    // fn its_start  meaning c6b321ba0eec  intents G-2
+its_start:
+    sub sp, sp, #64
+    stp x29, x30, [sp, #48]
+    add x29, sp, #48
+    stp x19, x20, [sp, #0]
+    stp x21, x22, [sp, #16]
+    stp x23, x24, [sp, #32]
+    // primitive dev_r32
+    movz x9, #0x0, lsl #0
+    adrp x16, #0x78000
+    add x16, x16, #32
+    ldr x16, [x16, #0]
+    add x16, x16, x9
+    ldr w9, [x16]
+    mov x22, x9
+    // primitive dev_w32
+    movz x10, #0xfffe, lsl #0
+    movk x10, #0xffff, lsl #16
+    and x9, x22, x10
+    movz x10, #0x0, lsl #0
+    adrp x16, #0x78000
+    add x16, x16, #32
+    ldr x16, [x16, #0]
+    add x16, x16, x10
+    str w9, [x16]
+    // k = ...
+    movz x9, #0x0, lsl #0
+    mov x20, x9
+    // q = ...
+    movz x9, #0x0, lsl #0
+    mov x21, x9
+    // loop (bound 50000000, proved)
+.Lloop2615:
+    movz x10, #0xf080, lsl #0
+    movk x10, #0x2fa, lsl #16
+    cmp x20, x10
+    b.ge .Ldone2616
+    // primitive dev_r32
+    movz x9, #0x0, lsl #0
+    adrp x16, #0x78000
+    add x16, x16, #32
+    ldr x16, [x16, #0]
+    add x16, x16, x9
+    ldr w9, [x16]
+    mov x24, x9
+    movz x10, #0x8000, lsl #16
+    and x9, x24, x10
+    cmp x9, #0
+    b.eq .Lendif2618
+    // q = ...
+    movz x9, #0x1, lsl #0
+    mov x21, x9
+    b .Ldone2616
+    // k = ...
+.Lendif2618:
+    add x9, x20, #1
+    mov x20, x9
+    b .Lloop2615
+.Ldone2616:
+    cmp x21, #0
+    b.ne .Lendif2620
+    movz x9, #0x0, lsl #0
+    movz x10, #0x0, lsl #0
+    mov x0, x9
+    mov x1, x10
+    b .Lepi_its_start
+    // n = ...
+.Lendif2620:
+    movz x9, #0x0, lsl #0
+    mov x19, x9
+    // loop (bound 8, proved)
+.Lloop2621:
+    cmp x19, #8
+    b.ge .Ldone2622
+    // inlined its_table  meaning c28d7419fc33
+    mov x4, x19
+    // off@its_table175 = ...
+    movz x10, #0x8, lsl #0
+    mul x9, x4, x10
+    add x9, x9, #256
+    mov x1, x9
+    // primitive dev_r32
+    add x9, x1, #4
+    adrp x16, #0x78000
+    add x16, x16, #32
+    ldr x16, [x16, #0]
+    add x16, x16, x9
+    ldr w9, [x16]
+    mov x3, x9
+    // type@its_table175 = ...
+    movz x10, #0x18, lsl #0
+    lsr x9, x3, x10
+    movz x10, #0x7, lsl #0
+    and x9, x9, x10
+    mov x0, x9
+    // a@its_table175 = ...
+    movz x9, #0x0, lsl #0
+    mov x2, x9
+    cmp x0, #1
+    b.ne .Lendif2625
+    // a@its_table175 = ...
+    movz x9, #0x0, lsl #0
+    adrp x16, #0x367000
+    add x16, x16, #1568
+    ldr x16, [x16, #0]
+    add x16, x16, x9
+    mov x9, x16
+    movz x10, #0xffff, lsl #0
+    movk x10, #0xffff, lsl #16
+    and x9, x9, x10
+    movz x10, #0xffff, lsl #0
+    add x9, x9, x10
+    movz x10, #0xffff, lsl #16
+    movk x10, #0xffff, lsl #32
+    and x9, x9, x10
+    mov x2, x9
+.Lendif2625:
+    cmp x0, #4
+    b.ne .Lendif2627
+    // a@its_table175 = ...
+    movz x9, #0x0, lsl #0
+    adrp x16, #0x367000
+    add x16, x16, #1576
+    ldr x16, [x16, #0]
+    add x16, x16, x9
+    mov x9, x16
+    movz x10, #0xffff, lsl #0
+    movk x10, #0xffff, lsl #16
+    and x9, x9, x10
+    movz x10, #0xffff, lsl #0
+    add x9, x9, x10
+    movz x10, #0xffff, lsl #16
+    movk x10, #0xffff, lsl #32
+    and x9, x9, x10
+    mov x2, x9
+.Lendif2627:
+    cmp x0, #1
+    b.eq .Lendif2629
+    cmp x0, #4
+    b.eq .Lendif2629
+    b .Linl2623
+    // primitive dev_w32
+.Lendif2629:
+    movz x10, #0x600, lsl #0
+    orr x9, x2, x10
+    movz x10, #0xffff, lsl #0
+    movk x10, #0xffff, lsl #16
+    and x9, x9, x10
+    adrp x16, #0x78000
+    add x16, x16, #32
+    ldr x16, [x16, #0]
+    add x16, x16, x1
+    str w9, [x16]
+    // primitive dev_w32
+    movz x9, #0xb800, lsl #16
+    add x10, x1, #4
+    adrp x16, #0x78000
+    add x16, x16, #32
+    ldr x16, [x16, #0]
+    add x16, x16, x10
+    str w9, [x16]
+    // n = ...
+.Linl2623:
+    add x9, x19, #1
+    mov x19, x9
+    b .Lloop2621
+    // call cmdq_set
+.Ldone2622:
+    bl cmdq_set
+    mov x23, x0
+    // primitive dev_w32
+    movz x9, #0x0, lsl #0
+    movz x10, #0x88, lsl #0
+    adrp x16, #0x78000
+    add x16, x16, #32
+    ldr x16, [x16, #0]
+    add x16, x16, x10
+    str w9, [x16]
+    // primitive dev_w32
+    movz x9, #0x0, lsl #0
+    movz x10, #0x8c, lsl #0
+    adrp x16, #0x78000
+    add x16, x16, #32
+    ldr x16, [x16, #0]
+    add x16, x16, x10
+    str w9, [x16]
+    // primitive dev_w32
+    movz x9, #0x1, lsl #0
+    movz x10, #0x0, lsl #0
+    adrp x16, #0x78000
+    add x16, x16, #32
+    ldr x16, [x16, #0]
+    add x16, x16, x10
+    str w9, [x16]
+    movz x9, #0x1, lsl #0
+    mov x0, x9
+    mov x1, x23
+    b .Lepi_its_start
+.Lepi_its_start:
+    ldp x19, x20, [sp, #0]
+    ldp x21, x22, [sp, #16]
+    ldp x23, x24, [sp, #32]
+    ldp x29, x30, [sp, #48]
+    add sp, sp, #64
+    ret
+    // fn its_map  meaning 63c71a5ab0c6  intents G-2
+its_map:
+    sub sp, sp, #144
+    stp x29, x30, [sp, #128]
+    add x29, sp, #128
+    stp x19, x20, [sp, #48]
+    stp x21, x22, [sp, #64]
+    stp x23, x24, [sp, #80]
+    stp x25, x26, [sp, #96]
+    stp x27, x28, [sp, #112]
+    mov x24, x0
+    mov x20, x1
+    mov x25, x2
+    mov x19, x3
+    mov x26, x4
+    // d = ...
+    movz x10, #0x20, lsl #0
+    lsl x9, x25, x10
+    mov x22, x9
+    // itt = ...
+    movz x9, #0x0, lsl #0
+    adrp x16, #0x367000
+    add x16, x16, #1584
+    ldr x16, [x16, #0]
+    add x16, x16, x9
+    mov x9, x16
+    movz x10, #0xffff, lsl #0
+    movk x10, #0xffff, lsl #16
+    and x9, x9, x10
+    add x9, x9, #255
+    movn x10, #0xff, lsl #0
+    movk x10, #0x0, lsl #48
+    and x9, x9, x10
+    str x9, [sp, #16]
+    // a0 = ...
+    movz x9, #0x5, lsl #0
+    mov x27, x9
+    // a2 = ...
+    movz x9, #0x0, lsl #0
+    mov x28, x9
+    // a3 = ...
+    str x20, [sp, #0]
+    cmp x19, #0
+    b.ne .Lendif2631
+    // a0 = ...
+    movz x9, #0x8, lsl #0
+    orr x9, x9, x22
+    mov x27, x9
+    // a2 = ...
+    ldr x9, [sp, #16]
+    movz x10, #0x8000, lsl #48
+    orr x9, x9, x10
+    mov x28, x9
+    // a3 = ...
+    movz x9, #0x0, lsl #0
+    str x9, [sp, #0]
+    // inlined its_cmd  meaning 6d79900bb53d
+.Lendif2631:
+    mov x0, x27
+    ldr x9, [sp, #0]
+    mov x1, x9
+    mov x2, x28
+    movz x10, #0x0, lsl #0
+    movz x11, #0x4, lsl #0
+    mul x10, x10, x11
+    adrp x16, #0x55000
+    add x16, x16, #552
+    str x0, [x16, x10, lsl #3]
+    movz x10, #0x0, lsl #0
+    movz x11, #0x4, lsl #0
+    mul x10, x10, x11
+    add x10, x10, #1
+    adrp x16, #0x55000
+    add x16, x16, #552
+    str x1, [x16, x10, lsl #3]
+    movz x10, #0x0, lsl #0
+    movz x11, #0x4, lsl #0
+    mul x10, x10, x11
+    add x10, x10, #2
+    adrp x16, #0x55000
+    add x16, x16, #552
+    str x2, [x16, x10, lsl #3]
+    movz x9, #0x0, lsl #0
+    movz x10, #0x0, lsl #0
+    movz x11, #0x4, lsl #0
+    mul x10, x10, x11
+    add x10, x10, #3
+    adrp x16, #0x55000
+    add x16, x16, #552
+    str x9, [x16, x10, lsl #3]
+    // inlined its_cmd  meaning 6d79900bb53d
+.Linl2632:
+    orr x9, x20, x19
+    movz x10, #0x8000, lsl #48
+    orr x9, x9, x10
+    mov x0, x9
+    movz x9, #0x9, lsl #0
+    movz x10, #0x1, lsl #0
+    movz x11, #0x4, lsl #0
+    mul x10, x10, x11
+    adrp x16, #0x55000
+    add x16, x16, #552
+    str x9, [x16, x10, lsl #3]
+    movz x9, #0x0, lsl #0
+    movz x10, #0x1, lsl #0
+    movz x11, #0x4, lsl #0
+    mul x10, x10, x11
+    add x10, x10, #1
+    adrp x16, #0x55000
+    add x16, x16, #552
+    str x9, [x16, x10, lsl #3]
+    movz x10, #0x1, lsl #0
+    movz x11, #0x4, lsl #0
+    mul x10, x10, x11
+    add x10, x10, #2
+    adrp x16, #0x55000
+    add x16, x16, #552
+    str x0, [x16, x10, lsl #3]
+    movz x9, #0x0, lsl #0
+    movz x10, #0x1, lsl #0
+    movz x11, #0x4, lsl #0
+    mul x10, x10, x11
+    add x10, x10, #3
+    adrp x16, #0x55000
+    add x16, x16, #552
+    str x9, [x16, x10, lsl #3]
+    // inlined its_cmd  meaning 6d79900bb53d
+.Linl2633:
+    mov x0, x19
+    movz x9, #0xd, lsl #0
+    movz x10, #0x2, lsl #0
+    movz x11, #0x4, lsl #0
+    mul x10, x10, x11
+    adrp x16, #0x55000
+    add x16, x16, #552
+    str x9, [x16, x10, lsl #3]
+    movz x9, #0x0, lsl #0
+    movz x10, #0x2, lsl #0
+    movz x11, #0x4, lsl #0
+    mul x10, x10, x11
+    add x10, x10, #1
+    adrp x16, #0x55000
+    add x16, x16, #552
+    str x9, [x16, x10, lsl #3]
+    movz x10, #0x2, lsl #0
+    movz x11, #0x4, lsl #0
+    mul x10, x10, x11
+    add x10, x10, #2
+    adrp x16, #0x55000
+    add x16, x16, #552
+    str x0, [x16, x10, lsl #3]
+    movz x9, #0x0, lsl #0
+    movz x10, #0x2, lsl #0
+    movz x11, #0x4, lsl #0
+    mul x10, x10, x11
+    add x10, x10, #3
+    adrp x16, #0x55000
+    add x16, x16, #552
+    str x9, [x16, x10, lsl #3]
+    // inlined its_cmd  meaning 6d79900bb53d
+.Linl2634:
+    movz x9, #0xa, lsl #0
+    orr x9, x9, x22
+    mov x0, x9
+    movz x10, #0x2000, lsl #0
+    add x10, x10, x19
+    movz x11, #0x20, lsl #0
+    lsl x10, x10, x11
+    orr x9, x19, x10
+    mov x1, x9
+    mov x2, x19
+    movz x10, #0x3, lsl #0
+    movz x11, #0x4, lsl #0
+    mul x10, x10, x11
+    adrp x16, #0x55000
+    add x16, x16, #552
+    str x0, [x16, x10, lsl #3]
+    movz x10, #0x3, lsl #0
+    movz x11, #0x4, lsl #0
+    mul x10, x10, x11
+    add x10, x10, #1
+    adrp x16, #0x55000
+    add x16, x16, #552
+    str x1, [x16, x10, lsl #3]
+    movz x10, #0x3, lsl #0
+    movz x11, #0x4, lsl #0
+    mul x10, x10, x11
+    add x10, x10, #2
+    adrp x16, #0x55000
+    add x16, x16, #552
+    str x2, [x16, x10, lsl #3]
+    movz x9, #0x0, lsl #0
+    movz x10, #0x3, lsl #0
+    movz x11, #0x4, lsl #0
+    mul x10, x10, x11
+    add x10, x10, #3
+    adrp x16, #0x55000
+    add x16, x16, #552
+    str x9, [x16, x10, lsl #3]
+    // inlined its_cmd  meaning 6d79900bb53d
+.Linl2635:
+    movz x9, #0xc, lsl #0
+    orr x9, x9, x22
+    mov x0, x9
+    mov x1, x19
+    movz x10, #0x4, lsl #0
+    movz x11, #0x4, lsl #0
+    mul x10, x10, x11
+    adrp x16, #0x55000
+    add x16, x16, #552
+    str x0, [x16, x10, lsl #3]
+    movz x10, #0x4, lsl #0
+    movz x11, #0x4, lsl #0
+    mul x10, x10, x11
+    add x10, x10, #1
+    adrp x16, #0x55000
+    add x16, x16, #552
+    str x1, [x16, x10, lsl #3]
+    movz x9, #0x0, lsl #0
+    movz x10, #0x4, lsl #0
+    movz x11, #0x4, lsl #0
+    mul x10, x10, x11
+    add x10, x10, #2
+    adrp x16, #0x55000
+    add x16, x16, #552
+    str x9, [x16, x10, lsl #3]
+    movz x9, #0x0, lsl #0
+    movz x10, #0x4, lsl #0
+    movz x11, #0x4, lsl #0
+    mul x10, x10, x11
+    add x10, x10, #3
+    adrp x16, #0x55000
+    add x16, x16, #552
+    str x9, [x16, x10, lsl #3]
+    // inlined its_cmd  meaning 6d79900bb53d
+.Linl2636:
+    mov x0, x20
+    movz x9, #0x5, lsl #0
+    movz x10, #0x5, lsl #0
+    movz x11, #0x4, lsl #0
+    mul x10, x10, x11
+    adrp x16, #0x55000
+    add x16, x16, #552
+    str x9, [x16, x10, lsl #3]
+    movz x9, #0x0, lsl #0
+    movz x10, #0x5, lsl #0
+    movz x11, #0x4, lsl #0
+    mul x10, x10, x11
+    add x10, x10, #1
+    adrp x16, #0x55000
+    add x16, x16, #552
+    str x9, [x16, x10, lsl #3]
+    movz x10, #0x5, lsl #0
+    movz x11, #0x4, lsl #0
+    mul x10, x10, x11
+    add x10, x10, #2
+    adrp x16, #0x55000
+    add x16, x16, #552
+    str x0, [x16, x10, lsl #3]
+    movz x9, #0x0, lsl #0
+    movz x10, #0x5, lsl #0
+    movz x11, #0x4, lsl #0
+    mul x10, x10, x11
+    add x10, x10, #3
+    adrp x16, #0x55000
+    add x16, x16, #552
+    str x9, [x16, x10, lsl #3]
+    // c6 = ...
+.Linl2637:
+    movz x9, #0x5, lsl #0
+    str x9, [sp, #8]
+    // w6 = ...
+    movz x9, #0x0, lsl #0
+    str x9, [sp, #32]
+    // x6 = ...
+    str x20, [sp, #40]
+    cmp x26, #1
+    b.ne .Lendif2639
+    // c6 = ...
+    movz x9, #0x3, lsl #0
+    orr x9, x9, x22
+    str x9, [sp, #8]
+    // w6 = ...
+    str x19, [sp, #32]
+    // x6 = ...
+    movz x9, #0x0, lsl #0
+    str x9, [sp, #40]
+    // inlined its_cmd  meaning 6d79900bb53d
+.Lendif2639:
+    ldr x9, [sp, #8]
+    mov x0, x9
+    ldr x9, [sp, #32]
+    mov x1, x9
+    ldr x9, [sp, #40]
+    mov x2, x9
+    movz x10, #0x6, lsl #0
+    movz x11, #0x4, lsl #0
+    mul x10, x10, x11
+    adrp x16, #0x55000
+    add x16, x16, #552
+    str x0, [x16, x10, lsl #3]
+    movz x10, #0x6, lsl #0
+    movz x11, #0x4, lsl #0
+    mul x10, x10, x11
+    add x10, x10, #1
+    adrp x16, #0x55000
+    add x16, x16, #552
+    str x1, [x16, x10, lsl #3]
+    movz x10, #0x6, lsl #0
+    movz x11, #0x4, lsl #0
+    mul x10, x10, x11
+    add x10, x10, #2
+    adrp x16, #0x55000
+    add x16, x16, #552
+    str x2, [x16, x10, lsl #3]
+    movz x9, #0x0, lsl #0
+    movz x10, #0x6, lsl #0
+    movz x11, #0x4, lsl #0
+    mul x10, x10, x11
+    add x10, x10, #3
+    adrp x16, #0x55000
+    add x16, x16, #552
+    str x9, [x16, x10, lsl #3]
+    // inlined its_cmd  meaning 6d79900bb53d
+.Linl2640:
+    mov x0, x20
+    movz x9, #0x5, lsl #0
+    movz x10, #0x7, lsl #0
+    movz x11, #0x4, lsl #0
+    mul x10, x10, x11
+    adrp x16, #0x55000
+    add x16, x16, #552
+    str x9, [x16, x10, lsl #3]
+    movz x9, #0x0, lsl #0
+    movz x10, #0x7, lsl #0
+    movz x11, #0x4, lsl #0
+    mul x10, x10, x11
+    add x10, x10, #1
+    adrp x16, #0x55000
+    add x16, x16, #552
+    str x9, [x16, x10, lsl #3]
+    movz x10, #0x7, lsl #0
+    movz x11, #0x4, lsl #0
+    mul x10, x10, x11
+    add x10, x10, #2
+    adrp x16, #0x55000
+    add x16, x16, #552
+    str x0, [x16, x10, lsl #3]
+    movz x9, #0x0, lsl #0
+    movz x10, #0x7, lsl #0
+    movz x11, #0x4, lsl #0
+    mul x10, x10, x11
+    add x10, x10, #3
+    adrp x16, #0x55000
+    add x16, x16, #552
+    str x9, [x16, x10, lsl #3]
+    // inlined cmdq_copy  meaning eba37db8f4b2
+.Linl2641:
+    movz x11, #0x20, lsl #0
+    mul x10, x19, x11
+    add x9, x24, x10
+    mov x1, x9
+    // j@cmdq_copy184 = ...
+    movz x9, #0x0, lsl #0
+    mov x0, x9
+    // loop (bound 32, proved)
+.Lloop2643:
+    cmp x0, #32
+    b.ge .Ldone2644
+    adrp x16, #0x55000
+    add x16, x16, #552
+    ldr x9, [x16, x0, lsl #3]
+    add x10, x1, x0
+    adrp x16, #0x56000
+    add x16, x16, #0
+    str x9, [x16, x10, lsl #3]
+    // j@cmdq_copy184 = ...
+    add x9, x0, #1
+    mov x0, x9
+    b .Lloop2643
+    // primitive dsb
+.Ldone2644:
+.Linl2642:
+    dsb sy
+    // end = ...
+    add x9, x19, #1
+    movz x10, #0x100, lsl #0
+    mul x9, x9, x10
+    mov x23, x9
+    // primitive dev_w32
+    movz x10, #0x88, lsl #0
+    adrp x16, #0x78000
+    add x16, x16, #32
+    ldr x16, [x16, #0]
+    add x16, x16, x10
+    str w23, [x16]
+    // k = ...
+    movz x9, #0x0, lsl #0
+    mov x21, x9
+    // loop (bound 50000000, proved)
+.Lloop2645:
+    movz x10, #0xf080, lsl #0
+    movk x10, #0x2fa, lsl #16
+    cmp x21, x10
+    b.ge .Ldone2646
+    // primitive dev_r32
+    movz x9, #0x90, lsl #0
+    adrp x16, #0x78000
+    add x16, x16, #32
+    ldr x16, [x16, #0]
+    add x16, x16, x9
+    ldr w9, [x16]
+    str x9, [sp, #24]
+    ldr x9, [sp, #24]
+    cmp x9, x23
+    b.ne .Lendif2648
+    movz x9, #0x1, lsl #0
+    mov x0, x9
+    b .Lepi_its_map
+    // k = ...
+.Lendif2648:
+    add x9, x21, #1
+    mov x21, x9
+    b .Lloop2645
+.Ldone2646:
+    movz x9, #0x0, lsl #0
+    mov x0, x9
+    b .Lepi_its_map
+.Lepi_its_map:
+    ldp x19, x20, [sp, #48]
+    ldp x21, x22, [sp, #64]
+    ldp x23, x24, [sp, #80]
+    ldp x25, x26, [sp, #96]
+    ldp x27, x28, [sp, #112]
+    ldp x29, x30, [sp, #128]
+    add sp, sp, #144
+    ret
+    // fn gic_find  meaning e1b87f31eea8  intents G-1
+gic_find:
+    sub sp, sp, #96
+    stp x29, x30, [sp, #80]
+    add x29, sp, #80
+    stp x19, x20, [sp, #0]
+    stp x21, x22, [sp, #16]
+    stp x23, x24, [sp, #32]
+    stp x25, x26, [sp, #48]
+    stp x27, x28, [sp, #64]
+    // rsdp = ...
+    movz x9, #0x5, lsl #0
+    adrp x16, #0x4000
+    add x16, x16, #912
+    ldr x9, [x16, x9, lsl #3]
+    movn x10, #0xffff, lsl #48
+    and x9, x9, x10
+    mov x27, x9
+    cmp x27, #0
+    b.ne .Lendif2650
+    movz x9, #0x0, lsl #0
+    movz x10, #0x0, lsl #0
+    movz x11, #0x0, lsl #0
+    mov x0, x9
+    mov x1, x10
+    mov x2, x11
+    b .Lepi_gic_find
+    // call acpi_find
+.Lendif2650:
+    movz x10, #0x5041, lsl #0
+    movk x10, #0x4349, lsl #16
+    mov x0, x27
+    mov x1, x10
+    bl acpi_find
+    mov x20, x0
+    cmp x20, #0
+    b.ne .Lendif2652
+    movz x9, #0x0, lsl #0
+    movz x10, #0x0, lsl #0
+    movz x11, #0x0, lsl #0
+    mov x0, x9
+    mov x1, x10
+    mov x2, x11
+    b .Lepi_gic_find
+    // primitive fw_r32
+.Lendif2652:
+    add x9, x20, #4
+    ldr w9, [x9]
+    mov x24, x9
+    // mlen = ...
+    movz x10, #0xffff, lsl #0
+    movk x10, #0xffff, lsl #16
+    and x9, x24, x10
+    mov x24, x9
+    movz x10, #0x1, lsl #16
+    cmp x24, x10
+    b.le .Lendif2654
+    // mlen = ...
+    movz x9, #0x1, lsl #16
+    mov x24, x9
+    // gicd = ...
+.Lendif2654:
+    movz x9, #0x0, lsl #0
+    mov x23, x9
+    // gicr = ...
+    movz x9, #0x0, lsl #0
+    mov x21, x9
+    // gits = ...
+    movz x9, #0x0, lsl #0
+    mov x22, x9
+    // off = ...
+    movz x9, #0x2c, lsl #0
+    mov x19, x9
+    // loop (bound 65791, proved)
+.Lloop2655:
+    add x9, x19, #2
+    cmp x9, x24
+    b.ge .Ldone2656
+    // primitive fw_r8
+    add x9, x20, x19
+    ldrb w9, [x9]
+    mov x25, x9
+    // primitive fw_r8
+    add x9, x20, x19
+    add x9, x9, #1
+    ldrb w9, [x9]
+    mov x26, x9
+    // t = ...
+    movz x10, #0xff, lsl #0
+    and x9, x25, x10
+    mov x25, x9
+    // l = ...
+    movz x10, #0xff, lsl #0
+    and x9, x26, x10
+    mov x26, x9
+    cmp x26, #2
+    b.ge .Lendif2658
+    b .Ldone2656
+.Lendif2658:
+    cmp x25, #12
+    b.ne .Lendif2660
+    // primitive fw_r64
+    add x9, x20, x19
+    add x9, x9, #8
+    ldr x9, [x9]
+    mov x23, x9
+    // gicd = ...
+    movn x10, #0xffff, lsl #48
+    and x9, x23, x10
+    mov x23, x9
+.Lendif2660:
+    cmp x25, #14
+    b.ne .Lendif2662
+    cmp x21, #0
+    b.ne .Lendif2662
+    // primitive fw_r64
+    add x9, x20, x19
+    add x9, x9, #4
+    ldr x9, [x9]
+    mov x21, x9
+    // gicr = ...
+    movn x10, #0xffff, lsl #48
+    and x9, x21, x10
+    mov x21, x9
+.Lendif2662:
+    cmp x25, #15
+    b.ne .Lendif2664
+    cmp x22, #0
+    b.ne .Lendif2664
+    // primitive fw_r64
+    add x9, x20, x19
+    add x9, x9, #8
+    ldr x9, [x9]
+    mov x22, x9
+    // gits = ...
+    movn x10, #0xffff, lsl #48
+    and x9, x22, x10
+    mov x22, x9
+    // off = ...
+.Lendif2664:
+    add x9, x19, x26
+    mov x19, x9
+    b .Lloop2655
+.Ldone2656:
+    mov x0, x23
+    mov x1, x21
+    mov x2, x22
+    b .Lepi_gic_find
+.Lepi_gic_find:
+    ldp x19, x20, [sp, #0]
+    ldp x21, x22, [sp, #16]
+    ldp x23, x24, [sp, #32]
+    ldp x25, x26, [sp, #48]
+    ldp x27, x28, [sp, #64]
+    ldp x29, x30, [sp, #80]
+    add sp, sp, #96
+    ret
+    // fn its_init  meaning 0f5907334542  intents G-2
+its_init:
+    sub sp, sp, #176
+    stp x29, x30, [sp, #160]
+    add x29, sp, #160
+    stp x19, x20, [sp, #80]
+    stp x21, x22, [sp, #96]
+    stp x23, x24, [sp, #112]
+    stp x25, x26, [sp, #128]
+    stp x27, x28, [sp, #144]
+    mov x21, x0
+    mov x25, x1
+    mov x26, x2
+    // call gic_find
+    bl gic_find
+    mov x23, x0
+    mov x19, x1
+    mov x20, x2
+    cmp x23, #0
+    b.eq .Ls2667
+    cmp x19, #0
+    b.eq .Ls2667
+    cmp x20, #0
+    b.ne .Lendif2666
+.Ls2667:
+    movn x9, #0x0, lsl #0
+    movz x10, #0x0, lsl #0
+    mov x0, x9
+    mov x1, x10
+    b .Lepi_its_init
+    // primitive dev_bind
+.Lendif2666:
+    adrp x16, #0x77000
+    add x16, x16, #16
+    str x23, [x16, #0]
+    // primitive dev_bind
+    adrp x16, #0x77000
+    add x16, x16, #24
+    str x19, [x16, #0]
+    // primitive dev_bind
+    adrp x16, #0x77000
+    add x16, x16, #32
+    str x20, [x16, #0]
+    // call gic_on
+    bl gic_on
+    mov x27, x0
+    cmp x27, #0
+    b.ne .Lendif2669
+    movn x9, #0x1, lsl #0
+    movz x10, #0x0, lsl #0
+    mov x0, x9
+    mov x1, x10
+    b .Lepi_its_init
+    // call lpi_on
+.Lendif2669:
+    movz x9, #0x0, lsl #0
+    mov x0, x9
+    bl lpi_on
+    mov x28, x0
+    cmp x28, #0
+    b.ne .Lendif2671
+    movn x9, #0x2, lsl #0
+    movz x10, #0x0, lsl #0
+    mov x0, x9
+    mov x1, x10
+    b .Lepi_its_init
+    // inlined its_rdbase  meaning 2fefd9d7dcb0
+.Lendif2671:
+    mov x0, x19
+    // primitive dev_r32
+    movz x9, #0x8, lsl #0
+    adrp x16, #0x77000
+    add x16, x16, #32
+    ldr x16, [x16, #0]
+    add x16, x16, x9
+    ldr w9, [x16]
+    mov x2, x9
+    movz x10, #0x8, lsl #16
+    and x9, x2, x10
+    cmp x9, #0
+    b.eq .Lendif2674
+    movz x10, #0xffff, lsl #16
+    movk x10, #0xffff, lsl #32
+    and x9, x0, x10
+    str x9, [sp, #24]
+    b .Linl2672
+    // primitive dev_r32
+.Lendif2674:
+    movz x9, #0x8, lsl #0
+    adrp x16, #0x77000
+    add x16, x16, #24
+    ldr x16, [x16, #0]
+    add x16, x16, x9
+    ldr w9, [x16]
+    mov x1, x9
+    movz x10, #0x8, lsl #0
+    lsr x9, x1, x10
+    movz x10, #0xffff, lsl #0
+    and x9, x9, x10
+    movz x10, #0x10, lsl #0
+    lsl x9, x9, x10
+    str x9, [sp, #24]
+    b .Linl2672
+    // call its_start
+.Linl2672:
+    bl its_start
+    str x0, [sp, #40]
+    mov x24, x1
+    ldr x9, [sp, #40]
+    cmp x9, #0
+    b.ne .Lendif2676
+    movn x9, #0x3, lsl #0
+    movz x10, #0x0, lsl #0
+    mov x0, x9
+    mov x1, x10
+    b .Lepi_its_init
+    // call its_map
+.Lendif2676:
+    ldr x10, [sp, #24]
+    movz x12, #0x0, lsl #0
+    mov x0, x24
+    mov x1, x10
+    mov x2, x21
+    mov x3, x12
+    mov x4, x26
+    bl its_map
+    str x0, [sp, #8]
+    ldr x9, [sp, #8]
+    cmp x9, #0
+    b.ne .Lendif2678
+    movn x9, #0x4, lsl #0
+    movz x10, #0x0, lsl #0
+    mov x0, x9
+    mov x1, x10
+    b .Lepi_its_init
+.Lendif2678:
+    cmp x25, #2
+    b.ne .Lendif2680
+    // primitive dev_r32
+    movz x9, #0x8, lsl #0
+    adrp x16, #0x77000
+    add x16, x16, #24
+    ldr x16, [x16, #0]
+    add x16, x16, x9
+    ldr w9, [x16]
+    str x9, [sp, #56]
+    // st = ...
+    movz x9, #0x2, lsl #16
+    str x9, [sp, #48]
+    ldr x9, [sp, #56]
+    movz x10, #0x2, lsl #0
+    and x9, x9, x10
+    cmp x9, #0
+    b.eq .Lendif2682
+    // st = ...
+    movz x9, #0x4, lsl #16
+    str x9, [sp, #48]
+    // f1 = ...
+.Lendif2682:
+    ldr x10, [sp, #48]
+    add x9, x19, x10
+    movn x10, #0xffff, lsl #48
+    and x9, x9, x10
+    mov x22, x9
+    // primitive dev_bind
+    adrp x16, #0x77000
+    add x16, x16, #24
+    str x22, [x16, #0]
+    // primitive dev_r32
+    movz x9, #0x14, lsl #0
+    adrp x16, #0x77000
+    add x16, x16, #24
+    ldr x16, [x16, #0]
+    add x16, x16, x9
+    ldr w9, [x16]
+    str x9, [sp, #64]
+    // primitive dev_w32
+    ldr x9, [sp, #64]
+    movz x10, #0xfffd, lsl #0
+    movk x10, #0xffff, lsl #16
+    and x9, x9, x10
+    movz x10, #0x14, lsl #0
+    adrp x16, #0x77000
+    add x16, x16, #24
+    ldr x16, [x16, #0]
+    add x16, x16, x10
+    str w9, [x16]
+    // inlined settle_gicr  meaning 049924e72cf5
+    // k@settle_gicr186 = ...
+    movz x9, #0x0, lsl #0
+    mov x0, x9
+    // loop (bound 50000000, proved)
+.Lloop2684:
+    movz x10, #0xf080, lsl #0
+    movk x10, #0x2fa, lsl #16
+    cmp x0, x10
+    b.ge .Ldone2685
+    // primitive dev_r32
+    movz x9, #0x14, lsl #0
+    adrp x16, #0x77000
+    add x16, x16, #24
+    ldr x16, [x16, #0]
+    add x16, x16, x9
+    ldr w9, [x16]
+    mov x1, x9
+    movz x10, #0x4, lsl #0
+    and x9, x1, x10
+    cmp x9, #0
+    b.ne .Lendif2687
+    movz x9, #0x1, lsl #0
+    str x9, [sp, #72]
+    b .Linl2683
+    // k@settle_gicr186 = ...
+.Lendif2687:
+    add x9, x0, #1
+    mov x0, x9
+    b .Lloop2684
+.Ldone2685:
+    movz x9, #0x0, lsl #0
+    str x9, [sp, #72]
+    b .Linl2683
+.Linl2683:
+    ldr x9, [sp, #72]
+    cmp x9, #0
+    b.ne .Lendif2689
+    movn x9, #0x1, lsl #0
+    movz x10, #0x0, lsl #0
+    mov x0, x9
+    mov x1, x10
+    b .Lepi_its_init
+    // call lpi_on
+.Lendif2689:
+    movz x9, #0x1, lsl #0
+    mov x0, x9
+    bl lpi_on
+    str x0, [sp, #0]
+    ldr x9, [sp, #0]
+    cmp x9, #0
+    b.ne .Lendif2691
+    movn x9, #0x2, lsl #0
+    movz x10, #0x0, lsl #0
+    mov x0, x9
+    mov x1, x10
+    b .Lepi_its_init
+    // inlined its_rdbase  meaning 2fefd9d7dcb0
+.Lendif2691:
+    mov x0, x22
+    // primitive dev_r32
+    movz x9, #0x8, lsl #0
+    adrp x16, #0x77000
+    add x16, x16, #32
+    ldr x16, [x16, #0]
+    add x16, x16, x9
+    ldr w9, [x16]
+    mov x2, x9
+    movz x10, #0x8, lsl #16
+    and x9, x2, x10
+    cmp x9, #0
+    b.eq .Lendif2694
+    movz x10, #0xffff, lsl #16
+    movk x10, #0xffff, lsl #32
+    and x9, x0, x10
+    str x9, [sp, #32]
+    b .Linl2692
+    // primitive dev_r32
+.Lendif2694:
+    movz x9, #0x8, lsl #0
+    adrp x16, #0x77000
+    add x16, x16, #24
+    ldr x16, [x16, #0]
+    add x16, x16, x9
+    ldr w9, [x16]
+    mov x1, x9
+    movz x10, #0x8, lsl #0
+    lsr x9, x1, x10
+    movz x10, #0xffff, lsl #0
+    and x9, x9, x10
+    movz x10, #0x10, lsl #0
+    lsl x9, x9, x10
+    str x9, [sp, #32]
+    b .Linl2692
+    // call its_map
+.Linl2692:
+    ldr x10, [sp, #32]
+    movz x12, #0x1, lsl #0
+    movz x13, #0x0, lsl #0
+    mov x0, x24
+    mov x1, x10
+    mov x2, x21
+    mov x3, x12
+    mov x4, x13
+    bl its_map
+    str x0, [sp, #16]
+    ldr x9, [sp, #16]
+    cmp x9, #0
+    b.ne .Lendif2696
+    movn x9, #0x4, lsl #0
+    movz x10, #0x0, lsl #0
+    mov x0, x9
+    mov x1, x10
+    b .Lepi_its_init
+.Lendif2696:
+.Lendif2680:
+    movz x9, #0x1, lsl #0
+    movn x11, #0xffff, lsl #48
+    and x10, x20, x11
+    movz x11, #0x40, lsl #0
+    movk x11, #0x1, lsl #16
+    add x10, x10, x11
+    mov x0, x9
+    mov x1, x10
+    b .Lepi_its_init
+.Lepi_its_init:
+    ldp x19, x20, [sp, #80]
+    ldp x21, x22, [sp, #96]
+    ldp x23, x24, [sp, #112]
+    ldp x25, x26, [sp, #128]
+    ldp x27, x28, [sp, #144]
+    ldp x29, x30, [sp, #160]
+    add sp, sp, #176
+    ret
+    // fn msix_find  meaning 1f8c9e85d2bd  intents I-1
+msix_find:
+    sub sp, sp, #96
+    stp x29, x30, [sp, #80]
+    add x29, sp, #80
+    stp x19, x20, [sp, #0]
+    stp x21, x22, [sp, #16]
+    stp x23, x24, [sp, #32]
+    stp x25, x26, [sp, #48]
+    stp x27, x28, [sp, #64]
+    // rsdp = ...
+    movz x9, #0x5, lsl #0
+    adrp x16, #0x3000
+    add x16, x16, #912
+    ldr x9, [x16, x9, lsl #3]
+    movn x10, #0xffff, lsl #48
+    and x9, x9, x10
+    mov x27, x9
+    cmp x27, #0
+    b.ne .Lendif2698
+    movz x9, #0x0, lsl #0
+    movz x10, #0x0, lsl #0
+    mov x0, x9
+    mov x1, x10
+    b .Lepi_msix_find
+    // call acpi_find
+.Lendif2698:
+    movz x10, #0x434d, lsl #0
+    movk x10, #0x4746, lsl #16
+    mov x0, x27
+    mov x1, x10
+    bl acpi_find
+    mov x26, x0
+    cmp x26, #0
+    b.ne .Lendif2700
+    movz x9, #0x0, lsl #0
+    movz x10, #0x0, lsl #0
+    mov x0, x9
+    mov x1, x10
+    b .Lepi_msix_find
+    // primitive fw_r64
+.Lendif2700:
+    add x9, x26, #44
+    ldr x9, [x9]
+    mov x23, x9
+    // ecam = ...
+    movn x10, #0xffff, lsl #48
+    and x9, x23, x10
+    mov x23, x9
+    // primitive dev_bind
+    adrp x16, #0x77000
+    add x16, x16, #0
+    str x23, [x16, #0]
+    // dev = ...
+    movz x9, #0x0, lsl #0
+    mov x19, x9
+    // loop (bound 32, proved)
+.Lloop2701:
+    cmp x19, #32
+    b.ge .Ldone2702
+    // primitive dev_r32
+    movz x9, #0x0, lsl #0
+    movz x10, #0x10, lsl #16
+    mul x9, x9, x10
+    movz x11, #0x8000, lsl #0
+    mul x10, x19, x11
+    add x9, x9, x10
+    add x9, x9, #0
+    adrp x16, #0x77000
+    add x16, x16, #0
+    ldr x16, [x16, #0]
+    add x16, x16, x9
+    ldr w9, [x16]
+    mov x25, x9
+    // did = ...
+    movz x10, #0x10, lsl #0
+    lsr x9, x25, x10
+    movz x10, #0xffff, lsl #0
+    and x9, x9, x10
+    mov x22, x9
+    movz x10, #0xffff, lsl #0
+    and x9, x25, x10
+    movz x10, #0x1d0f, lsl #0
+    cmp x9, x10
+    b.ne .Lendif2704
+    cmp x22, #3778
+    b.eq .Ls2705
+    movz x10, #0x1ec2, lsl #0
+    cmp x22, x10
+    b.eq .Ls2705
+    movz x10, #0xec20, lsl #0
+    cmp x22, x10
+    b.eq .Ls2706
+    movz x10, #0xec21, lsl #0
+    cmp x22, x10
+    b.ne .Lendif2704
+    // primitive dev_r32
+.Ls2706:
+.Ls2705:
+    movz x9, #0x0, lsl #0
+    movz x10, #0x10, lsl #16
+    mul x9, x9, x10
+    movz x11, #0x8000, lsl #0
+    mul x10, x19, x11
+    add x9, x9, x10
+    add x9, x9, #52
+    adrp x16, #0x77000
+    add x16, x16, #0
+    ldr x16, [x16, #0]
+    add x16, x16, x9
+    ldr w9, [x16]
+    mov x28, x9
+    // ptr = ...
+    movz x10, #0xfc, lsl #0
+    and x9, x28, x10
+    mov x20, x9
+    // k = ...
+    movz x9, #0x0, lsl #0
+    mov x21, x9
+    // loop (bound 48, proved)
+.Lloop2707:
+    cmp x21, #48
+    b.ge .Ldone2708
+    cmp x20, #0
+    b.eq .Ldone2708
+    // primitive dev_r32
+    movz x9, #0x0, lsl #0
+    movz x10, #0x10, lsl #16
+    mul x9, x9, x10
+    movz x11, #0x8000, lsl #0
+    mul x10, x19, x11
+    add x9, x9, x10
+    add x9, x9, x20
+    adrp x16, #0x77000
+    add x16, x16, #0
+    ldr x16, [x16, #0]
+    add x16, x16, x9
+    ldr w9, [x16]
+    mov x24, x9
+    movz x10, #0xff, lsl #0
+    and x9, x24, x10
+    cmp x9, #17
+    b.ne .Lendif2710
+    movz x10, #0x8, lsl #0
+    mul x9, x19, x10
+    movz x10, #0x0, lsl #0
+    movz x11, #0x10, lsl #16
+    mul x10, x10, x11
+    movz x12, #0x8000, lsl #0
+    mul x11, x19, x12
+    add x10, x10, x11
+    add x10, x10, x20
+    mov x0, x9
+    mov x1, x10
+    b .Lepi_msix_find
+    // ptr = ...
+.Lendif2710:
+    movz x10, #0x8, lsl #0
+    lsr x9, x24, x10
+    movz x10, #0xfc, lsl #0
+    and x9, x9, x10
+    mov x20, x9
+    // k = ...
+    add x9, x21, #1
+    mov x21, x9
+    b .Lloop2707
+    // dev = ...
+.Ldone2708:
+.Lendif2704:
+    add x9, x19, #1
+    mov x19, x9
+    b .Lloop2701
+.Ldone2702:
+    movz x9, #0x0, lsl #0
+    movz x10, #0x0, lsl #0
+    mov x0, x9
+    mov x1, x10
+    b .Lepi_msix_find
+.Lepi_msix_find:
+    ldp x19, x20, [sp, #0]
+    ldp x21, x22, [sp, #16]
+    ldp x23, x24, [sp, #32]
+    ldp x25, x26, [sp, #48]
+    ldp x27, x28, [sp, #64]
+    ldp x29, x30, [sp, #80]
+    add sp, sp, #96
+    ret
+    // fn msix_enable  meaning c045e905ad5b  intents I-1
+msix_enable:
+    sub sp, sp, #128
+    stp x29, x30, [sp, #112]
+    add x29, sp, #112
+    stp x19, x20, [sp, #32]
+    stp x21, x22, [sp, #48]
+    stp x23, x24, [sp, #64]
+    stp x25, x26, [sp, #80]
+    stp x27, x28, [sp, #96]
+    mov x19, x0
+    mov x22, x1
+    mov x23, x2
+    str x3, [sp, #8]
+    // primitive dev_r32
+    adrp x16, #0x77000
+    add x16, x16, #0
+    ldr x16, [x16, #0]
+    add x16, x16, x19
+    ldr w9, [x16]
+    mov x27, x9
+    movz x10, #0x10, lsl #0
+    lsr x9, x27, x10
+    movz x10, #0x7ff, lsl #0
+    and x9, x9, x10
+    cmp x9, x22
+    b.ge .Lendif2712
+    movz x9, #0x0, lsl #0
+    mov x0, x9
+    b .Lepi_msix_enable
+    // fn = ...
+.Lendif2712:
+    movz x10, #0xf000, lsl #0
+    movk x10, #0xfff, lsl #16
+    and x9, x19, x10
+    mov x21, x9
+    // primitive dev_r32
+    add x9, x21, #4
+    adrp x16, #0x77000
+    add x16, x16, #0
+    ldr x16, [x16, #0]
+    add x16, x16, x9
+    ldr w9, [x16]
+    str x9, [sp, #24]
+    // primitive dev_w32
+    ldr x9, [sp, #24]
+    movz x10, #0xffff, lsl #0
+    and x9, x9, x10
+    movz x10, #0x6, lsl #0
+    orr x9, x9, x10
+    add x10, x21, #4
+    adrp x16, #0x77000
+    add x16, x16, #0
+    ldr x16, [x16, #0]
+    add x16, x16, x10
+    str w9, [x16]
+    // primitive dev_r32
+    add x9, x19, #4
+    adrp x16, #0x77000
+    add x16, x16, #0
+    ldr x16, [x16, #0]
+    add x16, x16, x9
+    ldr w9, [x16]
+    str x9, [sp, #0]
+    // bir = ...
+    ldr x9, [sp, #0]
+    movz x10, #0x7, lsl #0
+    and x9, x9, x10
+    mov x25, x9
+    cmp x25, #5
+    b.le .Lendif2714
+    movz x9, #0x0, lsl #0
+    mov x0, x9
+    b .Lepi_msix_enable
+    // br = ...
+.Lendif2714:
+    add x9, x21, #16
+    movz x11, #0x4, lsl #0
+    mul x10, x25, x11
+    add x9, x9, x10
+    mov x26, x9
+    // primitive dev_r32
+    adrp x16, #0x77000
+    add x16, x16, #0
+    ldr x16, [x16, #0]
+    add x16, x16, x26
+    ldr w9, [x16]
+    mov x24, x9
+    // b1 = ...
+    movz x9, #0x0, lsl #0
+    str x9, [sp, #16]
+    movz x10, #0x6, lsl #0
+    and x9, x24, x10
+    cmp x9, #4
+    b.ne .Lendif2716
+    // primitive dev_r32
+    add x9, x26, #4
+    adrp x16, #0x77000
+    add x16, x16, #0
+    ldr x16, [x16, #0]
+    add x16, x16, x9
+    ldr w9, [x16]
+    str x9, [sp, #16]
+    // pa = ...
+.Lendif2716:
+    movz x10, #0xfff0, lsl #0
+    movk x10, #0xffff, lsl #16
+    and x9, x24, x10
+    ldr x10, [sp, #16]
+    movz x11, #0xffff, lsl #0
+    and x10, x10, x11
+    movz x11, #0x20, lsl #0
+    lsl x10, x10, x11
+    orr x9, x9, x10
+    ldr x10, [sp, #0]
+    movz x11, #0xfff8, lsl #0
+    movk x11, #0xffff, lsl #16
+    and x10, x10, x11
+    add x9, x9, x10
+    movn x10, #0xffff, lsl #48
+    and x9, x9, x10
+    mov x28, x9
+    cmp x28, #0
+    b.ne .Lendif2718
+    movz x9, #0x0, lsl #0
+    mov x0, x9
+    b .Lepi_msix_enable
+    // primitive dev_bind
+.Lendif2718:
+    adrp x16, #0x77000
+    add x16, x16, #40
+    str x28, [x16, #0]
+    // e = ...
+    movz x10, #0x10, lsl #0
+    mul x9, x22, x10
+    mov x20, x9
+    // primitive dev_w32
+    movz x10, #0xffff, lsl #0
+    movk x10, #0xffff, lsl #16
+    and x9, x23, x10
+    adrp x16, #0x77000
+    add x16, x16, #40
+    ldr x16, [x16, #0]
+    add x16, x16, x20
+    str w9, [x16]
+    // primitive dev_w32
+    movz x10, #0x20, lsl #0
+    lsr x9, x23, x10
+    movz x10, #0xffff, lsl #0
+    movk x10, #0xffff, lsl #16
+    and x9, x9, x10
+    add x10, x20, #4
+    adrp x16, #0x77000
+    add x16, x16, #40
+    ldr x16, [x16, #0]
+    add x16, x16, x10
+    str w9, [x16]
+    // primitive dev_w32
+    ldr x9, [sp, #8]
+    add x10, x20, #8
+    adrp x16, #0x77000
+    add x16, x16, #40
+    ldr x16, [x16, #0]
+    add x16, x16, x10
+    str w9, [x16]
+    // primitive dev_w32
+    movz x9, #0x0, lsl #0
+    add x10, x20, #12
+    adrp x16, #0x77000
+    add x16, x16, #40
+    ldr x16, [x16, #0]
+    add x16, x16, x10
+    str w9, [x16]
+    // primitive dsb
+    dsb sy
+    // primitive dev_w32
+    movz x10, #0xffff, lsl #0
+    movk x10, #0x3fff, lsl #16
+    and x9, x27, x10
+    movz x10, #0x8000, lsl #16
+    orr x9, x9, x10
+    adrp x16, #0x77000
+    add x16, x16, #0
+    ldr x16, [x16, #0]
+    add x16, x16, x19
+    str w9, [x16]
+    movz x9, #0x1, lsl #0
+    mov x0, x9
+    b .Lepi_msix_enable
+.Lepi_msix_enable:
+    ldp x19, x20, [sp, #32]
+    ldp x21, x22, [sp, #48]
+    ldp x23, x24, [sp, #64]
+    ldp x25, x26, [sp, #80]
+    ldp x27, x28, [sp, #96]
+    ldp x29, x30, [sp, #112]
+    add sp, sp, #128
     ret
     // fn tx_postg  meaning 26925560362b  intents N-4
 tx_postg:
@@ -32391,26 +34802,26 @@ tx_postg:
     mov x3, x26
     str x27, [sp, #16]
     mov x2, x28
-    // tl@txq_postg0168 = ...
+    // tl@txq_postg0188 = ...
     movz x9, #0x2, lsl #0
-    ldr x16, [x18, #96]
+    ldr x16, [x18, #104]
     ldr x9, [x16, x9, lsl #3]
     movz x10, #0xffff, lsl #0
     and x9, x9, x10
     mov x19, x9
-    // need@txq_postg0168 = ...
+    // need@txq_postg0188 = ...
     movz x9, #0x1, lsl #0
     mov x6, x9
     movz x9, #0xa, lsl #0
-    ldr x16, [x18, #96]
+    ldr x16, [x18, #104]
     ldr x9, [x16, x9, lsl #3]
     cmp x9, #1
-    b.ne .Lendif2549
-    // need@txq_postg0168 = ...
+    b.ne .Lendif2721
+    // need@txq_postg0188 = ...
     movz x9, #0x0, lsl #0
     mov x6, x9
-    // ms@txq_postg0168 = ...
-.Lendif2549:
+    // ms@txq_postg0188 = ...
+.Lendif2721:
     movz x10, #0x3ff, lsl #0
     and x9, x19, x10
     mov x22, x9
@@ -32418,78 +34829,78 @@ tx_postg:
     movz x11, #0x3ff, lsl #0
     and x10, x10, x11
     cmp x3, x10
-    b.eq .Lendif2551
+    b.eq .Lendif2723
     movz x9, #0x0, lsl #0
     str x9, [sp, #24]
-    b .Linl2547
-.Lendif2551:
+    b .Linl2719
+.Lendif2723:
     cmp x6, #1
-    b.ne .Lendif2553
-    ldr x16, [x18, #712]
+    b.ne .Lendif2725
+    ldr x16, [x18, #752]
     ldrb w9, [x16, x22]
     cmp x9, #0
-    b.eq .Lendif2553
+    b.eq .Lendif2725
     movz x9, #0x0, lsl #0
     str x9, [sp, #24]
-    b .Linl2547
-    // f@txq_postg0168 = ...
-.Lendif2553:
+    b .Linl2719
+    // f@txq_postg0188 = ...
+.Lendif2725:
     movz x9, #0x1, lsl #0
     mov x0, x9
     // loop (bound 3, proved)
-.Lloop2554:
+.Lloop2726:
     cmp x0, x2
-    b.gt .Ldone2555
+    b.gt .Ldone2727
     add x9, x3, x0
     movz x10, #0x3ff, lsl #0
     and x9, x9, x10
-    ldr x16, [x18, #712]
+    ldr x16, [x18, #752]
     ldrb w9, [x16, x9]
     cmp x9, #0
-    b.eq .Lendif2557
+    b.eq .Lendif2729
     movz x9, #0x0, lsl #0
     str x9, [sp, #24]
-    b .Linl2547
-    // fx@txq_postg0168 = ...
-.Lendif2557:
+    b .Linl2719
+    // fx@txq_postg0188 = ...
+.Lendif2729:
     sub x9, x0, #1
-    ldr x16, [x18, #144]
+    ldr x16, [x18, #152]
     ldr x9, [x16, x9, lsl #3]
     mov x1, x9
     movn x10, #0x0, lsl #0
     cmp x1, x10
-    b.eq .Lendif2559
+    b.eq .Lendif2731
     cmp x1, #0
-    b.lt .Ls2562
+    b.lt .Ls2734
     movz x10, #0x6918, lsl #0
     movk x10, #0x5, lsl #16
     cmp x1, x10
-    b.lt .Lendif2561
-.Ls2562:
+    b.lt .Lendif2733
+.Ls2734:
     movz x9, #0x0, lsl #0
     str x9, [sp, #24]
-    b .Linl2547
-.Lendif2561:
-    ldr x16, [x18, #448]
+    b .Linl2719
+.Lendif2733:
+    ldr x16, [x18, #464]
     ldr w9, [x16, x1, lsl #2]
     cmp x9, #256
-    b.ge .Lendif2564
+    b.ge .Lendif2736
     movz x9, #0x0, lsl #0
     str x9, [sp, #24]
-    b .Linl2547
-    // f@txq_postg0168 = ...
-.Lendif2564:
-.Lendif2559:
+    b .Linl2719
+    // f@txq_postg0188 = ...
+.Lendif2736:
+.Lendif2731:
     add x9, x0, #1
     mov x0, x9
-    b .Lloop2554
-    // first@txq_postg0168 = ...
-.Ldone2555:
+    b .Lloop2726
+    // first@txq_postg0188 = ...
+.Ldone2727:
     movz x9, #0x400, lsl #16
     str x9, [sp, #0]
     cmp x6, #1
-    b.ne .Lendif2566
-    // m@txq_postg0168 = ...
+    b.ne .Lendif2738
+    // m@txq_postg0188 = ...
     movz x10, #0x4, lsl #0
     mul x9, x22, x10
     mov x5, x9
@@ -32504,57 +34915,57 @@ tx_postg:
     movz x11, #0x18, lsl #0
     lsl x10, x10, x11
     orr x9, x9, x10
-    ldr x16, [x18, #616]
+    ldr x16, [x18, #640]
     str w9, [x16, x5, lsl #2]
     movz x9, #0x0, lsl #0
     add x10, x5, #1
-    ldr x16, [x18, #616]
+    ldr x16, [x18, #640]
     str w9, [x16, x10, lsl #2]
     movz x9, #0xe14, lsl #0
     movk x9, #0x5, lsl #16
     add x10, x5, #2
-    ldr x16, [x18, #616]
+    ldr x16, [x18, #640]
     str w9, [x16, x10, lsl #2]
     movz x9, #0x0, lsl #0
     add x10, x5, #3
-    ldr x16, [x18, #616]
+    ldr x16, [x18, #640]
     str w9, [x16, x10, lsl #2]
     movz x9, #0x2, lsl #0
-    ldr x16, [x18, #712]
+    ldr x16, [x18, #752]
     strb w9, [x16, x22]
     movz x9, #0x1, lsl #0
     movz x10, #0xa, lsl #0
-    ldr x16, [x18, #96]
+    ldr x16, [x18, #104]
     str x9, [x16, x10, lsl #3]
-    // first@txq_postg0168 = ...
+    // first@txq_postg0188 = ...
     movz x9, #0x0, lsl #0
     str x9, [sp, #0]
-    // dt@txq_postg0168 = ...
-.Lendif2566:
+    // dt@txq_postg0188 = ...
+.Lendif2738:
     add x9, x19, x6
     movz x10, #0xffff, lsl #0
     and x9, x9, x10
     mov x20, x9
-    // a@txq_postg0168 = ...
+    // a@txq_postg0188 = ...
     movz x10, #0x2400, lsl #0
     mul x9, x3, x10
-    ldr x16, [x18, #704]
+    ldr x16, [x18, #744]
     add x16, x16, x9
     mov x9, x16
     mov x23, x9
-    // s@txq_postg0168 = ...
+    // s@txq_postg0188 = ...
     movz x10, #0x4, lsl #0
     mul x9, x3, x10
     mov x7, x9
-    // last@txq_postg0168 = ...
+    // last@txq_postg0188 = ...
     movz x9, #0x800, lsl #16
     str x9, [sp, #8]
     cmp x2, #0
-    b.le .Lendif2568
-    // last@txq_postg0168 = ...
+    b.le .Lendif2740
+    // last@txq_postg0188 = ...
     movz x9, #0x0, lsl #0
     str x9, [sp, #8]
-.Lendif2568:
+.Lendif2740:
     ldr x9, [sp, #16]
     ldr x10, [sp, #0]
     ldr x11, [sp, #8]
@@ -32571,7 +34982,7 @@ tx_postg:
     movz x11, #0x18, lsl #0
     lsl x10, x10, x11
     orr x9, x9, x10
-    ldr x16, [x18, #616]
+    ldr x16, [x18, #640]
     str w9, [x16, x7, lsl #2]
     movz x10, #0x16, lsl #0
     lsl x9, x3, x10
@@ -32579,87 +34990,87 @@ tx_postg:
     movk x10, #0x2, lsl #16
     orr x9, x9, x10
     add x10, x7, #1
-    ldr x16, [x18, #616]
+    ldr x16, [x18, #640]
     str w9, [x16, x10, lsl #2]
     movz x10, #0xffff, lsl #0
     movk x10, #0xffff, lsl #16
     and x9, x23, x10
     add x10, x7, #2
-    ldr x16, [x18, #616]
+    ldr x16, [x18, #640]
     str w9, [x16, x10, lsl #2]
     movz x10, #0x20, lsl #0
     lsr x9, x23, x10
     movz x10, #0xffff, lsl #0
     and x9, x9, x10
     add x10, x7, #3
-    ldr x16, [x18, #616]
+    ldr x16, [x18, #640]
     str w9, [x16, x10, lsl #2]
     movz x9, #0x1, lsl #0
-    ldr x16, [x18, #712]
+    ldr x16, [x18, #752]
     strb w9, [x16, x3]
-    // f@txq_postg0168 = ...
+    // f@txq_postg0188 = ...
     movz x9, #0x1, lsl #0
     mov x0, x9
     // loop (bound 3, proved)
-.Lloop2569:
+.Lloop2741:
     cmp x0, x2
-    b.gt .Ldone2570
-    // e@txq_postg0168 = ...
+    b.gt .Ldone2742
+    // e@txq_postg0188 = ...
     add x9, x3, x0
     movz x10, #0x3ff, lsl #0
     and x9, x9, x10
     mov x4, x9
-    // i@txq_postg0168 = ...
+    // i@txq_postg0188 = ...
     sub x9, x0, #1
     mov x21, x9
-    // fl@txq_postg0168 = ...
-    ldr x16, [x18, #136]
+    // fl@txq_postg0188 = ...
+    ldr x16, [x18, #144]
     ldr w9, [x16, x21, lsl #2]
     movz x10, #0xffff, lsl #0
     and x9, x9, x10
     mov x25, x9
     cmp x0, x2
-    b.ne .Lendif2572
-    // fl@txq_postg0168 = ...
+    b.ne .Lendif2744
+    // fl@txq_postg0188 = ...
     movz x10, #0x800, lsl #16
     orr x9, x25, x10
     mov x25, x9
-    // fa@txq_postg0168 = ...
-.Lendif2572:
-    ldr x16, [x18, #128]
+    // fa@txq_postg0188 = ...
+.Lendif2744:
+    ldr x16, [x18, #136]
     ldr x9, [x16, x21, lsl #3]
     movn x10, #0xffff, lsl #48
     and x9, x9, x10
     mov x24, x9
-    // fx@txq_postg0168 = ...
-    ldr x16, [x18, #144]
+    // fx@txq_postg0188 = ...
+    ldr x16, [x18, #152]
     ldr x9, [x16, x21, lsl #3]
     mov x1, x9
     movn x10, #0x0, lsl #0
     cmp x1, x10
-    b.eq .Lendif2574
+    b.eq .Lendif2746
     cmp x1, #0
-    b.lt .Ls2577
+    b.lt .Ls2749
     movz x10, #0x6918, lsl #0
     movk x10, #0x5, lsl #16
     cmp x1, x10
-    b.lt .Lelse2575
-    // fx@txq_postg0168 = ...
-.Ls2577:
+    b.lt .Lelse2747
+    // fx@txq_postg0188 = ...
+.Ls2749:
     movn x9, #0x0, lsl #0
     mov x1, x9
-    b .Lendif2576
-.Lelse2575:
-    ldr x16, [x18, #448]
+    b .Lendif2748
+.Lelse2747:
+    ldr x16, [x18, #464]
     ldr w9, [x16, x1, lsl #2]
     cmp x9, #256
-    b.ge .Lendif2579
-    // fx@txq_postg0168 = ...
+    b.ge .Lendif2751
+    // fx@txq_postg0188 = ...
     movn x9, #0x0, lsl #0
     mov x1, x9
-.Lendif2579:
-.Lendif2576:
-.Lendif2574:
+.Lendif2751:
+.Lendif2748:
+.Lendif2746:
     movz x10, #0x1, lsl #0
     add x11, x20, x0
     movz x12, #0xffff, lsl #0
@@ -32674,13 +35085,13 @@ tx_postg:
     orr x9, x25, x10
     movz x11, #0x4, lsl #0
     mul x10, x4, x11
-    ldr x16, [x18, #616]
+    ldr x16, [x18, #640]
     str w9, [x16, x10, lsl #2]
     movz x9, #0x0, lsl #0
     movz x11, #0x4, lsl #0
     mul x10, x4, x11
     add x10, x10, #1
-    ldr x16, [x18, #616]
+    ldr x16, [x18, #640]
     str w9, [x16, x10, lsl #2]
     movz x10, #0xffff, lsl #0
     movk x10, #0xffff, lsl #16
@@ -32688,7 +35099,7 @@ tx_postg:
     movz x11, #0x4, lsl #0
     mul x10, x4, x11
     add x10, x10, #2
-    ldr x16, [x18, #616]
+    ldr x16, [x18, #640]
     str w9, [x16, x10, lsl #2]
     movz x10, #0x20, lsl #0
     lsr x9, x24, x10
@@ -32697,29 +35108,29 @@ tx_postg:
     movz x11, #0x4, lsl #0
     mul x10, x4, x11
     add x10, x10, #3
-    ldr x16, [x18, #616]
+    ldr x16, [x18, #640]
     str w9, [x16, x10, lsl #2]
     movz x9, #0x3, lsl #0
-    ldr x16, [x18, #712]
+    ldr x16, [x18, #752]
     strb w9, [x16, x4]
     ldr x16, [x18, #88]
     str x1, [x16, x4, lsl #3]
-    // f@txq_postg0168 = ...
+    // f@txq_postg0188 = ...
     add x9, x0, #1
     mov x0, x9
-    b .Lloop2569
-.Ldone2570:
+    b .Lloop2741
+.Ldone2742:
     add x9, x20, #1
     add x9, x9, x2
     movz x10, #0xffff, lsl #0
     and x9, x9, x10
     movz x10, #0x2, lsl #0
-    ldr x16, [x18, #96]
+    ldr x16, [x18, #104]
     str x9, [x16, x10, lsl #3]
     movz x9, #0x1, lsl #0
     str x9, [sp, #24]
-    b .Linl2547
-.Linl2547:
+    b .Linl2719
+.Linl2719:
     ldr x9, [sp, #24]
     mov x0, x9
     b .Lepi_tx_postg
@@ -32749,49 +35160,49 @@ stream_gather:
     str x4, [sp, #112]
     movn x9, #0x0, lsl #0
     movz x10, #0x0, lsl #0
-    ldr x16, [x18, #144]
+    ldr x16, [x18, #152]
     str x9, [x16, x10, lsl #3]
     movn x9, #0x0, lsl #0
     movz x10, #0x1, lsl #0
-    ldr x16, [x18, #144]
+    ldr x16, [x18, #152]
     str x9, [x16, x10, lsl #3]
     movn x9, #0x0, lsl #0
     movz x10, #0x2, lsl #0
-    ldr x16, [x18, #144]
+    ldr x16, [x18, #152]
     str x9, [x16, x10, lsl #3]
     // inlined stream_seek  meaning ca8cbd4a2d28
     mov x1, x25
     ldr x9, [sp, #96]
     str x9, [sp, #104]
-    // h@stream_seek169 = ...
-    ldr x16, [x18, #440]
+    // h@stream_seek189 = ...
+    ldr x16, [x18, #456]
     ldr w9, [x16, x1, lsl #2]
     mov x7, x9
-    // cnt@stream_seek169 = ...
-    ldr x16, [x18, #432]
+    // cnt@stream_seek189 = ...
+    ldr x16, [x18, #448]
     ldr w9, [x16, x1, lsl #2]
     mov x2, x9
     cmp x2, #32
-    b.le .Lendif2582
-    // cnt@stream_seek169 = ...
+    b.le .Lendif2754
+    // cnt@stream_seek189 = ...
     movz x9, #0x20, lsl #0
     mov x2, x9
-    // rpos@stream_seek169 = ...
-.Lendif2582:
-    ldr x16, [x18, #680]
+    // rpos@stream_seek189 = ...
+.Lendif2754:
+    ldr x16, [x18, #720]
     ldr w9, [x16, x1, lsl #2]
     mov x5, x9
-    // q@stream_seek169 = ...
+    // q@stream_seek189 = ...
     movz x9, #0x0, lsl #0
     mov x0, x9
-    // off@stream_seek169 = ...
+    // off@stream_seek189 = ...
     ldr x9, [sp, #104]
     mov x4, x9
     // loop (bound 32, proved)
-.Lloop2583:
+.Lloop2755:
     cmp x0, x2
-    b.ge .Ldone2584
-    // s@stream_seek169 = ...
+    b.ge .Ldone2756
+    // s@stream_seek189 = ...
     movz x10, #0x20, lsl #0
     mul x9, x1, x10
     add x10, x7, x0
@@ -32799,54 +35210,54 @@ stream_gather:
     and x10, x10, x11
     add x9, x9, x10
     mov x6, x9
-    // len@stream_seek169 = ...
-    ldr x16, [x18, #472]
+    // len@stream_seek189 = ...
+    ldr x16, [x18, #488]
     ldr w9, [x16, x6, lsl #2]
     mov x3, x9
     cmp x4, x3
-    b.ge .Lendif2586
-    b .Ldone2584
-    // off@stream_seek169 = ...
-.Lendif2586:
+    b.ge .Lendif2758
+    b .Ldone2756
+    // off@stream_seek189 = ...
+.Lendif2758:
     sub x9, x4, x3
     mov x4, x9
-    ldr x16, [x18, #464]
+    ldr x16, [x18, #480]
     ldr x9, [x16, x6, lsl #3]
     movn x10, #0x0, lsl #0
     cmp x9, x10
-    b.ne .Lendif2588
-    // rpos@stream_seek169 = ...
+    b.ne .Lendif2760
+    // rpos@stream_seek189 = ...
     add x9, x5, x3
     movz x10, #0xffff, lsl #0
     movk x10, #0xffff, lsl #16
     and x9, x9, x10
     mov x5, x9
-    // q@stream_seek169 = ...
-.Lendif2588:
+    // q@stream_seek189 = ...
+.Lendif2760:
     add x9, x0, #1
     mov x0, x9
-    b .Lloop2583
-.Ldone2584:
+    b .Lloop2755
+.Ldone2756:
     mov x9, x0
     mov x10, x4
     mov x11, x5
     mov x24, x9
     mov x27, x10
     str x11, [sp, #48]
-    b .Linl2580
+    b .Linl2752
     // cnt = ...
-.Linl2580:
-    ldr x16, [x18, #432]
+.Linl2752:
+    ldr x16, [x18, #448]
     ldr w9, [x16, x25, lsl #2]
     mov x26, x9
     cmp x26, #32
-    b.le .Lendif2590
+    b.le .Lendif2762
     // cnt = ...
     movz x9, #0x20, lsl #0
     mov x26, x9
     // h = ...
-.Lendif2590:
-    ldr x16, [x18, #440]
+.Lendif2762:
+    ldr x16, [x18, #456]
     ldr w9, [x16, x25, lsl #2]
     str x9, [sp, #88]
     // cb = ...
@@ -32863,7 +35274,7 @@ stream_gather:
     movz x9, #0x0, lsl #0
     str x9, [sp, #64]
     cmp x24, x26
-    b.ge .Lendif2592
+    b.ge .Lendif2764
     // sl = ...
     movz x10, #0x20, lsl #0
     mul x9, x25, x10
@@ -32874,22 +35285,22 @@ stream_gather:
     add x9, x9, x10
     mov x28, x9
     // len = ...
-    ldr x16, [x18, #472]
+    ldr x16, [x18, #488]
     ldr w9, [x16, x28, lsl #2]
     str x9, [sp, #24]
     // x = ...
-    ldr x16, [x18, #464]
+    ldr x16, [x18, #480]
     ldr x9, [x16, x28, lsl #3]
     str x9, [sp, #72]
     // pb = ...
-    ldr x16, [x18, #424]
+    ldr x16, [x18, #440]
     ldr x9, [x16, x28, lsl #3]
     movn x10, #0xff00, lsl #32
     movk x10, #0x0, lsl #48
     and x9, x9, x10
     str x9, [sp, #64]
     // j = ...
-.Lendif2592:
+.Lendif2764:
     movz x9, #0x0, lsl #0
     mov x22, x9
     // n0 = ...
@@ -32902,43 +35313,43 @@ stream_gather:
     movz x9, #0x1, lsl #0
     str x9, [sp, #32]
     // loop (bound 32, proved)
-.Lloop2593:
+.Lloop2765:
     ldr x10, [sp, #0]
     cmp x22, x10
-    b.ge .Ldone2594
+    b.ge .Ldone2766
     cmp x24, x26
-    b.ge .Ldone2594
+    b.ge .Ldone2766
     // run = ...
     ldr x9, [sp, #24]
     sub x9, x9, x27
     mov x20, x9
     cmp x20, #0
-    b.ge .Lendif2596
+    b.ge .Lendif2768
     // run = ...
     movz x9, #0x0, lsl #0
     mov x20, x9
-.Lendif2596:
+.Lendif2768:
     ldr x10, [sp, #0]
     sub x10, x10, x22
     cmp x20, x10
-    b.le .Lendif2598
+    b.le .Lendif2770
     // run = ...
     ldr x9, [sp, #0]
     sub x9, x9, x22
     mov x20, x9
-.Lendif2598:
+.Lendif2770:
     ldr x9, [sp, #72]
     movn x10, #0x0, lsl #0
     cmp x9, x10
-    b.ne .Lelse2599
+    b.ne .Lelse2771
     ldr x9, [sp, #32]
     cmp x9, #0
-    b.ne .Lendif2602
+    b.ne .Lendif2774
     cmp x21, #3
-    b.lt .Lendif2602
-    b .Ldone2594
+    b.lt .Lendif2774
+    b .Ldone2766
     // p = ...
-.Lendif2602:
+.Lendif2774:
     ldr x9, [sp, #48]
     add x9, x9, x27
     movz x10, #0x7fff, lsl #0
@@ -32950,133 +35361,133 @@ stream_gather:
     sub x9, x9, x10
     mov x23, x9
     cmp x23, x20
-    b.le .Lendif2604
+    b.le .Lendif2776
     // r1 = ...
     mov x23, x20
     // u = ...
-.Lendif2604:
+.Lendif2776:
     movz x9, #0x0, lsl #0
     mov x19, x9
     // loop (bound 1120, proved)
-.Lloop2605:
+.Lloop2777:
     add x9, x19, #8
     cmp x9, x23
-    b.gt .Ldone2606
+    b.gt .Ldone2778
     ldr x9, [sp, #16]
     ldr x10, [sp, #56]
     add x9, x9, x10
     add x9, x9, x19
-    ldr x16, [x18, #720]
+    ldr x16, [x18, #760]
     ldr x9, [x16, x9]
     ldr x10, [sp, #8]
     add x10, x10, x22
     add x10, x10, x19
-    ldr x16, [x18, #704]
+    ldr x16, [x18, #744]
     str x9, [x16, x10]
     // u = ...
     add x9, x19, #8
     mov x19, x9
-    b .Lloop2605
+    b .Lloop2777
     // loop (bound 7, proved)
-.Ldone2606:
-.Lloop2607:
+.Ldone2778:
+.Lloop2779:
     cmp x19, x23
-    b.ge .Ldone2608
+    b.ge .Ldone2780
     ldr x9, [sp, #16]
     ldr x10, [sp, #56]
     add x9, x9, x10
     add x9, x9, x19
-    ldr x16, [x18, #720]
+    ldr x16, [x18, #760]
     ldrb w9, [x16, x9]
     ldr x10, [sp, #8]
     add x10, x10, x22
     add x10, x10, x19
-    ldr x16, [x18, #704]
+    ldr x16, [x18, #744]
     strb w9, [x16, x10]
     // u = ...
     add x9, x19, #1
     mov x19, x9
-    b .Lloop2607
+    b .Lloop2779
     // u = ...
-.Ldone2608:
+.Ldone2780:
     movz x9, #0x0, lsl #0
     mov x19, x9
     // loop (bound 1120, proved)
-.Lloop2609:
+.Lloop2781:
     add x9, x19, #8
     sub x10, x20, x23
     cmp x9, x10
-    b.gt .Ldone2610
+    b.gt .Ldone2782
     ldr x9, [sp, #16]
     add x9, x9, x19
-    ldr x16, [x18, #720]
+    ldr x16, [x18, #760]
     ldr x9, [x16, x9]
     ldr x10, [sp, #8]
     add x10, x10, x22
     add x10, x10, x23
     add x10, x10, x19
-    ldr x16, [x18, #704]
+    ldr x16, [x18, #744]
     str x9, [x16, x10]
     // u = ...
     add x9, x19, #8
     mov x19, x9
-    b .Lloop2609
+    b .Lloop2781
     // loop (bound 7, proved)
-.Ldone2610:
-.Lloop2611:
+.Ldone2782:
+.Lloop2783:
     sub x10, x20, x23
     cmp x19, x10
-    b.ge .Ldone2612
+    b.ge .Ldone2784
     ldr x9, [sp, #16]
     add x9, x9, x19
-    ldr x16, [x18, #720]
+    ldr x16, [x18, #760]
     ldrb w9, [x16, x9]
     ldr x10, [sp, #8]
     add x10, x10, x22
     add x10, x10, x23
     add x10, x10, x19
-    ldr x16, [x18, #704]
+    ldr x16, [x18, #744]
     strb w9, [x16, x10]
     // u = ...
     add x9, x19, #1
     mov x19, x9
-    b .Lloop2611
-.Ldone2612:
+    b .Lloop2783
+.Ldone2784:
     ldr x9, [sp, #32]
     cmp x9, #1
-    b.ne .Lelse2613
+    b.ne .Lelse2785
     cmp x21, #0
-    b.ne .Lelse2615
+    b.ne .Lelse2787
     // n0 = ...
     ldr x9, [sp, #40]
     add x9, x9, x20
     str x9, [sp, #40]
-    b .Lendif2616
-.Lelse2615:
+    b .Lendif2788
+.Lelse2787:
     sub x9, x21, #1
-    ldr x16, [x18, #136]
+    ldr x16, [x18, #144]
     ldr w9, [x16, x9, lsl #2]
     add x9, x9, x20
     movz x10, #0xffff, lsl #0
     movk x10, #0xffff, lsl #16
     and x9, x9, x10
     sub x10, x21, #1
-    ldr x16, [x18, #136]
+    ldr x16, [x18, #144]
     str w9, [x16, x10, lsl #2]
-.Lendif2616:
-    b .Lendif2614
-.Lelse2613:
+.Lendif2788:
+    b .Lendif2786
+.Lelse2785:
     ldr x9, [sp, #8]
     add x9, x9, x22
-    ldr x16, [x18, #704]
+    ldr x16, [x18, #744]
     add x16, x16, x9
     mov x9, x16
-    ldr x16, [x18, #128]
-    str x9, [x16, x21, lsl #3]
     ldr x16, [x18, #136]
+    str x9, [x16, x21, lsl #3]
+    ldr x16, [x18, #144]
     str w20, [x16, x21, lsl #2]
     movn x9, #0x0, lsl #0
-    ldr x16, [x18, #144]
+    ldr x16, [x18, #152]
     str x9, [x16, x21, lsl #3]
     // nf = ...
     add x9, x21, #1
@@ -33084,38 +35495,38 @@ stream_gather:
     // li = ...
     movz x9, #0x1, lsl #0
     str x9, [sp, #32]
-.Lendif2614:
-    b .Lendif2600
+.Lendif2786:
+    b .Lendif2772
     // a = ...
-.Lelse2599:
+.Lelse2771:
     ldr x9, [sp, #64]
     add x9, x9, x27
     str x9, [sp, #80]
     cmp x20, #0
-    b.le .Lendif2618
+    b.le .Lendif2790
     ldr x9, [sp, #80]
     add x9, x9, x20
     movz x10, #0x1f40, lsl #0
     movk x10, #0x2fcc, lsl #16
     cmp x9, x10
-    b.gt .Ls2621
+    b.gt .Ls2793
     cmp x21, #3
-    b.lt .Lendif2620
-.Ls2621:
-    b .Ldone2594
-.Lendif2620:
+    b.lt .Lendif2792
+.Ls2793:
+    b .Ldone2766
+.Lendif2792:
     ldr x9, [sp, #80]
-    adrp x16, #0x342000
-    add x16, x16, #1432
+    adrp x16, #0x365000
+    add x16, x16, #1496
     ldr x16, [x16, #0]
     add x16, x16, x9
     mov x9, x16
-    ldr x16, [x18, #128]
-    str x9, [x16, x21, lsl #3]
     ldr x16, [x18, #136]
+    str x9, [x16, x21, lsl #3]
+    ldr x16, [x18, #144]
     str w20, [x16, x21, lsl #2]
     ldr x9, [sp, #72]
-    ldr x16, [x18, #144]
+    ldr x16, [x18, #152]
     str x9, [x16, x21, lsl #3]
     // nf = ...
     add x9, x21, #1
@@ -33124,8 +35535,8 @@ stream_gather:
     movz x9, #0x0, lsl #0
     str x9, [sp, #32]
     // off = ...
-.Lendif2618:
-.Lendif2600:
+.Lendif2790:
+.Lendif2772:
     add x9, x27, x20
     mov x27, x9
     // j = ...
@@ -33133,13 +35544,13 @@ stream_gather:
     mov x22, x9
     ldr x10, [sp, #0]
     cmp x22, x10
-    b.lt .Lendif2623
-    b .Ldone2594
-.Lendif2623:
+    b.lt .Lendif2795
+    b .Ldone2766
+.Lendif2795:
     ldr x9, [sp, #72]
     movn x10, #0x0, lsl #0
     cmp x9, x10
-    b.ne .Lendif2625
+    b.ne .Lendif2797
     // rpos = ...
     ldr x9, [sp, #48]
     ldr x10, [sp, #24]
@@ -33149,7 +35560,7 @@ stream_gather:
     and x9, x9, x10
     str x9, [sp, #48]
     // q = ...
-.Lendif2625:
+.Lendif2797:
     add x9, x24, #1
     mov x24, x9
     // off = ...
@@ -33165,22 +35576,22 @@ stream_gather:
     add x9, x9, x10
     mov x28, x9
     // len = ...
-    ldr x16, [x18, #472]
+    ldr x16, [x18, #488]
     ldr w9, [x16, x28, lsl #2]
     str x9, [sp, #24]
     // x = ...
-    ldr x16, [x18, #464]
+    ldr x16, [x18, #480]
     ldr x9, [x16, x28, lsl #3]
     str x9, [sp, #72]
     // pb = ...
-    ldr x16, [x18, #424]
+    ldr x16, [x18, #440]
     ldr x9, [x16, x28, lsl #3]
     movn x10, #0xff00, lsl #32
     movk x10, #0x0, lsl #48
     and x9, x9, x10
     str x9, [sp, #64]
-    b .Lloop2593
-.Ldone2594:
+    b .Lloop2765
+.Ldone2766:
     ldr x10, [sp, #40]
     mov x0, x22
     mov x1, x10
@@ -33195,69 +35606,164 @@ stream_gather:
     ldp x29, x30, [sp, #208]
     add sp, sp, #224
     ret
-    // fn main1  meaning 16a870ddb0bc  intents C-1, T-1, S-1
+    // fn main1  meaning 5057ebbf2e10  intents C-1, T-1, S-1
 main1:
-    sub sp, sp, #64
-    stp x29, x30, [sp, #48]
-    add x29, sp, #48
+    sub sp, sp, #96
+    stp x29, x30, [sp, #80]
+    add x29, sp, #80
     stp x19, x20, [sp, #0]
     stp x21, x22, [sp, #16]
     stp x23, x24, [sp, #32]
+    stp x25, x26, [sp, #48]
+    stp x27, x28, [sp, #64]
     // seen = ...
+    movz x9, #0x0, lsl #0
+    mov x28, x9
+    // pc = ...
     movz x9, #0x0, lsl #0
     mov x22, x9
-    // pc = ...
+    // quiet = ...
     movz x9, #0x0, lsl #0
     mov x19, x9
+    // per = ...
+    movz x9, #0x0, lsl #0
+    mov x27, x9
+    // intid = ...
+    movz x9, #0x0, lsl #0
+    mov x26, x9
     // ton = ...
     movz x9, #0x0, lsl #0
-    ldr x16, [x18, #672]
+    mov x25, x9
+    movz x9, #0x0, lsl #0
+    ldr x16, [x18, #712]
     ldr x9, [x16, x9, lsl #3]
-    mov x23, x9
+    cmp x9, #1
+    b.ne .Lendif2799
+    // call tick_init
+    bl tick_init
+    mov x27, x0
+    mov x26, x1
+    // inlined tick_go  meaning 57aaff84792b
+    mov x0, x27
+    mov x1, x26
+    cmp x0, #0
+    b.ne .Lendif2802
+    movz x9, #0x0, lsl #0
+    mov x25, x9
+    b .Linl2800
+.Lendif2802:
+    movz x10, #0x0, lsl #0
+    ldr x16, [x18, #672]
+    str x0, [x16, x10, lsl #3]
+    movz x10, #0x1, lsl #0
+    ldr x16, [x18, #672]
+    str x1, [x16, x10, lsl #3]
+    // primitive irq_on
+    isb
+    msr daifclr, #0x2
+    movz x9, #0x1, lsl #0
+    mov x25, x9
+    b .Linl2800
+    // slp = ...
+.Linl2800:
+.Lendif2799:
+    movz x9, #0x0, lsl #0
+    mov x20, x9
+    cmp x25, #1
+    b.ne .Lendif2804
+    movz x9, #0x0, lsl #0
+    ldr x16, [x18, #624]
+    ldr x9, [x16, x9, lsl #3]
+    cmp x9, #1
+    b.ne .Lendif2804
+    // slp = ...
+    movz x9, #0x1, lsl #0
+    mov x20, x9
     // loop (io-driven)
     // pc = ...
-.Lloop2626:
+.Lendif2804:
+.Lloop2805:
     movn x10, #0xffff, lsl #48
-    and x9, x19, x10
+    and x9, x22, x10
     add x9, x9, #1
-    mov x19, x9
-    cmp x23, #1
-    b.ne .Lelse2628
+    mov x22, x9
+    cmp x25, #1
+    b.ne .Lelse2807
     // tk = ...
     movz x9, #0x0, lsl #0
-    adrp x16, #0x32000
-    add x16, x16, #296
+    ldr x16, [x18, #680]
     ldr x9, [x16, x9, lsl #3]
-    mov x20, x9
-    b .Lendif2629
+    mov x24, x9
+    b .Lendif2808
     // tk = ...
-.Lelse2628:
+.Lelse2807:
     movz x10, #0x6, lsl #0
-    lsr x9, x19, x10
-    mov x20, x9
+    lsr x9, x22, x10
+    mov x24, x9
     // scan = ...
-.Lendif2629:
+.Lendif2808:
     movz x9, #0x0, lsl #0
-    mov x21, x9
-    cmp x20, x22
-    b.eq .Lendif2631
+    mov x23, x9
+    cmp x24, x28
+    b.eq .Lendif2810
     // scan = ...
     movz x9, #0x1, lsl #0
-    mov x21, x9
+    mov x23, x9
     // seen = ...
-    mov x22, x20
+    mov x28, x24
     // call serve_pass
-.Lendif2631:
-    mov x0, x21
+.Lendif2810:
+    mov x0, x23
     bl serve_pass
-    b .Lloop2626
-.Ldone2627:
+    mov x21, x0
+    cmp x21, #0
+    b.eq .Lelse2811
+    // quiet = ...
+    movz x9, #0x0, lsl #0
+    mov x19, x9
+    b .Lendif2812
+.Lelse2811:
+    cmp x23, #1
+    b.ne .Lendif2814
+    cmp x19, #16
+    b.ge .Lendif2814
+    // quiet = ...
+    add x9, x19, #1
+    mov x19, x9
+.Lendif2814:
+.Lendif2812:
+    cmp x20, #1
+    b.ne .Lendif2816
+    cmp x21, #0
+    b.ne .Lendif2816
+    movz x9, #0x0, lsl #0
+    ldr x16, [x18, #552]
+    ldr w9, [x16, x9, lsl #2]
+    movz x10, #0xffff, lsl #0
+    movk x10, #0xffff, lsl #16
+    and x9, x9, x10
+    movz x10, #0x0, lsl #0
+    ldr x16, [x18, #560]
+    ldr w10, [x16, x10, lsl #2]
+    movz x11, #0xffff, lsl #0
+    movk x11, #0xffff, lsl #16
+    and x10, x10, x11
+    cmp x9, x10
+    b.ne .Lendif2816
+    // call sleep
+    mov x0, x19
+    bl sleep
+.Lendif2816:
+    b .Lloop2805
+.Ldone2806:
 .Lepi_main1:
     ldp x19, x20, [sp, #0]
     ldp x21, x22, [sp, #16]
     ldp x23, x24, [sp, #32]
-    ldp x29, x30, [sp, #48]
-    add sp, sp, #64
+    ldp x25, x26, [sp, #48]
+    ldp x27, x28, [sp, #64]
+    ldp x29, x30, [sp, #80]
+    add sp, sp, #96
     ret
     // fn cpu_find  meaning 2b4b199d914f  intents S-1
 cpu_find:
@@ -33279,7 +35785,7 @@ cpu_find:
     and x9, x9, x10
     mov x25, x9
     cmp x25, #0
-    b.ne .Lendif2633
+    b.ne .Lendif2818
     movz x9, #0x0, lsl #0
     movz x10, #0x0, lsl #0
     movz x11, #0x0, lsl #0
@@ -33288,7 +35794,7 @@ cpu_find:
     mov x2, x11
     b .Lepi_cpu_find
     // call acpi_find
-.Lendif2633:
+.Lendif2818:
     movz x10, #0x4146, lsl #0
     movk x10, #0x5043, lsl #16
     mov x0, x25
@@ -33296,7 +35802,7 @@ cpu_find:
     bl acpi_find
     mov x27, x0
     cmp x27, #0
-    b.ne .Lendif2635
+    b.ne .Lendif2820
     movz x9, #0x0, lsl #0
     movz x10, #0x0, lsl #0
     movz x11, #0x0, lsl #0
@@ -33305,14 +35811,14 @@ cpu_find:
     mov x2, x11
     b .Lepi_cpu_find
     // primitive fw_r8
-.Lendif2635:
+.Lendif2820:
     add x9, x27, #129
     ldrb w9, [x9]
     mov x26, x9
     movz x10, #0x1, lsl #0
     and x9, x26, x10
     cmp x9, #0
-    b.ne .Lendif2637
+    b.ne .Lendif2822
     movz x9, #0x0, lsl #0
     movz x10, #0x0, lsl #0
     movz x11, #0x0, lsl #0
@@ -33321,7 +35827,7 @@ cpu_find:
     mov x2, x11
     b .Lepi_cpu_find
     // hvc = ...
-.Lendif2637:
+.Lendif2822:
     movz x10, #0x1, lsl #0
     lsr x9, x26, x10
     movz x10, #0x1, lsl #0
@@ -33335,7 +35841,7 @@ cpu_find:
     bl acpi_find
     mov x20, x0
     cmp x20, #0
-    b.ne .Lendif2639
+    b.ne .Lendif2824
     movz x9, #0x0, lsl #0
     movz x10, #0x0, lsl #0
     movz x11, #0x0, lsl #0
@@ -33344,7 +35850,7 @@ cpu_find:
     mov x2, x11
     b .Lepi_cpu_find
     // primitive mrs
-.Lendif2639:
+.Lendif2824:
     mrs x9, mpidr_el1
     str x9, [sp, #32]
     // me = ...
@@ -33365,22 +35871,22 @@ cpu_find:
     mov x22, x9
     movz x10, #0x1, lsl #16
     cmp x22, x10
-    b.le .Lendif2641
+    b.le .Lendif2826
     // mlen = ...
     movz x9, #0x1, lsl #16
     mov x22, x9
     // off = ...
-.Lendif2641:
+.Lendif2826:
     movz x9, #0x2c, lsl #0
     mov x19, x9
     // seen = ...
     movz x9, #0x0, lsl #0
     mov x23, x9
     // loop (bound 65791, proved)
-.Lloop2642:
+.Lloop2827:
     add x9, x19, #2
     cmp x9, x22
-    b.ge .Ldone2643
+    b.ge .Ldone2828
     // primitive fw_r8
     add x9, x20, x19
     ldrb w9, [x9]
@@ -33400,14 +35906,14 @@ cpu_find:
     and x9, x21, x10
     mov x21, x9
     cmp x21, #2
-    b.ge .Lendif2645
-    b .Ldone2643
-.Lendif2645:
+    b.ge .Lendif2830
+    b .Ldone2828
+.Lendif2830:
     ldr x9, [sp, #0]
     cmp x9, #11
-    b.ne .Lendif2647
+    b.ne .Lendif2832
     cmp x21, #76
-    b.lt .Lendif2647
+    b.lt .Lendif2832
     // primitive fw_r32
     add x9, x20, x19
     add x9, x9, #12
@@ -33422,20 +35928,20 @@ cpu_find:
     movz x10, #0x1, lsl #0
     and x9, x9, x10
     cmp x9, #0
-    b.eq .Lendif2649
+    b.eq .Lendif2834
     movz x10, #0xffff, lsl #0
     movk x10, #0xff, lsl #16
     movk x10, #0xff, lsl #32
     and x9, x28, x10
     ldr x10, [sp, #24]
     cmp x9, x10
-    b.eq .Lendif2649
+    b.eq .Lendif2834
     // seen = ...
     add x9, x23, #1
     mov x23, x9
     ldr x10, [sp, #8]
     cmp x23, x10
-    b.ne .Lendif2651
+    b.ne .Lendif2836
     movz x10, #0xffff, lsl #0
     movk x10, #0xff, lsl #16
     movk x10, #0xff, lsl #32
@@ -33446,13 +35952,13 @@ cpu_find:
     mov x2, x11
     b .Lepi_cpu_find
     // off = ...
-.Lendif2651:
-.Lendif2649:
-.Lendif2647:
+.Lendif2836:
+.Lendif2834:
+.Lendif2832:
     add x9, x19, x21
     mov x19, x9
-    b .Lloop2642
-.Ldone2643:
+    b .Lloop2827
+.Ldone2828:
     movz x9, #0x0, lsl #0
     movz x10, #0x0, lsl #0
     movz x11, #0x0, lsl #0
@@ -33474,40 +35980,40 @@ __hook_set:
     adrp x9, #0x2000
     add x9, x9, #912
     ldr x9, [x9, #48]
-    cbz x9, .Lhsx2656
-    adrp x9, #0x342000
-    add x9, x9, #1544
-    adrp x10, #-0x1b000
+    cbz x9, .Lhsx2841
+    adrp x9, #0x365000
+    add x9, x9, #1640
+    adrp x10, #-0x1d000
     add x10, x10, #0
     movz x11, #0x28, lsl #0
-.Lhsl2652:
-    cbz x11, .Lhsd2655
+.Lhsl2837:
+    cbz x11, .Lhsd2840
     ldr w12, [x9]
     cmp x12, x0
-    b.ne .Lhsn2653
+    b.ne .Lhsn2838
     add x13, x9, #4
     ldr w13, [x13]
     add x13, x10, x13
     add x14, x9, #8
     ldr w14, [x14]
-    cbnz x1, .Lhso2654
+    cbnz x1, .Lhso2839
     movz x14, #0x201f, lsl #0
     movk x14, #0xd503, lsl #16
-.Lhso2654:
+.Lhso2839:
     str w14, [x13]
     dc cvau, x13
     dsb ish
     ic ivau, x13
     dsb ish
-.Lhsn2653:
+.Lhsn2838:
     add x9, x9, #16
     sub x11, x11, #1
-    b .Lhsl2652
-.Lhsd2655:
+    b .Lhsl2837
+.Lhsd2840:
     isb
     movz x0, #0x1, lsl #0
     ret
-.Lhsx2656:
+.Lhsx2841:
     movz x0, #0x0, lsl #0
     ret
 __text_end:

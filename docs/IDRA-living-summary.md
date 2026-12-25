@@ -151,6 +151,7 @@ Humans stop reviewing implementations and start owning the one translation that 
 - **Phase 4 plan (2026-11-12):** text-protocol subset (get, set, delete); intent covers correct reads, bounded memory with declared eviction, memory safety, rejection of malformed requests, and a p99 budget with admission control. Benchmarked on the same Graviton or Axion instance type against memcached and Redis on Linux, with memtier_benchmark from the same zone; reports throughput per core at fixed p99, p99 at fixed load, cycles per request, memory per item, image size, boot-to-ready. Development starts on QEMU virtio, then moves to ENA or gVNIC.
 - **Stage two: boundary fusion.** An API front end plus the cache, run as two Linux services over gRPC versus one generated image with the boundary fused. Measures how much boundary tax is avoidable.
 - Goal: close to a real-life workload, demonstrating and benchmarking efficiency.
+- **Efficiency and verification cost (2026-12-23/25, BUILD-LOG steps 27-28).** Cores sleep when idle (N-15): idle CPU 99.7% -> 0.07%, 64 connections about 10% slower, 128 level, partial load not measured (skipped by decision). Verification cost is now the focus: translation validation 1,450 s -> ~330 s cold, proofs cached per query (3,259 s -> 353 s). Next: the longest validation functions, worker count, a regeneration benchmark.
 
 ## 8. Commercialization (options, 2026-11-10)
 
