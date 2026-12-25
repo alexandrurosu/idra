@@ -76,7 +76,7 @@ measured runtime cost, and prefer fixing the verifier's precision to bending the
   Inlining (idra/inline.py) removes their call cost.
 - When a step lands, update README.md, the living summary and docs/IDRA.md
   (the paper's master): a new step in docs/BUILD-LOG.md (full text) and, condensed to its
-  result, numbers and defects, in Appendix A; and Part III (chapters
-  18-20: what was built, results by claim, what it does not show) where the step changes
-  a result. The paper is in four parts since 2026-11-24 (docs/PAPER-OUTLINE.md). After any
+  result, numbers and defects, in Appendix A; and sections 6-8 (what was built and what is
+  trusted, results and what caught what, limits) where the step changes a result. The paper
+  is in 11 sections since 2026-12-07. After any
   change to the paper, regenerate its HTML: `python tools/paper-html.py`.
