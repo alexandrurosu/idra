@@ -31,10 +31,11 @@ body { margin: 0; background: var(--bg); color: var(--fg); font: 16.5px/1.65 var
 a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 2px; }
 a:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 3px; }
 a.xref { text-decoration: none; border-bottom: 1px dotted var(--accent); }
-h1, h2, h3 { font-family: var(--display); text-wrap: balance; margin: 0; line-height: 1.2; }
+h1, h2, h3, h4 { font-family: var(--display); text-wrap: balance; margin: 0; line-height: 1.2; }
 h1 { font-size: clamp(34px, 6vw, 48px); font-weight: 600; letter-spacing: -0.015em; }
 h2 { font-size: 26px; font-weight: 600; letter-spacing: -0.005em; }
 h3 { font-size: 18.5px; font-weight: 600; margin-top: 14px; }
+h4 { font-size: 16px; font-weight: 600; margin-top: 10px; color: var(--fg); }
 p { margin: 0; }
 strong { font-weight: 600; }
 code { font-family: var(--mono); font-size: 0.86em; background: var(--code-bg); padding: 1px 5px; border-radius: 4px; }
@@ -139,7 +140,7 @@ ol.route { padding-left: 22px; max-width: 144ch; } ol.route li { margin-bottom: 
 </header>
 
 <section><h2>What this view is</h2>
-<p>The system graph is the one model the rest is generated from (Chapter 3). Each node here is a function of the cache, with the clauses it serves, the effects it may have, its proved worst case and the obligations proved about it; each edge is a call. The first view groups the 146 nodes into subsystems, with the number of calls between them; below it, every node, with links both ways along its edges. The grouping is the only hand-made part: it is a rule on function names in tools/projections.py.</p></section>
+<p>The system graph is the one model the rest is generated from (Section 2). Each node here is a function of the cache, with the clauses it serves, the effects it may have, its proved worst case and the obligations proved about it; each edge is a call. The first view groups the 146 nodes into subsystems, with the number of calls between them; below it, every node, with links both ways along its edges. The grouping is the only hand-made part: it is a rule on function names in tools/projections.py.</p></section>
 <section><h2>Subsystems and the calls between them</h2>
 <figure class="fig"><div class="figbox"><pre class="mermaid">flowchart TB
     boot[&quot;Boot and discovery&lt;br/&gt;12 functions&lt;br/&gt;K-7, N-4, N-11&quot;]

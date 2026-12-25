@@ -6,7 +6,7 @@ docs/Calculator Evidence.html.
 
 The converter handles only what the paper uses: headings, paragraphs, flat lists, tables,
 fenced code (```mermaid becomes a figure), bold, italic, code and links. Cross-references
-("Chapter 19", "§19.4", "Section 19.8", "Appendix A, step 13") become links.
+("Section 7", "§7.4", "Section 9.3", "Appendix A") become links.
 The standalone page loads Mermaid from jsDelivr; the artifact body leaves Mermaid to the
 claude.ai viewer, which renders <pre class="mermaid"> itself.
 """
@@ -25,6 +25,7 @@ def slug(text):
     if m: return f's{m.group(1)}-{m.group(2)}'
     m = re.match(r'Step (\d+):', text)
     if m: return f'step-{m.group(1)}'
+    if text.startswith('Appendix A'): return 'appendix-a'
     m = re.match(r'Part (I{1,3}V?|IV)\b', text)
     if m: return f'part-{m.group(1).lower()}'
     return re.sub(r'[^a-z0-9]+', '-', text.lower()).strip('-')
@@ -34,8 +35,9 @@ def crossrefs(t, anchors):
     def link(m, a):
         return f'<a class="xref" href="#{a}">{m.group(0)}</a>' if a in anchors else m.group(0)
     t = re.sub(r'Appendix A, step (\d+)', lambda m: link(m, f'step-{m.group(1)}'), t)
-    t = re.sub(r'(?:§|Section )(\d+)\.(\d+)', lambda m: link(m, f's{m.group(1)}-{m.group(2)}'), t)
-    t = re.sub(r'\b(?:Chapter|Ch\.) (\d+)\b', lambda m: link(m, f'ch-{m.group(1)}'), t)
+    t = re.sub(r'\bAppendix A\b(?!, step)', lambda m: link(m, 'appendix-a'), t)
+    t = re.sub(r'(?:§|Section |Sec\. )(\d+)\.(\d+)', lambda m: link(m, f's{m.group(1)}-{m.group(2)}'), t)
+    t = re.sub(r'\b(?:Chapter|Ch\.|Section|Sec\.) (\d+)\b(?!\.)', lambda m: link(m, f'ch-{m.group(1)}'), t)
     return t
 
 def inline(s, anchors=()):
@@ -55,9 +57,9 @@ def inline(s, anchors=()):
 
 # ---------- status pills for two tables ----------
 PILLS = [  # (prefix, class) in order of precedence
-    ('Built differently', 'measured'), ('Not built', 'bad'), ('Not used', 'bad'), ('In part', 'measured'),
+    ('Built differently', 'measured'), ('Built in part', 'measured'), ('Not built', 'bad'), ('Not used', 'bad'), ('In part', 'measured'),
     ('Ranges, not units', 'measured'), ('Built', 'proved'), ('Partly', 'measured'), ('Supported', 'proved'),
-    ('Checked against the specification', 'tested'), ('Proved', 'proved'), ('Validated', 'proved'), ('Tested', 'tested'),
+    ('Checked against the specification', 'tested'), ('Checked against Arm Sail', 'tested'), ('Proved', 'proved'), ('Validated', 'proved'), ('Tested', 'tested'),
     ('Measured', 'measured'), ('Assumed', 'measured'), ('Argued', 'measured'), ('Unchecked', 'bad')]
 def status_cell(text, anchors):
     for p, cls in PILLS:
@@ -74,9 +76,9 @@ def cells(line):
 def table(rows, anchors):
     head, align, body = cells(rows[0]), cells(rows[1]), [cells(r) for r in rows[2:]]
     right = [a.endswith(':') for a in align]
-    status = [h in ('Verdict', 'In the proof of concept', 'Assurance') for h in head]
+    status = [h in ('Verdict', 'In the proof of concept', 'Status in Part II', 'Assurance', 'Assurance level') for h in head]
     tri = [i > 0 and all(re.match(r'(Yes|No|Partly)$', r[i]) for r in body) for i in range(len(head))]
-    first_key = head[0] in ('Claim', "Part I's mechanism", 'Property', 'Work', 'Section', '', 'Work', 'Study', 'Component', 'Approach')
+    first_key = head[0] in ('Claim', "Part I's mechanism", 'Part I mechanism', 'Property', 'Work', 'Section', '', 'Study', 'Component', 'Approach', 'Projection', 'Verification layer', 'Scenario', 'Milestone') or head[0].startswith('Deployment')
     o = ['<div class="tbl"><table><thead><tr>']
     o += [f'<th{" class=num" if r else ""}>{inline(h, anchors)}</th>' for h, r in zip(head, right)]
     o.append('</tr></thead><tbody>')
@@ -125,9 +127,9 @@ def build(md, standalone):
     subtitle = lines[2].strip('* ')
     byline = lines[4].strip()
     body = lines[5:]
-    heads = [(len(m.group(1)), m.group(2).strip()) for m in (re.match(r'(#{1,3}) (.*)', l) for l in body) if m]
-    anchors = {slug(t) for _, t in heads}
     blist = list(blocks(body))
+    heads = [v for kind, v in blist if kind == 'h']
+    anchors = {slug(t) for _, t in heads}
 
     # contents: parts and chapters
     toc, part = [], None
@@ -156,6 +158,8 @@ def build(md, standalone):
                 m = re.match(r'(\d+)\.\s(.*)', t)
                 label = f'<span class="chno">{m.group(1)}</span>{html.escape(m.group(2))}' if m else html.escape(t)
                 o.append(f'<section{cls} id="{a}"><h2>{label}</h2>')
+            elif lvl == 4:
+                o.append(f'<h4 id="{a}">{inline(t, anchors)}</h4>')
             else:
                 m = re.match(r'(\d+\.\d+)\s(.*)', t) or re.match(r'(Step \d+):\s(.*)', t)
                 label = f'<span class="secno">{m.group(1)}</span>{inline(m.group(2), anchors)}' if m else inline(t, anchors)
@@ -183,7 +187,7 @@ def build(md, standalone):
         i += 1
     close_sec()
 
-    words = len(re.findall(r'\w+', md))
+    words = len(md.split())
     date = re.search(r'revised ([A-Z][a-z]{2} \d+, \d{4})', byline)
     author = byline.split('·')[-1].strip().lstrip('@')
     head = f'''<title>{html.escape(title)}</title>
@@ -197,7 +201,7 @@ def build(md, standalone):
   <p class="lede">{html.escape(subtitle)}</p>
   <div class="facts"><span>By <b>{html.escape(author)}</b></span><span>Proof of concept <b>AWS Graviton2, no OS</b></span>
   <span>Against memcached and Redis <b>1.5–2.6×</b></span><span>Fused against split <b>23×</b></span>
-  <span>Built by <b>one person and one AI agent, about two weeks</b></span><span>Proof obligations <b>11,910</b></span><span>Instructions validated <b>27,121 of 28,200</b></span><span>Length <b>{words // 1000:,}k words</b></span></div>
+  <span>Built by <b>one person and one AI agent, about two weeks</b></span><span>Proof obligations <b>11,910</b></span><span>Instructions validated <b>27,121 of 28,200</b></span><span>Length <b>~{round(words / 1000):,}k words</b></span></div>
 </header>'''
     page = f'''<div class="layout">
 <nav class="toc" aria-label="Contents"><details open><summary>Contents</summary><ol>{"".join(toc)}</ol></details></nav>
@@ -242,10 +246,11 @@ body { margin: 0; background: var(--bg); color: var(--fg); font: 16.5px/1.65 var
 a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 2px; }
 a:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 3px; }
 a.xref { text-decoration: none; border-bottom: 1px dotted var(--accent); }
-h1, h2, h3 { font-family: var(--display); text-wrap: balance; margin: 0; line-height: 1.2; }
+h1, h2, h3, h4 { font-family: var(--display); text-wrap: balance; margin: 0; line-height: 1.2; }
 h1 { font-size: clamp(34px, 6vw, 48px); font-weight: 600; letter-spacing: -0.015em; }
 h2 { font-size: 26px; font-weight: 600; letter-spacing: -0.005em; }
 h3 { font-size: 18.5px; font-weight: 600; margin-top: 14px; }
+h4 { font-size: 16px; font-weight: 600; margin-top: 10px; color: var(--fg); }
 p { margin: 0; }
 strong { font-weight: 600; }
 code { font-family: var(--mono); font-size: 0.86em; background: var(--code-bg); padding: 1px 5px; border-radius: 4px; }
