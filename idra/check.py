@@ -19,6 +19,9 @@
              contract says it may: the slot passed in a named parameter, or any
              slot ('*'). Callers keep every other handle across the call.
 
+Within a function that must be proved again, a query already proved is not solved again
+(idra/qcache.py).
+
 Proofs are cached by proof key: a function's own meaning plus its callees'
 contracts. Changing a callee's body without changing its contract does not
 invalidate its callers' proofs.
@@ -33,7 +36,7 @@ from __future__ import annotations
 import json, os
 import z3
 from .ir import *
-from . import platform
+from . import platform, qcache
 
 CHECKER_VERSION = 'idra-check-8'
 TRACE = bool(os.environ.get('IDRA_TRACE'))
@@ -127,6 +130,7 @@ def merge_all(states):
 class Checker:
     def __init__(self, prog: Program, cache_dir=None, work_limit=WORK_LIMIT):
         self.prog, self.cache_dir, self.work_limit = prog, cache_dir, work_limit
+        self.queries = os.path.join(cache_dir, 'q') if cache_dir else None
         self.info_memo = {}
         self.obligations = []      # every obligation, for the evidence report
         self.effects = {}
@@ -378,6 +382,19 @@ class Checker:
         # Quick tries on a weaker query first: only the path condition's conjuncts free of
         # quantifiers (local kinds), then also the quantified ones that speak only of what the
         # goal speaks of. Dropping conjuncts weakens what is assumed, so a proof found holds.
+        # a query already proved is not solved again (self.queries: idra/qcache.py); its
+        # record keeps the work and the way it was first proved
+        key = None
+        if self.queries:
+            key = qcache.digest([st.pc, *extra, z3.Not(cond)])
+            hit = qcache.get(self.queries, key)
+            if hit is not None:
+                rec = dict(fn=self.cur, kind=kind, desc=desc, status='proved', cex=None, cached=True, **hit)
+                self.obligations.append(rec)
+                self.cur_results.append(rec)
+                return
+        def keep(rec):
+            if key: qcache.put(self.queries, key, {k: rec[k] for k in ('work', 'by', 'tried') if k in rec})
         quick = 0
         goal = z3.Not(cond)
         hyps = self.conjuncts(st.pc, []) + [c for x in extra for c in self.conjuncts(x, [])]
@@ -398,6 +415,7 @@ class Checker:
                            by='flat' if hs is flat else 'sliced')
                 self.obligations.append(rec)
                 self.cur_results.append(rec)
+                keep(rec)
                 return
         s = z3.Solver()
         s.add(st.pc, *extra, z3.Not(cond))
@@ -430,6 +448,7 @@ class Checker:
                 rec['cex'] = f'solver gave up (work limit {self.work_limit:,})'
         self.obligations.append(rec)
         self.cur_results.append(rec)
+        if rec['status'] == 'proved': keep(rec)
         if TRACE and rec['status'] != 'proved' and kind != 'tightness':
             print(f'    [{self.cur}] {kind}: {desc} -> {rec["cex"]}', flush=True)
 
@@ -844,10 +863,18 @@ class Checker:
         whenever its body runs executes the body at most `bound` times rather than bound + 1.
         Recorded per loop (by its position in the function); a loop reached on several paths
         is tight only if every path proves it."""
-        s = z3.Solver()
-        s.add(st.pc, z3.Not(cond))
-        r, work = solve(s, self.work_limit // 8)
-        ok = r == z3.unsat
+        key = hit = None
+        if self.queries:
+            key = qcache.digest([st.pc, z3.Not(cond)])
+            hit = qcache.get(self.queries, key)
+        if hit is not None:
+            work, ok = hit.get('work', 0), True
+        else:
+            s = z3.Solver()
+            s.add(st.pc, z3.Not(cond))
+            r, work = solve(s, self.work_limit // 8)
+            ok = r == z3.unsat
+            if ok and key: qcache.put(self.queries, key, dict(work=work))
         idx = self.loop_index[id(loop)]
         prev = next((r for r in self.cur_results if r['kind'] == 'tightness' and r.get('loop') == idx), None)
         if prev is None:
@@ -940,7 +967,7 @@ class Checker:
             os.environ['PYTHONHASHSEED'] = '0'
             ctx = mp.get_context(os.environ.get('IDRA_START') or ('forkserver' if 'forkserver' in mp.get_all_start_methods() else 'spawn'))
             with ProcessPoolExecutor(jobs, mp_context=ctx, initializer=_worker_init, max_tasks_per_child=1,
-                                     initargs=(self.prog, self.work_limit)) as pool:
+                                     initargs=(self.prog, self.work_limit, self.queries)) as pool:
                 futs = {pool.submit(_worker_check, name): (name, key, path) for name, key, path in todo}
                 for fut in as_completed(futs):
                     name, key, path = futs[fut]
@@ -975,10 +1002,11 @@ class Checker:
 # ------------------------------------------------------------ parallel workers
 _W = None
 
-def _worker_init(prog, work_limit):
+def _worker_init(prog, work_limit, queries):
     global _W
     z3.set_param('memory_max_size', Z3_MB)
     _W = Checker(prog, None, work_limit)
+    _W.queries = queries
     _W.check_structure(); _W.infer_effects()
 
 def _worker_check(name):

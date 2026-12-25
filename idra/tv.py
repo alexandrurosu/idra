@@ -37,11 +37,11 @@ firmware is trusted to keep AAPCS64 (sp, x19-x29, the memory at and above sp) an
 shared regions; PSCI CPU_ON to change only x0-x17; cache lines to be at least 64 bytes.
 """
 from __future__ import annotations
-import hashlib, json, os, time
+import json, os, time
 import z3
 from .ir import *
 from .inline import Inlined
-from . import platform as P
+from . import platform as P, qcache
 from .check import Z3_MB, total_mb
 
 BV = lambda n: z3.BitVecSort(n)
@@ -396,36 +396,6 @@ def lemma_check(n=8):
     return out
 
 # ------------------------------------------------------------------ the IR
-def digest(constraints):
-    """A hash of what the constraints say: their structure, every operator with its parameters,
-    every constant and name with its sort, and Z3's version. Not their printed text: Z3 orders
-    that by its internal numbering, which depends on what it solved before."""
-    seen = {}
-    def node(e):
-        h = hashlib.sha256()
-        if z3.is_quantifier(e):
-            h.update(repr(('q', e.is_forall(), e.is_lambda(), [e.var_sort(i).sexpr() for i in range(e.num_vars())])).encode())
-        elif z3.is_var(e):
-            h.update(repr(('v', z3.get_var_index(e), e.sort().sexpr())).encode())
-        else:
-            d = e.decl()
-            ps = [p.sexpr() if hasattr(p, 'sexpr') else p for p in d.params()]
-            h.update(repr(('a', d.kind(), d.name(), ps, e.sort().sexpr())).encode())
-        for c in ([e.body()] if z3.is_quantifier(e) else [] if z3.is_var(e) else e.children()): h.update(seen[c.get_id()])
-        return h.digest()
-    for root in constraints:
-        todo = [root]
-        while todo:                        # children first, without recursion: terms run deep
-            e = todo[-1]
-            if e.get_id() in seen: todo.pop(); continue
-            kids = [e.body()] if z3.is_quantifier(e) else [] if z3.is_var(e) else e.children()
-            new = [c for c in kids if c.get_id() not in seen]
-            if new: todo.extend(new); continue
-            seen[e.get_id()] = node(e); todo.pop()
-    h = hashlib.sha256(z3.get_full_version().encode())
-    for c in constraints: h.update(seen[c.get_id()])
-    return h.hexdigest()
-
 class Gap(Exception): pass
 
 PRIMS = set(P.DEV_WIDTH) | set(P.FW_READ) | {'mmio_r32', 'mmio_w32', 'dev_bind', 'mrs', 'msr', 'irq_on', 'irq_off', 'wfi', 'psci_off'}
@@ -635,8 +605,8 @@ class Validator:
         fails is solved again each time."""
         key = None
         if self.cache:
-            key = os.path.join(self.cache, digest(list(A) + list(path) + [z3.Not(goal)]))
-            if os.path.exists(key): self.reused += 1; return None
+            key = qcache.digest(list(A) + list(path) + [z3.Not(goal)])
+            if qcache.get(self.cache, key) is not None: self.reused += 1; return None
         self.solved += 1
         # memory equalities first, store by store; what that does not settle goes to the solver whole
         parts, todo = [], [goal]
@@ -646,8 +616,7 @@ class Validator:
             else: parts.append(g)
         rest = [g for g in parts if not (z3.is_eq(g) and z3.is_array(g.arg(0)) and self.same_stores(A, path, g.arg(0), g.arg(1)))]
         err = self.prove_one(A, path, z3.And(*rest), what) if rest else None
-        if err is None and key:
-            with open(key, 'w'): pass
+        if err is None and key: qcache.put(self.cache, key)
         return err
 
     def same_stores(self, A, path, a, b):

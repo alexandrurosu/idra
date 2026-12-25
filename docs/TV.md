@@ -272,7 +272,10 @@ cache and 135 s when nothing changed (8 cores, 16 threads). Nothing weaker is pr
 - **A cache of proved queries** (`.cache/tv`; `--no-cache` to skip). The key is a hash of the
   query's structure and Z3's version, not of its printed text, whose order depends on what the
   solver did before. The machine is still executed for every piece; only the solving is
-  skipped. It trusts that the files in the cache are the validator's own.
+  skipped. It trusts that the files in the cache are the validator's own. The key
+  (`idra/qcache.py`, shared with the checker) also ignores the names of free symbols, so queries
+  that differ only in naming are solved once: of 8,343 from an empty cache, 5,862 are solved and
+  2,481 reused (430 s on a busier machine than the 315 s above, so the two do not compare).
 - **A memory cap** on the workers (`IDRA_Z3_MB`), which the validator had lacked: a function
   that runs out is validated again with four times the cap.
 

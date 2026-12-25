@@ -30,7 +30,8 @@ in memory), each function in a fresh worker process. Each worker's Z3 is capped 
 watching free memory (two runaway proofs once paged the machine to a halt). `tools/check-one.py` checks one function alone. Translation validation has the same cap and its own cache of proved queries (`.cache/tv`, docs/TV.md). Z3 is limited by work (`WORK_LIMIT` in idra/check.py, Z3's
 rlimit), not time, so results do not depend on machine load; each obligation's work is
 in the evidence. Z3 truncates rlimit to 32 bits, so limits stay below 2^32. Proofs are
-cached in .cache/proofs (not in git: a fresh clone proves everything on its first build).
+cached in .cache/proofs, per function and, in q/, per proved query (idra/qcache.py; `--no-cache` to skip both;
+not in git: a fresh clone proves everything on its first build).
 
 ## Next, in order
 

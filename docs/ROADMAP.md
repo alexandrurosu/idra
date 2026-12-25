@@ -213,9 +213,29 @@ tables as memory the hardware reads and writes (device safety).
 
 Verification is the largest cost of a regeneration and must follow the size of the change, not
 of the system. Done: translation validation 1,450 s -> 315 s cold, 135 s unchanged (docs/TV.md).
-Next: the `Alloc`/`Free` checks; a query cache for the checker's obligations (a change to
-`mc_alloc` re-proves all 259); how many workers to run; and a regeneration benchmark (a
+The checker's proofs are now cached query by query as well (below).
+Next: the `Alloc`/`Free` checks; how many workers to run; and a regeneration benchmark (a
 parameter, a local, a cross-cutting and a feature change, each timed to an accepted image).
+
+**A cache of proved obligations** (`.cache/proofs/q`, `idra/qcache.py`). The per-function cache
+misses on any edit to the function, so a change to `mc_alloc` re-proved all of its obligations.
+Each query is now also keyed by its structure (and Z3's version) and reused if it was proved
+before. Only proofs are kept, never failures. `--no-cache` proves everything from scratch.
+
+| EC2 cache image | time |
+|---|---|
+| All 12,439 obligations from an empty cache | 3,259 s |
+| Per-function cache removed, query cache kept (12,040 reused, 10,644 queries, 16 MB) | 353 s |
+| `mc_alloc` alone, empty | 1,619 s |
+| `mc_alloc` alone, unchanged, unused variable added, or extra write at the start | 61-63 s |
+| `mc_alloc` alone, extra write near the end (256 of 258 reused) | 1,196 s, and 179 s on a rerun |
+
+The last row is the limit of this: a change costs what its new queries cost, and one query's
+time is hard to predict (the rerun held one bounds check that took 125 s).
+
+One caveat: with queries reused, the solver reaches the remaining ones with a different history
+than in a run from scratch, so a query near the work limit could pass in one and give up in the
+other. A false claim cannot pass either way.
 
 ## Later
 
