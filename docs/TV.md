@@ -82,7 +82,8 @@ Specific parts:
 - The validator's meaning of the IR is transcribed from the checker's (the same Z3 terms:
   signed division, truncating remainder, signed comparisons, zero-extending loads).
 - The validator's meaning of each Arm instruction is written from the Arm encoding tables and
-  **checked against Arm's Sail specification** (below): every form in the validated code, at
+  **checked against Arm's Sail specification** (below): every form that computes a value (`wfi`,
+  interrupt masking and system-register accesses are only recorded in order), at
   aligned addresses (with the MMU off memory is Device, where an unaligned access faults, so the
   EC2 build's unaligned 8-byte forms are checked aligned only). What remains assumed of it is
   that the Sail snapshot is Arm's specification, as in Phase 2, and that cases beyond the

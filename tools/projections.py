@@ -30,7 +30,7 @@ paper = importlib.util.module_from_spec(_spec); _spec.loader.exec_module(paper)
 # ------------------------------------------------------------------ inputs
 INTENT = tomllib.load(open(os.path.join(ROOT, 'cache', 'intent.toml'), 'rb'))
 INHERITED = {}
-for app in ('netkv', 'kvstore'):
+for app in ('netkv', 'kvstore', 'itsprobe', 'irqprobe'):
     p = os.path.join(ROOT, app, 'intent.toml')
     if os.path.exists(p):
         for c in tomllib.load(open(p, 'rb')).get('clause', []):
@@ -65,6 +65,9 @@ FNS_BY_CLAUSE = defaultdict(list)
 for n, f in FN.items():
     for c in f['intents']: FNS_BY_CLAUSE[c].append(n)
 BUILT = EV['built']
+# functions whose clauses are all another program's (T-1 takes the network store's by name)
+OWN = {c['id'] for c in INTENT['clause']} | {'N-2', 'N-3', 'N-5', 'T-2', 'T-3', 'T-5'}
+FOREIGN = sorted(n for n, f in FN.items() if not set(f['intents']) & OWN)
 
 # ------------------------------------------------------------------ hand-written: groups and test notes
 GROUPS = [  # (key, name, what it is, rule)
@@ -304,7 +307,7 @@ def intent_page():
 <p>Where it runs and what surrounds it: the devices it may touch and how far it trusts them, the cores, the interrupts, the dynamic boundaries and who may switch them.</p>
 {table(head, [row(c) for c in env])}</section>
 <section><h2>Inherited clauses <span class="count">{len(inh)}</span></h2>
-<p>The cache's network stack and console come from the network store and the key-value store built before it, and keep the clauses they were proved against there.</p>
+<p>The cache reuses code written for other programs: the network and key-value stores (network stack, console) and two interrupt probes (the interrupt setup behind N-15). That code still cites those programs' clauses, quoted here as written there, so their wording speaks of that program and not of the cache. The cache's build proves the code's obligations, but {len(FOREIGN)} of its {len(FN)} functions cite no clause of the cache's own intent: a gap in the intent, not yet closed.</p>
 {table(['Clause', 'What it promises', 'Served by'], inh_rows)}</section>
 <section><h2>The declared workload</h2>
 <p>The memory layout is derived from this declaration, not chosen in code: each band becomes a size class with its share of the item memory ({L.DATA_BYTES // 2**20:,} MiB on EC2, split into {L.SHARDS} shards). A regenerated declaration replaces the bands; it takes effect only when a person builds with it (C-9).</p>
@@ -400,7 +403,7 @@ PRIM = {'dev_w32': 'write a device register', 'dev_r32': 'read a device register
         'fw_r8': 'read firmware memory', 'fw_call': 'call the firmware', 'dsb': 'barrier: finish memory accesses before the device acts',
         'dmb': 'barrier: order memory accesses with the device', 'mrs': 'read a CPU system register', 'msr': 'write a CPU system register',
         'hook_set': "rewrite a dynamic boundary's sites", 'dev_bind': "bind a device's register window", 'cpu_start': 'start another core',
-        'irq_on': 'let the timer interrupt in', 'psci_off': 'power off', 'code_span': "find the image's own code, to make it writable"}
+        'irq_on': 'let interrupts in', 'irq_off': 'hold interrupts back', 'wfi': 'sleep until an interrupt is pending', 'psci_off': 'power off', 'code_span': "find the image's own code, to make it writable"}
 HW_EFFECTS = ('mmio', 'uart.io', 'pcie.config', 'firmware', 'power.off', 'cpu.start', 'cpu.tick', 'board.config', 'net.bind', 'disk.bind')
 SHARED = {a for a, x in PROG.arrays.items() if x.shared}
 
@@ -627,6 +630,7 @@ REGION_WHO = {  # who writes a shared region behind the program's back (hand-wri
     'RSST': 'the network card (flow table)', 'LCQ': 'the NVMe disk (completions)', 'NACQ': 'the NVMe disk (admin completions)', 'NAQ': 'the NVMe disk (admin queue)',
     'NIDB': 'the NVMe disk (identify data)', 'LSQ': 'the NVMe disk (submission queue)', 'LOGR': 'the NVMe disk (reads the log ring)', 'LPRP': 'the NVMe disk (page lists)',
     'LTB': 'the NVMe disk (the block being written)', 'MMAP': 'the firmware (memory map)', 'MMVAR': 'the firmware (memory map size)', 'HEAP': 'the firmware (allocated memory)',
+    'COLT': 'the interrupt controller (ITS tables)', 'DEVT': 'the interrupt controller (ITS tables)', 'ITT': 'the interrupt controller (ITS tables)', 'PEND': 'the interrupt controller (pending interrupts)',
     'KEY': 'the serial console (keys typed)', 'TICKS': 'the timer interrupt (N-11)'}
 
 def trust_page():
@@ -673,7 +677,7 @@ def trust_page():
     layers = [
         ('proved', 'Proved and validated', f'{len(FN)} generated functions: every one proved against its contract ({len(OBS):,} obligations), and {tv["instructions"]:,} of the image\'s {img:,} instructions shown to do what the proved program does.'),
         ('measured', 'Trusted, hand-written', f'The other {img - tv["instructions"]:,} instructions: the entry code, the 26-instruction stub that saves registers around an interrupt, and the routine that rewrites boundary sites. Reviewed, not proved.'),
-        ('measured', 'Trusted tools', 'The checker and Z3, which prove the program; the validator\'s model of each instruction, tested against Arm\'s specification on 21,400 cases.'),
+        ('measured', 'Trusted tools', 'The checker and Z3, which prove the program; the validator\'s model of each instruction, tested against Arm\'s specification on 21,400 cases (the sleep and interrupt-masking instructions and system-register accesses are only recorded in order, not run on the specification).'),
         ('measured', 'Assumed about the hardware', 'The network card computes outgoing checksums (N-9) and does not write a buffer after handing it over (N-10); both are stated in the intent, and a branch without them is kept.'),
         ('bad', 'Opaque and not contained', f'The UEFI firmware: it boots the image, runs on its stack before it takes over ({EV["stack"]["firmware_reserve_bytes"]:,} bytes reserved, assumed) and is called at boot. The network card\'s and disk\'s own firmware. The image does not use an IOMMU to confine the devices\' DMA, so Section 5\'s quarantine is not in place.'),
         ('measured', 'Assumed about interrupts', 'The interrupt controller\'s translation service and the card\'s MSI-X follow their specifications, reading and writing the tables the program sets up (N-15). No proof covers when an interrupt arrives.'),
@@ -741,7 +745,7 @@ FAILURES = [  # (what runs out or goes wrong, what the cache does, clauses); fro
     ('An HTTP request is too large or malformed', 'A PUT body over 64 KiB gets 413 and the connection closes; a chunked body gets 400 and closes; an unused body over 256 KiB closes the connection; requests that do not parse get 400.', ['H-1']),
     ('The card\'s interrupts cannot be set up', 'The cores poll, as before sleeping was added.', ['N-15']),
     ('No GICv3 interrupt controller', 'The main loop counts its own passes instead of timer ticks.', ['N-11']),
-    ('A core stops renewing a pin', 'The pin lapses within 16 ms and the item can be freed. That pins lapse is argued, not proved.', ['C-5']),
+    ('A core stops using a pin', 'The pin goes at the core\'s next renewal of that shard and the item can be freed: within 16 ms on a busy core, later on a sleeping one, which renews once a wake (from the code, up to about 1.6 s; not measured). That unused pins go is argued, not proved.', ['C-5']),
     ('A processor exception', 'The fault handler prints the exception\'s registers on the console and powers the machine off (the IR of fault).', [c for c in FN['fault']['intents']]),
 ]
 
@@ -845,7 +849,7 @@ def cost_page():
 <li><b>Boot.</b> Boot functions wait on hardware in loops the proofs bound by a large count, so their worst cases (up to {max(FN[n]["worst_case_instructions"] for n in FN if isinstance(FN[n].get("worst_case_instructions"), int)):,} instructions) say little about how long a boot takes, which was not measured.</li>
 </ul></section>
 <section><h2>Measured</h2>
-<p>The full round on EC2, each server on its own <code>t4g.small</code> with its own four client machines, loaded at the same moment (Appendix A, Steps 23–24; docs/BUILD-LOG.md, step 23; docs/BENCH.md). These numbers are copied from the benchmark's records, not generated from the build.</p>
+<p>The full round on EC2, each server on its own <code>t4g.small</code> with its own four client machines, loaded at the same moment (Appendix A, Steps 23–24; docs/BUILD-LOG.md, step 23; docs/BENCH.md). They were measured on the image that polled, before cores slept when idle (Appendix A, Step 27). These numbers are copied from the benchmark's records, not generated from the build.</p>
 {table(["Scenario", "The cache", "Against"], [meas_rows], right=(1,))}</section>
 '''
     facts = [('Frame bound', f'{FN["handle_frame"]["worst_case_instructions"]:,} of 1,000,000'), ('Step bound', f'{FN["conn_tick"]["worst_case_instructions"]:,} of 1,000,000'),
@@ -899,13 +903,13 @@ def evidence_page():
 {table(["Clause", "Link", "Stated as", "Functions", "Obligations", "Bound", "Test", "Defects refused", "Machine code", "Gaps"], rows, right=(3,))}
 <p class="small">Tests and their results are linked to clauses by hand (tools/projections.py, TESTS): the test runs are recorded in the build log and the benchmark records, not in the evidence file.</p></section>
 <section><h2>Every function, back to its intent</h2>
-<p>Section 2's provenance plane asks every node to answer "why does this exist?" All {len(FN)} functions name at least one clause: {", ".join(f"{v} name {k}" for k, v in sorted(nint.items()))}. No function exists without a reason in the intent; the <a class="fn" href="graph.html">system graph</a> lists each one's clauses.</p></section>
+<p>Section 2's provenance plane asks every node to answer "why does this exist?" All {len(FN)} functions name at least one clause: {", ".join(f"{v} name {k}" for k, v in sorted(nint.items()))}. But {len(FOREIGN)} of them name only clauses of other programs whose code the cache reuses (the key-value store's console and boot, the interrupt probes), so for those the cache's own intent gives no reason: a gap. The <a class="fn" href="graph.html">system graph</a> lists each one's clauses.</p></section>
 <section><h2>How obligations are assigned to clauses</h2>
 <p>The evidence records one clause for each obligation, chosen by the obligation's kind: the clause whose formal statement names that kind. So every precondition, postcondition, bound, invariant and lifetime obligation counts for C-5, including those that prove the TCP code's or the HTTP front end's contracts, and every arithmetic obligation counts for C-7. The per-clause counts on these pages are therefore counts by kind of check, not by what each obligation is about. The one exception made here is tenant isolation: its {RETAGGED} preconditions are attributed to H-2 (see the trust projection).</p>
-{table(["Kind of obligation", "Clause the build recorded"], [map_rows])}</section>
+{table(["Kind of obligation", "Clause the build recorded"], [map_rows])}<p class="small">"?" marks loop-tightness checks: they only sharpen cost bounds and count for no clause.</p></section>
 <section><h2>Whether the evidence is reproducible</h2>
 <p>Each proof question is given a fixed amount of solver work, counted by Z3 itself, not a time limit, so a build from an empty cache gives the same evidence on any machine (Appendix A, Steps 4–7; docs/BUILD-LOG.md, step 5). The limit is {wl:,} units. The most any proved obligation used was {max(works):,} ({max(works) / wl:.0%} of the limit); {sum(w > wl / 2 for w in works)} used more than half and {sum(w > wl / 10 for w in works)} more than a tenth. An obligation near the limit is the kind that a small change elsewhere can push over it, as happened once before (docs/BUILD-LOG.md, step 22).</p>
-<p>How the checker reached each proof: {", ".join(f"{k or 'not recorded'} {v:,}" for k, v in by.most_common())}. Proofs are cached under a key that covers everything they depend on, per function and per solver query; with queries reused, an obligation near the limit could pass in one history and give up in another, though a false one cannot pass. This evidence is from a build on {esc(BUILT)} with {esc(EV["checker"])} and Z3 {esc(EV["z3"])}.</p></section>
+<p>How the checker reached each proof: {", ".join(f"{k or 'checks with no quick or full query (effects, boundaries, interrupts, loop tightness)'} {v:,}" for k, v in by.most_common())}. Proofs are cached under a key that covers everything they depend on, per function and per solver query; with queries reused, an obligation near the limit could pass in one history and give up in another, though a false one cannot pass. This evidence is from a build on {esc(BUILT)} with {esc(EV["checker"])} and Z3 {esc(EV["z3"])}.</p></section>
 <section><h2>What the trace cannot show</h2>
 <ul>
 <li>That the formal statements say what the prose clauses mean. Nothing checks that link (Section 11).</li>
@@ -914,7 +918,7 @@ def evidence_page():
 <li>That a refused planted defect was found rather than merely not proved: {sum(all("gave up" in str(x.get("cex")) for x in m["failures"]) for m in MUTANTS)} of the {len(MUTANTS)} were refused because the solver used up its work (see the intent projection).</li>
 </ul></section>
 '''
-    facts = [('Clauses traced', f'{len(INTENT["clause"])}'), ('Linked directly', f'{lc["direct"]} of {len(INTENT["clause"])}'), ('Functions with a reason', f'{sum(bool(f["intents"]) for f in FN.values())} of {len(FN)}'),
+    facts = [('Clauses traced', f'{len(INTENT["clause"])}'), ('Linked directly', f'{lc["direct"]} of {len(INTENT["clause"])}'), ('Functions naming a cache clause', f'{len(FN) - len(FOREIGN)} of {len(FN)}'),
              ('Obligations', f'{len(OBS):,}'), ('Machine code validated', f'{tv["instructions"]:,} instructions'), ('Most work used', f'{max(works) / wl:.0%} of the limit')]
     return page('evidence', 'Intent to evidence', 'Projection 6 · for compliance',
                 'Every promise traced to what shows it is kept, every function traced to its reason, and how far the evidence itself can be trusted.', facts, body)

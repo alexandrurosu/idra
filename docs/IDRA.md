@@ -304,10 +304,10 @@ A network cache concentrates the exact overhead IDRA targets (Meta's Acceleromet
 
 ### Pipeline and Build Effort
 
-The toolchain (~5,100 lines of Python) implements Section 2's deterministic checking pipeline in seven stages:
+The toolchain (~5,500 lines of Python) implements Section 2's deterministic checking pipeline in seven stages:
 
 1. **Intent (`cache/intent.toml`):** 24 numbered prose clauses paired with formal rules (replies, workload size bands, allowed effects, instruction budgets, hardware assumptions).
-2. **IR Program (`cache/*.py`, ~3,900 lines):** Verification-oriented imperative IR emitted directly by Python: functions, byte-buffer record views, partitioned pools, device windows, locks, and contracts, with no general-purpose language, runtime, or compiler in the path.
+2. **IR Program (`cache/*.py`, ~4,100 lines):** Verification-oriented imperative IR emitted directly by Python: functions, byte-buffer record views, partitioned pools, device windows, locks, and contracts, with no general-purpose language, runtime, or compiler in the path.
 3. **Z3 Checker:** Modularly proves every function against its own contract and callees' contracts for arithmetic safety, bounds, ghost-state pool lifetimes, device buffer ownership, shard race freedom, dynamic-boundary isolation, and effects. Each query gets a deterministic Z3 work limit (`rlimit` 400M units) in a fresh worker process with a fixed hash seed.
 4. **Cost and stack planes:** Proves worst-case instruction counts per event and exact acyclic call-chain stack depth, refusing builds exceeding intent budgets.
 5. **Backend:** Lowers IR directly to 32-bit A64 machine words via a custom allocator and encoder, cross-checking every word against LLVM's assembler.
@@ -426,7 +426,7 @@ Eight generated views are published at [alexandrurosu.github.io/idra/projections
 | Memory layout | Operators | Regions, owners, workload-derived size classes |
 | Dynamic boundaries | Security, ops | 4 boundaries, 40 sites, allowed switchers, proved invariants |
 
-Facts are generated from intent, evidence, mutants, and the program, while view layouts, subsystem rules, and short descriptive tables are hand-written and marked as such. Building them acted as an evidence audit: besides exposing the `H-2` bucketing gap, it showed `T-4` (connection lifetimes) had zero obligations attributed to itself (all lifetime obligations landed on `C-5`, over 8,000 total) and 9 of 21 planted defects were refused only by solver exhaustion. Link-strength labeling shows 9 clauses linked directly to formal build checks, 11 tested, 2 assumed about the NIC, `C-5` linked only by check kind, and `T-4` unlinked on its own.
+Facts are generated from intent, evidence, mutants, and the program, while view layouts, subsystem rules, and short descriptive tables are hand-written and marked as such. Building them acted as an evidence audit: besides exposing the `H-2` bucketing gap, it showed `T-4` (connection lifetimes) had zero obligations attributed to itself (all lifetime obligations landed on `C-5`, over 8,000 total) and 9 of 21 planted defects were refused only by solver exhaustion. Link-strength labeling shows 9 clauses linked directly to formal build checks, 11 tested, 2 assumed about the NIC, `C-5` linked only by check kind, and `T-4` unlinked on its own. They also show that 27 of the 168 functions (console, boot and interrupt setup, reused from the key-value store and two hardware probes) cite only those programs' clauses: the code is proved, but the cache's own intent gives no reason for it.
 
 ### Design Coverage, Trusted Base, and Assurance Levels
 
@@ -434,7 +434,7 @@ Facts are generated from intent, evidence, mutants, and the program, while view 
 | --- | --- |
 | Intent clauses, effects, contracts, cost and stack budgets | Built |
 | Ownership and lifetimes | Built differently: ghost liveness arrays and quantified invariants |
-| Independent proof checker | Built differently: Z3 and Python checker (~5,100 lines) are trusted |
+| Independent proof checker | Built differently: Z3 and the Python toolchain (~5,500 lines) are trusted |
 | Meaning hashes and proof cache | Built in part (first missed record layouts, fixed) |
 | Workload specialization and human projections | Built (size classes from workload, 8 generated views) |
 | Dynamic boundaries with proved envelopes | Built (4 boundaries, IP allow-list only: no auth, audit log, or expiry) |
@@ -529,7 +529,7 @@ Four dynamic boundaries (40 sites total, 29 before `log`) compile to NOPs when o
 
 ### 7.6 Closing the Gap Between Proof and Bytes
 
-Running images on Arm's Sail specification first caught the planted Phase 2 backend shift defect (`mul_sign_lsr`). Per-build translation validation now validates 29,157 of 30,319 EC2 instructions across 6,103 pieces (every IR statement, leaving only hand-written stubs) with zero failures, and testing its 107 A64 instruction forms on 21,400 random Sail cases showed zero differences. Validating boot steps uncovered a real untested defect: after firmware calls, `x18` (per-core state) reloaded core 0's table, breaking core 1 on fallback or fault paths. Earlier, a mutant revealed that proof keys omitted record layouts, reusing stale proofs on a narrowed field.
+Running images on Arm's Sail specification first caught the planted Phase 2 backend shift defect (`mul_sign_lsr`). Per-build translation validation now validates 29,157 of 30,319 EC2 instructions across 6,103 pieces (every IR statement, leaving only hand-written stubs) with zero failures, and testing its 107 A64 instruction forms on 21,400 random Sail cases showed zero differences (the sleep instructions and system-register accesses added since are only recorded in order, not run on Sail). Validating boot steps uncovered a real untested defect: after firmware calls, `x18` (per-core state) reloaded core 0's table, breaking core 1 on fallback or fault paths. Earlier, a mutant revealed that proof keys omitted record layouts, reusing stale proofs on a narrowed field.
 
 ### 7.7 What the Verifier Did to the Design
 
@@ -556,7 +556,7 @@ These projects target different problems and assurance levels (seL4's full funct
 
 ### 7.10 Sleeping When Idle
 
-The benchmarked images polled, so an idle instance ran at 99.7% CPU (CloudWatch). Now a core whose pass finds nothing to do arms its receive queue's interrupt, checks the queue once more, and sleeps, with its timer set to the next thing actually due (`N-15`). Idle CPU fell to 4.8% with a fixed 1 ms timer and to 0.07% with the deadline timer, and replies still match memcached.
+The benchmarked images polled, so an idle instance ran at 99.7% CPU (CloudWatch). Now a core whose pass finds nothing to do arms its receive queue's interrupt, checks the queue once more, and sleeps, with its timer set to the next thing actually due (`N-15`). Idle CPU fell to 4.8% with a fixed 1 ms timer and to 0.07% with the deadline timer, and replies still match memcached. A sleeping core also renews its pins less often, so memory it no longer uses can stay held for up to about 1.6 s instead of 16 ms (read from the code, not measured).
 
 The speed is not quite kept. In one same-session comparison, small requests at 64 connections fell from 290,000 to 262,000 per second (about 10%), while 128 connections were level. An earlier single run also showed higher p99 at both. CPU use at partial load is not measured. The first image with deadline timers passed every proof and hung at boot, because the checker does not model an interrupt arriving while per-core state is lent to the second core (`LEDGER #27`).
 
@@ -576,7 +576,7 @@ The last row is the limit: a change costs what its new queries cost, and one que
 
 ## 8. Limits of the Experiment
 
-Beyond the unbuilt mechanisms and TCB in Section 6, eight threats to validity remain:
+Beyond the unbuilt mechanisms and TCB in Section 6, nine threats to validity remain:
 
 - **Generality:** One workload, one cloud, and two cores. A second workload (rate limiter or router) and cloud (Google Axion with gVNIC) are needed to rule out cache-shaped toolchain assumptions.
 - **Uneven baselines and idle burn:** The cache omits TLS and TCP congestion control, and the benchmarked images polled. Sleeping (§7.10) costs some throughput at 64 connections and is unmeasured at partial load. No kernel-bypass memcached was measured.
@@ -585,6 +585,7 @@ Beyond the unbuilt mechanisms and TCB in Section 6, eight threats to validity re
 - **Split baseline and topology:** Go services were tuned as documented rather than by specialists (bounded by in-process Go), and fusion trades a shared cache tier for per-node caches (§7.4).
 - **Fixed hardware and omitted measures:** Section 5's hardware predictions remain untested, and per-item memory overhead and boot-to-ready time were not compared.
 - **Human usability untested:** No external auditor, operator, or compliance reviewer has used the eight projections, and one owner directed the intent rather than a multi-role team.
+- **Intent coverage:** Reused code still cites the clauses of the programs it came from (27 functions), and `C-5`'s wording still says pins are renewed every 16 ms, which holds only for a core that is not sleeping.
 - **Unproved benchmarks:** Two early EC2 rounds were discarded for harness bugs (closed Redis port, hostname passed as key count), and `wrk2` needed four Arm fixes.
 
 Above all, proving code never checked whether prose clauses captured human intent.

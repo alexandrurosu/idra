@@ -653,7 +653,7 @@ not measured. Translation validation: 1,450 s -> about 330 s from empty. The che
 also cached per query: 3,259 s from empty, 353 s with only the query cache (docs/BUILD-LOG.md,
 steps 27-28).
 
-## Results at time of writing
+## Results: the calculator (Phases 1 and 2)
 
 - 224 obligations proved: overflow, division, bounds, shifts, contracts, loop invariants, termination, effects.
 - `eval` proved pure and bounded at 309,454 instructions (budget 500,000); worst measured input 115,614.
