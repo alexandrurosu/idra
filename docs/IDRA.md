@@ -16,7 +16,7 @@ This paper began as a thought experiment: if humans stated only goals, invariant
 
 Humans remain principals. A team owns intent, approves irreversible actions, and audits machine-checked evidence, while giving up hand-authoring the implementation. Because no one can judge a complex system from raw intent or machine code alone, the system compiles role-specific human projections from the same model as the code.
 
-The software side has been tested on Arm cloud servers. The author is a healthcare enterprise architect trained in CS fundamentals and systems design rather than compilers, theorem provers, networking, or OS internals. Working a few hours a day over two weeks with one AI agent (Claude Opus 5.5, medium reasoning, $20-a-month plan), the author built a verification-oriented toolchain and bare-metal cache outperforming memcached and Redis on its declared workload, testing whether owning intent and auditing evidence let one architect direct unfamiliar layers.
+The software side has been tested on Arm cloud servers. The author is a healthcare enterprise architect trained in CS fundamentals and systems design rather than compilers, theorem provers, networking, or OS internals. Working with one AI agent (Claude Opus 5.5, medium reasoning), the author built a verification-oriented toolchain and bare-metal cache outperforming memcached and Redis on its declared workload, testing whether owning intent and auditing evidence let one architect direct unfamiliar layers.
 
 IDRA treats hardware and software as one design, but not every claim here has equal standing. Software claims are measured in Part II. Hardware claims were not built or fabricated and cannot be tested by one person without silicon access. Every untested deduction about hardware, real-time scheduling, adoption, or changing human roles is therefore marked **Prediction**. Each is derived from the same principles, grounded in precedents where available, and offered for critique.
 
@@ -332,7 +332,7 @@ flowchart LR
 
 *Figure 3. The deterministic build pipeline. Solid arrows carry the program and each stage can refuse the build. Dashed lines show the LLVM encoding cross-check and intent constraints.*
 
-The toolchain and cache were built in two weeks of spare time by one non-specialist healthcare enterprise architect and one AI agent (Claude Opus 5.5, medium reasoning, $20-a-month plan). The author owned intent, chose bottlenecks, and audited evidence, while the agent wrote the IR program, invariants, drivers, and checker. This shows an AI can build and prove a bare-metal service under a human architect, not yet own it unattended.
+In building the toolchain and cache, the author owned intent, chose bottlenecks, and audited evidence, while the agent wrote the IR program, invariants, drivers, and checker. This shows an AI can build and prove a bare-metal service under a human architect, not yet own it unattended.
 
 ### The Cache and Its System Graph
 
@@ -550,9 +550,9 @@ The build's resource envelope is a single empirical data point set beside seL4 (
 | seL4 microkernel (Section 9.2) | About 25 person-years (~12 for kernel proof), formal-methods specialists | Full functional correctness in Isabelle/HOL, binary checked by translation validation with HOL4 and SMT solvers |
 | [A C compiler built by parallel Claude agents](https://www.anthropic.com/engineering/building-c-compiler) (Anthropic, 2026) | 16 agents, about two weeks, about $20,000 API use | Compiler test suites, no formal proofs |
 | [An operating system built in Antigravity](https://antigravity.google/blog/google-antigravity-built-an-os) (Google, 2026) | 93 subagents, about 12 hours, reported cost under $1,000 | Runs FreeDoom, no formal proofs |
-| This paper's proof of concept (Part II) | One non-specialist enterprise healthcare architect (spare time, ~2 weeks), one agent on a $20-a-month plan | 11,910 Z3 safety/cost obligations, per-build translation validation, EC2 benchmarks |
+| This paper's proof of concept (Part II) | One architect (the author), one AI agent | 11,910 Z3 safety/cost obligations, per-build translation validation, EC2 benchmarks |
 
-These projects target different problems and assurance levels (seL4's full functional proof is far stronger than safety and cost proofs, while the two agent-built projects used tests alone). Building and validating a bare-metal cloud service across Section 6's layers would, before AI, have taken one non-specialist years if attempted at all (that is the author's estimate, not a measurement). Here it took two weeks of spare time because verifiers and tests supplied hard feedback while the human provided architectural judgment and skepticism. That supports Section 2's division of labor for one architect without establishing a cost model or unattended AI ownership.
+These projects target different problems and assurance levels (seL4's full functional proof is far stronger than safety and cost proofs, while the two agent-built projects used tests alone). Building and validating a bare-metal cloud service across Section 6's layers would, before AI, have taken one non-specialist years if attempted at all (that is the author's estimate, not a measurement). Here it was within reach because verifiers and tests supplied hard feedback while the human provided architectural judgment and skepticism. That supports Section 2's division of labor for one architect without establishing a cost model or unattended AI ownership.
 
 ### 7.10 Sleeping When Idle
 
@@ -732,7 +732,7 @@ The design reduces to eight principles:
 - Static boundaries hold guarantees, dynamic boundaries hold pre-verified runtime capabilities within them, and evidence promotes mature hooks into fused code.
 - Hardware is part of the same design: decisions move to where their information lives, software protection shifts toward proof inside one trust domain, interference is scheduled where timing matters, and sharing follows workload physics.
 
-Part II grounds the software half in one bare-metal proved cache built in two weeks of spare time by one non-specialist architect and one $20-a-month AI agent. On fixed Arm hardware it served 1.5 to 2.6× memcached and single-threaded Redis on its declared workload, and fusing an HTTP API cut cycles per request over twentyfold, four fifths from removing the gRPC boundary itself. Generating and proving the code proved tractable. Saying precisely what the system should do remains the hardest work.
+Part II grounds the software half in one bare-metal proved cache. On fixed Arm hardware it served 1.5 to 2.6× memcached and single-threaded Redis on its declared workload, and fusing an HTTP API cut cycles per request over twentyfold, four fifths from removing the gRPC boundary itself. Generating and proving the code proved tractable. Saying precisely what the system should do remains the hardest work.
 
 ## Appendix A: Build Milestones
 
