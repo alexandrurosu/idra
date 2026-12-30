@@ -50,9 +50,9 @@ NIS, NCS, DS = Y.NIS, Y.NCS, Y.DS                   # a shard's items, table cel
 KMAX, VMAX, NC = Y.KMAX, Y.VMAX, Y.NC
 LINEMAX, MAXTOK = 2048, 15                 # command line limit; 14 keys per get
 RXCAP = 32768                              # a connection's receive buffer: a line plus the data behind it
-NP, TXRSZ = 32, 32768                      # pieces and inline ring bytes per connection
+NP, TXRSZ = Y.SMALL or 32, 32768           # pieces and inline ring bytes per connection
 TXBUFSZ = 2048                             # a driver transmit buffer (both drivers)
-NDEV = 2048 if CORES == 1 else 1024       # this core's transmit descriptors (ENA: 1,024 a queue), each possibly reading an item
+NDEV = 4 if Y.SMALL else 2048 if CORES == 1 else 1024   # this core's transmit descriptors (ENA: 1,024 a queue), each possibly reading an item
 NFRAG = 3                                  # fragments after a frame's first buffer (netkv/ena.py)
 TXM, PM = TXRSZ - 1, NP - 1
 M32 = 0xFFFFFFFF

@@ -71,7 +71,8 @@ measured runtime cost, and prefer fixing the verifier's precision to bending the
   slipped in. Example: C-8, the per-connection step budget, added 2026-11-13.
 - Builds are reproducible: the same source gives the same bytes. Never let set or
   dict iteration order decide code (sort with a tie-breaker).
-- Mutants: each app's mutants.py; every one must be refused by the checker.
+- Mutants: each app's mutants.py; every one must be refused by the checker. Cache mutants refused
+  only as "solver gave up" also get a counterexample from `python tools/refute.py` (shrunk cache).
 - Keep functions small with explicit contracts: big ones make Z3 run out of work.
   Inlining (idra/inline.py) removes their call cost.
 - When a step lands, update README.md, the living summary and docs/IDRA.md

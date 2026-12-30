@@ -1,0 +1,181 @@
+{
+ "clear_without_renew": {
+  "control": [
+   "unsat"
+  ],
+  "control_reached": true,
+  "mutant": [
+   "counterexample"
+  ],
+  "pieces": 4,
+  "refuted": true,
+  "values": {}
+ },
+ "close_keeps_fill": {
+  "control": [
+   "unsat",
+   "unsat"
+  ],
+  "control_reached": true,
+  "mutant": [
+   "counterexample",
+   "counterexample"
+  ],
+  "pieces": 4,
+  "refuted": true,
+  "values": {
+   "c!1": 0,
+   "class_of.ret0!178": 1
+  }
+ },
+ "free_large_now": {
+  "control": [
+   "unsat",
+   "unsat"
+  ],
+  "control_reached": true,
+  "mutant": [
+   "counterexample",
+   "counterexample"
+  ],
+  "pieces": 4,
+  "refuted": true,
+  "values": {
+   "cell!1": 12,
+   "class_of.ret0!178": 1
+  }
+ },
+ "free_other_pinned": {
+  "control": [
+   "unsat",
+   "unsat",
+   "unsat",
+   "unsat",
+   "unsat"
+  ],
+  "control_reached": true,
+  "mutant": [
+   "unsat",
+   "unsat",
+   "unsat",
+   "counterexample"
+  ],
+  "pieces": 4,
+  "refuted": true,
+  "values": {
+   "class_of.ret0!186": 1,
+   "e!183": 4,
+   "p!179": 8,
+   "x!1": 3
+  }
+ },
+ "free_while_card_reads": {
+  "control": [
+   "unsat",
+   "unsat",
+   "unsat",
+   "unsat",
+   "unsat"
+  ],
+  "control_reached": true,
+  "mutant": [
+   "unsat",
+   "unsat",
+   "counterexample",
+   "counterexample"
+  ],
+  "pieces": 4,
+  "refuted": true,
+  "values": {
+   "p!179": 8,
+   "x!1": 7
+  }
+ },
+ "overwrite_cell": {
+  "control": [
+   "unsat",
+   "unsat",
+   "unsat",
+   "unsat"
+  ],
+  "control_reached": true,
+  "mutant": [
+   "counterexample",
+   "unsat",
+   "unsat",
+   "unsat"
+  ],
+  "pieces": 4,
+  "refuted": true,
+  "values": {
+   "col!3": 0,
+   "fc!1": 0,
+   "h!4": 0,
+   "ic!2": 1
+  }
+ },
+ "reclaim_without_scan": {
+  "control": [
+   "unsat",
+   "unsat",
+   "unsat",
+   "unsat",
+   "unsat"
+  ],
+  "control_reached": true,
+  "mutant": [
+   "unsat",
+   "unsat",
+   "counterexample",
+   "counterexample"
+  ],
+  "pieces": 4,
+  "refuted": true,
+  "values": {
+   "e!179": 4,
+   "x!1": 7
+  }
+ },
+ "reference_small": {
+  "control": [
+   "unsat"
+  ],
+  "control_reached": true,
+  "mutant": [
+   "counterexample"
+  ],
+  "pieces": 32,
+  "refuted": true,
+  "values": {
+   "c!1": 0,
+   "key_hash.ret0!227": 1,
+   "mc_find.ret0!268": 8,
+   "mc_find.ret1!269": 12,
+   "mc_find.ret2!270": 0,
+   "mc_find.ret3!271": 8,
+   "nt!2": 4,
+   "on.counters!281": -1,
+   "on.counters!285": 0,
+   "on.log!282": -1,
+   "on.log!286": -1,
+   "t!180": 1
+  }
+ },
+ "wrong_shard": {
+  "control": [
+   "unsat"
+  ],
+  "control_reached": true,
+  "mutant": [
+   "counterexample"
+  ],
+  "pieces": 32,
+  "refuted": true,
+  "values": {
+   "c!1": 0,
+   "key_hash.ret0!227": 1,
+   "nt!2": 8,
+   "t!180": 1
+  }
+ }
+}

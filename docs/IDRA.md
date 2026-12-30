@@ -2,7 +2,7 @@
 
 **Designing digital systems that AI builds and owns**
 
-First version Nov 5, 2026 · revised Dec 25, 2026 · @Alexandru Rosu
+First version Nov 5, 2026 · revised Dec 30, 2026 · @Alexandru Rosu
 
 ## Abstract
 
@@ -476,13 +476,13 @@ Each memcached-protocol server ran on its own AWS `t4g.small` (768 MiB memory) i
 
 ### 7.1 Generated, Proved Code as a Real Service
 
-Over 8.3 million reply bytes of generated traffic on EC2 (malformed lines, binary payloads, pipelining, values to 300 KB), replies matched memcached 1.6.24 byte for byte, and `pymemcache` works unchanged. All 21 planted cache defects were refused before emitting an image: 12 with the broken clause and a counterexample, and 9 (all `C-5` lifetime faults) by Z3 exhausting its 400M work limit (a sound refusal, though not a counterexample). In `tests/cachepin.py`, holding 65,535 bytes of a 300,000-byte reply unacknowledged while deleting the key and refilling its 14-slot class with 16 values succeeds on the proved image and corrupts at exactly byte 65,535 on an unchecked build of mutant `free_large_now`.
+Over 8.3 million reply bytes of generated traffic on EC2 (malformed lines, binary payloads, pipelining, values to 300 KB), replies matched memcached 1.6.24 byte for byte, and `pymemcache` works unchanged. All 21 planted cache defects were refused before emitting an image: 12 with the broken clause and a counterexample, and 9 (all `C-5` lifetime faults) by Z3 exhausting its 400M work limit (a sound refusal, though not a counterexample). For those nine, `tools/refute.py` builds counterexamples on a shrunk cache (two slots per size class, two connections, 4 or 32 reply pieces each), where every quantifier can be written out; each model is checked against the original query, and the same obligations prove there without the defect. So all 21 have a concrete refutation, nine of them only at reduced size. In `tests/cachepin.py`, holding 65,535 bytes of a 300,000-byte reply unacknowledged while deleting the key and refilling its 14-slot class with 16 values succeeds on the proved image and corrupts at exactly byte 65,535 on an unchecked build of mutant `free_large_now`.
 
 Four verification layers caught distinct defect classes invisible to the others:
 
 | Verification layer | Defects caught only (or first) by this layer |
 | --- | --- |
-| **Z3 IR checker and cost plane** | 12 planted defects with counterexamples, 9 lifetime mutants via work-limit refusal, timer-tick overflow, MAC mask truncation and wrong ownership check (`!= 1` vs `== 0`), TCP option 8-byte overrun, negative regenerated size class |
+| **Z3 IR checker and cost plane** | 12 planted defects with counterexamples, 9 lifetime mutants via work-limit refusal (with counterexamples on a shrunk cache), timer-tick overflow, MAC mask truncation and wrong ownership check (`!= 1` vs `== 0`), TCP option 8-byte overrun, negative regenerated size class |
 | **Differential testing (memcached, TCP, Go HTTP)** | TCP reset to SYN acking ISN+2 instead of ISN+1, memcached `delete` args and u64 flags mod 2^32, inliner dropping lock stripes (keys outside shard 0 failed), HTTP requests behind `Connection: close` running after FIN |
 | **Sail ISA model and translation validation** | Planted Phase 2 shift bug (`mul_sign_lsr`, 5/404 wrong while passing IR proofs and LLVM), real backend bug reloading core 0's `x18` after firmware calls reachable from core 1, planted backend mutants (`alloc_stale`, `boot_table0`, `fw_x18_pc0`), order-dependent `rss_set` proof |
 | **Live EC2 load, hardware boot, and profiling** | Permanent pins exhausting memory and hanging sets under GET load (passed every safety proof), ENA per-queue TX cap on 16 KB values, single-lock serialization across 2 cores, 0.25 ms timer scan costing 5% pipelined, client saturation, UEFI 1 GiB refusal and page-table walk hang, missing TCP zero-window probe |
@@ -698,7 +698,7 @@ IDRA shifts risk rather than eliminating it. Fourteen open problems remain acros
 
 ### Verification and Cost Scaling
 
-5. **Verification cost and solver stability.** Liveness escapes safety proofs (as the EC2 pin stall showed), and SMT brittleness is a real scaling risk: unrelated constant shifts pushed unchanged queries past Z3's work limit (§7.7), while 9 of 21 planted defects were refused only by work-limit exhaustion. Scaling verification with change size rather than system size depends on proof scopes, amortized templates, range-parametric proofs, and parallel workers. Query-level caching helps (§7.11), but how contract fan-out behaves at large scale and how to stabilize automated solvers remain open.
+5. **Verification cost and solver stability.** Liveness escapes safety proofs (as the EC2 pin stall showed), and SMT brittleness is a real scaling risk: unrelated constant shifts pushed unchanged queries past Z3's work limit (§7.7), while 9 of 21 planted defects were refused at full size only by work-limit exhaustion (counterexamples needed a shrunk cache, §7.2). Scaling verification with change size rather than system size depends on proof scopes, amortized templates, range-parametric proofs, and parallel workers. Query-level caching helps (§7.11), but how contract fan-out behaves at large scale and how to stabilize automated solvers remain open.
 6. **The cost plane.** Proving tail latency across caches, interrupts, and contention remains unsolved for datacenter services. Static instruction bounds plus runtime envelopes bridge the gap today.
 7. **The backend's trust.** Per-build translation validation removes the compiler backend from the TCB, shifting trust to the validator and its Sail-tested (not formally proved) instruction model.
 
@@ -755,6 +755,7 @@ The full step-by-step build narrative is kept in `docs/BUILD-LOG.md` under the s
 | Step 26 (Fusion) | Two-tenant HTTP/1.1 API (`H-1`–`H-3`) fused vs. Go + gRPC split & in-process Go (`wrk2`) | 11,910 obligations, 100 B fused 329k/s (15.2k cycles) vs. 14.4k split (311k host, ~241k gRPC) and 67.2k in-proc (69k), 4 KiB regen 163k vs. 11.5k | Caught buffered requests after FIN, 4 Arm `wrk2` fixes, regen evicted 3/6,006 64 KiB items |
 | Step 27 (Sleep) | MSI-X through the GIC's ITS, sleep on an empty pass, per-core deadline timers (`N-15`) | Idle CPU 99.7% → 0.07%, 64 conns 290k → 262k/s, 12,439 obligations | EC2's ITS needs a 64 KiB-aligned queue (QEMU does not), boot hang with all proofs passing |
 | Step 28 (Verification cost) | Per-function TV workers, proved-query caches, word-level allocator checks | TV 1,450 s → ~330 s cold, checker 3,259 s → 353 s from the query cache | Single-query time varies widely with solver history, splitting queries gave no reliable gain |
+| Step 29 (Refutations) | Shrunk cache with written-out quantifiers, models checked against the original query (`tools/refute.py`) | 9 of 9 work-limit refusals have counterexamples, all controls prove | With 4 reply pieces two paths are unreachable, so a control could pass emptily |
 
 ## Sources
 

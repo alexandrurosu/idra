@@ -184,6 +184,7 @@ def main():
     args = ap.parse_args()
     t0 = time.time()
     app = args.app
+    if os.environ.get('IDRA_SMALL'): sys.exit('IDRA_SMALL shrinks the cache for tools/refute.py; no image is built from it')
     os.environ['IDRA_BOARD'] = args.board          # an app's layout may depend on the board (cache/layout.py)
     mutants = importlib.import_module(f'{app}.mutants')
     intent = tomllib.load(open(os.path.join(ROOT, app, 'intent.toml'), 'rb'))

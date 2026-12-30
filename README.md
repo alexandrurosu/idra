@@ -261,6 +261,8 @@ to large items. Four invariants carry this (slots, table, reply pieces, pending
 sets) and the checker proves each is kept by every function that can disturb
 it. Five defects that reuse memory too early are refused, each naming the
 broken invariant.
+Where Z3 only gives up on a defect (nine of the 21 now planted), `python3 tools/refute.py`
+finds a counterexample on a shrunk cache and checks that the unchanged code proves there.
 
 What is tested: 6 generated streams of 300 pipelined commands, with keys up to
 250 bytes and values up to 300 KB, give 8,319,048 reply bytes identical to real

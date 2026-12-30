@@ -1047,7 +1047,7 @@ def gather(fns):
     that can reach the code writing DITEM, and reclaim frees a zombie only once no descriptor
     names it."""
     from netkv import ena as E
-    assert M.NDEV == E.NTXQ * E.QT and M.NFRAG == E.NFRAG
+    assert (Y.SMALL or M.NDEV == E.NTXQ * E.QT) and M.NFRAG == E.NFRAG
     for k in range(E.NTXQ):
         for f in E.txq_fns(k, frag_inv=[M.DI()], large=(0, Y.NI)): fns[f.name] = f
     nt = E.NTXQ * E.QT

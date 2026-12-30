@@ -297,6 +297,10 @@ def intent_page():
                  for b, n in zip(L.MEM['band'], L.COUNTS)]
     allow = INTENT['control']['allow'].get('uefi', [])
     nmut = len(MUTANTS); ngave = sum(all('gave up' in str(f.get('cex')) for f in m['failures']) for m in MUTANTS)
+    with open(os.path.join(ROOT, 'build', 'refutations-cache.json'), encoding='utf-8') as f:
+        nref = sum(r['refuted'] for r in json.load(f).values())
+    shrunk = (f'On a shrunk cache, where the quantifiers can be written out, {nref} of those {ngave} have a counterexample '
+              'and the unchanged code proves (tools/refute.py).')
     body = f'''
 <section><h2>What this view is</h2>
 <p>Intent is the only layer people write (Section 2). This page shows the cache's intent as written, split as Section 2 splits it: what the system does, and where it runs and what it assumes. Beside each clause is what checks it, taken from the build's records: the obligations proved for it, the cost bound, the tests, the assumptions, and the planted defects it caught. "Served by" lists the functions in the system graph that name the clause.</p>
@@ -317,7 +321,7 @@ def intent_page():
 {table(['Band, up to', 'Share', 'Items per shard', 'Items in all'], band_rows, right=(0, 1, 2, 3))}
 <p class="small">Connections: {INTENT["memory"]["connections"]} per core. Control port {INTENT["control"]["port"]}, open to {", ".join(esc(a) for a in allow)} on EC2; boundaries on at boot: {", ".join(INTENT["control"]["boot_on"])}. API keys {", ".join(INTENT["api"]["keys"])} are test keys for the benchmark.</p></section>
 <section><h2>How the planted defects were refused</h2>
-<p>All {nmut} planted defects were refused before any image was built. {nmut - ngave} were refused with the clause they break and a counterexample. For {ngave}, all about item lifetimes, the solver used up its work limit without proving the property; the build refuses whatever it cannot prove, so no image was built, but such a refusal shows the property was not proved, not that the checker found the fault.</p></section>
+<p>All {nmut} planted defects were refused before any image was built. {nmut - ngave} were refused with the clause they break and a counterexample. For {ngave}, all about item lifetimes, the solver used up its work limit without proving the property; the build refuses whatever it cannot prove, so no image was built, but such a refusal shows the property was not proved, not that the checker found the fault. {shrunk}</p></section>
 '''
     obl = len(OBS); okd = sum(o['status'] == 'proved' for o in OBS)
     facts = [('Clauses', f'{len(clauses)} own, {len(inh)} inherited'), ('Obligations', f'{okd:,} of {obl:,} proved'),

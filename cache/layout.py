@@ -30,6 +30,14 @@ DATA_BYTES = INTENT.get('deploy', {}).get(BOARD, {}).get('data_bytes', MEM['data
 CORES = int(os.environ.get('IDRA_CORES', '1'))
 SHARDS = int(os.environ.get('IDRA_SHARDS', '1' if CORES == 1 else '8'))
 assert SHARDS >= 1 and SHARDS & (SHARDS - 1) == 0, 'shards: a power of two'
+# A shrunk cache, only for finding counterexamples (tools/refute.py): two size classes of two
+# slots a shard, two connections, four transmit descriptors (mc.py), and IDRA_SMALL reply pieces
+# a connection, so that every quantifier can be written out. build.py refuses to build it.
+SMALL = int(os.environ.get('IDRA_SMALL', 0))
+if SMALL:
+    MEM['band'] = [dict(max_bytes=1024, share=0.5), dict(max_bytes=MEM['band'][-1]['max_bytes'], share=0.5)]
+    MEM['connections'] = 2
+    DATA_BYTES = SHARDS * 2 * sum(b['max_bytes'] for b in MEM['band'])
 KMAX, VMAX = 250, 1048576
 INLINE_CAP = 1024                       # classes up to this size are copied into replies
 
